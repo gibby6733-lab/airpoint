@@ -110,4 +110,5 @@ SC[1] = {
 Object.assign(SC, require("./scenes_a.cjs"));
 try { Object.assign(SC, require("./scenes_b.cjs")); } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; }
 try { Object.assign(SC, require("./scenes_c.cjs")); } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; }
+try { Object.assign(SC, require("./scenes_d.cjs")); } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; }
 module.exports = SC;

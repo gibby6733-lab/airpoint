@@ -268,5 +268,113 @@
   "fact": "Lightning can strike 10 miles from a storm; wait 30 minutes after the last thunder",
   "source": "NOAA National Weather Service lightning safety",
   "text": "Lightning can strike ten miles away from a storm. After the last thunder, you're supposed to wait thirty minutes before going outside. I'm the night groundskeeper at a golf course. During the outbreak, storms were the only safe time. The dead stood out on the open fairways, and the lightning found them. Again and again. So every storm, I waited it out in the shed. Tonight, the last thunder rolled away. I counted thirty minutes. Then I stepped outside. They were standing in a line on the green. Facing me. They had learned to wait thirty minutes too. Would you wait thirty minutes?"
+ },
+ {
+  "n": 31,
+  "slug": "shark-catwalk",
+  "place": "aquarium",
+  "title": "I Hid Above the Shark Tank",
+  "fact": "Sharks can sense the tiny electric signals of a beating heart through organs in their snouts",
+  "source": "Ampullae of Lorenzini (marine biology)",
+  "text": "There's a catwalk above the shark tank that nobody is supposed to know about. After the tunnel, I moved up there. Sharks can sense the tiny electric signals of a beating heart, through organs in their snouts. So I lay still and breathed slow. Below me, the dead fell into the tank, one by one. The sharks ignored them. No heartbeat. Then one shark turned. It circled. And it stopped right under my catwalk. Somebody down in that water still had a pulse. Would you jump in to save them?"
+ },
+ {
+  "n": 32,
+  "slug": "ski-gondola",
+  "place": "ski resort",
+  "title": "I Hid in a Ski Gondola All Night",
+  "fact": "You lose body heat far faster touching cold metal than cold air, so sit on your pack",
+  "source": "Cold-weather survival guidance (conduction heat loss)",
+  "text": "The gondola stopped halfway up the mountain, and the power never came back. I was alone in a metal box, swinging in the wind. You lose heat far faster touching cold metal than cold air, so I sat on my backpack and waited. Below me, the dead stood in the snow, staring up. All night. They don't get cold. At sunrise, the cable shook. The gondola behind mine was moving. Someone had found the backup generator. And the dead were riding up. Would you climb out onto the cable?"
+ },
+ {
+  "n": 33,
+  "slug": "mammoth",
+  "place": "museum",
+  "title": "I Hid Inside the Mammoth Skeleton",
+  "fact": "Woolly mammoths were still alive about 4,000 years ago, after the Great Pyramid was built",
+  "source": "Wrangel Island mammoth population (radiocarbon dating)",
+  "text": "I hid inside the woolly mammoth at the museum. Its ribs were wide enough to sit between. The sign said mammoths were still alive about four thousand years ago, after the Great Pyramid was already built. I read it a hundred times that night. Around three, I heard bones clicking. Not from my mammoth. From the saber-tooth cat across the hall. Something was climbing out of it. Someone else had the same idea as me. They just got bitten first. Would you share your hiding spot?"
+ },
+ {
+  "n": 34,
+  "slug": "water-tower",
+  "place": "small town",
+  "title": "I Hid on Top of the Water Tower",
+  "fact": "Every 2.31 feet of water height adds 1 psi of pressure to the taps below",
+  "source": "Hydrostatic pressure (water utility engineering)",
+  "text": "When the city fell, I climbed the water tower. Water towers work by gravity. Every two point three one feet of height adds one pound of pressure to every tap below. So as long as I guarded the tank, the whole town still had water. On day six, I heard the ladder ring. A neighbor was climbing up with a wrench. He thought I was stealing the water. We shouted. And down below, a hundred gray faces turned toward the noise. Would you let him up the ladder?"
+ },
+ {
+  "n": 35,
+  "slug": "ice-hotel",
+  "place": "ice hotel",
+  "title": "I Hid in a Hotel Made of Ice",
+  "fact": "Ice hotel rooms stay around -5°C, and guests sleep on reindeer skins in thick sleeping bags",
+  "source": "Icehotel, Jukkasjarvi, Sweden",
+  "text": "I hid in a hotel made entirely of ice. Real ice hotels stay around five degrees below freezing inside, and guests sleep on reindeer skins in thick sleeping bags. The cold slows the dead down, so I thought I was safe. Every night I sealed my door with fresh snow. On the fifth night, my walls started dripping. The heat wasn't coming from me. Someone in the next room was burning furniture to stay warm. And the whole hotel was melting around us. Would you tell them to stop?"
+ },
+ {
+  "n": 36,
+  "slug": "bank-vault",
+  "place": "bank",
+  "title": "I Locked Myself in the Bank Vault",
+  "fact": "A vault time lock cannot be opened by anyone, not even the manager, until the timer runs out",
+  "source": "Bank vault time lock design",
+  "text": "I hid inside the bank vault and set the time lock myself. A vault time lock can't be opened by anyone, not even the manager, until the timer runs out. Seventy two hours. Nobody gets in. On the first night, I heard breathing. Behind the safe deposit boxes. The teller had locked herself in before me. She had been bitten on the wrist. And there were still seventy hours on the clock. Would you set the timer, knowing you can't change your mind?"
+ },
+ {
+  "n": 37,
+  "slug": "planetarium",
+  "place": "planetarium",
+  "title": "I Hid in the Planetarium in Total Darkness",
+  "fact": "Your eyes need about 20 to 30 minutes to fully adjust to the dark",
+  "source": "Human dark adaptation (vision science)",
+  "text": "I hid in the planetarium, because it's the darkest room in the city. When the power died, I couldn't see my own hand. Your eyes need about twenty to thirty minutes to fully adjust to the dark. So I waited. Slowly, the dome came back. The seats came back. And so did the shapes in the seats. Every row was full. They had been sitting there with me in the dark the whole time, waiting for the show to start. Would you have stayed until your eyes adjusted?"
+ },
+ {
+  "n": 38,
+  "slug": "wind-turbine",
+  "place": "wind farm",
+  "title": "I Hid at the Top of a Wind Turbine",
+  "fact": "The tips of the biggest wind turbine blades can move faster than 180 miles per hour",
+  "source": "Utility-scale wind turbine design",
+  "text": "I hid three hundred feet up, inside a wind turbine. The tower is hollow, with a ladder and a hatch at the top. The tips of the biggest blades can move faster than one hundred eighty miles an hour. Nothing climbs past that. On day four, the wind died. The blades stopped. And for the first time, I looked back down the tower. The hatch at the bottom was open. And the ladder was shaking. Would you climb out onto the blades?"
+ },
+ {
+  "n": 39,
+  "slug": "submarine",
+  "place": "museum ship",
+  "title": "I Hid Inside a World War Two Submarine",
+  "fact": "WWII submarine sailors shared beds in shifts, called hot bunking",
+  "source": "US Navy submarine history",
+  "text": "I hid inside the museum submarine, the old kind from World War Two. Sailors on those subs shared beds in shifts, and they called it hot bunking. One slept while the other worked. I found a bunk that was still warm. I told myself it was the sun on the hull. That night, the bunk above me creaked. Somebody was climbing down. Slowly. They wanted their shift back. Would you sleep in the warm bunk?"
+ },
+ {
+  "n": 40,
+  "slug": "lifeboat",
+  "place": "ocean",
+  "title": "I Escaped the Cruise Ship in a Lifeboat",
+  "fact": "Ship lifeboats must carry about 3 liters of fresh water for every person they are built for",
+  "source": "SOLAS / IMO Life-Saving Appliances Code",
+  "text": "When the cruise ship turned, I cut a lifeboat loose and dropped into the ocean. By law, ship lifeboats carry about three liters of fresh water for every person they're built for. Mine was built for one hundred fifty people. Alone, I could last for months. Then on the third night, the cover over the back seats moved. I wasn't alone. Forty passengers had hidden in there before launch. And half of them were already turning. Would you stay in the boat, or swim for it?"
+ },
+ {
+  "n": 41,
+  "slug": "ice-shack",
+  "place": "frozen lake",
+  "title": "I Hid in an Ice Fishing Shack",
+  "fact": "Heaters in closed ice shacks can fill them with carbon monoxide, which you cannot see or smell",
+  "source": "CDC / state DNR ice safety guidance",
+  "text": "I waited out the outbreak in an ice fishing shack, in the middle of a frozen lake. The dead don't cross ice well. They slip, and they fall through. I kept a little heater running all night. Heaters in closed ice shacks can fill them with carbon monoxide, and you can't see it or smell it. On day two, I got a headache. I cracked the door for air. And out on the ice, the dead were crawling. Flat on their stomachs. Spreading their weight. Would you open the door?"
+ },
+ {
+  "n": 42,
+  "slug": "haunted-house",
+  "place": "haunted house",
+  "title": "I Hid Inside a Haunted House Attraction",
+  "fact": "In scary moments time feels slower, because your brain records denser memories",
+  "source": "Eagleman et al., 2007 (fear and time perception)",
+  "text": "I hid in a haunted house attraction, because who would look for a person there? Everything in there is fake. The blood. The bodies. The screaming. Scientists found that in scary moments, time feels slower, because your brain records more memories. So that first night felt like a week. Then I noticed one of the monsters had moved. They're animatronic. They run on a loop. This one wasn't on a loop anymore. It was walking toward the sound of my breathing. Would you hide behind the fake ones?"
  }
 ]
