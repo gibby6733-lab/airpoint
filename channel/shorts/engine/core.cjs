@@ -4,7 +4,9 @@ const { createCanvas, GlobalFonts } = require(SK + '/node_modules/@napi-rs/canva
 GlobalFonts.registerFromPath(SK + '/assets/fonts/ArchivoBlack.ttf', 'Archivo Black');
 GlobalFonts.registerFromPath(SK + '/assets/fonts/Anton.ttf', 'Anton');
 
-const W = 1080, H = 1920;
+// LONGFORM=1 switches to 16:9 (1920x1080) for long videos; default is 9:16 Shorts.
+const LF = process.env.LONGFORM === '1';
+const W = LF ? 1920 : 1080, H = LF ? 1080 : 1920;
 const canvas = createCanvas(W, H);
 const g = canvas.getContext('2d');
 

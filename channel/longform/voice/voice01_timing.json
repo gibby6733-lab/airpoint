@@ -1,0 +1,476 @@
+{
+ "chapters": [
+  {
+   "title": "The Night Keeper",
+   "start": 0.0,
+   "first": 0
+  },
+  {
+   "title": "The Tunnel",
+   "start": 40.93720833333333,
+   "first": 14
+  },
+  {
+   "title": "The Tapping",
+   "start": 84.58337499999999,
+   "first": 25
+  },
+  {
+   "title": "The Catwalk",
+   "start": 137.14920833333332,
+   "first": 46
+  },
+  {
+   "title": "The Way Out",
+   "start": 179.89062499999997,
+   "first": 61
+  }
+ ],
+ "sentences": [
+  {
+   "text": "I was the night keeper at the city aquarium.",
+   "chapter": 0,
+   "start": 0.6,
+   "end": 3.302375
+  },
+  {
+   "text": "My job was simple.",
+   "chapter": 0,
+   "start": 3.622375,
+   "end": 5.587375
+  },
+  {
+   "text": "Feed the fish, check the pumps, and walk the halls until the sun came up.",
+   "chapter": 0,
+   "start": 5.907375,
+   "end": 9.782833333333333
+  },
+  {
+   "text": "On the night of the outbreak, the radio said stay indoors.",
+   "chapter": 0,
+   "start": 10.102833333333333,
+   "end": 13.453083333333332
+  },
+  {
+   "text": "So I locked the front doors and kept working.",
+   "chapter": 0,
+   "start": 13.773083333333332,
+   "end": 16.543416666666666
+  },
+  {
+   "text": "Around two in the morning, the glass doors at the entrance started to shake.",
+   "chapter": 0,
+   "start": 16.863416666666666,
+   "end": 20.532083333333333
+  },
+  {
+   "text": "Not from wind.",
+   "chapter": 0,
+   "start": 20.852083333333333,
+   "end": 21.979416666666665
+  },
+  {
+   "text": "From hands.",
+   "chapter": 0,
+   "start": 22.299416666666666,
+   "end": 23.149666666666665
+  },
+  {
+   "text": "Dozens of them.",
+   "chapter": 0,
+   "start": 23.469666666666665,
+   "end": 25.086125
+  },
+  {
+   "text": "Gray faces pressed against the glass, mouths open, leaving no fog at all.",
+   "chapter": 0,
+   "start": 25.406125,
+   "end": 29.902375
+  },
+  {
+   "text": "They don't breathe.",
+   "chapter": 0,
+   "start": 30.222375,
+   "end": 31.427916666666665
+  },
+  {
+   "text": "I knew I had about ten minutes before the hinges gave out.",
+   "chapter": 0,
+   "start": 31.747916666666665,
+   "end": 34.98354166666667
+  },
+  {
+   "text": "So I ran to the one place in the building nothing could break.",
+   "chapter": 0,
+   "start": 35.30354166666667,
+   "end": 38.76025
+  },
+  {
+   "text": "The shark tunnel.",
+   "chapter": 0,
+   "start": 39.08025,
+   "end": 40.61720833333333
+  },
+  {
+   "text": "The shark tunnel is a tube that runs right through the bottom of the big tank.",
+   "chapter": 1,
+   "start": 43.53720833333333,
+   "end": 47.52333333333333
+  },
+  {
+   "text": "Visitors walk through it while sharks swim over their heads.",
+   "chapter": 1,
+   "start": 47.843333333333334,
+   "end": 50.961875
+  },
+  {
+   "text": "Here's the thing most people don't know.",
+   "chapter": 1,
+   "start": 51.281875,
+   "end": 53.992958333333334
+  },
+  {
+   "text": "Big aquarium windows aren't glass.",
+   "chapter": 1,
+   "start": 54.312958333333334,
+   "end": 56.621375
+  },
+  {
+   "text": "They're acrylic, and the biggest panels can be more than a foot thick.",
+   "chapter": 1,
+   "start": 56.941375,
+   "end": 60.50395833333334
+  },
+  {
+   "text": "I sealed the steel doors at both ends, and for the first time that night, I breathed.",
+   "chapter": 1,
+   "start": 60.82395833333334,
+   "end": 65.54591666666667
+  },
+  {
+   "text": "I had snacks in my backpack, one bottle of water, and a flashlight.",
+   "chapter": 1,
+   "start": 65.86591666666666,
+   "end": 69.76354166666667
+  },
+  {
+   "text": "And I had a ceiling full of sharks.",
+   "chapter": 1,
+   "start": 70.08354166666666,
+   "end": 72.71558333333333
+  },
+  {
+   "text": "For three nights, I slept under them.",
+   "chapter": 1,
+   "start": 73.03558333333334,
+   "end": 75.77366666666667
+  },
+  {
+   "text": "Water soaks up red light first, so down there everything glows blue, even your skin.",
+   "chapter": 1,
+   "start": 76.09366666666666,
+   "end": 81.191
+  },
+  {
+   "text": "It felt like sleeping at the bottom of the world.",
+   "chapter": 1,
+   "start": 81.511,
+   "end": 84.263375
+  },
+  {
+   "text": "On the fourth night, I woke up to tapping.",
+   "chapter": 2,
+   "start": 87.18337499999998,
+   "end": 89.62324999999998
+  },
+  {
+   "text": "Tap.",
+   "chapter": 2,
+   "start": 89.94324999999998,
+   "end": 90.55574999999997
+  },
+  {
+   "text": "Tap.",
+   "chapter": 2,
+   "start": 90.87574999999998,
+   "end": 91.48824999999998
+  },
+  {
+   "text": "Tap.",
+   "chapter": 2,
+   "start": 91.80824999999999,
+   "end": 92.42074999999998
+  },
+  {
+   "text": "I checked both doors.",
+   "chapter": 2,
+   "start": 92.74074999999999,
+   "end": 94.75554166666666
+  },
+  {
+   "text": "Locked.",
+   "chapter": 2,
+   "start": 95.07554166666665,
+   "end": 95.82224999999998
+  },
+  {
+   "text": "Silent.",
+   "chapter": 2,
+   "start": 96.14224999999999,
+   "end": 96.97895833333332
+  },
+  {
+   "text": "Then I looked up.",
+   "chapter": 2,
+   "start": 97.29895833333332,
+   "end": 98.50529166666665
+  },
+  {
+   "text": "Something was walking along the bottom of the tank, right above me.",
+   "chapter": 2,
+   "start": 98.82529166666664,
+   "end": 102.47141666666664
+  },
+  {
+   "text": "A man in a security uniform.",
+   "chapter": 2,
+   "start": 102.79141666666665,
+   "end": 105.18412499999998
+  },
+  {
+   "text": "Gray skin.",
+   "chapter": 2,
+   "start": 105.50412499999999,
+   "end": 106.63399999999999
+  },
+  {
+   "text": "Eyes like wet stones.",
+   "chapter": 2,
+   "start": 106.954,
+   "end": 109.05812499999999
+  },
+  {
+   "text": "He must have fallen in from the catwalk.",
+   "chapter": 2,
+   "start": 109.378125,
+   "end": 112.19258333333333
+  },
+  {
+   "text": "He didn't need to breathe, so he never came up.",
+   "chapter": 2,
+   "start": 112.51258333333332,
+   "end": 115.47474999999999
+  },
+  {
+   "text": "He just walked.",
+   "chapter": 2,
+   "start": 115.79475,
+   "end": 116.9465
+  },
+  {
+   "text": "And every few steps, he pressed his hands flat against the acrylic.",
+   "chapter": 2,
+   "start": 117.2665,
+   "end": 121.01291666666665
+  },
+  {
+   "text": "The sharks swam right past him.",
+   "chapter": 2,
+   "start": 121.33291666666666,
+   "end": 123.86925
+  },
+  {
+   "text": "Sharks can sense the tiny electric signals of a beating heart, through organs in their snouts.",
+   "chapter": 2,
+   "start": 124.18925,
+   "end": 129.57979166666667
+  },
+  {
+   "text": "He didn't have one.",
+   "chapter": 2,
+   "start": 129.89979166666666,
+   "end": 131.56541666666666
+  },
+  {
+   "text": "To them, he was furniture.",
+   "chapter": 2,
+   "start": 131.88541666666666,
+   "end": 134.06679166666666
+  },
+  {
+   "text": "To him, I was dinner behind a window.",
+   "chapter": 2,
+   "start": 134.38679166666665,
+   "end": 136.82920833333333
+  },
+  {
+   "text": "By day six, my water was gone.",
+   "chapter": 3,
+   "start": 139.7492083333333,
+   "end": 142.41604166666664
+  },
+  {
+   "text": "The only way out was up.",
+   "chapter": 3,
+   "start": 142.73604166666664,
+   "end": 144.79137499999996
+  },
+  {
+   "text": "There's a maintenance catwalk above the tank, where keepers drop the food.",
+   "chapter": 3,
+   "start": 145.11137499999998,
+   "end": 149.24266666666665
+  },
+  {
+   "text": "To reach it, I had to leave the tunnel, climb the service ladder, and cross right over the water.",
+   "chapter": 3,
+   "start": 149.56266666666664,
+   "end": 154.67458333333332
+  },
+  {
+   "text": "Over the sharks.",
+   "chapter": 3,
+   "start": 154.9945833333333,
+   "end": 156.24437499999996
+  },
+  {
+   "text": "Over him.",
+   "chapter": 3,
+   "start": 156.56437499999998,
+   "end": 157.45187499999997
+  },
+  {
+   "text": "I waited until the lights dimmed for the night.",
+   "chapter": 3,
+   "start": 157.771875,
+   "end": 160.36766666666665
+  },
+  {
+   "text": "I opened the door, and I climbed.",
+   "chapter": 3,
+   "start": 160.68766666666667,
+   "end": 162.70237500000002
+  },
+  {
+   "text": "Halfway across the catwalk, my flashlight slipped.",
+   "chapter": 3,
+   "start": 163.022375,
+   "end": 166.09504166666667
+  },
+  {
+   "text": "It hit the water with a splash.",
+   "chapter": 3,
+   "start": 166.41504166666667,
+   "end": 168.82733333333334
+  },
+  {
+   "text": "Every shark in that tank turned.",
+   "chapter": 3,
+   "start": 169.14733333333334,
+   "end": 171.63408333333334
+  },
+  {
+   "text": "Not toward the flashlight.",
+   "chapter": 3,
+   "start": 171.95408333333333,
+   "end": 173.98504166666666
+  },
+  {
+   "text": "Toward me.",
+   "chapter": 3,
+   "start": 174.30504166666665,
+   "end": 175.23066666666665
+  },
+  {
+   "text": "Because I had a heartbeat.",
+   "chapter": 3,
+   "start": 175.55066666666664,
+   "end": 177.57554166666665
+  },
+  {
+   "text": "And it was pounding.",
+   "chapter": 3,
+   "start": 177.89554166666665,
+   "end": 179.57062499999998
+  },
+  {
+   "text": "I ran the last few steps and threw myself through the roof hatch.",
+   "chapter": 4,
+   "start": 182.49062499999997,
+   "end": 186.01366666666664
+  },
+  {
+   "text": "I lay on the roof, shaking, listening to the city.",
+   "chapter": 4,
+   "start": 186.33366666666663,
+   "end": 189.34679166666663
+  },
+  {
+   "text": "Sirens.",
+   "chapter": 4,
+   "start": 189.66679166666663,
+   "end": 190.54316666666662
+  },
+  {
+   "text": "Car alarms.",
+   "chapter": 4,
+   "start": 190.86316666666661,
+   "end": 192.00708333333327
+  },
+  {
+   "text": "And then, right below me, tapping.",
+   "chapter": 4,
+   "start": 192.3270833333333,
+   "end": 194.73720833333329
+  },
+  {
+   "text": "On the inside of the hatch.",
+   "chapter": 4,
+   "start": 195.05720833333328,
+   "end": 197.26524999999995
+  },
+  {
+   "text": "The man in the uniform had climbed out of the tank.",
+   "chapter": 4,
+   "start": 197.58524999999995,
+   "end": 200.48008333333328
+  },
+  {
+   "text": "He had been waiting for someone to open a door.",
+   "chapter": 4,
+   "start": 200.80008333333328,
+   "end": 203.39895833333327
+  },
+  {
+   "text": "And I had just shown him where it was.",
+   "chapter": 4,
+   "start": 203.71895833333326,
+   "end": 206.2499166666666
+  },
+  {
+   "text": "So here's my question.",
+   "chapter": 4,
+   "start": 206.5699166666666,
+   "end": 208.69179166666657
+  },
+  {
+   "text": "Would you have stayed in the tunnel, or climbed out?",
+   "chapter": 4,
+   "start": 209.0117916666666,
+   "end": 211.6801666666666
+  },
+  {
+   "text": "Tell me in the comments.",
+   "chapter": 4,
+   "start": 212.0001666666666,
+   "end": 213.7923749999999
+  },
+  {
+   "text": "Your move.",
+   "chapter": 4,
+   "start": 214.11237499999993,
+   "end": 214.92049999999992
+  }
+ ],
+ "total": 216.24049999999994
+}

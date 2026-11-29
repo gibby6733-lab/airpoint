@@ -1,0 +1,440 @@
+{
+ "chapters": [
+  {
+   "title": "The Lodge",
+   "start": 0.0,
+   "first": 0
+  },
+  {
+   "title": "The Cave",
+   "start": 38.20970833333334,
+   "first": 10
+  },
+  {
+   "title": "The Nights",
+   "start": 79.66854166666667,
+   "first": 20
+  },
+  {
+   "title": "The Pole",
+   "start": 124.18108333333333,
+   "first": 36
+  },
+  {
+   "title": "Morning",
+   "start": 160.15566666666672,
+   "first": 52
+  }
+ ],
+ "sentences": [
+  {
+   "text": "I was a lift operator at a ski resort when the outbreak reached the mountain.",
+   "chapter": 0,
+   "start": 0.6,
+   "end": 4.788666666666666
+  },
+  {
+   "text": "The last bus down left without me.",
+   "chapter": 0,
+   "start": 5.108666666666666,
+   "end": 7.8865
+  },
+  {
+   "text": "By sunset, the lodge was full of guests who had stopped being guests.",
+   "chapter": 0,
+   "start": 8.206499999999998,
+   "end": 11.977749999999999
+  },
+  {
+   "text": "They came through the kitchen first.",
+   "chapter": 0,
+   "start": 12.297749999999999,
+   "end": 14.820208333333332
+  },
+  {
+   "text": "I grabbed a shovel, a sleeping bag, and every chocolate bar behind the counter, and I went out the back door into the snow.",
+   "chapter": 0,
+   "start": 15.140208333333332,
+   "end": 21.960625
+  },
+  {
+   "text": "Behind me, I heard glass break.",
+   "chapter": 0,
+   "start": 22.280625,
+   "end": 24.915208333333332
+  },
+  {
+   "text": "In front of me, nothing but white.",
+   "chapter": 0,
+   "start": 25.235208333333333,
+   "end": 27.558416666666666
+  },
+  {
+   "text": "I had maybe an hour of light, and the temperature was dropping fast.",
+   "chapter": 0,
+   "start": 27.878416666666666,
+   "end": 31.664166666666667
+  },
+  {
+   "text": "So I did the only thing I could remember from a survival show.",
+   "chapter": 0,
+   "start": 31.984166666666667,
+   "end": 35.78475
+  },
+  {
+   "text": "I started to dig.",
+   "chapter": 0,
+   "start": 36.10475,
+   "end": 37.88970833333334
+  },
+  {
+   "text": "Snow is mostly trapped air.",
+   "chapter": 1,
+   "start": 40.80970833333334,
+   "end": 43.30395833333334
+  },
+  {
+   "text": "And trapped air is insulation.",
+   "chapter": 1,
+   "start": 43.62395833333334,
+   "end": 45.82262500000001
+  },
+  {
+   "text": "A good snow cave can stay around freezing inside, even when it's far colder outside.",
+   "chapter": 1,
+   "start": 46.14262500000001,
+   "end": 51.47950000000001
+  },
+  {
+   "text": "I dug into a deep drift behind the ski lift.",
+   "chapter": 1,
+   "start": 51.79950000000001,
+   "end": 54.73008333333334
+  },
+  {
+   "text": "I kept the entrance low and built my sleeping shelf higher, because warm air rises, and cold air sinks out the door.",
+   "chapter": 1,
+   "start": 55.05008333333334,
+   "end": 61.747125000000004
+  },
+  {
+   "text": "Then I pushed my ski pole through the roof to make a small vent.",
+   "chapter": 1,
+   "start": 62.067125000000004,
+   "end": 65.47258333333333
+  },
+  {
+   "text": "Without one, a sealed snow cave slowly fills with the carbon dioxide you breathe out.",
+   "chapter": 1,
+   "start": 65.79258333333334,
+   "end": 70.91537500000001
+  },
+  {
+   "text": "By dark, I had a room.",
+   "chapter": 1,
+   "start": 71.235375,
+   "end": 73.38908333333333
+  },
+  {
+   "text": "A small, blue, silent room.",
+   "chapter": 1,
+   "start": 73.70908333333334,
+   "end": 75.81283333333334
+  },
+  {
+   "text": "And from outside, it looked like nothing but another drift.",
+   "chapter": 1,
+   "start": 76.13283333333334,
+   "end": 79.34854166666668
+  },
+  {
+   "text": "Night one was quiet.",
+   "chapter": 2,
+   "start": 82.26854166666666,
+   "end": 84.13129166666667
+  },
+  {
+   "text": "Night two, I heard skis.",
+   "chapter": 2,
+   "start": 84.45129166666666,
+   "end": 86.71445833333333
+  },
+  {
+   "text": "Somebody coming down the mountain.",
+   "chapter": 2,
+   "start": 87.03445833333333,
+   "end": 89.58483333333334
+  },
+  {
+   "text": "Slow.",
+   "chapter": 2,
+   "start": 89.90483333333333,
+   "end": 90.55308333333333
+  },
+  {
+   "text": "Then stopping, right above me.",
+   "chapter": 2,
+   "start": 90.87308333333333,
+   "end": 93.32225
+  },
+  {
+   "text": "I held my breath.",
+   "chapter": 2,
+   "start": 93.64224999999999,
+   "end": 95.01379166666666
+  },
+  {
+   "text": "After a long minute, the skis moved on.",
+   "chapter": 2,
+   "start": 95.33379166666666,
+   "end": 97.84083333333332
+  },
+  {
+   "text": "Night three, I ran out of water.",
+   "chapter": 2,
+   "start": 98.16083333333333,
+   "end": 100.24612499999999
+  },
+  {
+   "text": "I wanted to eat the snow, but eating snow makes your body burn heat to melt it.",
+   "chapter": 2,
+   "start": 100.566125,
+   "end": 104.9185
+  },
+  {
+   "text": "So I melted it in a bottle inside my sleeping bag, against my chest, one mouthful at a time.",
+   "chapter": 2,
+   "start": 105.2385,
+   "end": 111.14691666666667
+  },
+  {
+   "text": "Night four, I started counting them.",
+   "chapter": 2,
+   "start": 111.46691666666666,
+   "end": 114.15904166666667
+  },
+  {
+   "text": "Shapes on the slope, standing still in the moonlight.",
+   "chapter": 2,
+   "start": 114.47904166666666,
+   "end": 117.753125
+  },
+  {
+   "text": "Ten.",
+   "chapter": 2,
+   "start": 118.07312499999999,
+   "end": 118.65212499999998
+  },
+  {
+   "text": "Then twenty.",
+   "chapter": 2,
+   "start": 118.97212499999999,
+   "end": 119.96441666666666
+  },
+  {
+   "text": "They didn't move all night.",
+   "chapter": 2,
+   "start": 120.28441666666666,
+   "end": 122.11908333333332
+  },
+  {
+   "text": "They don't get cold.",
+   "chapter": 2,
+   "start": 122.43908333333333,
+   "end": 123.86108333333333
+  },
+  {
+   "text": "On night five, a ski pole came through the roof.",
+   "chapter": 3,
+   "start": 126.78108333333333,
+   "end": 129.539625
+  },
+  {
+   "text": "It stopped an inch from my face.",
+   "chapter": 3,
+   "start": 129.859625,
+   "end": 132.34529166666667
+  },
+  {
+   "text": "I didn't move.",
+   "chapter": 3,
+   "start": 132.66529166666666,
+   "end": 133.73241666666667
+  },
+  {
+   "text": "I didn't blink.",
+   "chapter": 3,
+   "start": 134.05241666666666,
+   "end": 135.09283333333332
+  },
+  {
+   "text": "It slid back out.",
+   "chapter": 3,
+   "start": 135.41283333333334,
+   "end": 136.797625
+  },
+  {
+   "text": "And then something started digging.",
+   "chapter": 3,
+   "start": 137.117625,
+   "end": 139.443
+  },
+  {
+   "text": "Not fast.",
+   "chapter": 3,
+   "start": 139.763,
+   "end": 140.70454166666667
+  },
+  {
+   "text": "Patient.",
+   "chapter": 3,
+   "start": 141.02454166666666,
+   "end": 141.76729166666667
+  },
+  {
+   "text": "Scoop by scoop.",
+   "chapter": 3,
+   "start": 142.08729166666666,
+   "end": 143.4548333333333
+  },
+  {
+   "text": "Snow fell from the ceiling onto my sleeping bag.",
+   "chapter": 3,
+   "start": 143.77483333333333,
+   "end": 146.650625
+  },
+  {
+   "text": "I grabbed my shovel and pressed my back to the wall.",
+   "chapter": 3,
+   "start": 146.970625,
+   "end": 149.92508333333333
+  },
+  {
+   "text": "A hand broke through.",
+   "chapter": 3,
+   "start": 150.24508333333335,
+   "end": 152.29095833333335
+  },
+  {
+   "text": "Gray.",
+   "chapter": 3,
+   "start": 152.61095833333334,
+   "end": 153.21025
+  },
+  {
+   "text": "Bare.",
+   "chapter": 3,
+   "start": 153.53025000000002,
+   "end": 154.09658333333337
+  },
+  {
+   "text": "Frozen stiff.",
+   "chapter": 3,
+   "start": 154.41658333333336,
+   "end": 155.57725000000002
+  },
+  {
+   "text": "It felt around the shelf, slowly, like it was looking for a light switch.",
+   "chapter": 3,
+   "start": 155.89725000000004,
+   "end": 159.8356666666667
+  },
+  {
+   "text": "Then the sun came up.",
+   "chapter": 4,
+   "start": 162.7556666666667,
+   "end": 164.62554166666672
+  },
+  {
+   "text": "The hand stopped, and pulled back out.",
+   "chapter": 4,
+   "start": 164.9455416666667,
+   "end": 167.6811666666667
+  },
+  {
+   "text": "When I finally crawled out at noon, the slope was empty.",
+   "chapter": 4,
+   "start": 168.0011666666667,
+   "end": 171.35933333333338
+  },
+  {
+   "text": "Just footprints.",
+   "chapter": 4,
+   "start": 171.67933333333337,
+   "end": 172.84733333333338
+  },
+  {
+   "text": "Hundreds of them.",
+   "chapter": 4,
+   "start": 173.16733333333337,
+   "end": 174.79700000000005
+  },
+  {
+   "text": "All leading to one place.",
+   "chapter": 4,
+   "start": 175.11700000000005,
+   "end": 176.99820833333337
+  },
+  {
+   "text": "The ski lift.",
+   "chapter": 4,
+   "start": 177.3182083333334,
+   "end": 178.44050000000004
+  },
+  {
+   "text": "They weren't hunting me.",
+   "chapter": 4,
+   "start": 178.76050000000006,
+   "end": 180.51487500000007
+  },
+  {
+   "text": "They were waiting for it to start again.",
+   "chapter": 4,
+   "start": 180.83487500000007,
+   "end": 183.36041666666674
+  },
+  {
+   "text": "Because the lift goes down the mountain.",
+   "chapter": 4,
+   "start": 183.68041666666673,
+   "end": 185.99775000000005
+  },
+  {
+   "text": "To the town.",
+   "chapter": 4,
+   "start": 186.31775000000007,
+   "end": 187.32854166666675
+  },
+  {
+   "text": "Where everyone else is hiding.",
+   "chapter": 4,
+   "start": 187.64854166666674,
+   "end": 190.03066666666675
+  },
+  {
+   "text": "So here's my question.",
+   "chapter": 4,
+   "start": 190.35066666666674,
+   "end": 192.47254166666673
+  },
+  {
+   "text": "Would you warn the town, or stay hidden in the snow?",
+   "chapter": 4,
+   "start": 192.79254166666675,
+   "end": 195.68320833333343
+  },
+  {
+   "text": "Tell me in the comments.",
+   "chapter": 4,
+   "start": 196.00320833333342,
+   "end": 197.79541666666674
+  },
+  {
+   "text": "Your move.",
+   "chapter": 4,
+   "start": 198.11541666666676,
+   "end": 198.92354166666675
+  }
+ ],
+ "total": 200.24354166666677
+}
