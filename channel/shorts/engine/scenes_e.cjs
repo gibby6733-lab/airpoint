@@ -50,7 +50,7 @@ SC[44] = {
   shots: [
     sh(0, (lt, T) => { towerExt(T); fig({ x: lerp(100, 540, ease(lt)), y: 1700, s: 1.2, ...HERO('#ff8a1f'), pose: () => C.runPose(T, 1), face: 'scared' }); }, { cam: [1.0, 1.1], cy: 900 }),
     sh(1, (lt, T) => { gears(T); fig({ x: 900, y: lerp(1800, 1000, ease(lt)), s: 1.4, ...HERO('#ff8a1f', { lampOn: true }), pose: climbP, face: 'determined', look: [0, -1] }); }, { cam: [1.0, 1.08] }),
-    sh(2, (lt, T) => { rect(-300, -300, W + 600, H + 600, '#2a1a3a'); clockFace(540, 1100, 380, T); fig({ x: 540, y: 1800, s: 1.3, ...HERO('#ff8a1f'), pose: 'stand', face: 'neutral', look: [0, -1] }); label('14 FEET', 650, 140, '#ffd23f'); }, { hit: true }),
+    sh(2, (lt, T) => { rect(-300, -300, W + 600, H + 600, '#2a1a3a'); clockFace(540, 1100, 380, T); fig({ x: 540, y: 1800, s: 1.3, ...HERO('#ff8a1f'), pose: 'stand', face: 'neutral', look: [0, -1] }); label('14 FEET', 1700, 140, '#ffd23f'); }, { hit: true }),
     sh(3, (lt, T) => { gears(T); for (let i = 0; i < 3; i++) { const r = 100 + ((T * 400 + i * 150) % 500); g.strokeStyle = `rgba(255,230,150,${1 - r / 600})`; g.lineWidth = 12; g.beginPath(); g.arc(540, 400, r, 0, 7); g.stroke(); } fig({ x: 540, y: 1700, s: 2.2, ...HERO('#ff8a1f'), pose: () => ({ armL: [-2.4, -1.2], armR: [-0.7, -2.0], legL: [1.75, 1.65], legR: [1.4, 1.5] }), face: 'terrified' }); }, { shake: 6 }),
     sh(4, (lt, T) => { towerExt(T, { crowd: 1 }); }, { cam: [1.0, 1.1], cy: 1300 }),
     sh(5, (lt, T) => { rect(-300, -300, W + 600, H + 600, '#4a4a5a'); for (let i = 0; i < 6; i++) fig({ x: 120 + i * 170, y: 1500 + (i % 2) * 120, s: 1.6, kind: 'zombie', pose: 'stand', face: 'zombie', look: [0, -1] }); label('EVERY HOUR', 800, 120, '#ffd23f'); }, { cam: [1.0, 1.08] }),
