@@ -376,5 +376,105 @@
   "fact": "In scary moments time feels slower, because your brain records denser memories",
   "source": "Eagleman et al., 2007 (fear and time perception)",
   "text": "I hid in a haunted house attraction, because who would look for a person there? Everything in there is fake. The blood. The bodies. The screaming. Scientists found that in scary moments, time feels slower, because your brain records more memories. So that first night felt like a week. Then I noticed one of the monsters had moved. They're animatronic. They run on a loop. This one wasn't on a loop anymore. It was walking toward the sound of my breathing. Would you hide behind the fake ones?"
+ },
+ {
+  "n": 43,
+  "slug": "ferris-wheel",
+  "place": "carnival",
+  "title": "I Hid at the Top of a Ferris Wheel",
+  "fact": "The first Ferris wheel (1893) had 36 cars, and each could hold 60 people",
+  "source": "Chicago World's Columbian Exposition, 1893",
+  "text": "When the carnival fell, I climbed into the Ferris wheel and stopped it at the top. The first Ferris wheel had thirty six cars, and each one could hold sixty people. Mine held one. From up there, I could see the whole fairground. The dead wandered between the rides like they were waiting in line. For two days, nothing could reach me. On the third morning, the wheel jerked. The lights came on. The music started. Somebody down there had found the switch. And my car was coming around to the bottom. Would you ride it down, or jump?",
+  "voice": "kokoro:am_onyx"
+ },
+ {
+  "n": 44,
+  "slug": "clock-tower",
+  "place": "downtown",
+  "title": "I Hid Inside the Old Clock Tower",
+  "fact": "Big Ben's minute hand is about 14 feet long",
+  "source": "UK Parliament, Elizabeth Tower facts",
+  "text": "I hid inside the old clock tower downtown. Behind the clock face, there's a room full of gears and one narrow ladder. Big Ben's minute hand is about fourteen feet long, and the clock in my tower wasn't much smaller. Every hour, the bell rang so loud my ears hurt. The dead heard it too. They gathered in the square, looking up, every single hour. On day four, I jammed a crowbar into the gears. The bell went silent. And the crowd below stopped looking up. They started looking for the door. Would you have let the bell keep ringing?",
+  "voice": "kokoro:am_onyx"
+ },
+ {
+  "n": 45,
+  "slug": "freight-train",
+  "place": "railroad",
+  "title": "I Hid in a Freight Train Car",
+  "fact": "A loaded freight train can need a mile or more to stop",
+  "source": "Federal Railroad Administration / Operation Lifesaver",
+  "text": "I jumped into an empty freight car as the train pulled out of the city. A loaded freight train can need a mile or more to stop. That's why the engineer didn't brake when he saw them on the tracks. There were hundreds. The train went right through. For an hour, I watched the sun come up over the fields. Then I heard scratching on the roof. Some of them hadn't been hit. They had grabbed on. And now they were crawling, car by car, toward the only one with an open door. Would you jump off at full speed?",
+  "voice": "kokoro:am_onyx"
+ },
+ {
+  "n": 46,
+  "slug": "hot-air-balloon",
+  "place": "countryside",
+  "title": "I Escaped in a Hot Air Balloon",
+  "fact": "Hot air balloons can't steer: pilots change altitude to find winds going their way",
+  "source": "FAA Balloon Flying Handbook",
+  "text": "I escaped the outbreak in a hot air balloon. A hot air balloon can't really be steered. Pilots go up or down to find a wind blowing the way they want. I had fuel for six hours, and I let the wind carry me away from the city. Below me, everything was quiet. Farms. Roads. Then the wind changed. I climbed higher, looking for a new direction. There wasn't one. Every wind up there was blowing the same way. Back toward the city. Would you land in the middle of nowhere, or ride it back?",
+  "voice": "kokoro:am_onyx"
+ },
+ {
+  "n": 47,
+  "slug": "gorilla",
+  "place": "zoo",
+  "title": "I Hid With the Gorillas at the Zoo",
+  "fact": "Gorillas share about 98% of their DNA with humans",
+  "source": "Smithsonian's National Zoo / gorilla genome studies",
+  "text": "When the zoo fell, I climbed into the gorilla enclosure. Gorillas share about ninety eight percent of their DNA with us. The silverback watched me all night, but he never came close. On the second night, the dead found the fence. They pulled at it. The silverback stood up and beat his chest so hard I felt it in my ribs. They backed away. For three days, he kept them out. On the fourth day, he started limping. There was a bite on his arm. And he was looking at me. Would you stay with him?",
+  "voice": "kokoro:am_onyx"
+ },
+ {
+  "n": 48,
+  "slug": "cargo-hold",
+  "place": "airport",
+  "title": "I Hid in the Cargo Hold of a Plane",
+  "fact": "Passenger jet cargo holds are pressurized, and some are heated so pets can fly",
+  "source": "Airline animal transport guidance",
+  "text": "I hid in the cargo hold of a plane at the airport. Cargo holds on passenger jets are pressurized, and some are heated so pets can fly safely. I curled up between the suitcases and waited. Then the engines started. Somebody was flying out. Hours later, we landed. The cargo door opened, and sunlight poured in. A ground worker looked right at me, and smiled. Then he looked behind me. At the dog crate in the back. It was shaking. And it wasn't barking. Would you tell him what's in the crate?",
+  "voice": "kokoro:am_onyx"
+ },
+ {
+  "n": 49,
+  "slug": "bee-farm",
+  "place": "bee farm",
+  "title": "I Hid on a Bee Farm",
+  "fact": "Honeybees can learn to recognize human faces",
+  "source": "Dyer et al., Journal of Experimental Biology, 2005",
+  "text": "I hid on a bee farm, surrounded by forty hives. Studies show honeybees can learn to recognize human faces. After a week, they knew mine. They stopped stinging me. The dead came on day eight. The bees went straight for them. Thousands. The dead didn't even notice. They walked through the swarm like it was rain. They don't feel stings. When the dead were gone, the bees were still furious. And now every face on that farm looked like a threat. Including mine. Would you run for the house?",
+  "voice": "kokoro:am_onyx"
+ },
+ {
+  "n": 50,
+  "slug": "space-shuttle",
+  "place": "museum",
+  "title": "I Hid Inside the Space Shuttle",
+  "fact": "Shuttle heat tiles can be held by the edges seconds after glowing at over 2,000°F",
+  "source": "NASA thermal protection system",
+  "text": "I hid inside the space shuttle at the museum. Its heat shield tiles are so good that you can hold one by the edges seconds after it's been glowing at over two thousand degrees. I figured if it survived coming back from space, it could survive them. I locked the hatch and slept in the commander's seat. On the third night, the cockpit screens lit up. Nobody had touched anything. Then a voice came through the headset. Calm. It said, we see you. Do you have room for more? Would you answer?",
+  "voice": "kokoro:am_onyx"
+ },
+ {
+  "n": 51,
+  "slug": "sequoia",
+  "place": "forest",
+  "title": "I Hid Inside a Giant Sequoia Tree",
+  "fact": "Giant sequoia bark can be up to 2 feet thick and resists fire",
+  "source": "US National Park Service, Sequoia & Kings Canyon",
+  "text": "I hid inside a giant sequoia. Some of the old ones are hollow at the base, big enough to sleep in. Their bark can be up to two feet thick, and it barely burns. That's how they survive forest fires for thousands of years. So when the dead filled the forest, I wasn't scared. I was inside a fortress. Then I smelled smoke. Someone had started a fire to drive them away. The tree was fine. But the air inside the trunk was getting hotter. Would you stay inside the tree?",
+  "voice": "kokoro:am_onyx"
+ },
+ {
+  "n": 52,
+  "slug": "aircraft-carrier",
+  "place": "harbor",
+  "title": "I Hid on an Aircraft Carrier",
+  "fact": "A carrier catapult can launch a jet from 0 to about 165 mph in two seconds",
+  "source": "US Navy aircraft carrier facts",
+  "text": "I hid on an aircraft carrier docked at the harbor. A carrier catapult can launch a jet from zero to about one hundred sixty five miles an hour in two seconds. I didn't know how to fly. But I knew how to hide. For a week, I lived below deck. Then they came up the gangway. Hundreds of them. I ran to the flight deck. One jet was hooked to the catapult. The pilot was still inside. Gray. Still. And his hand was moving toward the throttle. Would you climb in?",
+  "voice": "kokoro:am_onyx"
  }
 ]
