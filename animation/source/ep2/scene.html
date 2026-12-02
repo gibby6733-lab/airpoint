@@ -1,0 +1,388 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #ffcf70; }
+  svg { display: block; } text { font-family: 'Inter Display', 'Inter', sans-serif; }
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f43"/><stop offset="0.45" stop-color="#ffc96b"/><stop offset="1" stop-color="#ffe9b0"/></linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#e0487e"/></linearGradient>
+    <linearGradient id="soda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff6a00"/></linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fcff"/><stop offset="1" stop-color="#9edcf5"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe14d"/><stop offset="0.5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff2d1a" stop-opacity="0.6"/></radialGradient>
+    <clipPath id="glassIn"><path id="glassInPath"/></clipPath>
+  </defs>
+  <g id="cam">
+    <rect x="-1000" y="-1000" width="3200" height="3700" fill="url(#sky)"/>
+    <g id="sunRays"></g>
+    <circle cx="660" cy="640" r="115" fill="#fff07a" stroke="#1d2340" stroke-width="10"/>
+    <g id="clouds"></g>
+    <g id="shimmer"></g>
+    <rect x="-1000" y="1500" width="3200" height="900" fill="url(#table)" stroke="#1d2340" stroke-width="10"/>
+    <g id="marks"></g>
+    <ellipse cx="300" cy="1505" rx="190" ry="20" fill="#1d2340" fill-opacity="0.18"/>
+    <ellipse cx="820" cy="1505" rx="170" ry="18" fill="#1d2340" fill-opacity="0.18"/>
+    <g id="glass"></g>
+    <g id="fan"></g>
+    <g id="tableChars"></g>
+    <g id="wind"></g>
+    <g id="steam"></g>
+    <g id="sparkles"></g>
+    <g id="freeShades"></g>
+    <g id="sfxText"></g>
+  </g>
+  <rect id="heatTint" width="1080" height="1920" fill="#ff4d1a" opacity="0"/>
+  <g id="banner"></g>
+</svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const set = (e, attrs) => { for (const k in attrs) e.setAttribute(k, attrs[k]); };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = k => 1 - Math.pow(1 - k, 3), easeIn = k => k * k * k;
+const easeInOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const back = k => { const c1 = 2.2, c3 = c1 + 1; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const OUT = '#1d2340';
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let ENV = { chip: [], cubey: [], chip2: [] };
+const amp = (who, t) => { const a = ENV[who] || [], i = t * 30, i0 = Math.floor(i); return lerp(a[i0] || 0, a[i0 + 1] || 0, i - i0); };
+const TY = 1500, WL = 1180, FX = 820;
+
+// ---------- background ----------
+const rays = $('sunRays');
+for (let i = 0; i < 16; i++) el('path', { d: 'M 0 0 L 1100 -80 L 1100 80 Z', fill: '#fff6c4', 'fill-opacity': 0.4, transform: `rotate(${i * 360 / 16})` }, rays);
+const clouds = [];
+[[-100, 560, 0.8], [880, 420, 0.7]].forEach(([x, y, s]) => { const g = el('g', {}, $('clouds'));
+  [[0, 0, 70], [70, -30, 80], [150, 0, 65], [75, 20, 70]].forEach(([dx, dy, r]) => el('circle', { cx: dx, cy: dy, r, fill: '#fff', stroke: OUT, 'stroke-width': 9 }, g));
+  [[0, 0, 62], [70, -30, 72], [150, 0, 57], [75, 20, 62]].forEach(([dx, dy, r]) => el('circle', { cx: dx, cy: dy, r, fill: '#fff' }, g));
+  clouds.push({ g, x, y, s }); });
+const shim = []; for (let i = 0; i < 9; i++) shim.push({ e: el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 7, 'stroke-linecap': 'round' }, $('shimmer')), x: -60 + i * 130 + rnd() * 40, p: rnd() * 6 });
+
+// ---------- glass ----------
+const G = $('glass');
+const GT = 1000, GTL = 130, GTR = 470, GBL = 170, GBR = 430;
+const glassD = `M ${GTL} ${GT} L ${GBL} ${TY - 30} Q ${GBL + 4} ${TY} ${GBL + 36} ${TY} L ${GBR - 36} ${TY} Q ${GBR - 4} ${TY} ${GBR} ${TY - 30} L ${GTR} ${GT} Z`;
+$('glassInPath').setAttribute('d', glassD);
+el('path', { d: glassD, fill: '#eaf9ff', 'fill-opacity': 0.55 }, G);
+const inside = el('g', { 'clip-path': 'url(#glassIn)' }, G);
+const sodaBack = el('rect', { x: 0, width: 700, height: 600, fill: 'url(#soda)' }, inside);
+const bubbles = []; for (let i = 0; i < 18; i++) bubbles.push({ e: el('circle', { r: 4 + rnd() * 8, fill: 'none', stroke: '#fff', 'stroke-width': 3.5, 'stroke-opacity': 0.8 }, inside), x: 185 + rnd() * 230, p: rnd(), sp: 0.15 + rnd() * 0.2 });
+const charLayer = el('g', {}, inside);
+const frontRect = el('rect', { x: 0, width: 700, height: 600, fill: '#ff8a1f', 'fill-opacity': 0.5 }, inside);
+const surface = el('path', { fill: 'none', stroke: '#fff3c4', 'stroke-width': 7, 'stroke-linecap': 'round' }, inside);
+const splashG = el('g', {}, G);
+el('path', { d: glassD, fill: 'none', stroke: OUT, 'stroke-width': 10, 'stroke-linejoin': 'round' }, G);
+el('ellipse', { cx: 300, cy: GT, rx: 170, ry: 22, fill: '#fff', 'fill-opacity': 0.25, stroke: OUT, 'stroke-width': 10 }, G);
+el('path', { d: `M ${GTL + 40} ${GT + 60} L ${GBL + 26} ${TY - 90}`, stroke: '#fff', 'stroke-width': 18, 'stroke-linecap': 'round', 'stroke-opacity': 0.75 }, G);
+const lemon = el('g', { transform: `translate(${GTL + 18},${GT - 4}) rotate(-20)` }, G);
+el('circle', { r: 60, fill: '#fff176', stroke: OUT, 'stroke-width': 8 }, lemon); el('circle', { r: 46, fill: '#ffe23d' }, lemon);
+for (let i = 0; i < 8; i++) el('line', { x1: 0, y1: 0, x2: 44 * Math.cos(i * Math.PI / 4), y2: 44 * Math.sin(i * Math.PI / 4), stroke: '#fff9c4', 'stroke-width': 5 }, lemon);
+// glass sweat droplets (condensation)
+for (let i = 0; i < 9; i++) { const y = 1150 + rnd() * 300, side = rnd() < 0.5; el('ellipse', { cx: side ? lerp(GTL, GBL, (y - GT) / (TY - GT)) + 22 + rnd() * 40 : lerp(GTR, GBR, (y - GT) / (TY - GT)) - 22 - rnd() * 40, cy: y, rx: 6, ry: 9, fill: '#fff', 'fill-opacity': 0.8 }, G); }
+// splash particles
+const splash = []; for (let i = 0; i < 12; i++) splash.push({ e: el('circle', { r: 7 + rnd() * 9, fill: '#ffb02e', stroke: OUT, 'stroke-width': 5 }, splashG), vx: (rnd() - 0.5) * 700, vy: -400 - rnd() * 500 });
+
+// ---------- fan ----------
+const F = $('fan');
+el('rect', { x: FX - 18, y: 1320, width: 36, height: 90, fill: '#cfd8e8', stroke: OUT, 'stroke-width': 9 }, F);
+el('rect', { x: FX - 130, y: 1400, width: 260, height: 100, rx: 28, fill: '#eef2f9', stroke: OUT, 'stroke-width': 10 }, F);
+const btn = el('g', {}, F); el('circle', { cx: FX - 88, cy: 1450, r: 22, fill: '#ff5c7a', stroke: OUT, 'stroke-width': 7 }, btn); el('circle', { cx: FX - 94, cy: 1443, r: 6, fill: '#fff', 'fill-opacity': 0.7 }, btn);
+el('rect', { x: FX - 42, y: 1418, width: 112, height: 64, rx: 12, fill: OUT }, F);
+const disp = el('g', {}, F);
+const bars = [0, 1, 2].map(i => el('rect', { x: FX - 24 + i * 30, y: 1466 - 14 - i * 12, width: 20, height: 14 + i * 12, rx: 3, fill: '#7fe7ff' }, disp));
+const flame = el('path', { d: `M ${FX + 14} 1474 C ${FX - 14} 1470 ${FX - 14} 1446 ${FX + 2} 1428 C ${FX + 2} 1442 ${FX + 10} 1446 ${FX + 14} 1436 C ${FX + 20} 1446 ${FX + 40} 1456 ${FX + 14} 1474 Z`, fill: '#ff7a1a', stroke: '#ffe14d', 'stroke-width': 4 }, disp);
+const head = el('g', { transform: `translate(${FX},1180)` }, F);
+el('ellipse', { cx: 48, cy: 0, rx: 58, ry: 70, fill: '#cfd8e8', stroke: OUT, 'stroke-width': 9 }, head);
+const headFront = el('g', { transform: 'scale(0.72,1)' }, head);
+el('circle', { r: 150, fill: '#eaf6ff', 'fill-opacity': 0.6 }, headFront);
+const glowC = el('circle', { r: 148, fill: 'url(#glow)', opacity: 0 }, headFront);
+const blades = el('g', {}, headFront);
+const bladeD = 'M 0 0 C 40 -30 120 -60 132 -10 C 138 20 60 20 0 0 Z';
+const bladeEls = [0, 1, 2].map(i => el('path', { d: bladeD, fill: '#7fd6ff', stroke: OUT, 'stroke-width': 7, transform: `rotate(${i * 120})` }, blades));
+const blur = el('circle', { r: 132, fill: '#bfeaff', opacity: 0 }, headFront);
+el('circle', { r: 26, fill: '#cfd8e8', stroke: OUT, 'stroke-width': 7 }, headFront);
+[110, 70].forEach(r => el('circle', { r, fill: 'none', stroke: OUT, 'stroke-width': 4, 'stroke-opacity': 0.45 }, headFront));
+for (let i = 0; i < 12; i++) el('line', { x1: 0, y1: 0, x2: 150 * Math.cos(i * Math.PI / 6), y2: 150 * Math.sin(i * Math.PI / 6), stroke: OUT, 'stroke-width': 3.5, 'stroke-opacity': 0.4 }, headFront);
+el('circle', { r: 150, fill: 'none', stroke: OUT, 'stroke-width': 11 }, headFront);
+const smokeG = el('g', {}, F);
+
+// ---------- characters ----------
+function mouthPath(o, smile, w) {
+  if (o < 0.07) return { d: `M ${-w} 0 Q 0 ${smile * 34} ${w} 0`, open: false };
+  const h = 12 + o * 95;
+  return { d: `M ${-w} 0 Q 0 ${smile * 16 - 6} ${w} 0 Q ${w * 0.9} ${h * 0.95} 0 ${h} Q ${-w * 0.9} ${h * 0.95} ${-w} 0 Z`, open: true, h };
+}
+function makeCube(size, grad, opts = {}, parent = charLayer) {
+  const root = el("g", {}, parent);
+  const body = el('g', {}, root);
+  const s = size;
+  el('rect', { x: -s / 2, y: -s / 2, width: s, height: s, rx: s * 0.2, fill: `url(#${grad})`, stroke: OUT, 'stroke-width': 11 }, body);
+  el('path', { d: `M ${-s / 2 + 34} ${-s / 2 + 70} Q ${-s / 2 + 34} ${-s / 2 + 34} ${-s / 2 + 74} ${-s / 2 + 34} L ${-s / 2 + 120} ${-s / 2 + 34}`, stroke: '#fff', 'stroke-width': 16, 'stroke-linecap': 'round', fill: 'none' }, body);
+  el('circle', { cx: s / 2 - 40, cy: s / 2 - 44, r: 10, fill: '#fff', 'fill-opacity': 0.9 }, body);
+  const face = el('g', { transform: `translate(0,${-s * 0.06})` }, body);
+  const cheeks = [-1, 1].map(k => el('ellipse', { cx: k * s * 0.3, cy: s * 0.12, rx: 26, ry: 15, fill: '#ff8fb1', 'fill-opacity': 0.7 }, face));
+  const eyes = [-1, 1].map(k => {
+    const g = el('g', { transform: `translate(${k * s * 0.19},${-s * 0.06})` }, face);
+    const lid = el('g', {}, g);
+    const white = el('ellipse', { rx: s * 0.105, ry: s * 0.125, fill: '#fff', stroke: OUT, 'stroke-width': 8 }, lid);
+    const pupil = el('g', {}, lid);
+    el('circle', { r: s * 0.06, fill: OUT }, pupil);
+    el('circle', { cx: -s * 0.02, cy: -s * 0.025, r: s * 0.02, fill: '#fff' }, pupil);
+    const happy = el('path', { d: `M ${-s * 0.09} 6 Q 0 ${-s * 0.1} ${s * 0.09} 6`, stroke: OUT, 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, g);
+    return { g, lid, white, pupil, happy, k };
+  });
+  const brows = [-1, 1].map(k => el('path', { stroke: OUT, 'stroke-width': 10, 'stroke-linecap': 'round', fill: 'none' }, face));
+  const mouthG = el('g', { transform: `translate(0,${s * 0.16})` }, face);
+  const mouth = el('path', { stroke: OUT, 'stroke-width': 9, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, mouthG);
+  const tongue = el('ellipse', { fill: '#ff6f91' }, mouthG);
+  const sweat = el('path', { d: 'M 0 -26 C 10 -10 18 0 18 10 A 18 18 0 0 1 -18 10 C -18 0 -10 -10 0 -26 Z', fill: '#7fd6ff', stroke: OUT, 'stroke-width': 6, opacity: 0 }, root);
+  let glasses = null;
+  if (opts.shades) {
+    glasses = el('g', {}, face);
+    [-1, 1].forEach(k => el('rect', { x: k * s * 0.19 - s * 0.14, y: -s * 0.06 - s * 0.085, width: s * 0.28, height: s * 0.17, rx: s * 0.06, fill: '#1d2340', stroke: OUT, 'stroke-width': 7 }, glasses));
+    el('path', { d: `M ${-s * 0.06} ${-s * 0.09} Q 0 ${-s * 0.12} ${s * 0.06} ${-s * 0.09}`, stroke: OUT, 'stroke-width': 8, fill: 'none' }, glasses);
+    [-1, 1].forEach(k => el('path', { d: `M ${k * s * 0.19 - s * 0.09} ${-s * 0.1} L ${k * s * 0.19 - s * 0.02} ${-s * 0.1}`, stroke: '#fff', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-opacity': 0.8 }, glasses));
+  }
+  const lines = el('g', { opacity: 0 }, root);
+  for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.42; el('line', { x1: Math.cos(a) * s * 0.68, y1: Math.sin(a) * s * 0.68, x2: Math.cos(a) * s * 0.92, y2: Math.sin(a) * s * 0.92, stroke: OUT, 'stroke-width': 10, 'stroke-linecap': 'round' }, lines); }
+  return { root, body, s, eyes, brows, mouth, tongue, cheeks, sweat, glasses, lines };
+}
+// pose: {x,y,scale,sx,sy,rot,mouth,smile,look:[x,y],eyeOpen,wide,brow:{angle,y},happyEyes,shades:{y,rot,op,dx}}
+function poseCube(c, p) {
+  set(c.root, { transform: `translate(${p.x},${p.y}) rotate(${p.rot || 0}) scale(${(p.scale || 1) * (p.sx || 1)},${(p.scale || 1) * (p.sy || 1)})`, opacity: p.op ?? 1 });
+  const s = c.s, wide = p.wide || 1;
+  c.eyes.forEach(e => {
+    set(e.lid, { transform: `scale(${wide},${(p.eyeOpen ?? 1) * wide})`, opacity: p.happyEyes ? 0 : 1 });
+    set(e.happy, { opacity: p.happyEyes ? 1 : 0 });
+    const lx = (p.look || [0, 0])[0] * s * 0.045, ly = (p.look || [0, 0])[1] * s * 0.06;
+    set(e.pupil, { transform: `translate(${lx},${ly}) scale(${p.pupil || 1})` });
+  });
+  const b = p.brow || { angle: 0, y: 0 };
+  c.brows.forEach((br, i) => {
+    const k = i ? 1 : -1, cx = k * s * 0.19, cy = -s * 0.06 - s * 0.19 + (b.y || 0);
+    const a = b.angle * k; // positive angle = worried (inner up)
+    set(br, { d: `M ${cx - s * 0.09} ${cy + a * 0.5 * -k * k} L ${cx + s * 0.09} ${cy - a * 0.5}`.replace('NaN', '0') });
+    const x1 = cx - s * 0.09, x2 = cx + s * 0.09;
+    const yIn = cy - (b.angle || 0), yOut = cy + (b.angle || 0) * 0.3;
+    set(br, { d: k < 0 ? `M ${x1} ${yOut} Q ${cx} ${cy - 10} ${x2} ${yIn}` : `M ${x1} ${yIn} Q ${cx} ${cy - 10} ${x2} ${yOut}` });
+  });
+  const m = mouthPath(p.mouth || 0, p.smile ?? 0.6, s * (0.11 + (p.mouthW || 0)));
+  set(c.mouth, { d: m.d, fill: m.open ? '#5b1430' : 'none' });
+  set(c.tongue, m.open && p.mouth > 0.25 ? { cx: 0, cy: m.h * 0.72, rx: s * 0.06, ry: m.h * 0.18, opacity: 1 } : { opacity: 0 });
+  if (c.glasses) { const g = p.shades || {}; set(c.glasses, { transform: `translate(${g.dx || 0},${g.y || 0}) rotate(${g.rot || 0})`, opacity: g.op ?? 1 }); }
+  set(c.sweat, p.sweat ? { transform: `translate(${s * 0.42},${-s * 0.32 + p.sweat * 30}) scale(${clamp(p.sweat * 3)})`, opacity: clamp(p.sweat * 3) } : { opacity: 0 });
+  set(c.lines, { opacity: p.lines || 0, transform: `scale(${1 + 0.05 * Math.sin((p.t || 0) * 40)})` });
+}
+const S = 190;
+const chip = makeCube(S, 'ice', { shades: true });
+const cubey = makeCube(150, 'ice');
+const chip2 = makeCube(S, 'ice', { shades: true });
+const tableChars = $('tableChars');
+// free-flying shades (origin = eye line centre)
+const fsG = el('g', { opacity: 0 }, $('freeShades'));
+[-1, 1].forEach(k => el('rect', { x: k * S * 0.19 - S * 0.14, y: -S * 0.085, width: S * 0.28, height: S * 0.17, rx: S * 0.06, fill: OUT, stroke: OUT, 'stroke-width': 7 }, fsG));
+el('path', { d: `M ${-S * 0.06} ${-S * 0.03} Q 0 ${-S * 0.06} ${S * 0.06} ${-S * 0.03}`, stroke: OUT, 'stroke-width': 8, fill: 'none' }, fsG);
+[-1, 1].forEach(k => el('path', { d: `M ${k * S * 0.19 - S * 0.09} ${-S * 0.04} L ${k * S * 0.19 - S * 0.02} ${-S * 0.04}`, stroke: '#fff', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-opacity': 0.8 }, fsG));
+
+// ---------- timeline helpers ----------
+const LAND = [3.5, 4.2, 4.9, 5.6], LX = [520, 560, 595, 620];
+const TAPS = [6.88, 9.15, 9.45, 9.75];
+const bump = (t, a, b) => (t > a && t < b) ? Math.sin(Math.PI * (t - a) / (b - a)) : 0;
+const speedAt = t => t < 6.95 ? 0 : t < 9.15 ? 900 * Math.min(1, (t - 6.95) / 0.5) : t < 9.45 ? 1400 : t < 9.75 ? 2000 : t < 11.9 ? 2700 : t < 12.6 ? 2700 * (1 - (t - 11.9) / 0.7) * (0.6 + 0.4 * Math.abs(Math.sin(t * 40))) : 0;
+const heatK = t => t < 10.3 ? 0 : t < 11.9 ? prog(t, 10.3, 10.55) : 1 - prog(t, 11.9, 12.4);
+const sweatCyc = (t, o = 0) => 0.02 + 0.98 * (((t + o) * 0.8) % 1);
+
+function chipState(t) {
+  const p = { t, scale: 1, sx: 1, sy: 1, rot: 0, mouth: 0, smile: 0.2, look: [0, 0], brow: { angle: 10, y: 0 }, shades: { y: 0 }, inGlass: false, op: 1 };
+  const a = amp('chip', t);
+  if (t < 2.95) {
+    p.inGlass = true; p.x = 230; p.y = 1120 + 6 * Math.sin(t * 2.6);
+    p.mouth = a * 0.9; p.sweat = sweatCyc(t);
+    const spot = prog(t, 2.2, 2.3);
+    if (spot > 0) { p.look = [1, -0.1]; p.shades = { y: 46 * easeOut(prog(t, 2.25, 2.45)) }; p.wide = lerp(1, 1.35, spot); p.pupil = 1.25; p.brow = { angle: -6, y: -14 }; p.mouth = Math.max(a, 0.2); p.smile = 0.9; p.sweat = 0; }
+    const cr = prog(t, 2.75, 2.95); p.sy = 1 - 0.22 * cr; p.sx = 1 + 0.12 * cr; p.y += 18 * cr;
+    return p;
+  }
+  p.shades = { y: 46, dx: 0 }; p.look = [1, 0]; p.wide = 1.1;
+  let sc = t < 3.5 ? 1 : t < 6.8 ? lerp(1, 0.75, prog(t, 3.5, 6.8)) : t < 10.35 ? lerp(0.75, 0.82, prog(t, 7.1, 8.5)) : lerp(0.82, 0.72, prog(t, 10.35, 11.9));
+  p.scale = sc;
+  let x, hop = 0;
+  if (t < 3.5) { // jump out of the glass
+    const k = prog(t, 2.95, 3.5); x = lerp(230, LX[0], k); const yb = lerp(1120, TY - S / 2, k);
+    p.rot = 360 * easeInOut(k); p.sy = 1.12; p.sx = 0.92; p.mouth = 0.5; p.smile = 1; p.happyEyes = true;
+    p.x = x; p.y = yb - 330 * Math.sin(Math.PI * k); return p;
+  }
+  if (t < 6.8) {
+    let k = 0; for (let i = 0; i < 4; i++) if (t >= LAND[i]) k = i;
+    const tl = t - LAND[k];
+    if (k < 3 && tl > 0.42) { const h = prog(tl, 0.42, 0.7); x = lerp(LX[k], LX[k + 1], h); hop = 110 * Math.sin(Math.PI * h); p.sy = 1.1; p.sx = 0.93; p.eyeOpen = 0.3; p.mouth = 0.3; p.smile = -0.3; p.brow = { angle: 18, y: 0 }; }
+    else {
+      x = LX[k] + (tl < 0.4 ? 4 * Math.sin(t * 80) : 0);
+      const sq = Math.exp(-tl * 12); p.sy = 1 - 0.28 * sq; p.sx = 1 + 0.18 * sq;
+      if (tl < 0.4) { p.eyeOpen = 0.12; p.mouth = Math.max(a, 0.35); p.smile = -0.5; p.brow = { angle: 22, y: -6 }; p.lines = 0.8; p.rot = 6 * Math.sin(t * 50); }
+      else { p.mouth = a * 0.8; p.smile = -0.2; p.brow = { angle: 16, y: 0 }; p.sweat = sweatCyc(t, 0.3); }
+      if (k === 3 && tl > 0.4) { // hot-foot dance, eye the button, tap it
+        hop = 22 * Math.abs(Math.sin((t - 6.0) * 13)) * (t < 6.65 ? 1 : 0); p.look = [1, 0.7];
+        const lean = bump(t, 6.74, 7.0); p.rot = 20 * lean; x += 34 * lean;
+      }
+    }
+  } else if (t < 9.8) {
+    x = 620; p.rot = -5 + 3 * Math.sin(t * 2.2); p.sx = 1 + 0.02 * Math.sin(t * 31); p.sy = 1 - 0.02 * Math.sin(t * 31);
+    if (t < 7.05) { const lean = bump(t, 6.74, 7.0); p.rot = 20 * lean; x += 34 * lean; p.look = [1, 0.7]; p.smile = 0.2; }
+    else if (t < 8.65) { p.happyEyes = true; p.smile = 1; p.mouth = a * 0.85; p.brow = { angle: 4, y: -8 }; }
+    else { p.eyeOpen = 0.5; p.look = [1, 0.5]; p.brow = { angle: -14, y: 4 }; p.smile = 0.9; p.mouth = a * 0.6; hop = t < 9.1 ? 4 * Math.abs(Math.sin(t * 40)) : 0;
+      const lean = Math.max(...TAPS.slice(1).map(tp => bump(t, tp - 0.08, tp + 0.1))); p.rot = 18 * lean - 3; x += 32 * lean; }
+  } else if (t < 10.35) {
+    x = 620; p.look = [1, 0.5]; p.smile = 0; p.mouth = a * 0.8; p.brow = { angle: 8, y: -10 }; p.wide = 1.1;
+  } else {
+    x = 620; const m = prog(t, 10.35, 11.9), em = easeInOut(m);
+    p.sy = lerp(1, 0.17, em); p.sx = lerp(1, 1.75, em);
+    if (t < 11.9) { p.rot = -6 * (1 - m) + 5 * Math.sin(t * 50) * (1 - m); p.wide = 1.3; p.pupil = 0.5; p.mouth = t < 11.6 ? Math.max(0.8, a) : a; p.smile = -0.4; p.mouthW = 0.05; p.brow = { angle: 24, y: -12 }; p.lines = 1 - m; p.look = [0, -0.2];
+      p.shades = { y: 46 + (t < 10.9 ? 0 : 0), dx: t < 10.9 ? 5 * Math.sin(t * 70) : 0 }; }
+    else { p.eyeOpen = 0.6; p.look = t < 13.0 ? [-1, -1] : [0, 0]; p.mouth = a * 0.6; p.smile = -0.3; p.brow = { angle: 20, y: 0 };
+      const ev = prog(t, 13.2, 14.0); p.sy = lerp(0.17, 0.04, ev); p.op = 1 - ev; }
+    p.shades.op = t < 10.9 ? 1 : 0;
+  }
+  p.x = x; p.y = TY - S * sc * p.sy / 2 - hop;
+  return p;
+}
+function chip2State(t) {
+  const p = { t, x: 230, scale: 1, sx: 1, sy: 1, rot: 0, mouth: 0, smile: 0.2, look: [0, 0], brow: { angle: 10, y: 0 }, shades: { y: 0, op: t >= 13.0 ? 1 : 0 }, op: t < 12.15 ? 0 : 1 };
+  const d = prog(t, 12.15, 12.45);
+  if (t < 12.45) { p.y = lerp(380, 1120, easeIn(d)); p.rot = -14; p.wide = 1.2; p.sy = 1.1; }
+  else { const k = t - 12.45; p.y = 1120 + 6 * Math.sin(t * 2.6) - 40 * Math.exp(-k * 5) * Math.cos(k * 18); const sq = 0.2 * Math.exp(-k * 6) * Math.cos(k * 20); p.sy = 1 - sq; p.sx = 1 + sq; }
+  if (t >= 12.45 && t < 13.0) { p.look = [0.4, -1]; p.wide = 1.25; p.mouth = 0.3; p.smile = 0.4; p.brow = { angle: 6, y: -12 }; }
+  else if (t >= 13.0 && t < 13.5) { p.smile = 1; p.mouth = 0.25; p.happyEyes = false; p.brow = { angle: -4, y: -6 }; }
+  else if (t >= 13.5) { p.mouth = amp('chip2', t) * 0.9; p.sweat = sweatCyc(t); }
+  return p;
+}
+function cubeyState(t) {
+  const a = amp('cubey', t);
+  const p = { t, x: 385, y: 1140 + 5 * Math.sin(t * 2.3 + 1), scale: 1, rot: 4, eyeOpen: 0.7, mouth: 0.22 + 0.1 * Math.sin(t * 15.7), smile: 0, brow: { angle: 12, y: 0 }, look: [0, 0], sweat: sweatCyc(t, 0.5) };
+  if (t >= 2.3 && t < 7.1) { p.look = [-1, 0]; p.eyeOpen = 1; p.sweat = 0; p.mouth = a * 0.9; p.smile = -0.2; p.brow = { angle: 18, y: 0 };
+    if (t >= 2.85 && t < 3.45) p.rot = 4 + 12 * Math.sin((t - 2.85) * 28);
+    if (t >= 3.0) p.look = [1, 0.3];
+    LAND.forEach(L => { if (t > L && t < L + 0.22) { p.eyeOpen = 0.15; p.mouth = 0.3; p.smile = -0.6; } }); }
+  else if (t >= 7.1 && t < 9.1) { p.look = [1, 0.2]; p.eyeOpen = 0.6; p.brow = { angle: -14, y: 8 }; p.smile = -0.25; p.mouth = a * 0.35; p.sweat = sweatCyc(t, 0.5); }
+  else if (t >= 9.1 && t < 10.3) { p.look = [1, 0.3]; p.eyeOpen = 1; p.brow = { angle: 20, y: -4 }; p.smile = -0.4; p.mouth = 0.05; p.sweat = sweatCyc(t, 0.2); }
+  else if (t >= 10.3 && t < 11.9) { p.look = [1, 0.2]; p.wide = 1.3; p.pupil = 0.55; p.mouth = Math.max(a, 0.45); p.smile = -0.5; p.brow = { angle: 26, y: -12 }; p.lines = 1; p.rot = 4 + 3 * Math.sin(t * 40); }
+  else if (t >= 11.9 && t < 12.45) { p.look = [-0.6, -1]; p.eyeOpen = 1; p.wide = 1.2; p.mouth = 0.3; p.smile = -0.2; p.brow = { angle: 14, y: -10 }; }
+  else if (t >= 12.45 && t < 13.2) { p.look = [-1, 0]; p.eyeOpen = 1; p.wide = 1.15; p.mouth = 0.15; p.smile = -0.1; p.brow = { angle: 10, y: -8 }; }
+  else if (t >= 13.2 && t < 14.35) { p.look = [0, 0]; p.eyeOpen = 0.42; p.smile = 0; p.mouth = a * 0.4; p.brow = { angle: -2, y: 8 }; p.rot = 0; p.sweat = 0; }
+  return p;
+}
+
+// ---------- steam / smoke particles ----------
+const PUFFS = [];
+LAND.forEach((L, k) => { for (let i = 0; i < 6; i++) PUFFS.push({ t0: L + i * 0.04, x: LX[k] + (rnd() - 0.5) * 120, y: TY - 10, r: 16 + rnd() * 10, c: '#fff' }); PUFFS.push({ t0: L + 0.9, x: LX[k], y: TY, r: 14, c: '#fff' }); });
+for (let t0 = 3.6; t0 < 6.9; t0 += 0.13) PUFFS.push({ t0, xf: 'chip', dx: (rnd() - 0.5) * 120, y: TY - 8, r: 10 + rnd() * 8, c: '#fff' });
+for (let t0 = 10.4; t0 < 11.9; t0 += 0.05) PUFFS.push({ t0, xf: 'chip', dx: (rnd() - 0.5) * 220, y: TY - 30 - rnd() * 60, r: 16 + rnd() * 14, c: '#fff' });
+for (let t0 = 13.0; t0 < 14.0; t0 += 0.06) PUFFS.push({ t0, x: 620 + (rnd() - 0.5) * 240, y: TY - 6, r: 14 + rnd() * 12, c: '#fff' });
+for (let t0 = 12.3; t0 < 13.6; t0 += 0.07) PUFFS.push({ t0, x: FX + 40 + (rnd() - 0.5) * 60, y: 1150 + (rnd() - 0.5) * 60, r: 18 + rnd() * 16, c: '#6b7280', dur: 1.3 });
+PUFFS.forEach(p => p.e = el('circle', { fill: p.c, stroke: OUT, 'stroke-width': 5 }, $('steam')));
+// wet footprints + melt puddle
+const marks = LAND.map((L, k) => ({ L, x: LX[k], e: el('ellipse', { fill: '#bfeaff', stroke: OUT, 'stroke-width': 5 }, $('marks')) }));
+const melt = el('ellipse', { fill: '#bfeaff', stroke: OUT, 'stroke-width': 6 }, $('marks'));
+// wind lines
+const WIND = []; for (let i = 0; i < 8; i++) { const g = el('g', {}, $('wind')); const d = 'M 0 0 q 30 -22 60 0 t 60 0 t 60 0';
+  WIND.push({ g, o: el('path', { d, fill: 'none', stroke: OUT, 'stroke-width': 17, 'stroke-linecap': 'round' }, g), c: el('path', { d, fill: 'none', 'stroke-width': 9, 'stroke-linecap': 'round' }, g), y: 1150 + i * 40 + rnd() * 20, p: rnd() }); }
+// frost sparkles
+const SPK = []; for (let i = 0; i < 7; i++) { const g = el('g', {}, $('sparkles')); el('path', { d: 'M 0 -22 L 6 -6 L 22 0 L 6 6 L 0 22 L -6 6 L -22 0 L -6 -6 Z', fill: '#fff', stroke: OUT, 'stroke-width': 4 }, g); SPK.push({ g, a: i / 7 * Math.PI * 2, r: 120 + rnd() * 40, p: rnd() * 6 }); }
+// comic SFX words
+const SFX = [{ t: 2.22, w: '!', x: 300, y: 960, c: "#ffe14d", fs: 150, d: 0.65, r: 8 }];
+LAND.forEach((L, k) => SFX.push({ t: L, w: 'TSSS!', x: LX[k] - 40 + k * 10, y: 1290 - k * 14, c: '#ff8a1f', fs: 72, d: 0.45, r: -8 + k * 6 }));
+TAPS.forEach((tp, i) => SFX.push({ t: tp, w: 'click', x: FX - 70, y: 1375, c: '#fff', fs: i ? 36 : 44, d: 0.28, r: -6 }));
+SFX.push({ t: 10.32, w: 'WHOOMPF!', x: 610, y: 980, c: '#ff5c2a', fs: 92, d: 0.8, r: -6 });
+SFX.push({ t: 12.3, w: 'POP!', x: 900, y: 990, c: '#fff', fs: 90, d: 0.5, r: 10 });
+SFX.push({ t: 13.0, w: 'ding!', x: 300, y: 905, c: '#7fe7ff', fs: 64, d: 0.55, r: -8 });
+SFX.forEach(s => { s.g = el('g', {}, $('sfxText')); const at = { 'text-anchor': 'middle', 'font-size': s.fs, 'font-weight': 900, y: s.fs * 0.35 };
+  el('text', { ...at, fill: OUT, stroke: OUT, 'stroke-width': s.fs * 0.2, 'stroke-linejoin': 'round' }, s.g).textContent = s.w; el('text', { ...at, fill: s.c }, s.g).textContent = s.w; });
+// banner
+const banner = el('g', {}, $('banner'));
+el('rect', { x: -420, y: -58, width: 840, height: 116, rx: 30, fill: '#fff', stroke: OUT, 'stroke-width': 9 }, banner);
+{ const tx = el('text', { x: 18, y: 19, 'text-anchor': 'middle', 'font-size': 56, 'font-weight': 900, fill: OUT, 'letter-spacing': -0.5 }, banner);
+  el('tspan', {}, tx).textContent = 'CHIP vs. THE '; el('tspan', { fill: '#ff5c2a' }, tx).textContent = 'HEATWAVE'; }
+const tag = el('g', { transform: 'translate(-400,-58) rotate(-8)' }, banner);
+el('rect', { x: -66, y: -30, width: 132, height: 60, rx: 16, fill: '#ff5c2a', stroke: OUT, 'stroke-width': 7 }, tag);
+el('text', { y: 14, 'text-anchor': 'middle', 'font-size': 38, 'font-weight': 900, fill: '#fff' }, tag).textContent = 'EP. 2';
+
+// ---------- camera ----------
+const CAM = [[0, 420, 1200, 1.72], [2.5, 420, 1200, 1.72], [3.05, 480, 1200, 1.65], [3.6, 560, 1250, 1.8], [6.6, 610, 1260, 1.8], [7.2, 640, 1240, 1.7], [8.6, 650, 1250, 1.76],
+  [9.72, 690, 1300, 1.9], [9.86, 834, 1450, 3.3], [10.24, 834, 1450, 3.42], [10.36, 640, 1250, 1.72], [11.9, 610, 1260, 1.8], [12.95, 420, 1200, 1.72], [99, 420, 1200, 1.72]];
+function camAt(t) { let i = 0; while (CAM[i + 1][0] <= t) i++; const A = CAM[i], B = CAM[i + 1]; const k = easeInOut(prog(t, A[0], B[0])); return [lerp(A[1], B[1], k), lerp(A[2], B[2], k), lerp(A[3], B[3], k)]; }
+
+// ---------- main ----------
+window.renderFrame = function (t) {
+  set(rays, { transform: `translate(660,640) rotate(${t * 8}) scale(${1 + 0.04 * Math.sin(t * 5)})` });
+  clouds.forEach((c, i) => set(c.g, { transform: `translate(${c.x + t * (10 + i * 6)},${c.y}) scale(${c.s})` }));
+  const hk = heatK(t);
+  const amb = t < 7.0 ? 0.45 : t < 10.3 ? 0.45 * (1 - prog(t, 7.0, 7.5)) : 0.45 + 0.55 * hk;
+  shim.forEach(s => { let d = ''; for (let y = 1490; y >= 1220; y -= 15) d += (y === 1490 ? 'M' : 'L') + ` ${s.x + 12 * Math.sin(y * 0.05 + t * 9 + s.p)} ${y}`; set(s.e, { d, 'stroke-opacity': amb * 0.55 }); });
+
+  // soda
+  set(sodaBack, { y: WL }); set(frontRect, { y: WL });
+  let sd = ''; for (let x = 120; x <= 480; x += 15) sd += (x === 120 ? 'M' : 'L') + ` ${x} ${WL + 5 * Math.sin(x * 0.03 + t * 3)}`; set(surface, { d: sd });
+  bubbles.forEach(b => { const k = (t * b.sp + b.p) % 1; set(b.e, { cx: b.x + 8 * Math.sin(k * 14), cy: lerp(1480, WL + 14, k), opacity: Math.sin(k * Math.PI) }); });
+  splash.forEach(p => { const k = t - 12.45; const on = k > 0 && k < 0.8; set(p.e, { cx: 230 + p.vx * k * 0.5, cy: WL + p.vy * k + 1500 * k * k, opacity: on ? 1 : 0 }); });
+
+  // fan
+  let ang = 0; for (let tt = 6.95; tt < t; tt += 1 / 240) ang += speedAt(tt) / 240;
+  const sp = speedAt(t);
+  set(blades, { transform: `rotate(${-ang})` });
+  bladeEls.forEach(b => set(b, { fill: hk > 0.5 ? '#ff8a3d' : '#7fd6ff' }));
+  set(blur, { opacity: clamp((sp - 700) / 2000) * 0.55, fill: hk > 0.5 ? '#ffb27a' : '#bfeaff' });
+  const glowOn = t >= 10.3 && t < 12.35 ? (t < 11.9 ? prog(t, 10.3, 10.55) : (Math.sin(t * 60) > 0 ? 0.8 : 0.2) * (1 - prog(t, 11.9, 12.35))) : 0;
+  set(glowC, { opacity: glowOn * (0.85 + 0.15 * Math.sin(t * 25)) });
+  set(head, { transform: `translate(${FX + (t > 10.3 && t < 12.3 ? 3 * Math.sin(t * 90) : 0)},1180)` });
+  const L = t < TAPS[0] ? 0 : t < TAPS[1] ? 1 : t < TAPS[2] ? 2 : t < TAPS[3] ? 3 : t < 12.3 ? 4 : 0;
+  bars.forEach((b, i) => set(b, { fill: L >= i + 1 && L < 4 ? '#7fe7ff' : '#33405e', opacity: L === 4 ? 0 : 1 }));
+  set(flame, { opacity: L === 4 ? 0.65 + 0.35 * Math.sin(t * 22) : 0, transform: L === 4 ? `translate(${FX + 14},1474) scale(${1 + 0.08 * Math.sin(t * 30)}) translate(${-FX - 14},-1474)` : '' });
+  const press = Math.max(...TAPS.map(tp => bump(t, tp - 0.04, tp + 0.1)));
+  set(btn, { transform: `translate(${4 * press},0)` });
+
+  // wind lines
+  const windOn = t >= 7.0 && t < 11.9 ? 1 : 0, nW = L >= 3 ? 8 : L === 2 ? 6 : 4, spd = 1.2 + L * 0.5;
+  WIND.forEach((w, i) => { const k = (t * spd + w.p) % 1; const vis = windOn && i < nW;
+    set(w.g, { transform: `translate(${lerp(700, 360, k)},${w.y + 10 * Math.sin(t * 4 + i)})`, opacity: vis ? Math.sin(k * Math.PI) : 0 });
+    set(w.c, { stroke: hk > 0.3 ? (i % 2 ? '#ffb02e' : '#ff5c2a') : (i % 2 ? '#ffffff' : '#bfeaff') }); });
+
+  // characters
+  const cp = chipState(t);
+  const wantParent = cp.inGlass ? charLayer : tableChars;
+  if (chip.root.parentNode !== wantParent) wantParent.insertBefore(chip.root, wantParent.firstChild);
+  poseCube(chip, cp); poseCube(cubey, cubeyState(t)); const c2 = chip2State(t); poseCube(chip2, c2);
+  // free shades flight
+  if (t >= 10.9 && t < 13.0) {
+    const p0 = chipState(10.9), p1 = chip2State(13.0);
+    const x0 = p0.x, y0 = p0.y + (-0.12 * S + 46) * p0.scale * p0.sy, x1 = p1.x, y1 = p1.y - 0.12 * S;
+    const k = prog(t, 10.9, 13.0), e = easeInOut(k);
+    set(fsG, { opacity: 1, transform: `translate(${lerp(x0, x1, e)},${lerp(y0, y1, k) - 300 * Math.sin(Math.PI * k)}) rotate(${-720 * e}) scale(${lerp(p0.scale, 1, k)})` });
+  } else set(fsG, { opacity: 0 });
+  // marks + melt puddle
+  marks.forEach(m => { const k = prog(t, m.L, m.L + 0.15), ev = prog(t, m.L + 0.6, m.L + 1.8); const on = t >= m.L && ev < 1; set(m.e, { cx: m.x, cy: TY + 4, rx: 50 * k * (1 - ev), ry: 11 * k * (1 - ev), opacity: on ? 1 : 0 }); });
+  { const k = easeOut(prog(t, 10.6, 11.9)), ev = prog(t, 13.1, 14.0); set(melt, { cx: 620, cy: TY + 4, rx: 200 * k * (1 - ev), ry: 26 * k * (1 - ev), opacity: k > 0 && ev < 1 ? 1 : 0 }); }
+  // puffs
+  PUFFS.forEach(p => { const dur = p.dur || 0.9, k = (t - p.t0) / dur; if (k < 0 || k > 1) { set(p.e, { opacity: 0 }); return; }
+    const x = p.xf ? chipState(p.t0).x + p.dx : p.x;
+    set(p.e, { cx: x + 14 * Math.sin(k * 6 + p.r), cy: p.y - 170 * easeOut(k), r: p.r * (1 + 1.4 * k), opacity: 0.85 * (1 - k), 'stroke-opacity': 0.5 * (1 - k) }); });
+  // frost sparkles in bliss
+  SPK.forEach(s => { const on = t > 7.1 && t < 9.6; const tw = Math.max(0, Math.sin(t * 6 + s.p)); set(s.g, { opacity: on ? tw : 0, transform: `translate(${620 + Math.cos(s.a + t * 0.8) * s.r},${TY - 80 + Math.sin(s.a + t * 0.8) * s.r * 0.7}) scale(${0.6 + 0.6 * tw}) rotate(${t * 90})` }); });
+  // sfx words
+  SFX.forEach(s => { const k = prog(t, s.t, s.t + 0.16), out = prog(t, s.t + s.d, s.t + s.d + 0.12); const on = t >= s.t && out < 1;
+    set(s.g, { opacity: on ? 1 - out : 0, transform: `translate(${s.x},${s.y - 20 * prog(t, s.t, s.t + s.d)}) rotate(${s.r}) scale(${lerp(0.3, 1, back(k))})` }); });
+
+  // camera + shake
+  const [cx, cy, z] = camAt(t);
+  let sh = (t > 10.3 && t < 11.9 ? 9 : 0) + LAND.reduce((a, L) => a + (t > L && t < L + 0.15 ? 7 : 0), 0) + (t > 12.3 && t < 12.45 ? 8 : 0);
+  set($('cam'), { transform: `translate(${540 + sh * Math.sin(t * 71)},${960 + sh * Math.cos(t * 63)}) scale(${z}) translate(${-cx},${-cy})` });
+  set($('heatTint'), { opacity: hk * (0.1 + 0.05 * Math.sin(t * 20)) });
+  set(banner, { transform: `translate(540,${235 + (hk > 0.5 ? 5 * Math.sin(t * 66) : 0)}) rotate(${-1.5 + 0.6 * Math.sin(t * 2)})` });
+};
+window.ready = true;
+</script>
+</body></html>
