@@ -487,5 +487,16 @@
   "text": "Day three of the outbreak. I hadn't left my apartment, and I wasn't planning to. Then someone knocked. Hey, it's Dave. From downstairs. Just checking in. Dave? How are you still alive? Locked myself in the laundry room. Anyway, quick thing. Rent was due on the first. Dave, the city is gone. There are zombies in the hallway. I know, I know. Times are tough for everyone. I can do a late fee. I didn't answer. So Dave slid a notice under the door. Final warning. Then he said one more thing. Also, I rented out the empty units. Great tenants. Quiet. Always home. Behind him, forty new tenants shuffled into the hallway. Every one of them was staring at my door. Would you pay Dave the rent, or open the door?",
   "voice": "kokoro:dialogue",
   "speakers": "../comedy/landlord.mp3.speakers.json"
+ },
+ {
+  "n": 102,
+  "slug": "landlord-dave-short",
+  "place": "apartment",
+  "title": "My Landlord Survived the Apocalypse",
+  "fact": "",
+  "source": "",
+  "text": "Day three of the outbreak. Someone knocked. Hey, it's Dave. Rent was due on the first. Dave, there are zombies in the hallway! I know. I rented them the empty units. Great tenants. Always home. Behind him, forty new tenants were staring at my door. Would you pay Dave the rent?",
+  "voice": "kokoro:dialogue",
+  "speakers": "../comedy/landlord-short.mp3.speakers.json"
  }
 ]

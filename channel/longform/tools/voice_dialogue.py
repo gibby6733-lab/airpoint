@@ -5,7 +5,9 @@ from kokoro_onnx import Kokoro
 K = os.environ['KOKORO_DIR']; S = json.load(open(sys.argv[1])); out = sys.argv[2]
 k = Kokoro(f'{K}/model.onnx', f'{K}/voices.npz'); SR = 24000; tmp = '/tmp/vd'; os.makedirs(tmp, exist_ok=True)
 parts, speakers, prev = [np.zeros(int(0.15 * SR), np.float32)], [], None
-for who, text in S['lines']:
+for line in S['lines']:
+    who, text = line[0], line[1]
+    if len(line) > 2: parts.append(np.zeros(int(line[2] * SR), np.float32))  # comedic pause before this line
     if prev is not None and who != prev: parts.append(np.zeros(int(0.12 * SR), np.float32))  # a beat between speakers
     for s in re.findall(r'[^.?!]+[.?!]+', text):
         a, sr = k.create(s.strip(), voice=S['voices'][who], speed=0.92 if who == 'N' else 1.0, lang='en-us'); sf.write(f'{tmp}/r.wav', a, sr)

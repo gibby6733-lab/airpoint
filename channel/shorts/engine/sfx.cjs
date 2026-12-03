@@ -31,6 +31,12 @@ const DEF = {
   swish: ['-f', 'lavfi', '-i', 'anoisesrc=c=pink:d=0.45:a=0.5', '-af', 'bandpass=f=1400:w=1200,afade=t=in:d=0.2:curve=qsin,afade=t=out:st=0.22:d=0.23:curve=qsin'],
   sub: ['-f', 'lavfi', '-i', "aevalsrc='0.8*sin(2*PI*(52-18*t)*t)*exp(-3.5*t)':d=1.2", '-af', 'lowpass=f=160'],
   electric: ['-f', 'lavfi', '-i', "aevalsrc='0.12*sin(2*PI*60*t)+0.08*sin(2*PI*120*t)+0.04*sin(2*PI*180*t)':d=3"],
+  // cartoon comedy stings
+  boing: ['-f', 'lavfi', '-i', "aevalsrc='0.6*sin(2*PI*(180+120*sin(2*PI*9*t)*exp(-3*t))*t)*exp(-3.5*t)':d=0.9"],
+  scratch: ['-f', 'lavfi', '-i', "anoisesrc=c=white:d=0.55:a=0.7", '-af', "bandpass=f=1800:w=1600,vibrato=f=11:d=1,afade=t=out:st=0.25:d=0.3"],
+  trombone: ['-f', 'lavfi', '-i', "aevalsrc='0.35*(sgn(sin(2*PI*(if(lt(t,0.45),233,if(lt(t,0.9),220,if(lt(t,1.35),208,196+4*sin(2*PI*6*t)))))*t))*0.4+sin(2*PI*(if(lt(t,0.45),233,if(lt(t,0.9),220,if(lt(t,1.35),208,196+4*sin(2*PI*6*t)))))*t))*min(1,mod(t,0.45)*20)*if(lt(t,1.35),exp(-1.5*mod(t,0.45)),exp(-0.9*(t-1.35)))':d=2.6", '-af', 'lowpass=f=1500'],
+  dundun: ['-f', 'lavfi', '-i', "aevalsrc='0.7*sin(2*PI*(if(lt(t,0.5),110,98))*t)*exp(-2.2*mod(t,0.5))+0.3*sin(2*PI*(if(lt(t,0.5),220,196))*t)*exp(-3*mod(t,0.5))':d=1.6", '-af', 'lowpass=f=900'],
+  pop: ['-f', 'lavfi', '-i', "aevalsrc='0.7*sin(2*PI*(900-600*t*8)*t)*exp(-30*t)':d=0.15"],
 };
 const BEDS = {
   drone: (d) => ['-f', 'lavfi', '-i', `aevalsrc='0.22*sin(2*PI*55*t)+0.16*sin(2*PI*58.3*t)+0.07*sin(2*PI*110*t)*(0.6+0.4*sin(2*PI*0.1*t))+0.05*sin(2*PI*164.8*t)*(0.5+0.5*sin(2*PI*0.07*t))':d=${d}`],
@@ -38,8 +44,10 @@ const BEDS = {
   rain: (d) => ['-f', 'lavfi', '-i', `anoisesrc=c=pink:d=${d}:a=0.35`, '-af', 'highpass=f=700,lowpass=f=7000'],
   underwater: (d) => ['-f', 'lavfi', '-i', `anoisesrc=c=brown:d=${d}:a=0.6`, '-af', 'lowpass=f=250,tremolo=f=0.3:d=0.5'],
   hum: (d) => ['-f', 'lavfi', '-i', `aevalsrc='0.1*sin(2*PI*120*t)+0.05*sin(2*PI*240*t)+0.18*sin(2*PI*55*t)':d=${d}`],
+  // original light comedy loop: plucked bass walk + staccato off-beat chords (120 bpm, 8-beat cycle)
+  comedy: (d) => ['-f', 'lavfi', '-i', `aevalsrc='0.5*sin(2*PI*(if(lt(mod(t,4),1),98,if(lt(mod(t,4),2),110,if(lt(mod(t,4),3),123,131))))*t)*exp(-7*mod(t,0.5))+0.18*(sin(2*PI*392*t)+sin(2*PI*494*t)+sin(2*PI*587*t))*exp(-18*mod(t+0.25,0.5))*gte(mod(t+0.25,0.5),0)*lt(mod(t,0.5),0.25)*0+0.18*(sin(2*PI*392*t)+sin(2*PI*494*t)+sin(2*PI*587*t))*exp(-16*mod(t-0.25,0.5))*gte(mod(t,0.5),0.25)':d=${d}`, '-af', 'lowpass=f=3500'],
 };
-const GAIN = { ding: 0.42, bell: 0.36, thump: 0.5, boom: 0.42, whoosh: 0.3, riser: 0.32, heartbeat: 0.55, tick: 0.35, tap: 0.45, static: 0.18, splash: 0.35, zap: 0.22, thunder: 0.38, alarm: 0.16, carAlarm: 0.16, crash: 0.26, hiss: 0.2, creak: 0.3, steps: 0.45, sting: 0.32, click: 0.35, glassShake: 0.3, phone: 0.22, electric: 0.3, swish: 0.22, sub: 0.5 };
+const GAIN = { boing: 0.45, scratch: 0.32, trombone: 0.4, dundun: 0.5, pop: 0.35, ding: 0.42, bell: 0.36, thump: 0.5, boom: 0.42, whoosh: 0.3, riser: 0.32, heartbeat: 0.55, tick: 0.35, tap: 0.45, static: 0.18, splash: 0.35, zap: 0.22, thunder: 0.38, alarm: 0.16, carAlarm: 0.16, crash: 0.26, hiss: 0.2, creak: 0.3, steps: 0.45, sting: 0.32, click: 0.35, glassShake: 0.3, phone: 0.22, electric: 0.3, swish: 0.22, sub: 0.5 };
 const TONE = { alarm: 'lowpass=f=1800,', carAlarm: 'lowpass=f=2200,', zap: 'lowpass=f=2800,', static: 'lowpass=f=3200,', crash: 'lowpass=f=4500,', hiss: 'lowpass=f=5000,', tap: 'lowpass=f=4500,', ding: 'lowpass=f=6000,', tick: 'lowpass=f=5000,' };
 function peakDb(f) { const e = require('child_process').spawnSync('ffmpeg', ['-hide_banner', '-i', f, '-af', 'volumedetect', '-f', 'null', '-']).stderr.toString(); const m = e.match(/max_volume: (-?[\d.]+) dB/); return m ? parseFloat(m[1]) : 0; }
 // every effect is peak-normalised to -6 dBFS so GAIN alone decides how loud it sits
@@ -52,7 +60,7 @@ function lib(name) {
 function mix(o) {
   const D = o.total.toFixed(2);
   // background beds are levelled to a fixed, quiet loudness
-  const BED_LUFS = { drone: -30, wind: -31, rain: -32, underwater: -31, hum: -34 };
+  const BED_LUFS = { drone: -30, wind: -31, rain: -32, underwater: -31, hum: -34, comedy: -27 };
   const bedFile = (name) => { const f = path.join(LIB, `bed_${name}_${D}.wav`); if (!fs.existsSync(f)) { const raw = f + '.raw.wav'; ff([...BEDS[name](D), '-ar', '48000', '-ac', '1', raw]); ff(['-i', raw, '-af', `loudnorm=I=${BED_LUFS[name]}:TP=-9:LRA=7`, '-ar', '48000', f]); fs.unlinkSync(raw); } return f; };
   const bedName = BEDS[o.bed] ? o.bed : 'drone';
   const args = ['-i', o.narration, '-i', bedFile(bedName), '-i', bedFile('drone')];

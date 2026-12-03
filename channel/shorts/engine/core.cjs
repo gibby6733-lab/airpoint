@@ -77,6 +77,8 @@ function runPose(T, dir = 1) {
   return { legL: [m(P / 2 - 0.2 + s * 0.7), m(P / 2 + 0.3 + s * 0.4)], legR: [m(P / 2 - 0.2 - s * 0.7), m(P / 2 + 0.3 - s * 0.4)], armL: [m(P / 2 + s * 0.8), m(P / 2 + s * 0.8 - 1.2)], armR: [m(P / 2 - s * 0.8), m(P / 2 - s * 0.8 - 1.2)] };
 }
 let NOW = 0; function setTime(t) { NOW = t; }
+// STYLE.shadows: soft contact shadow under every character (scenes can turn it off per figure with o.shadow=false)
+const STYLE = { shadows: true, ink: 7 };
 const LOOK = { HERO: { head: '#ffffff', body: '#111111', glove: '#ffffff' }, ZOMBIE: { head: '#93a08d', body: '#2a2f2a', glove: '#7d8a77' } };
 
 // fig({x,y,s, pose, kind:'hero'|'zombie'|'kid'|'adult', vest, hat, face, look, lean, flip, extra})
@@ -91,7 +93,7 @@ function fig(o) {
   const look = isZ ? LOOK.ZOMBIE : LOOK.HERO;
   const head = o.headCol || look.head, body = o.bodyCol || look.body, glove = o.gloveCol || look.glove;
   const kid = o.kind === 'kid', sc = kid ? s * 0.68 : s;
-  const L = 52 * sc, lw = (o.lw || 11) * sc;
+  const L = 52 * sc, lw = (o.lw || 12) * sc, INK = STYLE.ink * sc;
   let hip, sh, hd;
   const lean = ((o.lean || 0) + (still || pose.lie ? 0 : (isZ ? Math.sin(tl * 1.3) * 7 : Math.sin(tl * 0.9) * 2))) * sc;
   const breath = still || pose.lie ? 0 : (1 + Math.sin(tl * 2.3)) * 2.6 * sc;
@@ -108,13 +110,18 @@ function fig(o) {
   const arms = [limb(shL, pose.armL), limb(shR, pose.armR)];
   // an arm whose elbow swings across to the other side of the chest passes behind the body
   const behind = [shW && arms[0][1][0] > sh[0] + 4 * sc, shW && arms[1][1][0] < sh[0] - 4 * sc];
-  const drawArm = p => { line(p, OUT, lw + 5 * sc); line(p, body, lw); circle(p[2][0], p[2][1], 12 * sc, glove, OUT, 4 * sc); };
+  const drawArm = p => { line(p, OUT, lw + STYLE.ink * sc); line(p, body, lw); circle(p[2][0], p[2][1], 12 * sc, glove, OUT, 4 * sc); };
   const OUT = '#0c0c0c';
+  // squash & stretch around the feet (o.squash > 0 squashes, < 0 stretches)
+  const sq = o.squash || 0; g.save(); if (sq) { g.translate(x, y); g.scale(1 + 0.14 * sq, 1 - 0.16 * sq); g.translate(-x, -y); }
+  if (STYLE.shadows && o.shadow !== false && o.pose !== 'swim') { g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); if (pose.lie) g.ellipse(x - 70 * sc, y + 4 * sc, 150 * sc, 14 * sc, 0, 0, 7); else g.ellipse(x + lean * 0.3, y + 4 * sc, (pose.crouch || pose.sit ? 78 : 62) * sc, 13 * sc, 0, 0, 7); g.fill(); }
   arms.forEach((p, i) => { if (behind[i]) drawArm(p); });
-  legs.forEach(p => { line(p, OUT, lw + 5 * sc); line(p, body, lw); });
-  line([hip, sh], OUT, lw * 1.25 + 5 * sc); line([hip, sh], body, lw * 1.25);
+  legs.forEach(p => { line(p, OUT, lw + INK); line(p, body, lw); });
+  // shoes: point outward from the hips
+  if (!pose.lie) legs.forEach((p, i) => { const e = p[2], d = Math.sign(e[0] - hip[0]) || (i ? 1 : -1); g.fillStyle = o.shoes || (isZ ? '#3a3f36' : '#1e1e1e'); g.strokeStyle = OUT; g.lineWidth = 4 * sc; g.beginPath(); g.ellipse(e[0] + d * 9 * sc, e[1] + 2 * sc, 17 * sc, 8.5 * sc, 0, 0, 7); g.fill(); g.stroke(); });
+  line([hip, sh], OUT, lw * 1.25 + INK); line([hip, sh], body, lw * 1.25);
   // neck: always joins the head to the body, whatever the lean/breath/lie offsets
-  line([sh, hd], OUT, lw * 0.9 + 5 * sc); line([sh, hd], body, lw * 0.9);
+  line([sh, hd], OUT, lw * 0.9 + INK); line([sh, hd], body, lw * 0.9);
   if (o.vest && !pose.lie) { // work vest
     g.fillStyle = o.vest; g.strokeStyle = OUT; g.lineWidth = 4 * sc;
     g.beginPath(); g.moveTo(sh[0] - 26 * sc, sh[1] - 4 * sc); g.lineTo(sh[0] + 26 * sc, sh[1] - 4 * sc); g.lineTo(hip[0] + 22 * sc, hip[1] + 6 * sc); g.lineTo(hip[0] - 22 * sc, hip[1] + 6 * sc); g.closePath(); g.fill(); g.stroke();
@@ -122,12 +129,17 @@ function fig(o) {
     circle(sh[0] + 11 * sc, sh[1] + 20 * sc, 7 * sc, '#ff8a1f');
   }
   if (o.dress && !pose.lie) { g.fillStyle = o.dress; g.beginPath(); g.moveTo(sh[0] - 18 * sc, sh[1]); g.lineTo(sh[0] + 18 * sc, sh[1]); g.lineTo(hip[0] + 34 * sc, hip[1] + 26 * sc); g.lineTo(hip[0] - 34 * sc, hip[1] + 26 * sc); g.closePath(); g.fill(); }
+  const of = o.outfit || {};
+  if (of.apron && !pose.lie) { g.fillStyle = of.apron; g.strokeStyle = OUT; g.lineWidth = 3 * sc; g.beginPath(); g.roundRect(hip[0] - 24 * sc, lerp(sh[1], hip[1], 0.35), 48 * sc, (hip[1] - sh[1]) * 0.75, 8 * sc); g.fill(); g.stroke(); }
+  if (of.tie && !pose.lie) { const ty = sh[1] + 4 * sc; g.fillStyle = of.tie; g.strokeStyle = OUT; g.lineWidth = 3 * sc; g.beginPath(); g.moveTo(sh[0] - 7 * sc, ty); g.lineTo(sh[0] + 7 * sc, ty); g.lineTo(sh[0] + 9 * sc, ty + 48 * sc); g.lineTo(sh[0], ty + 60 * sc); g.lineTo(sh[0] - 9 * sc, ty + 48 * sc); g.closePath(); g.fill(); g.stroke(); }
+  if (of.buttons && !pose.lie) for (let i = 0; i < 3; i++) circle(lerp(sh[0], hip[0], 0.25 + i * 0.25), lerp(sh[1], hip[1], 0.25 + i * 0.25), 4 * sc, '#f2e6c8', OUT, 1.5 * sc);
   if (o.held) o.held(arms[1][2], sc);
   arms.forEach((p, i) => { if (!behind[i]) drawArm(p); });
   // head
   const hr = 40 * sc;
   if (o.hair) o.hair(hd[0], hd[1], hr, sc);
-  circle(hd[0], hd[1], hr, head, OUT, 5 * sc);
+  if (of.hood) { g.fillStyle = of.hood; g.strokeStyle = OUT; g.lineWidth = 5 * sc; g.beginPath(); g.ellipse(hd[0], hd[1] + 6 * sc, hr * 1.22, hr * 1.25, 0, 0, 7); g.fill(); g.stroke(); }
+  g.fillStyle = head; g.strokeStyle = OUT; g.lineWidth = 6 * sc; g.beginPath(); g.moveTo(hd[0], hd[1] - hr * 1.02); g.bezierCurveTo(hd[0] + hr * 1.32, hd[1] - hr * 1.02, hd[0] + hr * 1.42, hd[1] + hr * 1.08, hd[0], hd[1] + hr * 1.08); g.bezierCurveTo(hd[0] - hr * 1.42, hd[1] + hr * 1.08, hd[0] - hr * 1.32, hd[1] - hr * 1.02, hd[0], hd[1] - hr * 1.02); g.closePath(); g.fill(); g.stroke();
   if (isZ) { circle(hd[0] + 14 * sc, hd[1] + 14 * sc, 6 * sc, 'rgba(90,40,40,0.5)'); }
   if (o.headlamp) {
     const bw = Math.sqrt(hr * hr - (31 * sc) * (31 * sc)); rect(hd[0] - bw - 2 * sc, hd[1] - 36 * sc, bw * 2 + 4 * sc, 9 * sc, '#1b1b1b');
@@ -136,7 +148,9 @@ function fig(o) {
   }
   if (o.cap) { g.fillStyle = o.cap; g.beginPath(); g.arc(hd[0], hd[1] - 20 * sc, hr + 2 * sc, P + 0.12, -0.12); g.closePath(); g.fill(); rect(hd[0] + (o.faceDir || 1) * 10 * sc - 4 * sc, hd[1] - 27 * sc, (o.faceDir || 1) * 50 * sc, 8 * sc, o.cap); }
   face(hd[0], hd[1], sc, o);
+  if (of.glasses) { const lk = o.look || [0, 0]; const gx = hd[0] + lk[0] * 7 * sc, gy = hd[1] + lk[1] * 6 * sc; g.strokeStyle = OUT; g.lineWidth = 3 * sc; g.beginPath(); g.arc(gx - 13 * sc, gy, 11 * sc, 0, 7); g.moveTo(gx + 24 * sc, gy); g.arc(gx + 13 * sc, gy, 11 * sc, 0, 7); g.moveTo(gx - 2 * sc, gy); g.lineTo(gx + 2 * sc, gy); g.stroke(); }
   if (o.extra) o.extra(hd, sh, hip, arms, sc);
+  g.restore();
   return { hd, sh, hip, arms, legs };
 }
 function face(hx, hy, s, o) {
@@ -235,4 +249,4 @@ function textBox(txt, x, y, size, fill = '#fff', stroke = '#000', sw = 0, font =
   return lines.length * lh;
 }
 
-module.exports = { setTime, dust, W, H, canvas, g, clamp, ease, lerp, rng, line, rect, circle, ell, vgrad, rgrad, glow, pol, nightSky, moon, hills, ground, room, rain, snow, fog, water, P, POSES, walkPose, runPose, fig, face, crowd, vignette, grain, flash, tint, flashlight, textBox };
+module.exports = { STYLE, setTime, dust, W, H, canvas, g, clamp, ease, lerp, rng, line, rect, circle, ell, vgrad, rgrad, glow, pol, nightSky, moon, hills, ground, room, rain, snow, fog, water, P, POSES, walkPose, runPose, fig, face, crowd, vignette, grain, flash, tint, flashlight, textBox };

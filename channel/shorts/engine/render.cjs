@@ -49,6 +49,10 @@ const CHUNKS = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const 
 const shots = scene.shots.map((sh, i) => ({ ...sh, start: i === 0 ? 0 : SENT[Math.min(sh.at, SENT.length - 1)].start - 0.08 + (sh.off || 0) }));
 shots.forEach((s, i) => s.end = i + 1 < shots.length ? shots[i + 1].start : TOTAL);
 const factIdx = scene.fact !== undefined ? scene.fact : 1;
+const at = (si, off = 0) => SENT[Math.min(si, SENT.length - 1)].start + off;
+const ZOOMS = (scene.zooms || []).map(([si, off = 0, k = 0.12]) => ({ t: at(si, off), k }));
+const FREEZES = (scene.freezes || []).map(([si, off = 0, d = 0.8]) => ({ t: at(si, off), d }));
+const SPK = scene.speakers || []; const SPK_COL = Object.assign({ N: '#ffd23f', D: '#ff9a3c', M: '#6ec8ff' }, scene.speakerColors || {});
 const qIdx = SENT.length - 1;
 const ctx = { S, SENT, WORDS, TOTAL, scene };
 
@@ -56,7 +60,7 @@ function drawCaption(T) {
   const ch = CHUNKS.find(c => T >= c[0].start - 0.02 && T < c[c.length - 1].end + 0.12); if (!ch) return;
   if (ch[0].si === qIdx) return; // question has its own card
   const age = T - ch[0].start; const pop = 1 + 0.12 * Math.max(0, 1 - age / 0.12);
-  g.save(); g.translate(W / 2, 1440); g.scale(pop, pop);
+  g.save(); g.translate(W / 2, scene.capY || 1440); g.scale(pop, pop);
   g.font = '86px "Archivo Black"'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   const words = ch.map(w => w.w.toUpperCase()); const widths = words.map(w => g.measureText(w + ' ').width); let total = widths.reduce((a, b) => a + b, 0) - g.measureText(' ').width;
   let scale = total > 980 ? 980 / total : 1; g.scale(scale, scale);
@@ -64,7 +68,7 @@ function drawCaption(T) {
   words.forEach((w, i) => {
     const active = T >= ch[i].start && T < ch[i].end + 0.05;
     g.lineWidth = 18; g.strokeStyle = '#000'; g.strokeText(w, x, 0);
-    g.fillStyle = active ? '#ffd23f' : '#ffffff'; g.fillText(w, x, 0); x += widths[i];
+    g.fillStyle = active ? (SPK_COL[SPK[ch[i].si]] || '#ffd23f') : '#ffffff'; g.fillText(w, x, 0); x += widths[i];
   });
   g.restore();
 }
@@ -104,21 +108,26 @@ const vid = OUT + `/short${String(n).padStart(2, '0')}_video.mp4`;
 const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', DRAFT ? '28' : '19', '-preset', DRAFT ? 'veryfast' : 'medium', vid], { stdio: ['pipe', 'inherit', 'inherit'] });
 (async () => {
   for (let f = 0; f < NF; f++) {
-    const T = f / FPS; C.setTime(T);
-    const sh = shots.find(s => T >= s.start && T < s.end) || shots[shots.length - 1];
-    const lt = clamp((T - sh.start) / Math.max(0.01, sh.end - sh.start));
+    const T = f / FPS;
+    // freeze frame: picture holds (time stands still) while the audio carries on
+    const fz = FREEZES.find(z => T >= z.t && T < z.t + z.d); const TD = fz ? fz.t : T; C.setTime(TD);
+    const sh = shots.find(s => TD >= s.start && TD < s.end) || shots[shots.length - 1];
+    const lt = clamp((TD - sh.start) / Math.max(0.01, sh.end - sh.start));
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
     g.save();
     // camera
-    const cam = sh.cam || [1, 1.1]; const since0 = T - sh.start; const punch = 1 + 0.07 * Math.pow(Math.max(0, 1 - since0 / 0.28), 2);
-    const z = (cam[0] + (cam[1] - cam[0]) * ease(lt)) * punch * 1.03;
+    const cam = sh.cam || [1, 1.1]; const since0 = TD - sh.start; const zr = ZOOMS.reduce((m, zz) => { const a = T - zz.t; return a >= 0 && a < 0.9 ? Math.max(m, zz.k * (a < 0.12 ? a / 0.12 : Math.pow(1 - (a - 0.12) / 0.78, 2))) : m; }, 0) + (fz ? 0.08 * clamp((T - fz.t) / 0.2) : 0); const punch = 1 + 0.07 * Math.pow(Math.max(0, 1 - since0 / 0.28), 2);
+    const z = (cam[0] + (cam[1] - cam[0]) * ease(lt)) * punch * 1.03 * (1 + zr);
     const cx = sh.cx || W / 2, cy = sh.cy || H / 2;
     let shx = 0, shy = 0; if (sh.shake) { const k = typeof sh.shake === 'number' ? sh.shake : 10; shx = (Math.random() - 0.5) * k; shy = (Math.random() - 0.5) * k; }
     const dx = Math.sin(T * 0.63) * 14 + Math.sin(T * 1.7) * 4, dy = Math.cos(T * 0.81) * 11 + Math.sin(T * 2.1) * 3, rot = Math.sin(T * 0.47) * 0.009;
     g.translate(cx + shx + dx, cy + shy + dy); g.rotate(rot); g.scale(z, z); g.translate(-cx, -cy);
-    sh.draw(lt, T, ctx, sh);
+    sh.draw(lt, TD, ctx, sh);
     g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
+    if (fz) { g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(255,240,200,0.12)'; g.fillRect(0, 0, W, H); }
+    // seamless loop: the last half second dissolves back into the opening shot
+    if (scene.loop && T > TOTAL - 0.55) { g.save(); g.globalAlpha = clamp((T - (TOTAL - 0.55)) / 0.5); C.setTime(0); shots[0].draw(0, 0, ctx, shots[0]); C.setTime(T); g.restore(); }
     if (sh.post) sh.post(lt, T, ctx);
     const since = T - sh.start; if (since < 0.07 && sh.hit) C.flash(0.35);
     C.dust(T); C.vignette(0.55); C.grain(0.03);
@@ -133,6 +142,7 @@ const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_
   const events = [];
   shots.forEach((s, i) => { if (i > 0) events.push({ name: 'swish', t: Math.max(0, s.start - 0.12), vol: 1 }); if (s.hit) events.push({ name: 'sub', t: s.start, vol: 1 }); });
   shots.forEach(s => (s.sfx || []).forEach(e => { const [name, off = 0, vol = 1] = Array.isArray(e) ? e : [e]; events.push({ name, t: s.start + off, vol }); }));
+  FREEZES.forEach(z => events.push({ name: 'scratch', t: z.t, vol: 1 }));
   (scene.sfx || []).forEach(([name, si, off = 0, vol = 1]) => events.push({ name, t: (si === 'end' ? TOTAL - 1.2 : SENT[si].start) + off, vol }));
   const mixed = OUT + `/short${String(n).padStart(2, '0')}_audio.wav`;
   SFX.mix({ narration: AUDIO, lead: LEAD, total: TOTAL, bed: scene.bed || 'drone', events, out: mixed });
