@@ -93,3 +93,11 @@ that makes people pick a side.
 **Stay monetizable (no "mass-produced" content):** every episode is a new situation and a new joke, never a
 reused plot, script or footage. Check `scripts.json` and THE-BUILDING.md episode list before writing; vary
 places and characters. Recurring characters are good; copy-paste plots are not.
+
+## UPDATE (Dec 2026, 2): The Building is rendered in 3D
+Every Building episode uses the 3D engine: `channel/shorts/engine3d/README.md` (episode 1 = `episodes/103.cjs`).
+Write the voice with voice_dialogue.py as before, add the scenes_building.cjs entry (hook, speakers, zooms,
+freezes, sfx, VS ending), then write `engine3d/episodes/<n>.cjs` with one camera move per beat: crane/push in
+the opening, orbit on a long line, crash push-in + kick on a shout, a cutaway that plants the punchline,
+whip-pan on a reveal. Render `--stills` for every shot first and fix framing, then the full render
+(~10 min each, run 2 at a time at most). Survival "I hid..." Shorts stay on the 2D engine for now.
