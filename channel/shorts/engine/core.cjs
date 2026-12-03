@@ -63,7 +63,7 @@ const POSES = {
   hold: () => ({ armL: [2.2, -0.2], armR: [0.9, 3.0], legL: [1.75, 1.65], legR: [1.4, 1.5] }),
   sit: () => ({ armL: [2.0, 0.6], armR: [1.15, 2.5], legL: [0.3, 1.6], legR: [0.15, 1.5], sit: 1 }),
   swim: (T) => ({ armL: [P + Math.sin(T * 6) * 0.9, P + Math.sin(T * 6) * 0.9], armR: [-Math.sin(T * 6) * 0.9, -Math.sin(T * 6) * 0.9], legL: [1.9, 2.0], legR: [1.25, 1.1] }),
-  lie: () => ({ armL: [P, P], armR: [0, 0], legL: [0.05, 0.05], legR: [-0.05, -0.05], lie: 1 }),
+  lie: () => ({ armL: [0.32, 0.12], armR: [-0.3, -0.1], legL: [0.06, 0.04], legR: [-0.06, -0.04], lie: 1 }),
 };
 function walkPose(T, speed = 1, zombie = false, dir = 1) {
   const s = Math.sin(T * 5 * speed), c = Math.cos(T * 5 * speed);
@@ -95,17 +95,26 @@ function fig(o) {
   let hip, sh, hd;
   const lean = ((o.lean || 0) + (still || pose.lie ? 0 : (isZ ? Math.sin(tl * 1.3) * 7 : Math.sin(tl * 0.9) * 2))) * sc;
   const breath = still || pose.lie ? 0 : (1 + Math.sin(tl * 2.3)) * 2.6 * sc;
-  if (pose.lie) { hip = [x, y - 20 * sc]; sh = [x - 120 * sc, y - 20 * sc]; hd = [x - 170 * sc, y - 28 * sc]; }
+  if (pose.lie) { hip = [x, y - 20 * sc]; sh = [x - 120 * sc, y - 20 * sc]; hd = [x - 158 * sc, y - 26 * sc]; }
   else {
     const drop = pose.crouch ? 55 : pose.sit ? 48 : 0;
     hip = [x, y - (104 - drop) * sc]; sh = [x + lean, y - (176 - drop) * sc - breath]; hd = [x + lean * 1.25 + (still ? 0 : Math.sin(tl * 1.1) * 3 * sc), y - (218 - drop) * sc - breath * 1.3];
   }
   const limb = (from, a) => { const k = pol(from[0], from[1], L, a[0]); return [from, k, pol(k[0], k[1], L, a[1])]; };
   const legs = [limb(hip, pose.legL), limb(hip, pose.legR)];
-  const arms = [limb(sh, pose.armL), limb(sh, pose.armR)];
+  // shoulders sit on the edges of the vest/dress so arms hang beside the body, not across it
+  const shW = pose.lie ? 0 : o.vest ? 21 * sc : o.dress ? 14 * sc : 0;
+  const shL = [sh[0] - shW, sh[1] + (shW ? 3 * sc : 0)], shR = [sh[0] + shW, sh[1] + (shW ? 3 * sc : 0)];
+  const arms = [limb(shL, pose.armL), limb(shR, pose.armR)];
+  // an arm whose elbow swings across to the other side of the chest passes behind the body
+  const behind = [shW && arms[0][1][0] > sh[0] + 4 * sc, shW && arms[1][1][0] < sh[0] - 4 * sc];
+  const drawArm = p => { line(p, OUT, lw + 5 * sc); line(p, body, lw); circle(p[2][0], p[2][1], 12 * sc, glove, OUT, 4 * sc); };
   const OUT = '#0c0c0c';
+  arms.forEach((p, i) => { if (behind[i]) drawArm(p); });
   legs.forEach(p => { line(p, OUT, lw + 5 * sc); line(p, body, lw); });
   line([hip, sh], OUT, lw * 1.25 + 5 * sc); line([hip, sh], body, lw * 1.25);
+  // neck: always joins the head to the body, whatever the lean/breath/lie offsets
+  line([sh, hd], OUT, lw * 0.9 + 5 * sc); line([sh, hd], body, lw * 0.9);
   if (o.vest && !pose.lie) { // work vest
     g.fillStyle = o.vest; g.strokeStyle = OUT; g.lineWidth = 4 * sc;
     g.beginPath(); g.moveTo(sh[0] - 26 * sc, sh[1] - 4 * sc); g.lineTo(sh[0] + 26 * sc, sh[1] - 4 * sc); g.lineTo(hip[0] + 22 * sc, hip[1] + 6 * sc); g.lineTo(hip[0] - 22 * sc, hip[1] + 6 * sc); g.closePath(); g.fill(); g.stroke();
@@ -114,8 +123,7 @@ function fig(o) {
   }
   if (o.dress && !pose.lie) { g.fillStyle = o.dress; g.beginPath(); g.moveTo(sh[0] - 18 * sc, sh[1]); g.lineTo(sh[0] + 18 * sc, sh[1]); g.lineTo(hip[0] + 34 * sc, hip[1] + 26 * sc); g.lineTo(hip[0] - 34 * sc, hip[1] + 26 * sc); g.closePath(); g.fill(); }
   if (o.held) o.held(arms[1][2], sc);
-  arms.forEach(p => { line(p, OUT, lw + 5 * sc); line(p, body, lw); });
-  arms.forEach(p => circle(p[2][0], p[2][1], 12 * sc, glove, OUT, 4 * sc));
+  arms.forEach((p, i) => { if (!behind[i]) drawArm(p); });
   // head
   const hr = 40 * sc;
   if (o.hair) o.hair(hd[0], hd[1], hr, sc);
