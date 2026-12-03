@@ -1,0 +1,10 @@
+{"n": 102, "slug": "landlord-dave-short", "title": "My Landlord Survived the Apocalypse",
+ "voices": {"N": "am_onyx", "D": "am_puck", "M": "am_liam"},
+ "lines": [
+  ["N", "Day three of the outbreak. Someone knocked."],
+  ["D", "Hey, it's Dave. Rent was due on the first."],
+  ["M", "Dave, there are zombies in the hallway!"],
+  ["D", "I know. I rented them the empty units. Great tenants. Always home."],
+  ["N", "Behind him, forty new tenants were staring at my door."],
+  ["N", "Would you pay Dave the rent?"]
+ ]}
