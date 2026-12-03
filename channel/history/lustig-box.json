@@ -1,0 +1,134 @@
+{
+ "voices": {
+  "N": "am_onyx"
+ },
+ "lines": [
+  [
+   "N",
+   "The Count slides a crisp hundred-dollar bill into a polished mahogany box, feeds in a blank sheet of paper, and shuts the lid.",
+   {
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "Six hours, he says.",
+   {
+    "pause": 0.3,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "The chemicals need time.",
+   {
+    "pause": 0.15,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "The buyer doesn't sleep.",
+   {
+    "pause": 0.35,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "At dawn, the box hums, and two hundred-dollar bills slide out, flawless.",
+   {
+    "pause": 0.4,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "Bankers check them.",
+   {
+    "pause": 0.3,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "They're real.",
+   {
+    "pause": 0.45,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "Of course they're real.",
+   {
+    "pause": 0.35,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "Victor Lustig hid them inside the box before he ever walked in.",
+   {
+    "pause": 0.2,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "He calls it the Rumanian Box, and he only agrees to sell it after being begged, for thousands in cash.",
+   {
+    "pause": 0.35,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "By the time the next batch is due, Lustig is in another state.",
+   {
+    "pause": 0.35,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "The box gives up its last two bills, then nothing but blank paper.",
+   {
+    "pause": 0.3,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "One buyer, a Texas sheriff, hunts him down, furious, gun on his hip.",
+   {
+    "pause": 0.4,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "Lustig apologizes, blames the buyer for running the machine wrong, and refunds every dollar.",
+   {
+    "pause": 0.3,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "The sheriff leaves satisfied.",
+   {
+    "pause": 0.3,
+    "speed": 1.1
+   }
+  ],
+  [
+   "N",
+   "Every bill he's carrying is counterfeit.",
+   {
+    "pause": 0.7,
+    "speed": 1.1
+   }
+  ]
+ ]
+}

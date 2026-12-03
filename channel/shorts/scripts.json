@@ -310,7 +310,7 @@
   "slug": "ice-hotel",
   "place": "ice hotel",
   "title": "I Hid in a Hotel Made of Ice",
-  "fact": "Ice hotel rooms stay around -5°C, and guests sleep on reindeer skins in thick sleeping bags",
+  "fact": "Ice hotel rooms stay around -5\u00b0C, and guests sleep on reindeer skins in thick sleeping bags",
   "source": "Icehotel, Jukkasjarvi, Sweden",
   "text": "I hid in a hotel made entirely of ice. Real ice hotels stay around five degrees below freezing inside, and guests sleep on reindeer skins in thick sleeping bags. The cold slows the dead down, so I thought I was safe. Every night I sealed my door with fresh snow. On the fifth night, my walls started dripping. The heat wasn't coming from me. Someone in the next room was burning furniture to stay warm. And the whole hotel was melting around us. Would you tell them to stop?"
  },
@@ -452,7 +452,7 @@
   "slug": "space-shuttle",
   "place": "museum",
   "title": "I Hid Inside the Space Shuttle",
-  "fact": "Shuttle heat tiles can be held by the edges seconds after glowing at over 2,000°F",
+  "fact": "Shuttle heat tiles can be held by the edges seconds after glowing at over 2,000\u00b0F",
   "source": "NASA thermal protection system",
   "text": "I hid inside the space shuttle at the museum. Its heat shield tiles are so good that you can hold one by the edges seconds after it's been glowing at over two thousand degrees. I figured if it survived coming back from space, it could survive them. I locked the hatch and slept in the commander's seat. On the third night, the cockpit screens lit up. Nobody had touched anything. Then a voice came through the headset. Calm. It said, we see you. Do you have room for more? Would you answer?",
   "voice": "kokoro:am_onyx"
@@ -512,5 +512,17 @@
   "voice": "kokoro:dialogue",
   "speakers": "../comedy/ep01-noise.mp3.speakers.json",
   "timing": "../comedy/ep01-noise.mp3.timing.json"
+ },
+ {
+  "n": 201,
+  "slug": "the-money-printing-box",
+  "place": "hotel room, 1920s",
+  "title": "He Sold a Box That Prints Money",
+  "fact": "Victor Lustig sold fake 'money-printing' boxes in the 1920s and famously paid off a furious Texas sheriff with counterfeit bills.",
+  "source": "Smithsonian Magazine; US Secret Service history",
+  "text": "The Count slides a crisp hundred-dollar bill into a polished mahogany box, feeds in a blank sheet of paper, and shuts the lid. Six hours, he says. The chemicals need time. The buyer doesn't sleep. At dawn, the box hums, and two hundred-dollar bills slide out, flawless. Bankers check them. They're real. Of course they're real. Victor Lustig hid them inside the box before he ever walked in. He calls it the Rumanian Box, and he only agrees to sell it after being begged, for thousands in cash. By the time the next batch is due, Lustig is in another state. The box gives up its last two bills, then nothing but blank paper. One buyer, a Texas sheriff, hunts him down, furious, gun on his hip. Lustig apologizes, blames the buyer for running the machine wrong, and refunds every dollar. The sheriff leaves satisfied. Every bill he's carrying is counterfeit.",
+  "voice": "kokoro:am_onyx",
+  "speakers": "../history/lustig-box.mp3.speakers.json",
+  "timing": "../history/lustig-box.mp3.timing.json"
  }
 ]

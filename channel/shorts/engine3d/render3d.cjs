@@ -23,7 +23,7 @@ const scene = SCENES[n];
 
 // ---------- timing (exact per-sentence timing from the dialogue voice tool) ----------
 const probe = f => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
-const VO_DUR = probe(AUDIO), LEAD = 0.35, TOTAL = VO_DUR + LEAD + 1.2;
+const VO_DUR = probe(AUDIO), LEAD = 0.35, TOTAL = VO_DUR + LEAD + (SCENES[n].tail || 1.2);
 const sentences = S.text.match(/[^.?!]+[.?!]+/g).map(s => s.trim());
 const EXACT = JSON.parse(fs.readFileSync(path.join(E, '..', S.timing), 'utf8'));
 if (EXACT.length !== sentences.length) throw new Error(`timing has ${EXACT.length} sentences, text has ${sentences.length}`);
@@ -34,7 +34,7 @@ const CHUNKS = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const 
 const ctx = { S, SENT, WORDS, TOTAL, scene };
 const at = (si, off = 0) => SENT[Math.min(si, SENT.length - 1)].start + off;
 const SPK = scene.speakers || []; const SPK_COL = Object.assign({ N: '#ffd23f', D: '#ff9a3c', M: '#6ec8ff' }, scene.speakerColors || {});
-const qIdx = SENT.length - 1;
+const qIdx = scene.question ? -1 : SENT.length - 1; // with scene.question, every line gets captions and the question is a silent end card
 
 // ---------- camera helpers ----------
 const sm = x => x * x * (3 - 2 * x), lerp = (a, b, k) => a + (b - a) * k, lv = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
@@ -71,7 +71,7 @@ function drawCaption(T) {
   g.restore(); g.textBaseline = 'alphabetic';
 }
 function drawHook(T) { const a = clamp(1 - (T - 2.6) / 0.3); if (a <= 0) return; g.save(); g.globalAlpha = a; const s = 1 + 0.06 * Math.max(0, 1 - T / 0.25); g.translate(W / 2, 330); g.scale(s, s); C.textBox(scene.hook.toUpperCase(), 0, 0, 92, '#ffffff', '#000', 20, 'Archivo Black', 'center', 940); g.restore(); }
-function drawQuestion(T) { const st = SENT[qIdx]; const a = clamp((T - st.start + 0.1) / 0.25); if (a <= 0) return; g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); const s = 0.9 + 0.1 * ease(clamp((T - st.start) / 0.35)); g.translate(W / 2, 270); g.scale(s, s); const qh = C.textBox(st.text.toUpperCase(), 0, 0, 80, '#ffd23f', '#000', 20, 'Archivo Black', 'center', 900); C.textBox('COMMENT BELOW', 0, qh / 2 + 90, 54, '#ffffff', '#000', 14, 'Archivo Black', 'center', 920); g.restore(); }
+function drawQuestion(T) { const last = SENT[SENT.length - 1]; const st = scene.question ? { start: last.end + 0.25, text: scene.question } : SENT[qIdx]; const a = clamp((T - st.start + 0.1) / 0.25); if (a <= 0) return; g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); const s = 0.9 + 0.1 * ease(clamp((T - st.start) / 0.35)); g.translate(W / 2, 270); g.scale(s, s); const qh = C.textBox(st.text.toUpperCase(), 0, 0, 80, '#ffd23f', '#000', 20, 'Archivo Black', 'center', 900); C.textBox('COMMENT BELOW', 0, qh / 2 + 90, 54, '#ffffff', '#000', 14, 'Archivo Black', 'center', 920); g.restore(); }
 const TAGS = { linda: ['LINDA', '#d0487a', 'L'], dave: ['DAVE', '#a0642a', 'D'], me: ['ME', '#2a6ad0', 'M'] };
 function drawTags(T, heads) {
   const si = SENT.findIndex(s => T >= s.start && T < s.end - 0.03); if (si < 0) return;
@@ -86,7 +86,7 @@ function drawTags(T, heads) {
   const page = await b.newPage({ viewport: { width: W, height: H } });
   page.on('console', m => { if (m.type() === 'error') console.error('page:', m.text()); }); page.on('pageerror', e => console.error('pageerror:', e.message));
   await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.setup);
-  await page.evaluate(c => window.setup(c), { chars: EP.chars.map(c => ({ name: c, h: BH, foot: FOOT })) });
+  await page.evaluate(c => window.setup(c), { sets: EP.sets, hallNums: EP.hallNums, chars: EP.chars.map(c => ({ name: c, h: BH, foot: FOOT })) });
   const canvasEl = await page.$('canvas');
   const sent = {}; // last sprite url sent per character (only send changes)
   async function render3D(T, sh) {
@@ -119,6 +119,7 @@ function drawTags(T, heads) {
       const mood = sh.mood || scene.mood;
       if (mood) { const M = { warm: 'rgba(255,170,90,0.22)', cold: 'rgba(70,130,255,0.18)', night: 'rgba(30,50,140,0.3)', danger: 'rgba(255,40,30,0.3)' }; g.globalCompositeOperation = 'soft-light'; g.fillStyle = M[mood] || mood; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
         if (mood === 'danger') { const fl = Math.max(0, Math.sin(T * 9)) * (0.5 + 0.5 * Math.sin(T * 2.3)); g.fillStyle = `rgba(255,20,20,${0.10 * fl})`; g.fillRect(0, 0, W, H); } }
+      if (mood === 'sepia') { g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(128,128,128,0.75)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'color'; g.fillStyle = 'rgba(160,110,50,0.45)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
       if (fz) { g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(255,240,200,0.12)'; g.fillRect(0, 0, W, H); }
       if (sh.post) sh.post(TD, points, heads);
       drawTags(T, heads);
