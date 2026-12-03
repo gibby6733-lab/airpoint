@@ -112,4 +112,5 @@ try { Object.assign(SC, require("./scenes_b.cjs")); } catch (e) { if (e.code !==
 try { Object.assign(SC, require("./scenes_c.cjs")); } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; }
 try { Object.assign(SC, require("./scenes_d.cjs")); } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; }
 try { Object.assign(SC, require("./scenes_e.cjs")); } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; }
+try { Object.assign(SC, require("./scenes_comedy.cjs")); } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; }
 module.exports = SC;

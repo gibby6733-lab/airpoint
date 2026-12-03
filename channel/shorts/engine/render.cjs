@@ -76,6 +76,7 @@ function drawHook(T) { // big title at the top for the first seconds
   g.restore();
 }
 function drawFact(T) {
+  if (scene.fact === null) return; // comedy shorts have no fact card
   const st0 = SENT[factIdx]; if (!st0) return; const st = { start: Math.max(st0.start, 2.9), end: Math.max(st0.end, 6.5) }; const a = clamp((T - st.start) / 0.25) * clamp((st.end + 0.6 - T) / 0.3);
   if (a <= 0) return;
   g.save(); g.globalAlpha = a; const y = 250 - (1 - ease(clamp((T - st.start) / 0.3))) * 40;

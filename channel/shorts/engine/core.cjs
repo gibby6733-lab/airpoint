@@ -192,6 +192,8 @@ function face(hx, hy, s, o) {
   else if (f === 'relief') { brow(-13, -16, -13, -16, 3); g.lineWidth = 3.5 * s; g.beginPath(); g.arc(fx, fy + 14 * s, 8 * s, 0.4, P - 0.4); g.stroke(); }
   else if (f === 'sad') { brow(-16, -10, -16, -10, 3.5); g.lineWidth = 3.5 * s; g.beginPath(); g.arc(fx, fy + 28 * s, 10 * s, P + 0.4, -0.4); g.stroke(); if (!o.still) { const k = (t * 0.6) % 1; ell(fx + 14 * s, fy + 10 * s + k * 26 * s, 3 * s, 4.5 * s, `rgba(120,190,255,${1 - k})`); } }
   else { brow(-14, -14, -14, -14, 3); g.lineWidth = 3.5 * s; g.beginPath(); g.moveTo(fx - 7 * s, fy + 21 * s); g.lineTo(fx + 7 * s, fy + 21 * s); g.stroke(); }
+  // talking: the mouth opens and closes while this character speaks
+  if (o.talk && !o.still) { const open = Math.abs(Math.sin(t * 15)) * 0.8 + Math.abs(Math.sin(t * 23)) * 0.4; ell(fx, fy + 22 * s, 13 * s, 8 * s, o.headCol || '#ffffff'); ell(fx, fy + 22 * s, 10 * s, (2.5 + 9 * open) * s, K); if (open > 0.6) ell(fx, fy + 22 * s + (2 + 5 * open) * s, 5 * s, 2.5 * s, '#c0392b'); }
   // sweat drops slide down a frightened face
   if (shake) { for (let i = 0; i < 2; i++) { const k = (t * 0.7 + i * 0.5) % 1; ell(hx + (i ? -30 : 31) * s, hy - 22 * s + k * 34 * s, 3.6 * s, 5.4 * s, `rgba(150,210,255,${0.9 * (1 - k)})`); } }
 }

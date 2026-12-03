@@ -1,0 +1,14 @@
+{"n": 101, "slug": "landlord-dave", "title": "My Landlord Survived the Apocalypse",
+ "voices": {"N": "am_onyx", "D": "am_puck", "M": "am_liam"},
+ "lines": [
+  ["N", "Day three of the outbreak. I hadn't left my apartment, and I wasn't planning to. Then someone knocked."],
+  ["D", "Hey, it's Dave. From downstairs. Just checking in."],
+  ["M", "Dave? How are you still alive?"],
+  ["D", "Locked myself in the laundry room. Anyway, quick thing. Rent was due on the first."],
+  ["M", "Dave, the city is gone. There are zombies in the hallway."],
+  ["D", "I know, I know. Times are tough for everyone. I can do a late fee."],
+  ["N", "I didn't answer. So Dave slid a notice under the door. Final warning. Then he said one more thing."],
+  ["D", "Also, I rented out the empty units. Great tenants. Quiet. Always home."],
+  ["N", "Behind him, forty new tenants shuffled into the hallway. Every one of them was staring at my door."],
+  ["N", "Would you pay Dave the rent, or open the door?"]
+ ]}
