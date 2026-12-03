@@ -1,12 +1,72 @@
-{"n": 103, "slug": "the-building-noise-complaint", "title": "The Zombies Got a Noise Complaint | The Building",
- "voices": {"N": "am_onyx", "D": "am_puck", "M": "am_liam", "L": "af_sarah"},
+{
+ "n": 103,
+ "slug": "the-building-noise-complaint",
+ "title": "The Zombies Got a Noise Complaint | The Building",
+ "voices": {
+  "N": "am_onyx",
+  "D": "am_puck",
+  "M": "am_liam",
+  "L": "af_sarah"
+ },
  "lines": [
-  ["L", "Hi. Linda, 2A. We got a noise complaint about your unit.", {"style": "smug"}],
-  ["M", "Linda. That's the zombies. Banging on my door.", {"style": "whisper"}],
-  ["L", "Your door. Your noise. Quiet hours start at ten."],
-  ["M", "They're trying to eat me!", {"style": "shout"}],
-  ["L", "Then get eaten quietly. Some of us work in the morning.", {"style": "smug"}],
-  ["D", "That's a noise violation. Fifty dollars.", {"style": "evil", "pause": 0.4}],
-  ["N", "Even the zombies signed Linda's petition."],
-  ["N", "Who's worse, Linda or Dave?"]
- ]}
+  [
+   "L",
+   "Hi. Linda, 2A. We got a noise complaint about your unit.",
+   {
+    "style": "smug"
+   }
+  ],
+  [
+   "M",
+   "Linda. That's the zombies. Banging on my door.",
+   {
+    "style": "whisper"
+   }
+  ],
+  [
+   "L",
+   "Your door. Your noise. Quiet hours start at ten."
+  ],
+  [
+   "M",
+   "They're trying to eat me!",
+   {
+    "style": "shout"
+   }
+  ],
+  [
+   "L",
+   "Then get eaten quietly. Some of us work in the morning.",
+   {
+    "style": "smug"
+   }
+  ],
+  [
+   "L",
+   "I'm calling Dave."
+  ],
+  [
+   "D",
+   "Already here.",
+   {
+    "style": "evil",
+    "pause": 1.1
+   }
+  ],
+  [
+   "D",
+   "That's a noise violation. Fifty dollars.",
+   {
+    "style": "evil"
+   }
+  ],
+  [
+   "N",
+   "Even the zombies signed Linda's petition."
+  ],
+  [
+   "N",
+   "Who's worse, Linda or Dave?"
+  ]
+ ]
+}
