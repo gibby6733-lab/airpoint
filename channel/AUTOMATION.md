@@ -60,3 +60,36 @@ hook line, one real fact, a twist, end on a "Would you...?" question. About 90-1
     connector, push notification) for **7:30 PM America/New_York on the day the last post of this batch goes
     out**, with the same prompt this run received.
 12. Commit everything and push.
+
+## UPDATE (Dec 2026): what every new batch must follow
+These rules replace anything above that conflicts with them.
+
+**Length:** every Short is **15-30 seconds** (about 50-80 words). No long videos for now.
+
+**Mix:** about half the batch is **"The Building"** comedy episodes (read `channel/comedy/THE-BUILDING.md`:
+cast, voices, looks, places, episode ideas) and half are "I hid inside..." survival stories, all 15-30 s.
+It is one shared world: the same outbreak.
+
+**Voices (free, Kokoro only, no ElevenLabs):** dialogue goes through
+`channel/longform/tools/voice_dialogue.py <episode.json> <out.mp3>` (see `channel/comedy/ep01-noise.json`).
+- Lines are `[speaker, text, {"style": ..., "pause": s, "speed": x}]`. Styles: normal, fast, shout, whisper,
+  nervous, smug, evil. Characters run slightly fast, gaps between speakers are a quick beat (0.16 s);
+  add `"pause"` (0.3-0.7 s) only right before a punchline.
+- It writes `.speakers.json` and `.timing.json`; put both paths in the scripts.json entry (`speakers`, `timing`)
+  so captions and lip sync use the exact line timings.
+
+**Look (engine already does these; use them):** bean heads, shoes, thick ink, outfits (`outfit: {tie, buttons,
+glasses, hood, apron}`), contact shadows, squash/stretch (`squash`), walk-in entrances, lip shapes
+(`talk: C.viseme(ctx, T)`), comedy faces (eyeroll, smug, fakesmile, sweatsmile, evilsmile), painted textures,
+dust beams, rain on windows, TV glow, flickering bulbs, parallax layers (`look.cjs`), lighting moods per shot
+(`mood: warm|cold|night|danger`), reaction zooms (`zooms`), freeze frame + record scratch (`freezes`),
+comedy music bed (`bed: 'comedy'`), speaker-coloured captions (`speakers`, `capY` ~1700), seamless loop (`loop: true`).
+Copy the patterns in `engine/scenes_building.cjs`.
+
+**Every Short:** first second = the funniest image with the title on screen; one situation where each line
+follows from the last; a sharp punchline (write 3 versions, keep the best); end with a comment-bait question
+that makes people pick a side.
+
+**Stay monetizable (no "mass-produced" content):** every episode is a new situation and a new joke, never a
+reused plot, script or footage. Check `scripts.json` and THE-BUILDING.md episode list before writing; vary
+places and characters. Recurring characters are good; copy-paste plots are not.

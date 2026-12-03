@@ -28,6 +28,6 @@ lobby + mailboxes, laundry room, roof.
 - Hashtags: `#yourmovestudios #shorts #thebuilding #zombie #comedy #animation #<topic>`.
 
 ## Episode ideas
-Noise complaint (ep 1) · Rent day · Dave's "zombie-friendly" lease · The package room · Linda's HOA meeting
+~~Noise complaint~~ (ep 1, done) · Rent day · Dave's "zombie-friendly" lease · The package room · Linda's HOA meeting
 (zombies vote) · Gerald gets employee of the month · The elevator is "out of order" · Laundry room turf war ·
 Dave raises the rent because "demand is up" · Linda reports Gerald for parking.

@@ -18,6 +18,8 @@ if (!scene) throw new Error('no scene for ' + n);
 const probe = f => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
 const VO_DUR = probe(AUDIO);
 const sentences = S.text.match(/[^.?!]+[.?!]+/g).map(s => s.trim());
+// exact per-sentence timing written by the voice tool (dialogue shorts); otherwise align to pauses in the audio
+const EXACT = (() => { try { return S.timing ? JSON.parse(fs.readFileSync(path.join(__dirname, '..', S.timing), 'utf8')) : null; } catch (e) { return null; } })();
 const silLog = require('child_process').spawnSync('ffmpeg', ['-hide_banner', '-i', AUDIO, '-af', 'silencedetect=noise=-38dB:d=0.18', '-f', 'null', '-']).stderr.toString();
 const gaps = []; let curStart = null;
 for (const l of silLog.split('\n')) {
@@ -36,7 +38,7 @@ for (let i = 0; i < sentences.length - 1; i++) {
 }
 bounds.push(speechEnd);
 const LEAD = 0.35; // silence before narration starts in the final video
-const SENT = sentences.map((t, i) => ({ text: t, start: bounds[i] + LEAD, end: bounds[i + 1] + LEAD }));
+const SENT = EXACT && EXACT.length === sentences.length ? sentences.map((t, i) => ({ text: t, start: EXACT[i].start + LEAD, end: EXACT[i].end + LEAD })) : sentences.map((t, i) => ({ text: t, start: bounds[i] + LEAD, end: bounds[i + 1] + LEAD }));
 // words: distribute within sentence by character weight
 const WORDS = [];
 SENT.forEach(s => { const ws = s.text.split(/\s+/); const wt = ws.map(w => w.length + 2); const tot = wt.reduce((a, b) => a + b, 0); let t = s.start; const dur = (s.end - s.start) * 0.94; ws.forEach((w, i) => { const d = dur * wt[i] / tot; WORDS.push({ w, start: t, end: t + d, si: SENT.indexOf(s) }); t += d; }); });
