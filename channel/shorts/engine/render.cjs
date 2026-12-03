@@ -125,6 +125,10 @@ const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_
     g.translate(cx + shx + dx, cy + shy + dy); g.rotate(rot); g.scale(z, z); g.translate(-cx, -cy);
     sh.draw(lt, TD, ctx, sh);
     g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
+    // lighting mood per shot: warm lamp light, cold blue hallway, red danger flicker, deep night
+    const mood = sh.mood || scene.mood;
+    if (mood) { const M = { warm: 'rgba(255,170,90,0.32)', cold: 'rgba(70,130,255,0.30)', night: 'rgba(30,50,140,0.35)', danger: 'rgba(255,40,30,0.30)' }; g.globalCompositeOperation = 'soft-light'; g.fillStyle = M[mood] || mood; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+      if (mood === 'danger') { const fl = Math.max(0, Math.sin(T * 9)) * (0.5 + 0.5 * Math.sin(T * 2.3)); g.fillStyle = `rgba(255,20,20,${0.10 * fl})`; g.fillRect(0, 0, W, H); } }
     if (fz) { g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(255,240,200,0.12)'; g.fillRect(0, 0, W, H); }
     // seamless loop: the last half second dissolves back into the opening shot
     if (scene.loop && T > TOTAL - 0.55) { g.save(); g.globalAlpha = clamp((T - (TOTAL - 0.55)) / 0.5); C.setTime(0); shots[0].draw(0, 0, ctx, shots[0]); C.setTime(T); g.restore(); }

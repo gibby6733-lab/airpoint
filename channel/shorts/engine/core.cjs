@@ -189,8 +189,15 @@ function face(hx, hy, s, o) {
     const ew = (f === 'terrified' ? 10 : 9) * s, eh = (f === 'terrified' ? 13 : 12) * s;
     [-1, 1].forEach(sd => { g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(fx + sd * 13 * s, fy, ew, eh, 0, 0, 7); g.fill(); g.lineWidth = 2.6 * s; g.strokeStyle = K; g.stroke();
       circle(fx + sd * 13 * s + (lk[0] * 3 + dart * 3.5) * s, fy + lk[1] * 3 * s, (f === 'terrified' ? 2.6 : 3.6) * s, K); });
-  } else if (f === 'happy' || f === 'relief') {
+  } else if (f === 'happy' || f === 'relief' || f === 'sweatsmile' || f === 'evilsmile') {
     g.lineWidth = 4 * s; g.beginPath(); g.arc(fx - 13 * s, fy + 3 * s, 6 * s, P + 0.3, -0.3); g.arc(fx + 13 * s, fy + 3 * s, 6 * s, P + 0.3, -0.3); g.stroke();
+  } else if (f === 'eyeroll' || f === 'fakesmile') {
+    // white eyes; eye-roll pupils sit at the very top, fake-smile pupils are tiny and staring
+    [-1, 1].forEach(sd => { g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(fx + sd * 13 * s, fy, 9 * s, 11 * s, 0, 0, 7); g.fill(); g.lineWidth = 2.6 * s; g.strokeStyle = K; g.stroke();
+      if (f === 'eyeroll') circle(fx + sd * 13 * s + 2 * s, fy - 7 * s, 3.4 * s, K); else circle(fx + sd * 13 * s, fy, 2.2 * s, K); });
+  } else if (f === 'smug') {
+    // half-closed eyes: pupils under heavy lids
+    [-1, 1].forEach(sd => { ell(fx + sd * 13 * s, fy + 2 * s, 6 * s, 5 * s, K); g.lineWidth = 3.5 * s; g.beginPath(); g.moveTo(fx + sd * 13 * s - 9 * s, fy - 2 * s); g.lineTo(fx + sd * 13 * s + 9 * s, fy - 2 * s); g.stroke(); });
   } else {
     const ox = dart * 2.5 * s;
     ell(fx - 13 * s + ox, fy, 5.5 * s, 8 * s, K); ell(fx + 13 * s + ox, fy, 5.5 * s, 8 * s, K);
@@ -205,9 +212,27 @@ function face(hx, hy, s, o) {
   else if (f === 'happy') { brow(-15, -13, -15, -13, 3); g.lineWidth = 3.5 * s; g.beginPath(); g.arc(fx, fy + 12 * s, 11 * s, 0.3, P - 0.3); g.stroke(); }
   else if (f === 'relief') { brow(-13, -16, -13, -16, 3); g.lineWidth = 3.5 * s; g.beginPath(); g.arc(fx, fy + 14 * s, 8 * s, 0.4, P - 0.4); g.stroke(); }
   else if (f === 'sad') { brow(-16, -10, -16, -10, 3.5); g.lineWidth = 3.5 * s; g.beginPath(); g.arc(fx, fy + 28 * s, 10 * s, P + 0.4, -0.4); g.stroke(); if (!o.still) { const k = (t * 0.6) % 1; ell(fx + 14 * s, fy + 10 * s + k * 26 * s, 3 * s, 4.5 * s, `rgba(120,190,255,${1 - k})`); } }
+  else if (f === 'eyeroll') { brow(-19, -19, -19, -19, 3); g.lineWidth = 3.5 * s; g.beginPath(); g.moveTo(fx - 2 * s, fy + 22 * s); g.lineTo(fx + 12 * s, fy + 20 * s); g.stroke(); }
+  else if (f === 'smug') { brow(-12, -12, -19, -16, 3.5); g.lineWidth = 3.5 * s; g.beginPath(); g.moveTo(fx - 10 * s, fy + 21 * s); g.quadraticCurveTo(fx + 2 * s, fy + 24 * s, fx + 13 * s, fy + 14 * s); g.stroke(); }
+  else if (f === 'fakesmile' || f === 'evilsmile') {
+    if (f === 'fakesmile') brow(-19, -17, -19, -17, 3); else brow(-12, -12, -21, -15, 3.5);
+    const mw = f === 'evilsmile' ? 19 : 15, mh = f === 'evilsmile' ? 9 : 12;
+    g.fillStyle = '#ffffff'; g.strokeStyle = K; g.lineWidth = 3 * s; g.beginPath(); g.moveTo(fx - mw * s, fy + 16 * s); g.quadraticCurveTo(fx, fy + (16 + mh * 2) * s, fx + mw * s, fy + 16 * s); g.closePath(); g.fill(); g.stroke();
+    g.lineWidth = 1.6 * s; g.beginPath(); for (let i = -2; i <= 2; i++) { g.moveTo(fx + i * mw / 3 * s, fy + 16 * s); g.lineTo(fx + i * mw / 3 * s, fy + (16 + mh * 0.8) * s); } g.moveTo(fx - mw * 0.8 * s, fy + 20 * s); g.lineTo(fx + mw * 0.8 * s, fy + 20 * s); g.stroke();
+  }
+  else if (f === 'sweatsmile') { brow(-14, -20, -14, -20, 3); g.lineWidth = 3.5 * s; g.beginPath(); for (let i = 0; i <= 8; i++) { const xx = fx - 12 * s + i * 3 * s; g.lineTo(xx, fy + 18 * s + Math.sin(i * 1.3) * 1.5 * s + Math.sin((i / 8) * P) * 5 * s); } g.stroke(); const k = (t * 0.35) % 1; ell(hx + 33 * s, hy - 18 * s + k * 14 * s, 5 * s, 8 * s, `rgba(150,210,255,${0.95 - k * 0.4})`); }
   else { brow(-14, -14, -14, -14, 3); g.lineWidth = 3.5 * s; g.beginPath(); g.moveTo(fx - 7 * s, fy + 21 * s); g.lineTo(fx + 7 * s, fy + 21 * s); g.stroke(); }
-  // talking: the mouth opens and closes while this character speaks
-  if (o.talk && !o.still) { const open = Math.abs(Math.sin(t * 15)) * 0.8 + Math.abs(Math.sin(t * 23)) * 0.4; ell(fx, fy + 22 * s, 13 * s, 8 * s, o.headCol || '#ffffff'); ell(fx, fy + 22 * s, 10 * s, (2.5 + 9 * open) * s, K); if (open > 0.6) ell(fx, fy + 22 * s + (2 + 5 * open) * s, 5 * s, 2.5 * s, '#c0392b'); }
+  // talking: lip shapes from the letters being spoken (o.talk = 'A'|'E'|'O'|'M'|'F'|'rest'), or a simple flap when true
+  if (o.talk && !o.still) {
+    const v = typeof o.talk === 'string' ? o.talk : (Math.abs(Math.sin(t * 15)) > 0.5 ? 'A' : 'E');
+    const my = fy + 22 * s; ell(fx, my, 18 * s, 11 * s, o.headCol || '#ffffff'); g.fillStyle = K; g.strokeStyle = K;
+    if (v === 'A') { ell(fx, my + 1 * s, 10 * s, 11 * s, K); ell(fx, my + 7 * s, 6 * s, 3 * s, '#c0392b'); }
+    else if (v === 'E') { ell(fx, my, 13 * s, 5.5 * s, K); rect(fx - 9 * s, my - 5 * s, 18 * s, 3 * s, '#ffffff'); }
+    else if (v === 'O') { ell(fx, my, 7 * s, 8.5 * s, K); ell(fx, my + 3 * s, 3.5 * s, 2 * s, '#c0392b'); }
+    else if (v === 'M') { g.lineWidth = 4 * s; g.beginPath(); g.moveTo(fx - 9 * s, my); g.lineTo(fx + 9 * s, my); g.stroke(); }
+    else if (v === 'F') { ell(fx, my + 1 * s, 10 * s, 5 * s, K); rect(fx - 7 * s, my - 4 * s, 14 * s, 4 * s, '#ffffff'); }
+    else { ell(fx, my, 7 * s, 3.5 * s, K); }
+  }
   // sweat drops slide down a frightened face
   if (shake) { for (let i = 0; i < 2; i++) { const k = (t * 0.7 + i * 0.5) % 1; ell(hx + (i ? -30 : 31) * s, hy - 22 * s + k * 34 * s, 3.6 * s, 5.4 * s, `rgba(150,210,255,${0.9 * (1 - k)})`); } }
 }
@@ -249,4 +274,12 @@ function textBox(txt, x, y, size, fill = '#fff', stroke = '#000', sw = 0, font =
   return lines.length * lh;
 }
 
-module.exports = { STYLE, setTime, dust, W, H, canvas, g, clamp, ease, lerp, rng, line, rect, circle, ell, vgrad, rgrad, glow, pol, nightSky, moon, hills, ground, room, rain, snow, fog, water, P, POSES, walkPose, runPose, fig, face, crowd, vignette, grain, flash, tint, flashlight, textBox };
+// lip shape for the word being spoken at time T (uses the renderer's word timings)
+function viseme(ctx, T) {
+  if (!ctx || !ctx.WORDS) return 'A';
+  const w = ctx.WORDS.find(x => T >= x.start && T < x.end); if (!w) return 'rest';
+  const word = w.w.toLowerCase().replace(/[^a-z']/g, ''); if (!word) return 'rest';
+  const ch = word[Math.min(word.length - 1, Math.floor((T - w.start) / Math.max(0.01, w.end - w.start) * word.length))];
+  return 'ai'.includes(ch) ? 'A' : 'ey'.includes(ch) ? 'E' : 'ouw'.includes(ch) ? 'O' : 'mbp'.includes(ch) ? 'M' : 'fv'.includes(ch) ? 'F' : 'E';
+}
+module.exports = { viseme, STYLE, setTime, dust, W, H, canvas, g, clamp, ease, lerp, rng, line, rect, circle, ell, vgrad, rgrad, glow, pol, nightSky, moon, hills, ground, room, rain, snow, fog, water, P, POSES, walkPose, runPose, fig, face, crowd, vignette, grain, flash, tint, flashlight, textBox };
