@@ -122,12 +122,12 @@ function drawTags(T, heads) {
       if (mood === 'sepia') { g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(128,128,128,0.75)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'color'; g.fillStyle = 'rgba(160,110,50,0.45)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
       if (fz) { g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(255,240,200,0.12)'; g.fillRect(0, 0, W, H); }
       if (sh.post) sh.post(TD, points, heads);
-      drawTags(T, heads);
+      if (!process.argv.includes('--nohud')) drawTags(T, heads);
     }
     if (scene.loop && first && T > TOTAL - 0.55) { g.globalAlpha = clamp((T - (TOTAL - 0.55)) / 0.5); g.drawImage(first.img, 0, 0); g.globalAlpha = 1; }
     if (T - sh.start < 0.07 && sh.hit) C.flash(0.35);
     C.dust(T, 0.12, 30); C.vignette(0.5); C.grain(0.025);
-    drawHook(T); drawCaption(T); drawQuestion(T);
+    if (!process.argv.includes('--nohud')) { drawHook(T); drawCaption(T); drawQuestion(T); }
   }
   if (STILLS.length) { for (const T of STILLS) { await composite(T); fs.writeFileSync(path.join(OUT, `still_${T.toFixed(2)}.jpg`), C.canvas.toBuffer('image/jpeg', 85)); console.log('still', T); } await b.close(); srv.close(); return; }
 
