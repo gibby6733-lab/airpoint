@@ -5,11 +5,11 @@ Voice for the whole week: ElevenLabs Todd (eleven_v4), id g14YnDYCsy3k7XLlcKlO. 
 |---|-------|--------|--------------|--------|-------|
 | 1 | Victor Lustig, the Rumanian Box | DONE | 48.8 s | 02-videos/lustig | no |
 | 2 | Wilhelm Voigt, the Captain of Köpenick | DONE | 49.6 s | 02-videos/koepenick | yes |
-| 3 | - | waiting for script | | | |
-| 4 | - | waiting for script | | | |
-| 5 | - | waiting for script | | | |
-| 6 | - | waiting for script | | | |
-| 7 | - | waiting for script | | | |
+| 3 | The Safe Full of Nothing (Thérèse Humbert, 1902) | script received, building | | 02-videos/humbert | |
+| 4 | Carnegie's Secret Daughter (Cassie Chadwick, 1897) | script received, building | | 02-videos/chadwick | |
+| 5 | The Telegraph Office With No Wires (Soapy Smith, 1898) | script received, building | | 02-videos/skagway | |
+| 6 | The Man Who Printed Real Money (Alves dos Reis, 1925) | script received, building | | 02-videos/reis | |
+| 7 | The Forger Who Fooled Göring (Han van Meegeren, 1945) | script received, building | | 02-videos/meegeren | |
 
 Rule: before building a new story, check it is not a repeat of the scripts below.
 
@@ -18,3 +18,20 @@ The Count slides a crisp hundred-dollar bill into a polished mahogany box, feeds
 
 ## 2. Köpenick (script)
 October 1906, Berlin. A shabby shoemaker steps into the street wearing a captain's uniform he pieced together from secondhand shops. Wilhelm Voigt has spent most of his life in prison. He stops a squad of real soldiers and orders them to follow him. Nobody asks his name. The uniform is enough. He marches them onto a train to Köpenick, storms the town hall, and posts guards at every door. He arrests the mayor. The mayor asks to see a warrant. Voigt points at his soldiers. That's his warrant. He orders the treasurer to open the town's cash box, takes about four thousand marks, and even signs a receipt. Then he tells the soldiers to hold the building for half an hour and strolls back to the station alone. They obey. When the story breaks, Germany doesn't panic. It laughs. The trick gets its own word, still used today for anyone who fools people with a uniform: Köpenickiade.
+
+## 3. The Safe Full of Nothing (Thérèse Humbert, 1902) (script)
+Paris, 1902. A crowd presses into a locked apartment as a locksmith works on the most famous safe in France. For twenty years, Thérèse Humbert has borrowed fortunes against what's inside it. The story never changes. An American millionaire left her a huge inheritance. His nephews dispute the will. Until the courts decide, the safe stays sealed. Bankers don't ask to look. They lend. Her mansion fills with jewels, carriages and politicians. Every new loan pays off the old ones, and every lender protects her, because if the safe is empty, they're ruined too. The millionaire has never been found. The nephews never appear in person. Finally a judge orders it opened. The lock gives. The door swings back. Inside sits a single brick and an English halfpenny. By morning, Thérèse Humbert has already vanished.
+
+## 4. Carnegie's Secret Daughter (Cassie Chadwick, 1897) (script)
+New York, 1897. A woman steps out of Andrew Carnegie's Fifth Avenue mansion and climbs into a carriage beside a Cleveland lawyer. She'd been inside barely half an hour. As she settles in, a folded paper slips from her bag. He picks it up. It's a promissory note for two million dollars, signed Andrew Carnegie. She blushes and swears him to secrecy. She's Carnegie's illegitimate daughter, she says, and there's much more coming. He tells everyone. Within weeks, Ohio bankers are begging to lend her money against the inheritance, and nobody dares ask Carnegie about a secret like that. Cassie Chadwick borrows millions. Inside the mansion, she'd only asked the housekeeper about a maid's references. Seven years later a Boston banker calls in his loan, and Carnegie finally hears the name. He says he's never met her.
+
+## 5. The Telegraph Office With No Wires (Soapy Smith, 1898) (script)
+Skagway, Alaska, 1898. A gold miner who hasn't seen home in months spots a sign: Telegraph Office. Five dollars a message, anywhere in America. He pays, writes to his mother, and the clerk taps it out on the key. Hours later, a reply. His family is in trouble. Could he wire money? He sends every dollar he has left. So does nearly every miner in line behind him. The office belongs to Soapy Smith, the con man who quietly runs the town, and Skagway won't actually get a telegraph line for another three years. The wire leaving the office goes nowhere. Every message ends up in a drawer, and every reply is written in the back room by someone who just read yours. Not a single miner suspects a thing. They don't doubt the office. They doubt their luck. Then they get back in line to send another message.
+
+## 6. The Man Who Printed Real Money (Alves dos Reis, 1925) (script)
+London, 1925. A Portuguese businessman hands a contract to the respected printing firm Waterlow and Sons. It's from the Bank of Portugal, signed and sealed, ordering a secret print run of banknotes. Every signature is forged. Waterlow already prints Portugal's money, so they don't call Lisbon. They use the official plates and print two hundred thousand real five-hundred-escudo notes. Artur Alves dos Reis doesn't need to counterfeit money. He's got the official printer doing it for him. He ships the notes home in suitcases, opens his own bank, and starts buying shares in the Bank of Portugal itself, aiming to take over the institution he robbed. The notes are flawless, because they're genuine. Then a teller spots two bills with the same serial number. One printed by Portugal. One printed for Alves dos Reis.
+
+## 7. The Forger Who Fooled Göring (Han van Meegeren, 1945) (script)
+Amsterdam, 1945. Han van Meegeren sits in a cell, charged with treason. During the war, he sold a priceless Vermeer to Hermann Göring, a national treasure handed to the Nazis. He could spend years in prison. So he makes a confession nobody believes. The Vermeer was a fake. He painted it himself. The experts laugh. They'd authenticated it. His other Vermeers had hung in Dutch museums and earned him millions. So he makes an offer. Give me canvas, pigments and witnesses. Under guard, in a room full of court-appointed observers, he paints a brand-new Vermeer from scratch. The style is perfect. The technique is perfect. And the man who sold Holland's heritage to the Nazis becomes a national hero overnight, the forger who cheated Göring. The traitor is gone. In his place stands a criminal everyone loves.
+
+Note: #7 script line 'The penalty could be death' changed to 'He could spend years in prison.' (fact check: no death sentence was on the table).
