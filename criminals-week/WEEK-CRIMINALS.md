@@ -10,6 +10,9 @@ Voice for the whole week: ElevenLabs Todd (eleven_v4), id g14YnDYCsy3k7XLlcKlO. 
 | 5 | The Telegraph Office With No Wires (Soapy Smith, 1898) | rendering | | 02-videos/skagway | |
 | 6 | The Man Who Printed Real Money (Alves dos Reis, 1925) | rendering | | 02-videos/reis | |
 | 7 | The Forger Who Fooled Göring (Han van Meegeren, 1945) | rendering | | 02-videos/meegeren | |
+| 8 | He Sold a Country That Didn't Exist (Gregor MacGregor, 1822) | script written, voiceover next | | 02-videos/poyais | |
+| 9 | Fifty Percent in Forty-Five Days (Charles Ponzi, 1920) | script written, voiceover next | | 02-videos/ponzi | |
+| 10 | The Ship's Surgeon Who Never Went to Med School (Ferdinand Demara, 1951) | script written, voiceover next | | 02-videos/demara | |
 
 Rule: before building a new story, check it is not a repeat of the scripts below.
 
@@ -35,3 +38,14 @@ London, 1925. A Portuguese businessman hands a contract to the respected printin
 Amsterdam, 1945. Han van Meegeren sits in a cell, charged with treason. During the war, he sold a priceless Vermeer to Hermann Göring, a national treasure handed to the Nazis. He could spend years in prison. So he makes a confession nobody believes. The Vermeer was a fake. He painted it himself. The experts laugh. They'd authenticated it. His other Vermeers had hung in Dutch museums and earned him millions. So he makes an offer. Give me canvas, pigments and witnesses. Under guard, in a room full of court-appointed observers, he paints a brand-new Vermeer from scratch. The style is perfect. The technique is perfect. And the man who sold Holland's heritage to the Nazis becomes a national hero overnight, the forger who cheated Göring. The traitor is gone. In his place stands a criminal everyone loves.
 
 Note: #7 script line 'The penalty could be death' changed to 'He could spend years in prison.' (fact check: no death sentence was on the table).
+
+## 8. Poyais (MacGregor) (script, hook-first)
+He sold an entire country, and it didn't exist. London, 1822. Gregor MacGregor, a Scottish soldier, calls himself the Cazique of Poyais, a title he invented for a lush paradise in Central America. He prints guidebooks. He sells land to hopeful families. He even sells government bonds to London investors. About two hundred and fifty settlers sell everything they own and sail across the Atlantic. They land on a shore of mud, swamp and jungle. No capital. No farms. No government. Just disease. MacGregor never sailed with them. Many never came home. And a few years later, in Paris, he started selling Poyais again.
+
+## 9. Ponzi (script, hook-first)
+Fifty percent profit in forty-five days, all thanks to a postage stamp. Boston, 1920. Charles Ponzi says international reply coupons are cheap in Europe and worth more in America. Buy low, swap them for stamps, sell high. It sounds like genius. People line up outside his office with their life savings. At his peak, he takes in around a quarter of a million dollars a day. But postal officials do the math. To earn what he promises, he'd need about a hundred and sixty million coupons. Only about twenty-seven thousand exist. His profits never came from stamps. Every payout came from the next investor's money. Then the newspapers dug in, the panic began, and the scheme that gave its name to every fraud like it collapsed.
+
+## 10. Demara (script, hook-first)
+The ship's surgeon had never been to medical school. Korea, 1951. Aboard a Canadian warship, Ferdinand Demara is Doctor Joseph Cyr, a name and a career he stole. Then the wounded arrive. He opens a surgery textbook. He reads. He cuts. By the account that made him famous, his patients live. The crew trusts him. The captain trusts him. Then a newspaper prints his photo, and the real Doctor Cyr's family sees it. Demara is quietly sent home, with no charges. A stolen career ends, and a legend begins.
+
+Hook text for first 2 s (proposed): #8 A COUNTRY THAT DOESN'T EXIST / #9 50% IN 45 DAYS / #10 THE FAKE SURGEON. End badge: YOUR MOVE?
