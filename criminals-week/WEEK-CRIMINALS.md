@@ -9,7 +9,7 @@ Voice for the whole week: ElevenLabs Todd (eleven_v4), id g14YnDYCsy3k7XLlcKlO. 
 | 4 | Carnegie's Secret Daughter (Cassie Chadwick, 1897) | DONE | 45.8 s | 02-videos/chadwick | yes |
 | 5 | The Telegraph Office With No Wires (Soapy Smith, 1898) | DONE | 44.6 s | 02-videos/skagway | |
 | 6 | The Man Who Printed Real Money (Alves dos Reis, 1925) | DONE | 45.4 s | 02-videos/reis | |
-| 7 | The Forger Who Fooled Göring (Han van Meegeren, 1945) | rendering | | 02-videos/meegeren | |
+| 7 | The Forger Who Fooled Göring (Han van Meegeren, 1945) | DONE | 48.2 s | 02-videos/meegeren | |
 | 8 | He Sold a Country That Didn't Exist (Gregor MacGregor, 1822) | built, in render queue | | 02-videos/poyais | |
 | 9 | Fifty Percent in Forty-Five Days (Charles Ponzi, 1920) | built, in render queue | | 02-videos/ponzi | |
 | 10 | The Ship's Surgeon Who Never Went to Med School (Ferdinand Demara, 1951) | built, in render queue | | 02-videos/demara | |
