@@ -38,7 +38,7 @@ A working-class neighborhood on the edge of a bigger Central Florida city. Not a
 | **East Palmetto High** | Low-slung 1970s concrete school, breezeway lockers, a mural of a faded gator mascot, stifling gym. | School and social drama |
 | **The Court (Rec Park)** | One outdoor court, chain nets, a bent rim on the north side everyone knows, a sagging fence, one big oak throwing shade, a cooler under the bleachers. | Friendship, rivalry, neighborhood life |
 | **Dre's Studio ("The Annex")** | Converted laundromat in a strip mall between a nail salon and a tax-prep office. Foam on the walls, old washers still bolted along one wall. Warm amber light. | Jalen's first real music opportunity |
-| **The Rooftop** | Flat roof of Building C, reached by a rusted ladder. A view of the retention pond, the highway, the downtown skyline far away. | Where Jalen thinks and writes |
+| **The Rooftop** | Flat roof of Building C, reached by a steel stairwell, with a low parapet around the edge. A view of the retention pond, the highway, the downtown skyline far away. | Where Jalen thinks and writes |
 | **The Hangar** | Former hardware warehouse turned community event venue. String lights, plywood stage. | Performances |
 
 ---
@@ -100,7 +100,7 @@ A working-class neighborhood on the edge of a bigger Central Florida city. Not a
 - **Arc:** Suspicion of music → resentment → the night she hears Jalen perform → reveals why she's scared.
 
 ### CAM CARTER — Younger brother, 11
-- **Look:** 4'8", round cheeks, missing a top tooth, oversized hand-me-down tee that reads "EP," asthma inhaler on a shoelace around his neck.
+- **Look:** 4'8", round cheeks, missing a top tooth, oversized hand-me-down tee that reads "EP," apartment key on a shoelace lanyard around his neck (a latchkey kid).
 - **Personality:** Curious, funny, wildly observant, repeats everything Jalen says (including the wrong things).
 - **Arc:** From worshipping the brother → being hurt by the family's fractures → forcing Jalen to see what he's modeling.
 
@@ -113,7 +113,7 @@ A working-class neighborhood on the edge of a bigger Central Florida city. Not a
 - **Arc:** Skeptic → listener → honest critic → the person who tells him the truth when it's costly.
 
 ### ANDRE "DRE" MITCHELL — Producer, 29
-- **Look:** 6'0", locs tied back, reading glasses on a chain, flannel in July, burn scars on his right forearm from a studio fire years ago. Calm, slow smile.
+- **Look:** 6'0", locs tied back, reading glasses on a chain, flannel in July, paint-flecked sneakers from building the studio himself. Calm, slow smile.
 - **Personality:** Straightforward, patient, observant. Doesn't hand out compliments, only tasks.
 - **Business:** Owns The Annex. Also runs the beat channel **MITCH KEYS TYPE BEATS** under a handle Jalen doesn't connect to him.
 - **Motivation:** Wants one artist he developed from the beginning, because his own shot ended badly.
@@ -175,7 +175,7 @@ A working-class neighborhood on the edge of a bigger Central Florida city. Not a
 1. Dre is MITCH KEYS and has watched Jalen since the first upload.
 2. Darius leaked and took credit; Malik knew and said nothing.
 3. Tanya's choir past and the cassette tape.
-4. Reggie's "promise" money wasn't his. Season 2 hook.
+4. Reggie's "promise" money was borrowed from Aunt Denise without telling her. Season 2 hook.
 
 ### Plants established in Episode 1 and paid off later
 | Plant | Payoff |
@@ -199,3 +199,16 @@ A working-class neighborhood on the edge of a bigger Central Florida city. Not a
 - **Scene format:** Scene number, location, time of day, characters, VISUAL, CAMERA, ACTION, DIALOGUE, SOUND, TRANSITION.
 - **Original lyrics only.** No copyrighted lyrics, no imitation of specific artists.
 - **Continuity:** Every script ends with a Continuity Report.
+
+---
+
+## 9. CONTENT GUARDRAILS (FAMILY-SAFE DRAMA)
+
+The show's conflict is emotional, financial and social. It never depends on danger or compromising situations.
+
+- **No** weapons, violence, drugs, or illegal activity shown or glamorized. Neighborhood pressure is about money, attention, reputation, and loyalty.
+- **No** sexual or compromising situations. Romance (Nia and Jalen) stays at hand-holding, honest conversations, and texting.
+- **No** physical danger as plot: no risky stunts, no unsafe heights (the rooftop has a parapet and a stairwell), no medical emergencies played for stakes.
+- **Antagonists stay human.** Darius's betrayal is leaking and taking credit. Vic's scheme is a pay-to-play showcase and a bad contract. Reggie's harm is broken promises.
+- **Language:** natural but moderate. Mild profanity at most; none in Episode 1.
+- **Every episode** should include warmth and humor next to the pressure.

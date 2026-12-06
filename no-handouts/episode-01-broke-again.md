@@ -26,7 +26,7 @@ Gray-blue dawn through a half-closed blind. A wall AC unit rattles above a lamin
 Black. Sound first. Cut to a slow push-in on the AC unit as the rattle winds down and **dies.** Handheld follow behind Tanya as she paces, then a tight close-up on the fridge notice.
 
 **ACTION:**
-The AC shudders and stops. The thermostat blinks and holds. Tanya freezes, jaw tight, then keeps pacing. Jalen appears in the hallway doorway with a backpack hanging off one shoulder, the pencil behind his ear. Cam, eleven, sits at the table with a spoon in his mouth, an inhaler on a shoelace around his neck, a milk mustache on his lip.
+The AC shudders and stops. The thermostat blinks and holds. Tanya freezes, jaw tight, then keeps pacing. Jalen appears in the hallway doorway with a backpack hanging off one shoulder, the pencil behind his ear. Cam, eleven, sits at the table with a spoon in his mouth, an apartment key on a shoelace lanyard around his neck, a milk mustache on his lip.
 
 **DIALOGUE:**
 
@@ -34,7 +34,7 @@ TANYA (into the phone):
 No, ma'am. I paid the one-forty on the first. Then it's not showing because y'all not showing it.
 
 TANYA:
-Disconnect on Friday? Ma'am, it's August in Florida. My son has asthma.
+Disconnect on Friday? Ma'am, it's August in Florida. I've got two boys in this apartment.
 
 TANYA:
 No, don't put me on... hello? Hello?
@@ -432,10 +432,10 @@ No handouts, no handouts, I'ma earn it, watch me move,
 Ain't no light bill in this house I won't lift my voice to prove.
 
 **ACTION:**
-Halfway through the verse Cam's eyes slow, then close. His inhaler rises and falls on his chest. Jalen finishes the last line to a sleeping eleven-year-old.
+Halfway through the verse Cam's eyes slow, then close. His key lanyard rises and falls on his chest. Jalen finishes the last line to a sleeping eleven-year-old.
 
 **SOUND:**
-The beat fills the sock-wrapped mic, tinny but warm. Thunder rolls, soft, far off. Cam's breath whistles slightly.
+The beat fills the sock-wrapped mic, tinny but warm. Thunder rolls, soft, far off. Cam's breathing is slow and even.
 
 **TRANSITION:**
 Jalen stares at the waveform, hesitates, then clicks **EXPORT.** CUT TO the laptop screen.

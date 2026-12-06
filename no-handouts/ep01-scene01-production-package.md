@@ -30,7 +30,7 @@
 
 - Camera "front" is the window wall; Tanya's pacing path runs table → fridge → thermostat → table.
 - The hallway to the boys' room is screen-right. Jalen always enters from there.
-- Cam sits at the table's end nearest the AC. His inhaler hangs on a shoelace around his neck.
+- Cam sits at the table's end nearest the AC. The apartment key hangs on a shoelace lanyard around his neck.
 
 ## 2. KEY PROPS (MUST MATCH ALL EPISODES)
 
@@ -43,7 +43,7 @@
 | Table | Laminate with a cigarette-burn-looking stain (actually an iron mark). Envelopes in three stacks, cereal box (generic brand), one mug of cold coffee with a skin on it |
 | Tanya | Light-blue nursing-home scrubs with a name tag "TANYA C." and a lanyard, braids pulled back, reading glasses on a cord, small gold hoops |
 | Jalen | Mustard-yellow cracked-"EP" tee, gray cargo shorts, gray-white high-tops with silver tape on the left toe, silver chain with the house-key charm, pencil behind right ear, backpack on one shoulder |
-| Cam | Oversized gray "EP" tee, school shorts, white socks, inhaler on a shoelace, milk mustache |
+| Cam | Oversized gray "EP" tee, school shorts, white socks, apartment key on a shoelace lanyard, milk mustache |
 
 ## 3. LIGHTING PLAN
 
@@ -61,12 +61,39 @@
 | **1D** | 0:09–0:13 | **Wide kitchen, handheld.** | 24mm, slight handheld sway | **Tanya** freezes mid-step with the phone pinched between her ear and shoulder. She stares up at the dead AC. Cam, at the table, pauses with the spoon halfway to his mouth. | Distant sprinklers outside. Muffled hold-music tinny from the phone. |
 | **1E** | 0:13–0:20 | **Tanya MCU, tracking with her.** | 50mm, handheld follow, shallow focus | She stops staring, resumes pacing, voice tight, controlled. Her free hand pulls the cord of her reading glasses, a nervous habit. | **TANYA:** *"No, ma'am. I paid the one-forty on the first. Then it's not showing because y'all not showing it."* |
 | **1F** | 0:20–0:23 | **Insert: fridge notice.** | 85mm, rack focus from Tanya's blurred back to the pink envelope | The notice trembles slightly as Tanya's pacing shakes the fridge. The magnet is an orange slice. | Fridge hum rises. |
-| **1G** | 0:23–0:30 | **Tanya CU (profile), then full face.** | 85mm, slow push | Jaw clenches. Eyes glassy but dry. She wipes her upper lip. | **TANYA:** *"Disconnect on Friday? Ma'am, it's August in Florida. My son has asthma."* |
+| **1G** | 0:23–0:30 | **Tanya CU (profile), then full face.** | 85mm, slow push | Jaw clenches. Eyes glassy but dry. She wipes her upper lip. | **TANYA:** *"Disconnect on Friday? Ma'am, it's August in Florida. I've got two boys in this apartment."* |
 | **1H** | 0:30–0:33 | **Tanya CU, quick two-beat.** | 85mm, static | She pulls the phone from her ear, stares at it. Hold music blares. | **TANYA:** *"No, don't put me on... hello? Hello?"* Then cheery looping hold music, full volume, cruel. |
 | **1I** | 0:33–0:36 | **Hallway doorway, Jalen.** | 35mm, static from Tanya's POV | **Jalen** enters, backpack on one shoulder, pencil behind his ear. He sees her face. His own smile dies. | **JALEN:** *"Ma?"* |
 | **1J** | 0:36–0:41 | **Two-shot over Jalen's shoulder.** Tanya sharp, Jalen soft. | 50mm | She snaps her face back into "mom mode." Straightens. | **TANYA:** *"Go to school."* **JALEN:** *"I can call them. I can..."* **TANYA:** *"You can go to school, Jalen. That's the call you can make."* |
 | **1K** | 0:41–0:46 | **Tanya CU, softer, wiping her eyes with her wrist.** | 85mm | Her expression changes: tired humor. She glances sideways at Cam. | **TANYA:** *"There's eggs. Cam finished the cereal and lied about it."* |
 | **1L** | 0:46–0:50 | **Cam, insert + reaction two-shot.** | 50mm, static, then pan to Tanya | Cam, spoon in mouth, milk mustache. Tanya, deadpan. A flicker of a smile between mother and son. Jalen, in the background, finally almost smiles. | **CAM:** *"I did not."* **TANYA:** *"You got the milk mustache of a liar."* Hold music resumes. She mutes it. Front door slam in the next scene. |
+
+
+## 4B. SHOT-TO-SHOT TRANSITION PLAN (SMOOTHNESS RULES)
+
+No hard, unmotivated cuts. Every shot change is carried by camera motion, sound, or a matching action.
+
+| Transition | Method | What carries it |
+|---|---|---|
+| Open to 1B | **Fade up from black** (3.0–4.2s) | The AC rattle is already playing, so the picture arrives into sound |
+| 1B to 1C | **Camera glide** down the wall to the thermostat | The AC's dying whine continues under the glide into the silence |
+| 1C to 1D | **Pull-back glide** to the wide kitchen | The clock tick and fridge hum bridge the move |
+| 1D to 1E | **Glide in** to Tanya's chest height | Her hold-music audio carries across; she starts moving as the move ends |
+| 1E to 1F | **Glide** from Tanya to the fridge | Tanya's voice continues over the notice (L-cut) |
+| 1F to 1G | **Glide** back to Tanya's profile | Her next line starts before the picture lands (J-cut) |
+| 1G to 1H | **Continuous move**: phone comes down from her ear | The pose changes over 0.7s, never a snap |
+| 1H to 1I | **Pan** with her turn toward the hallway | The hold music dips as Jalen's floorboard creak enters |
+| 1I to 1J | **Glide** to the two-shot | Jalen's "Ma?" lands during the move |
+| 1J to 1K | **Glide** in to Tanya | Her line carries across; she turns her head from Jalen toward Cam over 0.9s |
+| 1K to 1L | **Glide** to the table two-shot | Spoon-on-bowl sound leads the picture |
+| 1L to Scene 2 | **Light bloom dissolve** (49.2–50.0s) | Door-slam thump at 49.6s over a morning-white dissolve into the breezeway |
+
+**Character rules:** facing changes are turns, never flips; phone and arm moves ease over 0.6–0.9s; expression changes land on a breath or a line.
+**Camera rule:** the animatic glides across a 0.8s window centred on each cut. In the final 3D version, use the same timing as a cross-dissolve or a real camera move, never a jump cut.
+
+## 4C. CONTENT GUARDRAILS FOR THIS SCENE
+
+The stakes are money and family pressure only. No illness, injury, danger or unsafe situations appear. Tanya's line is "I've got two boys in this apartment." Cam wears the apartment key on a shoelace lanyard.
 
 ## 5. PERFORMANCE & ANIMATION NOTES
 
@@ -74,7 +101,7 @@
 - *Body:* Weight shifts onto the balls of her feet as she paces, like a boxer who can't sit. She never fully turns her back to the boys.
 - *Face:* In 1E, her mouth smiles slightly while she talks (customer-service politeness) but her eyes don't. In 1G, the smile drops.
 - *Hands:* Glasses cord twist (1E), thumb pressing the bridge of her nose (1G), dropped phone-hand (1H).
-- *Breath:* A visible inhale before "My son has asthma." She doesn't want to say it in front of Cam.
+- *Breath:* A visible inhale before "I've got two boys in this apartment." She doesn't want to say it in front of Cam.
 
 **Jalen**
 - *Body:* Weight on his heels, wanting to enter but hovering. Backpack strap squeezed in one fist.
@@ -82,7 +109,7 @@
 - *Acting beat:* On "I can call them," his voice cracks a fraction; he is offering a version of himself that doesn't exist yet.
 
 **Cam**
-- *Body:* Slouching, one foot tucked under him, hand wrapped around the inhaler lanyard.
+- *Body:* Slouching, one foot tucked under him, hand wrapped around the key lanyard.
 - *Face:* In 1D, he watches Tanya carefully (he's been listening to bad calls for weeks). In 1L, the lie comes out with a smug innocence that is a kid's way of changing the room.
 
 **Technical**
@@ -119,7 +146,7 @@
 - **1E:** *Medium close-up of a tired Black woman in her late thirties in light-blue nursing scrubs, braids pulled back, reading glasses on a cord, pacing in a small kitchen with a phone on her shoulder, polite smile that doesn't reach her eyes, handheld camera follow.*
 - **1F:** *Rack focus from blurred scrubs to a hot-pink FINAL NOTICE envelope held by an orange-slice magnet on a white fridge.*
 - **1I:** *Seventeen-year-old Black teen in a faded mustard-yellow tee with a cracked "EP" print, gray cargo shorts, backpack on one shoulder, pencil behind his ear, silver chain with a small key charm, standing in a dim apartment hallway doorway, his face dropping as he reads the room.*
-- **1L:** *An eleven-year-old boy at a kitchen table in an oversized gray tee, missing a top tooth, inhaler on a shoelace around his neck, milk mustache, spoon in his mouth, a mother in scrubs giving him a deadpan look.*
+- **1L:** *An eleven-year-old boy at a kitchen table in an oversized gray tee, missing a top tooth, apartment key on a shoelace lanyard around his neck, milk mustache, spoon in his mouth, a mother in scrubs giving him a deadpan look.*
 
 ## 8. CONTINUITY TO SCENE 2
 
@@ -127,7 +154,7 @@
 - The pink notice stays on the fridge for the rest of the episode (visible again in Scene 5).
 - The AC stays dead; the box fan appears on the floor by Scene 5.
 - Jalen exits with the backpack, **pencil still behind his ear.**
-- Cam keeps the inhaler visible for Scene 6.
+- Cam keeps the key lanyard visible for Scene 6.
 
 ## 9. SCENE-LEVEL QC
 

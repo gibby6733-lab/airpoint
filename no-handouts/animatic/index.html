@@ -125,16 +125,16 @@ const SHOTS = [
  {id:'1D',s:9,e:13,  lens:'24mm',       move:'Handheld wide', txt:'Tanya freezes. Cam’s spoon stops.', note:'Tanya freezes mid-step and stares at the dead unit. Cam stops with the spoon halfway up.'},
  {id:'1E',s:13,e:20, lens:'50mm',       move:'Handheld follow', txt:'Tanya on the phone, smiling with no eyes.', note:'Customer-service smile, eyes not in on it. She pulls at the glasses cord while she paces.'},
  {id:'1F',s:20,e:23, lens:'85mm',       move:'Rack focus', txt:'The pink notice on the fridge.', note:'Rack focus to the FINAL NOTICE under the orange-slice magnet. It trembles as she paces.'},
- {id:'1G',s:23,e:30, lens:'85mm',       move:'Slow push', txt:'Tanya, close. The smile drops.', note:'The smile drops. A visible inhale before "My son has asthma."'},
+ {id:'1G',s:23,e:30, lens:'85mm',       move:'Slow push', txt:'Tanya, close. The smile drops.', note:'The smile drops. A visible inhale before "I’ve got two boys in this apartment."'},
  {id:'1H',s:30,e:33, lens:'85mm',       move:'Static', txt:'Phone away. Hold music at full volume.', note:'She pulls the phone from her ear and stares at it. The hold music is the cruelest sound in the scene.'},
  {id:'1I',s:33,e:36, lens:'35mm',       move:'Static, Tanya POV', txt:'Jalen in the doorway.', note:'Jalen enters from the hallway. He reads the room in two seconds and his smile dies.'},
  {id:'1J',s:36,e:41, lens:'50mm',       move:'Two-shot', txt:'"Go to school." "I can call them."', note:'She snaps back into mom mode. His voice cracks on "I can call them."'},
  {id:'1K',s:41,e:46, lens:'85mm',       move:'Static close-up', txt:'Tanya, softer. A glance at Cam.', note:'Tired humor. She wipes her eyes with her wrist and glances at Cam.'},
- {id:'1L',s:46,e:50, lens:'50mm',       move:'Static, then pan', txt:'Cam’s lie. The milk mustache.', note:'Mother and son share a flicker of a smile. In the background Jalen almost smiles.'}
+ {id:'1L',s:46,e:50, lens:'50mm',       move:'Static, then pan', txt:'Cam’s lie. The milk mustache.', note:'Mother and son share a flicker of a smile. Jalen almost smiles. The door slams and the light blooms into Scene 2.'}
 ];
 const LINES = [
  {who:'TANYA',s:13.2,e:19.6,text:'No, ma’am. I paid the one-forty on the first. Then it’s not showing because y’all not showing it.'},
- {who:'TANYA',s:23.3,e:28.6,text:'Disconnect on Friday? Ma’am, it’s August in Florida. My son has asthma.'},
+ {who:'TANYA',s:23.3,e:28.6,text:'Disconnect on Friday? Ma’am, it’s August in Florida. I’ve got two boys in this apartment.'},
  {who:'TANYA',s:30.2,e:32.9,text:'No, don’t put me on... hello? Hello?'},
  {who:'JALEN',s:34.8,e:35.6,text:'Ma?'},
  {who:'TANYA',s:36.0,e:37.0,text:'Go to school.'},
@@ -171,17 +171,26 @@ function tanyaX(t){
   if(t>=33) x=lerp(640,940,ease(seg(t,33,36)));
   return x;
 }
+const ARM={ear:[[22,-212],[46,-178],[26,-262]],out:[[22,-212],[52,-192],[86,-208]],down:[[22,-212],[30,-172],[32,-138]]};
+const mixPts=(A,B,w)=>A.map((p,i)=>[lerp(p[0],B[i][0],w),lerp(p[1],B[i][1],w)]);
 function tanyaState(t){
   const v=(tanyaX(t+.05)-tanyaX(t-.05))/.1;
   const walk=clamp(Math.abs(v)/90,0,1);
   let f=1;
-  if(t>=13&&t<23&&Math.abs(v)>8) f=v>0?1:-1;
-  if(t>=41) f=-1;
-  const pose = t<30?'ear' : t<33.4?'out' : 'down';
+  if(t>=13&&t<22) f=Math.tanh(Math.cos((t-13)*1.3)*5);
+  else if(t>=22&&t<24) f=lerp(Math.tanh(Math.cos(9*1.3)*5),1,ease(seg(t,22,24)));
+  if(t>=40.6) f=lerp(1,-1,ease(seg(t,40.6,41.5)));
+  if(Math.abs(f)<.1) f=f<0?-.1:.1;
+  let pts;
+  if(t<30) pts=ARM.ear;
+  else if(t<30.7) pts=mixPts(ARM.ear,ARM.out,ease(seg(t,30,30.7)));
+  else if(t<33.4) pts=ARM.out;
+  else pts=mixPts(ARM.out,ARM.down,ease(seg(t,33.4,34.3)));
+  const hand=pts[2];
   let face='flat';
   if(t>=13&&t<23) face='smile'; else if(t>=23&&t<33) face='frown'; else if(t>=41&&t<46) face='smile';
-  const tilt = t>=7&&t<11 ? -11 : (t>=23&&t<30?3:0);
-  return {x:tanyaX(t),walk,f,pose,face,tilt,phase:t*7.5,mouth:mouthOpen('TANYA',t,0)};
+  const tilt=-11*(seg(t,7,8)-seg(t,10,11.5))+3*(seg(t,23,24)-seg(t,30,31));
+  return {x:tanyaX(t),walk,f,pts,phone:{x:hand[0],y:hand[1],screen:t>=30.4&&t<34.2},face,tilt,phase:t*7.5,mouth:mouthOpen('TANYA',t,0)};
 }
 
 /* ---------- drawing ---------- */
@@ -195,8 +204,9 @@ function figure(o){
     down:['22,-212','30,-172',(32+sw*.4)+',-138'],
     swing:['22,-212',(28+sw*.5)+',-172',(30+sw)+',-140']
   };
-  const a=arms[o.pose||'swing'];
-  const phone = o.pose==='ear' ? `<rect x="22" y="-284" width="13" height="28" rx="3" fill="#2a2f3a"/>`
+  const a=o.armPts?o.armPts.map(q=>q[0]+','+q[1]):arms[o.pose||'swing'];
+  const phone = o.phone ? `<g transform="translate(${o.phone.x},${o.phone.y})"><rect x="-6" y="-16" width="13" height="28" rx="3" fill="#2a2f3a"/>${o.phone.screen?'<rect x="-4" y="-14" width="9" height="22" rx="2" fill="#7fc4ff" opacity=".85"/>':''}</g>`
+              : o.pose==='ear' ? `<rect x="22" y="-284" width="13" height="28" rx="3" fill="#2a2f3a"/>`
               : o.pose==='out' ? `<rect x="80" y="-226" width="14" height="30" rx="3" fill="#2a2f3a"/><rect x="82" y="-224" width="10" height="24" rx="2" fill="#7fc4ff" opacity=".85"/>`
               : o.pose==='down'? `<rect x="26" y="-146" width="13" height="26" rx="3" fill="#2a2f3a"/>` : '';
   const m=o.mouth||0;
@@ -205,7 +215,7 @@ function figure(o){
     : o.face==='frown' ? `<path d="M10,-246 Q17,-253 24,-246" stroke="#2b1210" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
     : `<path d="M10,-249 L24,-249" stroke="#2b1210" stroke-width="2.6" stroke-linecap="round"/>`;
   const brow = o.face==='frown' ? `<path d="M9,-280 L24,-276" stroke="#1a0f0c" stroke-width="3" stroke-linecap="round"/>` : `<path d="M9,-278 L24,-278" stroke="#1a0f0c" stroke-width="3" stroke-linecap="round"/>`;
-  return `<g transform="translate(${o.x},${o.y}) scale(${(o.f||1)*o.s},${o.s})">
+  return `<g transform="translate(${o.x},${o.y}) scale(${(o.f==null?1:o.f)*o.s},${o.s})">
     <ellipse cx="0" cy="4" rx="50" ry="9" fill="#000" opacity=".4"/>
     ${o.back||''}
     <rect x="${-22+sw}" y="-132" width="17" height="128" rx="8" fill="${o.bottom}"/>
@@ -238,7 +248,7 @@ function figure(o){
 function tanyaSVG(t){
   const st=tanyaState(t);
   return figure({x:st.x,y:665,s:1,f:st.f,skin:'#8a5a3c',top:'#69b3dc',bottom:'#5da3cc',shoe:'#eef0f2',
-    pose:st.pose,walk:st.walk,phase:st.phase,mouth:st.mouth,face:st.face,tilt:st.tilt,sweat:t>=8,
+    armPts:st.pts,phone:st.phone,walk:st.walk,phase:st.phase,mouth:st.mouth,face:st.face,tilt:st.tilt,sweat:t>=8,
     hairBack:`<circle cx="-20" cy="-300" r="15" fill="#17110d"/><path d="M-26,-262 q-8,28 -4,48" stroke="#17110d" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-18,-258 q-8,28 -6,50" stroke="#17110d" stroke-width="6" fill="none" stroke-linecap="round"/>`,
     hair:`<path d="M-27,-262 C-30,-306 36,-308 32,-262 C22,-284 -8,-286 -27,-262Z" fill="#17110d"/>`,
     chest:`<rect x="8" y="-206" width="16" height="9" rx="1" fill="#fff" opacity=".9"/>`,
@@ -270,7 +280,7 @@ function camSVG(t){
     <rect x="830" y="356" width="18" height="120" rx="6" fill="#3a3f4a"/>
     <rect x="772" y="368" width="64" height="86" rx="20" fill="#9ca3af"/>
     <text x="781" y="410" font-family="Bebas Neue,Impact,sans-serif" font-size="20" fill="#5b6370">EP</text>
-    <line x1="790" y1="368" x2="797" y2="398" stroke="#4aa3ff" stroke-width="2"/><rect x="793" y="396" width="9" height="14" rx="2" fill="#4aa3ff"/>
+    <line x1="790" y1="368" x2="797" y2="397" stroke="#c9ced6" stroke-width="2"/><circle cx="797" cy="401" r="5" fill="none" stroke="#c9ced6" stroke-width="2"/><rect x="795" y="404" width="4" height="9" fill="#c9ced6"/>
     <polyline points="824,384 ${(hx+30)},${(hy+34)} ${hx},${hy}" stroke="#9ca3af" stroke-width="13" stroke-linecap="round" fill="none"/>
     <circle cx="${hx}" cy="${hy}" r="6" fill="#9a6540"/>
     <rect x="${hx-14}" y="${hy-3}" width="16" height="5" rx="2" fill="#d5d9de" transform="rotate(-20 ${hx} ${hy})"/>
@@ -368,14 +378,14 @@ function overlaySVG(t){
   <rect x="-100" y="-100" width="1480" height="920" fill="url(#vig)"/>`;
 }
 
-function camFor(t){
-  const sh=shotAt(t), p=ease(seg(t,sh.s,sh.e)), tx=tanyaX(t);
+function camShot(t,sh){
+  const p=ease(seg(t,sh.s,sh.e)), tx=tanyaX(t);
   switch(sh.id){
     case '1B': return {cx:680,cy:lerp(168,148,p),z:lerp(1.5,2.1,p)};
-    case '1C': return {cx:1060,cy:272,z:5.2};
+    case '1C': return {cx:1060,cy:272,z:3.4};
     case '1D': return {cx:lerp(640,656,p),cy:lerp(360,372,p),z:lerp(1,1.1,p)};
     case '1E': return {cx:tx+70,cy:455,z:1.9};
-    case '1F': return {cx:385,cy:276,z:lerp(5,5.4,p)};
+    case '1F': return {cx:385,cy:276,z:lerp(3.8,4.1,p)};
     case '1G': return {cx:tx+34,cy:405,z:lerp(3.3,3.7,p)};
     case '1H': return {cx:tx+38,cy:425,z:3.0};
     case '1I': return {cx:1100,cy:410,z:1.8};
@@ -383,6 +393,15 @@ function camFor(t){
     case '1K': return {cx:tx+10,cy:410,z:3.2};
     default:   return {cx:lerp(860,872,p),cy:430,z:2.0};
   }
+}
+const mixCam=(a,b,w)=>({cx:lerp(a.cx,b.cx,w),cy:lerp(a.cy,b.cy,w),z:Math.exp(lerp(Math.log(a.z),Math.log(b.z),w))});
+/* Shots glide into each other: the camera travels from one framing to the next across a 0.8s window centred on each cut. */
+function camFor(t){
+  const i=SHOTS.indexOf(shotAt(t)), sh=SHOTS[i], H=0.4;
+  let c=camShot(t,sh);
+  if(i<SHOTS.length-1&&t>sh.e-H) c=mixCam(c,camShot(t,SHOTS[i+1]),ease((t-(sh.e-H))/(2*H)));
+  if(i>1&&t<sh.s+H) c=mixCam(camShot(t,SHOTS[i-1]),c,ease((t-(sh.s-H))/(2*H)));
+  return c;
 }
 
 const svg=document.getElementById('stage');
@@ -406,7 +425,8 @@ function drawBlack(t){
 
 function renderWorld(t){
   if(t<3){ gCam.innerHTML=''; gBlack.innerHTML=drawBlack(t); return; }
-  gBlack.innerHTML='';
+  gBlack.innerHTML = t<4.2 ? `<rect width="1280" height="720" fill="#000" opacity="${(1-ease(seg(t,3,4.2))).toFixed(3)}"/>`
+                  : t>49.2 ? `<rect width="1280" height="720" fill="#fff1d6" opacity="${ease(seg(t,49.2,50)).toFixed(3)}"/>` : '';
   const c=camFor(t);
   const hand = t>=9 ? 1 : 0.2;
   const dx=(Math.sin(t*2.3)*4+Math.sin(t*5.1)*1.6)*hand, dy=(Math.cos(t*1.9)*3)*hand;
@@ -507,17 +527,23 @@ function tick(){
   const g=AC.createGain(); g.gain.setValueAtTime(.0001,now); g.gain.exponentialRampToValueAtTime(.12,now+.002); g.gain.exponentialRampToValueAtTime(.0001,now+.04);
   o.connect(g); g.connect(N.master); o.start(now); o.stop(now+.05);
 }
-function holdLevel(t){ return t<9?0 : t<13?.11 : t<30?.03 : t<33?.38 : t<46?.018 : t<50?.07 : 0; }
+function holdLevel(t){ return t<9?0 : t<13?.11 : t<30?.03 : t<33?.38 : t<46?.018 : t<49.6?.07 : 0; }
+function thump(){
+  if(!AC||!$('sfx').checked) return; const now=AC.currentTime;
+  const s=AC.createBufferSource(); s.buffer=N.buf; const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=220;
+  const g=AC.createGain(); g.gain.setValueAtTime(.0001,now); g.gain.exponentialRampToValueAtTime(.7,now+.01); g.gain.exponentialRampToValueAtTime(.0001,now+.35);
+  s.connect(lp); lp.connect(g); g.connect(N.master); s.start(now); s.stop(now+.4);
+}
 function updateAudio(){
   if(!AC) return;
-  const sfxOn=$('sfx').checked && playing, now=AC.currentTime, S=(p,v)=>p.setTargetAtTime(v,now,.04);
+  const sfxOn=$('sfx').checked && playing, now=AC.currentTime, S=(p,v,tc=.04)=>p.setTargetAtTime(v,now,tc);
   const acL = t<6 ? .5*Math.min(1,t/.4+.15) : t<6.9 ? .5*(1-seg(t,6,6.9)) : 0;
   S(N.acG.gain, sfxOn?acL:0);
   S(N.acOsc.frequency, t<6?55:lerp(55,26,seg(t,6,6.9)));
   S(N.fG.gain, sfxOn&&t>=6.9?.1:0);
   S(N.sG.gain, sfxOn&&t>=9?.03:0);
-  S(N.hG.gain, sfxOn?holdLevel(t):0);
-  S(N.hF.frequency, t>=30&&t<33?7000:800);
+  S(N.hG.gain, sfxOn?holdLevel(t):0, .18);
+  S(N.hF.frequency, t>=30&&t<33?7000:800, .2);
   const sec=Math.floor(t);
   if(sec!==lastSec){ if(sfxOn&&sec>=7&&sec>lastSec) tick(); lastSec=sec; }
 }
@@ -556,6 +582,7 @@ function loop(now){
   const dt=Math.min(.1,(now-last)/1000); last=now;
   prevT=t; t=Math.min(DUR,t+dt);
   LINES.forEach(l=>{ if(l.s>prevT&&l.s<=t) speak(l); });
+  if(prevT<49.6&&t>=49.6) thump();
   if(t>=DUR){ playing=false; stopVoices(); render(); return; }
   render();
   requestAnimationFrame(loop);
