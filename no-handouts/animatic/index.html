@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broke Again Scene 1 Animatic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: dark screening room. Stage on top, transport and sound lanes under it, shot cards last. */
+  --bg:#0d1119; --panel:#151b27; --line:#263044; --ink:#e8e4da; --mute:#97a1b4;
+  --amber:#f2a93b; --pink:#ff6b98; --blue:#79b4e0; --cam:#b9c1ce;
+  --display:'Bebas Neue',Impact,'Arial Narrow',sans-serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+body{padding:24px 16px 56px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,68px);line-height:.95;margin:0;letter-spacing:.02em;text-wrap:balance}
+.sub{color:var(--mute);margin:8px 0 0;max-width:68ch}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stage svg{display:block;width:100%;height:100%}
+.hud{position:absolute;font-family:var(--mono);font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:3px;letter-spacing:.04em}
+.hud.tl{top:10px;left:10px}.hud.tr{top:10px;right:10px}
+.subs{position:absolute;left:5%;right:5%;bottom:5%;text-align:center;font-size:clamp(14px,2.4vw,24px);font-weight:600;text-shadow:0 2px 6px #000,0 0 2px #000;min-height:1.4em}
+.subs .who{display:block;font-family:var(--mono);font-size:.55em;letter-spacing:.16em;margin-bottom:2px}
+.subs .TANYA{color:var(--blue)}.subs .JALEN{color:var(--amber)}.subs .CAM{color:var(--cam)}
+.overlay-end{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,8,14,.82);text-align:center;padding:24px}
+.overlay-end.on{display:flex}
+.overlay-end p{margin:0;font-family:var(--display);font-size:clamp(24px,4.4vw,44px);letter-spacing:.06em}
+.overlay-end small{display:block;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.1em;margin-top:6px}
+.note{margin:0;color:var(--ink);font-size:17px;min-height:3.1em}
+.note b{font-family:var(--mono);font-weight:500;color:var(--amber);margin-right:8px}
+.transport{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+button{font:inherit;color:var(--ink);background:#1d2636;border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer}
+button:hover{background:#27324a}
+button.primary{background:var(--amber);color:#1a1205;border-color:var(--amber);font-weight:700;min-width:96px}
+button.primary:hover{background:#ffbd5a}
+button:focus-visible,input:focus-visible,.shot:focus-visible,.seg:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.tc{font-family:var(--mono);font-size:14px;min-width:116px;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1 1 220px;min-width:160px;accent-color:var(--amber)}
+.tog{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.tog input{accent-color:var(--amber)}
+h2{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:.05em;margin:0 0 8px}
+.lanes{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+.laneset{position:relative}
+.ruler,.lane{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;margin-bottom:6px}
+.lname{font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.track{position:relative;height:26px;background:#0f141e;border-radius:3px;overflow:hidden}
+.ruler .track{height:30px;background:transparent;overflow:visible}
+.seg{position:absolute;top:0;bottom:0;border:1px solid var(--line);background:#1a2231;color:var(--mute);font-family:var(--mono);font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:2px}
+.seg.on{background:var(--amber);color:#1a1205;border-color:var(--amber)}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:2px;font-family:var(--mono);font-size:10px;color:#0b0e14;display:flex;align-items:center;padding:0 5px;white-space:nowrap;overflow:hidden}
+.bar.ac{background:#c98a5a}.bar.sil{background:repeating-linear-gradient(45deg,#2a3346 0 6px,#1b2231 6px 12px);color:var(--ink)}
+.bar.room{background:#6c7d99}.bar.amb{background:#5f9c8a}.bar.hold{background:var(--pink)}.bar.hold.lo{opacity:.4}
+.bar.TANYA{background:var(--blue)}.bar.JALEN{background:var(--amber)}.bar.CAM{background:var(--cam)}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none;left:102px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.shot{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.shot.on{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+.shot .id{font-family:var(--display);font-size:26px;line-height:1;color:var(--amber);letter-spacing:.04em}
+.shot .meta{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.shot .txt{font-size:14px}
+footer{color:var(--mute);font-size:14px}
+code{font-family:var(--mono);font-size:13px;color:var(--ink)}
+@media (max-width:560px){.ruler,.lane{grid-template-columns:62px 1fr}.playhead{left:72px}.hud{font-size:10px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">No Handouts · S1 E1 "Broke Again"</p>
+    <h1>Scene 1 Animatic</h1>
+    <p class="sub">Interior, Carter apartment kitchen, 6:40 AM, 0:50 long. A storyboard-grade preview timed to the shot list in the production package. It stands in for the final 3D animation, with synthesized room sound and optional table-read voices.</p>
+  </header>
+
+  <section aria-label="Player">
+    <div class="stage" id="stageBox">
+      <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated storyboard of the kitchen scene"></svg>
+      <div class="hud tl" id="hudShot"></div>
+      <div class="hud tr" id="hudTime"></div>
+      <div class="subs" id="subs" aria-live="polite"></div>
+      <div class="overlay-end" id="endCard"><div><p>Cut to Scene 2</p><small>EXT. PALMETTO COURTS BREEZEWAY · 7:15 AM</small></div></div>
+    </div>
+    <p class="note" id="note"></p>
+    <div class="transport">
+      <button class="primary" id="play" type="button">Play</button>
+      <button id="restart" type="button">From start</button>
+      <button id="prev" type="button" aria-label="Previous shot">&#9664; Shot</button>
+      <button id="next" type="button" aria-label="Next shot">Shot &#9654;</button>
+      <input id="scrub" type="range" min="0" max="500" value="135" step="1" aria-label="Timeline">
+      <span class="tc" id="tc">0:13.5 / 0:50.0</span>
+      <label class="tog" for="sfx"><input type="checkbox" id="sfx" checked> Sound design</label>
+      <label class="tog" for="voc"><input type="checkbox" id="voc" checked> Table-read voices</label>
+    </div>
+  </section>
+
+  <section class="lanes" aria-label="Sound cue timeline">
+    <h2>Sound cue sheet</h2>
+    <div class="laneset" id="laneset"></div>
+  </section>
+
+  <section aria-label="Shot list">
+    <h2>Shot list</h2>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <footer>Source: <code>no-handouts/ep01-scene01-production-package.md</code>. Press space to play or pause, left and right arrows to step shots.</footer>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const DUR = 50;
+const SHOTS = [
+ {id:'1A',s:0,e:3,   lens:'Sound only', move:'Black', txt:'Black. AC rattle and a rubber-band hum.', note:'Black screen. Sound first: the AC rattles steadily.'},
+ {id:'1B',s:3,e:7,   lens:'35mm',       move:'Slow dolly in', txt:'Push-in on the AC. It shudders and dies.', note:'Slow push-in. The rattle shudders and dies, then 1.5 seconds of dead air.'},
+ {id:'1C',s:7,e:9,   lens:'Macro',      move:'Static insert', txt:'Thermostat holds at 85.', note:'Thermostat display blinks and holds at 85. A clock tick and the fridge hum return.'},
+ {id:'1D',s:9,e:13,  lens:'24mm',       move:'Handheld wide', txt:'Tanya freezes. Cam’s spoon stops.', note:'Tanya freezes mid-step and stares at the dead unit. Cam stops with the spoon halfway up.'},
+ {id:'1E',s:13,e:20, lens:'50mm',       move:'Handheld follow', txt:'Tanya on the phone, smiling with no eyes.', note:'Customer-service smile, eyes not in on it. She pulls at the glasses cord while she paces.'},
+ {id:'1F',s:20,e:23, lens:'85mm',       move:'Rack focus', txt:'The pink notice on the fridge.', note:'Rack focus to the FINAL NOTICE under the orange-slice magnet. It trembles as she paces.'},
+ {id:'1G',s:23,e:30, lens:'85mm',       move:'Slow push', txt:'Tanya, close. The smile drops.', note:'The smile drops. A visible inhale before "My son has asthma."'},
+ {id:'1H',s:30,e:33, lens:'85mm',       move:'Static', txt:'Phone away. Hold music at full volume.', note:'She pulls the phone from her ear and stares at it. The hold music is the cruelest sound in the scene.'},
+ {id:'1I',s:33,e:36, lens:'35mm',       move:'Static, Tanya POV', txt:'Jalen in the doorway.', note:'Jalen enters from the hallway. He reads the room in two seconds and his smile dies.'},
+ {id:'1J',s:36,e:41, lens:'50mm',       move:'Two-shot', txt:'"Go to school." "I can call them."', note:'She snaps back into mom mode. His voice cracks on "I can call them."'},
+ {id:'1K',s:41,e:46, lens:'85mm',       move:'Static close-up', txt:'Tanya, softer. A glance at Cam.', note:'Tired humor. She wipes her eyes with her wrist and glances at Cam.'},
+ {id:'1L',s:46,e:50, lens:'50mm',       move:'Static, then pan', txt:'Cam’s lie. The milk mustache.', note:'Mother and son share a flicker of a smile. In the background Jalen almost smiles.'}
+];
+const LINES = [
+ {who:'TANYA',s:13.2,e:19.6,text:'No, ma’am. I paid the one-forty on the first. Then it’s not showing because y’all not showing it.'},
+ {who:'TANYA',s:23.3,e:28.6,text:'Disconnect on Friday? Ma’am, it’s August in Florida. My son has asthma.'},
+ {who:'TANYA',s:30.2,e:32.9,text:'No, don’t put me on... hello? Hello?'},
+ {who:'JALEN',s:34.8,e:35.6,text:'Ma?'},
+ {who:'TANYA',s:36.0,e:37.0,text:'Go to school.'},
+ {who:'JALEN',s:37.1,e:38.3,text:'I can call them. I can...'},
+ {who:'TANYA',s:38.5,e:41.3,text:'You can go to school, Jalen. That’s the call you can make.'},
+ {who:'TANYA',s:41.6,e:45.8,text:'There’s eggs. Cam finished the cereal and lied about it.'},
+ {who:'CAM',  s:46.2,e:47.0,text:'I did not.'},
+ {who:'TANYA',s:47.4,e:49.6,text:'You got the milk mustache of a liar.'}
+];
+const LANES = [
+ {name:'AC',bars:[{s:0,e:6.9,l:'AC rattle, then dies',c:'ac'},{s:6.9,e:8.4,l:'dead air',c:'sil'}]},
+ {name:'Room',bars:[{s:6.9,e:50,l:'fridge hum, clock tick',c:'room'}]},
+ {name:'Outside',bars:[{s:9,e:50,l:'sprinklers, distant',c:'amb'}]},
+ {name:'Hold music',bars:[{s:9,e:13,l:'muffled',c:'hold'},{s:13,e:30,l:'faint, through the phone',c:'hold lo'},{s:30,e:33,l:'FULL',c:'hold'},{s:33,e:46,l:'',c:'hold lo'},{s:46,e:50,l:'muted',c:'hold'}]},
+ {name:'Dialogue',bars:LINES.map(l=>({s:l.s,e:l.e,l:l.who[0]+l.who.slice(1).toLowerCase(),c:l.who}))}
+];
+
+/* ---------- math ---------- */
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const shotAt=t=>SHOTS.find(s=>t>=s.s&&t<s.e)||SHOTS[SHOTS.length-1];
+const speaking=(who,t)=>LINES.some(l=>l.who===who&&t>=l.s&&t<=l.e);
+const mouthOpen=(who,t,seed)=>speaking(who,t)?0.35+0.65*Math.abs(Math.sin(t*13+seed)):0;
+const fmt=t=>{const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)};
+
+/* ---------- character state ---------- */
+function tanyaX(t){
+  if(t<13) return 600;
+  let x=560+110*Math.sin((t-13)*1.3);
+  if(t>=22) x=lerp(x,640,ease(seg(t,22,24)));
+  if(t>=24&&t<33) x=640;
+  if(t>=33) x=lerp(640,940,ease(seg(t,33,36)));
+  return x;
+}
+function tanyaState(t){
+  const v=(tanyaX(t+.05)-tanyaX(t-.05))/.1;
+  const walk=clamp(Math.abs(v)/90,0,1);
+  let f=1;
+  if(t>=13&&t<23&&Math.abs(v)>8) f=v>0?1:-1;
+  if(t>=41) f=-1;
+  const pose = t<30?'ear' : t<33.4?'out' : 'down';
+  let face='flat';
+  if(t>=13&&t<23) face='smile'; else if(t>=23&&t<33) face='frown'; else if(t>=41&&t<46) face='smile';
+  const tilt = t>=7&&t<11 ? -11 : (t>=23&&t<30?3:0);
+  return {x:tanyaX(t),walk,f,pose,face,tilt,phase:t*7.5,mouth:mouthOpen('TANYA',t,0)};
+}
+
+/* ---------- drawing ---------- */
+function figure(o){
+  const sw=Math.sin(o.phase||0)*(o.walk||0)*16;
+  const sk=o.skin, top=o.top;
+  const lim=(a,b,c)=>`<polyline points="${a} ${b}" stroke="${top}" stroke-width="16" stroke-linecap="round" fill="none"/><polyline points="${b} ${c}" stroke="${sk}" stroke-width="12" stroke-linecap="round" fill="none"/>`;
+  const arms={
+    ear:['22,-212','46,-178','26,-262'],
+    out:['22,-212','52,-192','86,-208'],
+    down:['22,-212','30,-172',(32+sw*.4)+',-138'],
+    swing:['22,-212',(28+sw*.5)+',-172',(30+sw)+',-140']
+  };
+  const a=arms[o.pose||'swing'];
+  const phone = o.pose==='ear' ? `<rect x="22" y="-284" width="13" height="28" rx="3" fill="#2a2f3a"/>`
+              : o.pose==='out' ? `<rect x="80" y="-226" width="14" height="30" rx="3" fill="#2a2f3a"/><rect x="82" y="-224" width="10" height="24" rx="2" fill="#7fc4ff" opacity=".85"/>`
+              : o.pose==='down'? `<rect x="26" y="-146" width="13" height="26" rx="3" fill="#2a2f3a"/>` : '';
+  const m=o.mouth||0;
+  const mouth = m>0.12 ? `<ellipse cx="17" cy="-249" rx="6" ry="${1.5+m*6}" fill="#3a1212"/>`
+    : o.face==='smile' ? `<path d="M9,-251 Q16,-244 24,-252" stroke="#2b1210" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    : o.face==='frown' ? `<path d="M10,-246 Q17,-253 24,-246" stroke="#2b1210" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    : `<path d="M10,-249 L24,-249" stroke="#2b1210" stroke-width="2.6" stroke-linecap="round"/>`;
+  const brow = o.face==='frown' ? `<path d="M9,-280 L24,-276" stroke="#1a0f0c" stroke-width="3" stroke-linecap="round"/>` : `<path d="M9,-278 L24,-278" stroke="#1a0f0c" stroke-width="3" stroke-linecap="round"/>`;
+  return `<g transform="translate(${o.x},${o.y}) scale(${(o.f||1)*o.s},${o.s})">
+    <ellipse cx="0" cy="4" rx="50" ry="9" fill="#000" opacity=".4"/>
+    ${o.back||''}
+    <rect x="${-22+sw}" y="-132" width="17" height="128" rx="8" fill="${o.bottom}"/>
+    <rect x="${5-sw}" y="-132" width="17" height="128" rx="8" fill="${o.bottom}"/>
+    <ellipse cx="${-12+sw+5}" cy="-4" rx="19" ry="8" fill="${o.shoe}"/>
+    <ellipse cx="${14-sw+5}" cy="-4" rx="19" ry="8" fill="${o.shoe}"/>
+    ${o.shoeExtra||''}
+    <polyline points="-22,-212 ${-26-sw*.5},-172 ${-24-sw},-140" stroke="${top}" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <circle cx="${-24-sw}" cy="-138" r="7" fill="${sk}"/>
+    <rect x="-32" y="-234" width="64" height="112" rx="24" fill="${top}"/>
+    ${o.chest||''}
+    ${lim(a[0],a[1],a[2])}
+    <circle cx="${a[2].split(',')[0]}" cy="${a[2].split(',')[1]}" r="7" fill="${sk}"/>
+    ${phone}
+    <rect x="-8" y="-246" width="16" height="18" fill="${sk}"/>
+    ${o.neck||''}
+    <g transform="rotate(${o.tilt||0} 0 -236)">
+      ${o.hairBack||''}
+      <ellipse cx="3" cy="-264" rx="29" ry="34" fill="${sk}"/>
+      <path d="M31,-264 q9,5 1,10" fill="${sk}"/>
+      ${o.hair||''}
+      <circle cx="17" cy="-267" r="3.6" fill="#120b09"/>
+      ${brow}
+      ${mouth}
+      ${o.sweat?`<circle cx="10" cy="-290" r="2.2" fill="#cfe9ff" opacity=".8"/><circle cx="-6" cy="-294" r="1.8" fill="#cfe9ff" opacity=".7"/><circle cx="21" cy="-286" r="1.8" fill="#cfe9ff" opacity=".7"/>`:''}
+    </g>
+  </g>`;
+}
+
+function tanyaSVG(t){
+  const st=tanyaState(t);
+  return figure({x:st.x,y:665,s:1,f:st.f,skin:'#8a5a3c',top:'#69b3dc',bottom:'#5da3cc',shoe:'#eef0f2',
+    pose:st.pose,walk:st.walk,phase:st.phase,mouth:st.mouth,face:st.face,tilt:st.tilt,sweat:t>=8,
+    hairBack:`<circle cx="-20" cy="-300" r="15" fill="#17110d"/><path d="M-26,-262 q-8,28 -4,48" stroke="#17110d" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-18,-258 q-8,28 -6,50" stroke="#17110d" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    hair:`<path d="M-27,-262 C-30,-306 36,-308 32,-262 C22,-284 -8,-286 -27,-262Z" fill="#17110d"/>`,
+    chest:`<rect x="8" y="-206" width="16" height="9" rx="1" fill="#fff" opacity=".9"/>`,
+    neck:`<path d="M-13,-236 Q2,-196 17,-236" stroke="#c9a45a" stroke-width="2" fill="none"/><rect x="-3" y="-206" width="9" height="5" rx="1" fill="#222"/><circle cx="-1" cy="-253" r="0" />`
+  });
+}
+function jalenSVG(t){
+  if(t<33) return '';
+  const x=lerp(1215,1095,ease(seg(t,33,34.8)))+(t>=38?lerp(0,-18,ease(seg(t,38,40))):0);
+  const moving=Math.abs(lerp(1215,1095,ease(seg(t+.05,33,34.8)))-lerp(1215,1095,ease(seg(t-.05,33,34.8))))/.1;
+  const walk=clamp(moving/90,0,1);
+  const face = t<33.9?'smile':(t>=49.2?'smile':'frown');
+  return figure({x:x,y:662,s:1.07,f:-1,skin:'#a36d49',top:'#dca31f',bottom:'#6b7280',shoe:'#d5d8dc',
+    pose:'swing',walk:walk,phase:t*7.5,mouth:mouthOpen('JALEN',t,2),face:t>=38&&t<49.2&&!speaking('JALEN',t)?'flat':face,tilt:0,sweat:t>=36,
+    back:`<rect x="-46" y="-226" width="24" height="76" rx="8" fill="#2f3b4d"/>`,
+    shoeExtra:`<rect x="${-26+5}" y="-6" width="14" height="4" rx="1" fill="#c3c9d1"/>`,
+    hair:`<path d="M-27,-266 C-28,-298 34,-298 32,-264 C20,-278 -6,-280 -27,-266Z" fill="#0e0b09"/><path d="M-6,-286 L10,-290" stroke="#2c2420" stroke-width="2"/>`,
+    hairBack:`<rect x="-14" y="-286" width="5" height="26" rx="2" fill="#f2c94c" transform="rotate(20 -12 -274)"/>`,
+    chest:`<text transform="translate(10,-186) scale(-1,1)" font-family="Bebas Neue,Impact,sans-serif" font-size="22" fill="#7a4b00" opacity=".85">EP</text>`,
+    neck:`<path d="M-12,-232 Q2,-208 16,-232" stroke="#d9dde2" stroke-width="2" fill="none"/><circle cx="3" cy="-209" r="4" fill="#d9dde2"/>`
+  });
+}
+function camSVG(t){
+  const eat = t<9 ? 0.5+0.5*Math.sin(t*2.2) : (t<41?0.55:1);
+  const hy=lerp(412,362,eat), hx=lerp(762,774,eat);
+  const m=mouthOpen('CAM',t,5);
+  const mouth = m>0.12?`<ellipse cx="774" cy="352" rx="4" ry="${1.5+m*5}" fill="#3a1212"/>`:`<path d="M768,352 L780,352" stroke="#2b1210" stroke-width="2.4" stroke-linecap="round"/>`;
+  return `<g>
+    <rect x="830" y="356" width="18" height="120" rx="6" fill="#3a3f4a"/>
+    <rect x="772" y="368" width="64" height="86" rx="20" fill="#9ca3af"/>
+    <text x="781" y="410" font-family="Bebas Neue,Impact,sans-serif" font-size="20" fill="#5b6370">EP</text>
+    <line x1="790" y1="368" x2="797" y2="398" stroke="#4aa3ff" stroke-width="2"/><rect x="793" y="396" width="9" height="14" rx="2" fill="#4aa3ff"/>
+    <polyline points="824,384 ${(hx+30)},${(hy+34)} ${hx},${hy}" stroke="#9ca3af" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <circle cx="${hx}" cy="${hy}" r="6" fill="#9a6540"/>
+    <rect x="${hx-14}" y="${hy-3}" width="16" height="5" rx="2" fill="#d5d9de" transform="rotate(-20 ${hx} ${hy})"/>
+    <ellipse cx="796" cy="338" rx="27" ry="30" fill="#9a6540"/>
+    <path d="M770,330 C770,306 818,306 822,334 C808,320 784,320 770,330Z" fill="#17110d"/>
+    <circle cx="783" cy="336" r="3.2" fill="#120b09"/>
+    <path d="M777,328 L790,327" stroke="#1a0f0c" stroke-width="2.6" stroke-linecap="round"/>
+    ${mouth}
+    <path d="M767,347 Q774,343 782,347" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".92"/>
+  </g>`;
+}
+
+function backSVG(t){
+  const acShake = t<6 ? 1 : t<6.9 ? (1-seg(t,6,6.9)) : 0;
+  const sx=(Math.sin(t*90)*3.2+Math.sin(t*53)*2)*acShake;
+  const sy=(Math.cos(t*77)*1.6)*acShake;
+  const noticeRot = (t>=13&&t<24) ? Math.sin(t*9)*1.6 : 0;
+  const blink = t>=7&&t<9 ? (Math.sin((t-7)*10)>0?1:.35) : 1;
+  let planks='',blinds='',bars='',slats='',motes='';
+  for(let i=0;i<10;i++) planks+=`<line x1="-300" y1="${540+i*30}" x2="2000" y2="${540+i*30}" stroke="#151b28" stroke-width="2"/>`;
+  for(let i=0;i<14;i++) blinds+=`<rect x="76" y="${76+i*10}" width="188" height="${i<8?8:3}" fill="${i<8?'#a9b3c2':'#222b3a'}" opacity="${i<8?.9:.5}"/>`;
+  for(let i=0;i<6;i++) bars+=`<polygon points="${130+i*95},520 ${180+i*95},520 ${330+i*95},720 ${270+i*95},720" fill="#a5c6ff" opacity=".07"/>`;
+  for(let i=0;i<9;i++) slats+=`<line x1="${582}" y1="${112+i*9}" x2="${778}" y2="${112+i*9}" stroke="#a9a493" stroke-width="2"/>`;
+  if(t>=3&&t<7.5) for(let i=0;i<16;i++){
+    const px=560+((i*97)%260)+Math.sin(t*1.2+i)*10, py=110+((i*61)%120)+((t*14+i*13)%40);
+    motes+=`<circle cx="${px}" cy="${py}" r="${1.2+(i%3)*.5}" fill="#cfe0ff" opacity=".55"/>`;
+  }
+  const tung=.55*seg(t,7,9);
+  return `
+  <rect x="-300" y="-200" width="2300" height="730" fill="#33405a"/>
+  <rect x="-300" y="520" width="2300" height="400" fill="#1d2433"/>${planks}
+  <rect x="-300" y="514" width="2300" height="10" fill="#10151f"/>
+  <!-- window -->
+  <rect x="64" y="64" width="212" height="276" fill="#d7dbe2" rx="3"/>
+  <rect x="76" y="76" width="188" height="252" fill="url(#glass)"/>${blinds}
+  ${bars}
+  <!-- fridge -->
+  <rect x="300" y="108" width="172" height="430" rx="10" fill="#d3d8dc"/>
+  <rect x="300" y="262" width="172" height="5" fill="#a5adb4"/>
+  <rect x="446" y="150" width="8" height="90" rx="3" fill="#8e979e"/>
+  <rect x="446" y="290" width="8" height="120" rx="3" fill="#8e979e"/>
+  <rect x="320" y="305" width="36" height="22" fill="#e8c36a"/><rect x="415" y="300" width="22" height="30" fill="#7aa0d4"/>
+  <g transform="rotate(${noticeRot} 385 282)">
+    <rect x="352" y="258" width="66" height="46" fill="#ff7fa8" stroke="#d93a6f" stroke-width="2"/>
+    <rect x="352" y="258" width="66" height="14" fill="#d93a6f"/>
+    <text x="385" y="296" text-anchor="middle" font-family="Source Sans 3,Arial,sans-serif" font-weight="700" font-size="10" fill="#8a0f33">FINAL NOTICE</text>
+    <circle cx="385" cy="262" r="8" fill="#ff9a1f"/><circle cx="385" cy="262" r="4.5" fill="#ffc266"/>
+  </g>
+  <!-- AC -->
+  <g transform="translate(${sx.toFixed(2)},${sy.toFixed(2)})">
+    <rect x="560" y="74" width="240" height="124" rx="8" fill="#d6d1c3"/>
+    <rect x="560" y="164" width="60" height="34" rx="4" fill="#9b6a4a" opacity=".7"/>
+    <rect x="576" y="94" width="208" height="62" rx="3" fill="#bfb9a8"/>${slats}
+    <rect x="590" y="160" width="170" height="16" fill="#f3e9b8" transform="rotate(-1 590 160)"/>
+    <text x="675" y="172.5" text-anchor="middle" font-family="Source Sans 3,Arial,sans-serif" font-weight="700" font-size="11" fill="#2b2b2b">DON'T TOUCH</text>
+    <circle cx="772" cy="178" r="4" fill="${t<6?'#4ade80':'#3a3a3a'}"/>
+  </g>
+  ${motes}
+  <!-- shelf -->
+  <rect x="876" y="196" width="150" height="334" fill="#4a3a2d"/>
+  <rect x="884" y="204" width="134" height="76" fill="#3a2d23"/><rect x="884" y="288" width="134" height="76" fill="#3a2d23"/>
+  <g transform="rotate(-4 934 244)"><rect x="902" y="212" width="64" height="62" fill="#c8a24a"/><rect x="908" y="218" width="52" height="50" fill="#d8c9b0"/>
+    <ellipse cx="934" cy="238" rx="9" ry="10" fill="#8a5a3c"/><path d="M918,268 Q934,246 950,268Z" fill="#7a1f3a"/><ellipse cx="934" cy="239" rx="3" ry="2.4" fill="#2a0f0f"/></g>
+  <rect x="884" y="372" width="62" height="40" fill="#6d5b7a"/><rect x="954" y="380" width="56" height="32" fill="#7a8f6d"/>
+  <rect x="880" y="430" width="70" height="100" rx="6" fill="#c75d4a"/><rect x="954" y="446" width="66" height="84" rx="6" fill="#4a79b8"/><rect x="896" y="410" width="80" height="26" rx="5" fill="#d0b25c"/>
+  <!-- thermostat -->
+  <rect x="1040" y="246" width="40" height="54" rx="4" fill="#d9cdb4"/><rect x="1045" y="252" width="30" height="22" fill="#10231a"/>
+  <text x="1060" y="270" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="500" font-size="16" fill="#58f29a" opacity="${blink}">85</text>
+  <circle cx="1060" cy="287" r="5" fill="#a89c82"/><line x1="1042" y1="248" x2="1056" y2="262" stroke="#7a705c" stroke-width="1"/>
+  <!-- hallway -->
+  <rect x="1086" y="150" width="900" height="380" fill="#080b11"/><rect x="1080" y="144" width="8" height="390" fill="#cfc7b4"/><rect x="1080" y="144" width="900" height="8" fill="#cfc7b4"/>
+  <!-- table (behind Tanya) -->
+  <g id="tbl">${camPlaceholder}</g>
+  `;
+}
+const camPlaceholder='';
+
+function tableSVG(){
+  return `
+  <rect x="528" y="428" width="352" height="16" rx="3" fill="#8f7757"/>
+  <rect x="540" y="444" width="328" height="20" fill="#6e5a40"/>
+  <rect x="548" y="464" width="14" height="124" fill="#5b4a35"/><rect x="846" y="464" width="14" height="124" fill="#5b4a35"/>
+  <g transform="rotate(-2 580 420)"><rect x="552" y="408" width="62" height="20" fill="#f0eadb"/><rect x="556" y="396" width="62" height="14" fill="#e7dfc8"/></g>
+  <rect x="628" y="410" width="46" height="18" fill="#ece5d2" transform="rotate(3 650 420)"/>
+  <rect x="692" y="372" width="54" height="56" rx="3" fill="#d8453a"/><rect x="698" y="382" width="42" height="18" fill="#f5d36b"/>
+  <rect x="610" y="394" width="26" height="34" rx="4" fill="#e9e5dc"/><ellipse cx="623" cy="396" rx="12" ry="3" fill="#6b4a30"/>
+  <ellipse cx="770" cy="426" rx="26" ry="7" fill="#e8e8ea"/><path d="M746,420 Q770,436 794,420Z" fill="#dcdce0"/>`;
+}
+
+function overlaySVG(t){
+  const tung=.5*seg(t,7,9);
+  return `
+  <rect x="-100" y="-100" width="1480" height="920" fill="#0b1a3a" opacity=".24"/>
+  <circle cx="620" cy="280" r="620" fill="url(#tung)" opacity="${tung.toFixed(3)}"/>
+  <rect x="-100" y="-100" width="1480" height="920" fill="url(#vig)"/>`;
+}
+
+function camFor(t){
+  const sh=shotAt(t), p=ease(seg(t,sh.s,sh.e)), tx=tanyaX(t);
+  switch(sh.id){
+    case '1B': return {cx:680,cy:lerp(168,148,p),z:lerp(1.5,2.1,p)};
+    case '1C': return {cx:1060,cy:272,z:5.2};
+    case '1D': return {cx:lerp(640,656,p),cy:lerp(360,372,p),z:lerp(1,1.1,p)};
+    case '1E': return {cx:tx+70,cy:455,z:1.9};
+    case '1F': return {cx:385,cy:276,z:lerp(5,5.4,p)};
+    case '1G': return {cx:tx+34,cy:405,z:lerp(3.3,3.7,p)};
+    case '1H': return {cx:tx+38,cy:425,z:3.0};
+    case '1I': return {cx:1100,cy:410,z:1.8};
+    case '1J': return {cx:1010,cy:420,z:lerp(1.7,1.8,p)};
+    case '1K': return {cx:tx+10,cy:410,z:3.2};
+    default:   return {cx:lerp(860,872,p),cy:430,z:2.0};
+  }
+}
+
+const svg=document.getElementById('stage');
+svg.innerHTML=`<defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8fc4"/><stop offset="1" stop-color="#26324b"/></linearGradient>
+  <radialGradient id="tung"><stop offset="0" stop-color="#ffb35a"/><stop offset=".45" stop-color="#ff9a3d" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+</defs><g id="cam"></g><g id="black"></g>`;
+const gCam=document.getElementById('cam'), gBlack=document.getElementById('black');
+
+function drawBlack(t){
+  let bars='';
+  const amp=t<3?1:0;
+  for(let i=0;i<48;i++){
+    const h=(10+Math.abs(Math.sin(t*37+i*1.7))*70+Math.abs(Math.sin(t*13+i))*40)*amp*(t<.4?t/.4:1);
+    bars+=`<rect x="${340+i*13.4}" y="${360-h/2}" width="7" height="${h}" fill="#f2a93b" opacity=".85" rx="2"/>`;
+  }
+  return `<rect width="1280" height="720" fill="#000"/>${bars}
+  <text x="640" y="520" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="20" letter-spacing="4" fill="#97a1b4">SOUND ONLY · AC RATTLE</text>`;
+}
+
+function renderWorld(t){
+  if(t<3){ gCam.innerHTML=''; gBlack.innerHTML=drawBlack(t); return; }
+  gBlack.innerHTML='';
+  const c=camFor(t);
+  const hand = t>=9 ? 1 : 0.2;
+  const dx=(Math.sin(t*2.3)*4+Math.sin(t*5.1)*1.6)*hand, dy=(Math.cos(t*1.9)*3)*hand;
+  const body = backSVG(t) + camSVG(t) + tableSVG() + tanyaSVG(t) + jalenSVG(t);
+  gCam.setAttribute('transform',`translate(${(640+dx).toFixed(2)},${(360+dy).toFixed(2)}) scale(${c.z.toFixed(3)}) translate(${(-c.cx).toFixed(2)},${(-c.cy).toFixed(2)})`);
+  gCam.innerHTML = body + overlaySVG(t);
+}
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);
+let t=13.5, playing=false, last=0, prevT=t, lastSec=Math.floor(t);
+
+function buildUI(){
+  // lanes
+  const ls=$('laneset'); let h='';
+  h+=`<div class="ruler"><span class="lname">Shot</span><div class="track">${SHOTS.map(s=>`<button class="seg" data-id="${s.id}" style="left:${s.s/DUR*100}%;width:${(s.e-s.s)/DUR*100}%" aria-label="Shot ${s.id}">${s.id}</button>`).join('')}</div></div>`;
+  LANES.forEach(l=>{
+    h+=`<div class="lane"><span class="lname">${l.name}</span><div class="track">${l.bars.map(b=>`<div class="bar ${b.c}" style="left:${b.s/DUR*100}%;width:${(b.e-b.s)/DUR*100}%" title="${b.l}">${b.l}</div>`).join('')}</div></div>`;
+  });
+  h+=`<div class="playhead" id="ph"></div>`;
+  ls.innerHTML=h;
+  ls.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>seekShot(b.dataset.id)));
+  // shot cards
+  $('shots').innerHTML=SHOTS.map(s=>`<button class="shot" data-id="${s.id}" type="button"><span class="id">${s.id}</span><span class="meta">${fmt(s.s)} to ${fmt(s.e)} · ${s.lens} · ${s.move}</span><span class="txt">${s.txt}</span></button>`).join('');
+  $('shots').querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>seekShot(b.dataset.id)));
+}
+function seekShot(id){ const s=SHOTS.find(x=>x.id===id); stopVoices(); t=s.s+0.01; prevT=t; lastSec=Math.floor(t); render(); }
+function placeHead(){
+  const ph=$('ph'), set=$('laneset'); if(!ph||!set) return;
+  const tr=set.querySelector('.track'); if(!tr) return;
+  const left=tr.offsetLeft + tr.offsetWidth*(t/DUR);
+  ph.style.left=left+'px';
+}
+function render(){
+  renderWorld(t);
+  const sh=shotAt(t);
+  $('hudShot').textContent=`${sh.id} · ${sh.lens} · ${sh.move}`;
+  $('hudTime').textContent=`SCENE 1 · ${fmt(t)}`;
+  $('tc').textContent=`${fmt(t)} / ${fmt(DUR)}`;
+  $('scrub').value=Math.round(t*10);
+  $('note').innerHTML=`<b>${sh.id}</b>${sh.note}`;
+  const line=LINES.find(l=>t>=l.s&&t<=l.e);
+  $('subs').innerHTML=line?`<span class="who ${line.who}">${line.who}</span>${line.text}`:'';
+  document.querySelectorAll('.seg,.shot').forEach(e=>e.classList.toggle('on',e.dataset.id===sh.id));
+  $('endCard').classList.toggle('on',t>=DUR-0.01&&!playing);
+  $('play').textContent=playing?'Pause':(t>=DUR-0.01?'Replay':'Play');
+  placeHead();
+  updateAudio();
+}
+
+/* ---------- audio ---------- */
+let AC=null, N={}, noteIdx=0, noteTimer=null;
+function initAudio(){
+  if(AC) return;
+  const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return;
+  AC=new Ctx();
+  const master=AC.createGain(); master.gain.value=.85; master.connect(AC.destination); N.master=master;
+  const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  N.buf=buf;
+  const noise=()=>{const s=AC.createBufferSource(); s.buffer=buf; s.loop=true; s.start(); return s;};
+  // AC rattle
+  const acG=AC.createGain(); acG.gain.value=0; acG.connect(master);
+  const osc=AC.createOscillator(); osc.type='sawtooth'; osc.frequency.value=55;
+  const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=380;
+  const am=AC.createGain(); am.gain.value=.5;
+  const lfo=AC.createOscillator(); lfo.frequency.value=13; const lg=AC.createGain(); lg.gain.value=.5; lfo.connect(lg); lg.connect(am.gain);
+  osc.connect(lp); lp.connect(am); am.connect(acG); osc.start(); lfo.start();
+  const bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1100; bp.Q.value=1.2;
+  const ng=AC.createGain(); ng.gain.value=.22; noise().connect(bp); bp.connect(ng); ng.connect(acG);
+  N.acG=acG; N.acOsc=osc;
+  // fridge hum
+  const fG=AC.createGain(); fG.gain.value=0; fG.connect(master);
+  [50,100].forEach((f,i)=>{const o=AC.createOscillator(); o.frequency.value=f; const g=AC.createGain(); g.gain.value=i?.35:1; o.connect(g); g.connect(fG); o.start();});
+  N.fG=fG;
+  // sprinklers
+  const sG=AC.createGain(); sG.gain.value=0; sG.connect(master);
+  const hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=4500;
+  const sAm=AC.createGain(); sAm.gain.value=.5; const sl=AC.createOscillator(); sl.type='square'; sl.frequency.value=3.4; const slg=AC.createGain(); slg.gain.value=.5; sl.connect(slg); slg.connect(sAm.gain); sl.start();
+  noise().connect(hp); hp.connect(sAm); sAm.connect(sG); N.sG=sG;
+  // hold music
+  const hG=AC.createGain(); hG.gain.value=0; hG.connect(master);
+  const hF=AC.createBiquadFilter(); hF.type='lowpass'; hF.frequency.value=800; hF.connect(hG);
+  N.hG=hG; N.hF=hF;
+  noteTimer=setInterval(playNote,230);
+}
+const NOTES=[523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587];
+function playNote(){
+  if(!AC||!playing||AC.state!=='running') return;
+  const f=NOTES[noteIdx++%NOTES.length], now=AC.currentTime;
+  const o=AC.createOscillator(); o.type='square'; o.frequency.value=f;
+  const g=AC.createGain(); g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(.5,now+.02); g.gain.exponentialRampToValueAtTime(.001,now+.2);
+  o.connect(g); g.connect(N.hF); o.start(now); o.stop(now+.22);
+}
+function tick(){
+  if(!AC) return; const now=AC.currentTime;
+  const o=AC.createOscillator(); o.type='sine'; o.frequency.value=1900;
+  const g=AC.createGain(); g.gain.setValueAtTime(.0001,now); g.gain.exponentialRampToValueAtTime(.12,now+.002); g.gain.exponentialRampToValueAtTime(.0001,now+.04);
+  o.connect(g); g.connect(N.master); o.start(now); o.stop(now+.05);
+}
+function holdLevel(t){ return t<9?0 : t<13?.11 : t<30?.03 : t<33?.38 : t<46?.018 : t<50?.07 : 0; }
+function updateAudio(){
+  if(!AC) return;
+  const sfxOn=$('sfx').checked && playing, now=AC.currentTime, S=(p,v)=>p.setTargetAtTime(v,now,.04);
+  const acL = t<6 ? .5*Math.min(1,t/.4+.15) : t<6.9 ? .5*(1-seg(t,6,6.9)) : 0;
+  S(N.acG.gain, sfxOn?acL:0);
+  S(N.acOsc.frequency, t<6?55:lerp(55,26,seg(t,6,6.9)));
+  S(N.fG.gain, sfxOn&&t>=6.9?.1:0);
+  S(N.sG.gain, sfxOn&&t>=9?.03:0);
+  S(N.hG.gain, sfxOn?holdLevel(t):0);
+  S(N.hF.frequency, t>=30&&t<33?7000:800);
+  const sec=Math.floor(t);
+  if(sec!==lastSec){ if(sfxOn&&sec>=7&&sec>lastSec) tick(); lastSec=sec; }
+}
+
+/* ---------- table-read voices ---------- */
+function pickVoice(kind){
+  if(!('speechSynthesis' in window)) return null;
+  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)); if(!vs.length) return null;
+  const re = kind==='M' ? /daniel|alex|david|mark|guy|fred|male/i : /samantha|zira|aria|jenny|female|karen|moira|google us english/i;
+  return vs.find(v=>re.test(v.name))||vs[0];
+}
+function speak(line){
+  if(!$('voc').checked||!('speechSynthesis' in window)) return;
+  try{
+    const u=new SpeechSynthesisUtterance(line.text.replace('...','.'));
+    const words=line.text.split(/\s+/).length, dur=line.e-line.s;
+    u.rate=clamp(words/dur/2.6,.8,1.9);
+    if(line.who==='JALEN'){u.pitch=.6;u.voice=pickVoice('M');}
+    else if(line.who==='CAM'){u.pitch=1.9;u.voice=pickVoice('F');}
+    else {u.pitch=.95;u.voice=pickVoice('F');}
+    u.volume=.9;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopVoices(){ try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+
+/* ---------- transport ---------- */
+function setPlaying(p){
+  playing=p;
+  if(p){ initAudio(); if(AC&&AC.state==='suspended') AC.resume(); last=performance.now(); prevT=t; lastSec=Math.floor(t); requestAnimationFrame(loop); }
+  else { stopVoices(); }
+  render();
+}
+function loop(now){
+  if(!playing) return;
+  const dt=Math.min(.1,(now-last)/1000); last=now;
+  prevT=t; t=Math.min(DUR,t+dt);
+  LINES.forEach(l=>{ if(l.s>prevT&&l.s<=t) speak(l); });
+  if(t>=DUR){ playing=false; stopVoices(); render(); return; }
+  render();
+  requestAnimationFrame(loop);
+}
+$('play').addEventListener('click',()=>{ if(t>=DUR-0.01){t=0;prevT=0;lastSec=0;} setPlaying(!playing); });
+$('restart').addEventListener('click',()=>{ stopVoices(); t=0; prevT=0; lastSec=0; setPlaying(true); });
+$('scrub').addEventListener('input',e=>{ stopVoices(); t=e.target.value/10; prevT=t; lastSec=Math.floor(t); render(); });
+function stepShot(d){ const i=SHOTS.indexOf(shotAt(t)); const j=clamp(i+d,0,SHOTS.length-1); seekShot(SHOTS[j].id); }
+$('prev').addEventListener('click',()=>stepShot(-1));
+$('next').addEventListener('click',()=>stepShot(1));
+$('sfx').addEventListener('change',render);
+$('voc').addEventListener('change',()=>{ if(!$('voc').checked) stopVoices(); });
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'&&e.target.type==='range') return;
+  if(e.code==='Space'){ e.preventDefault(); $('play').click(); }
+  if(e.code==='ArrowRight') stepShot(1);
+  if(e.code==='ArrowLeft') stepShot(-1);
+});
+window.addEventListener('resize',placeHead);
+if('speechSynthesis' in window){ try{ speechSynthesis.getVoices(); }catch(e){} }
+
+buildUI();
+render();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeHead);
+</script>
+</body>
+</html>
