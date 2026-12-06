@@ -3,6 +3,8 @@
 **Runtime:** ~5:00 · **Scenes:** 7 · **Format:** Fully 3D animated
 **Date/Season:** Late August, East Palmetto, FL (92°F by 8 AM)
 
+**Transition rule:** No hard or smash cuts. Every scene change is carried by a dissolve, a continuous camera move, a sound bridge, or a matching action.
+
 **Beat sheet**
 
 | Time | Beat | Scene |
@@ -64,7 +66,7 @@ You got the milk mustache of a liar.
 Dead-silence beat after the AC dies. Distant sprinklers, a car door. Muffled hold music from the phone (cheap, looping, cheerful: the cruelest sound in the episode). Cam's spoon scraping a bowl.
 
 **TRANSITION:**
-Tanya mutes the hold music, turns her back. SMASH CUT to the breezeway as the front door slams.
+Tanya mutes the hold music and turns her back. Jalen steps out. The front door's latch click carries over a slow push through the doorway as the cool amber of the kitchen gives way to the bright white of the breezeway. The door's closing sound becomes the same door's sound in Scene 2 (sound bridge, one continuous move). DISSOLVE through the heat glare.
 
 ---
 
@@ -99,7 +101,7 @@ Legs are for everything. Go.
 Cicadas starting to build. A school bus air brake in the distance. Ms. Odessa's fan clicking.
 
 **TRANSITION:**
-Cam jogs off. Jalen watches him go, then looks back up at the second floor of the building. MATCH CUT: his eyes to the glowing window of the school hallway.
+Cam jogs off. Jalen watches him go, then looks up at the sky. The camera tilts up with him and the school-bus air brake carries across a slow DISSOLVE from the sky to the bright fluorescent ceiling of the school hallway. The cicadas fade under the bell and the crowd noise.
 
 ---
 
@@ -149,7 +151,7 @@ Mine says that too.
 School bell with a dying buzz. Sneaker squeaks. A far-off drum line practicing.
 
 **TRANSITION:**
-Nia walks off without looking back. Jalen watches her go, then glances at the clock: 3:41. DISSOLVE to afternoon heat shimmer.
+Nia walks off without looking back. Jalen watches her go, then looks at the clock above the lockers. The clock's hands sweep forward in a quick, smooth time-lapse as the hallway empties and the light outside the windows turns from morning white to afternoon gold. DISSOLVE to heat shimmer over the court. The drum line's rhythm becomes a bouncing basketball.
 
 ---
 
@@ -300,7 +302,7 @@ And my guys know guys.
 Ball bouncing on hot asphalt, cicadas, a distant ice cream truck jingle with a warped note. A heat-lightning rumble somewhere over the retention pond. The tinny phone audio is the key sound.
 
 **TRANSITION:**
-The first fat raindrop hits the rim. The three look up. Cut to the sky turning slate-purple: the daily storm arriving. HARD CUT to an indoor lamp, buzzing.
+The first fat raindrop hits the rim. The three look up. The sky turns slate-purple and the rain thickens until it fills the frame. SLOW DISSOLVE from rain on the court to rain streaking down the Carter apartment window, with the sound of the rain carrying across and a lamp glowing warm behind the glass. The ball's last bounce fades into the apartment's ticking clock.
 
 ---
 
@@ -371,7 +373,7 @@ Go to bed.
 Box fan hum, a ticking clock, the dryer in the next unit thudding. Tanya's hum is soft and a little cracked, but you can tell she once had a voice.
 
 **TRANSITION:**
-Jalen backs into the dark hallway. Behind him, her humming continues, and he stops for one second to listen before he goes. SOFT CUT to the glow-in-the-dark stars on the bedroom ceiling.
+Jalen backs into the dark hallway. Behind him, her humming continues, and he stops for one second to listen before he goes. The camera follows him down the hall. Tanya's hum is still audible as he opens the bedroom door, and it fades under the rain on the bedroom window. The camera tilts up to the glow-in-the-dark stars on the ceiling (continuous move).
 
 ---
 
@@ -438,7 +440,7 @@ Halfway through the verse Cam's eyes slow, then close. His key lanyard rises and
 The beat fills the sock-wrapped mic, tinny but warm. Thunder rolls, soft, far off. Cam's breathing is slow and even.
 
 **TRANSITION:**
-Jalen stares at the waveform, hesitates, then clicks **EXPORT.** CUT TO the laptop screen.
+Jalen stares at the waveform, hesitates, then clicks **EXPORT.** The camera pushes smoothly into the laptop screen as the progress bar fills, and the screen's glow becomes the entire frame (continuous push into Scene 7). The faint last note of the beat holds across the move.
 
 ---
 
@@ -468,7 +470,7 @@ JALEN (reading, barely a whisper):
 Notification pings cascade into a rhythm, an accidental beat. Then silence. The fan, the thunder. A last ping.
 
 **TRANSITION:**
-Jalen's face lit blue. On the bunk below, Cam sleeps. SLOW PUSH on Jalen's eyes as the screen glow flickers, then SMASH TO BLACK. Title card: **NO HANDOUTS.** Beat of silence. The wall AC clunks, restarts for one second, and dies again.
+Jalen's face lit blue. On the bunk below, Cam sleeps. SLOW PUSH on Jalen's eyes as the screen glow flickers and the notification pings hush into silence. SLOW FADE to black over two seconds. Title card: **NO HANDOUTS.** Beat of silence. From the dark, the wall AC clunks, restarts for one second, and dies again.
 
 **END OF EPISODE 1**
 
