@@ -49,3 +49,8 @@ Fifty percent profit in forty-five days, all thanks to a postage stamp. Boston, 
 The ship's surgeon had never been to medical school. Korea, 1951. Aboard a Canadian warship, Ferdinand Demara is Doctor Joseph Cyr, a name and a career he stole. Then the wounded arrive. He opens a surgery textbook. He reads. He cuts. By the account that made him famous, his patients live. The crew trusts him. The captain trusts him. Then a newspaper prints his photo, and the real Doctor Cyr's family sees it. Demara is quietly sent home, with no charges. A stolen career ends, and a legend begins.
 
 Hook text for first 2 s (proposed): #8 A COUNTRY THAT DOESN'T EXIST / #9 50% IN 45 DAYS / #10 THE FAKE SURGEON. End badge: YOUR MOVE?
+
+## POSTING PLAN (updated)
+Cycle = 8 days: 7 shorts (one per day, stories 1-7) then a long-form video on day 8. A new niche starts the day after the long video.
+- Criminals cycle: stories 1-7 as shorts; long-form compilation (stories 1-7) posted next Thursday; new niche starts Friday.
+- Stories 8-10 (Poyais, Ponzi, Demara) are built and kept in reserve for a later criminals week.
