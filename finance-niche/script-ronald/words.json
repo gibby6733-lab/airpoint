@@ -1,0 +1,682 @@
+[
+ {
+  "word": "Brattleboro",
+  "start": 0.0,
+  "end": 0.61
+ },
+ {
+  "word": "Vermont",
+  "start": 0.61,
+  "end": 1.25
+ },
+ {
+  "word": "2014",
+  "start": 1.25,
+  "end": 2.03
+ },
+ {
+  "word": "A",
+  "start": 2.26,
+  "end": 2.3
+ },
+ {
+  "word": "lawyer",
+  "start": 2.3,
+  "end": 2.79
+ },
+ {
+  "word": "reads",
+  "start": 2.79,
+  "end": 3.04
+ },
+ {
+  "word": "a",
+  "start": 3.04,
+  "end": 3.09
+ },
+ {
+  "word": "dead",
+  "start": 3.09,
+  "end": 3.4
+ },
+ {
+  "word": "man's",
+  "start": 3.4,
+  "end": 3.69
+ },
+ {
+  "word": "will",
+  "start": 3.69,
+  "end": 3.97
+ },
+ {
+  "word": "aloud",
+  "start": 3.97,
+  "end": 4.6
+ },
+ {
+  "word": "and",
+  "start": 4.6,
+  "end": 4.72
+ },
+ {
+  "word": "the",
+  "start": 4.72,
+  "end": 4.78
+ },
+ {
+  "word": "room",
+  "start": 4.78,
+  "end": 5.16
+ },
+ {
+  "word": "goes",
+  "start": 5.16,
+  "end": 5.4
+ },
+ {
+  "word": "quiet",
+  "start": 5.4,
+  "end": 6.21
+ },
+ {
+  "word": "Ronald",
+  "start": 6.21,
+  "end": 6.59
+ },
+ {
+  "word": "Read",
+  "start": 6.59,
+  "end": 6.95
+ },
+ {
+  "word": "pumped",
+  "start": 6.95,
+  "end": 7.28
+ },
+ {
+  "word": "gas",
+  "start": 7.28,
+  "end": 7.62
+ },
+ {
+  "word": "for",
+  "start": 7.62,
+  "end": 7.75
+ },
+ {
+  "word": "twenty-five",
+  "start": 7.75,
+  "end": 8.47
+ },
+ {
+  "word": "years",
+  "start": 8.47,
+  "end": 9.08
+ },
+ {
+  "word": "then",
+  "start": 9.08,
+  "end": 9.34
+ },
+ {
+  "word": "swept",
+  "start": 9.34,
+  "end": 9.65
+ },
+ {
+  "word": "floors",
+  "start": 9.65,
+  "end": 10.08
+ },
+ {
+  "word": "at",
+  "start": 10.08,
+  "end": 10.16
+ },
+ {
+  "word": "JCPenney",
+  "start": 10.16,
+  "end": 10.9
+ },
+ {
+  "word": "He",
+  "start": 11.28,
+  "end": 11.38
+ },
+ {
+  "word": "chopped",
+  "start": 11.38,
+  "end": 11.64
+ },
+ {
+  "word": "his",
+  "start": 11.64,
+  "end": 11.79
+ },
+ {
+  "word": "own",
+  "start": 11.79,
+  "end": 11.93
+ },
+ {
+  "word": "firewood",
+  "start": 11.93,
+  "end": 12.66
+ },
+ {
+  "word": "drove",
+  "start": 12.66,
+  "end": 12.91
+ },
+ {
+  "word": "a",
+  "start": 12.91,
+  "end": 12.96
+ },
+ {
+  "word": "secondhand",
+  "start": 12.96,
+  "end": 13.51
+ },
+ {
+  "word": "Toyota",
+  "start": 13.51,
+  "end": 14.07
+ },
+ {
+  "word": "and",
+  "start": 14.22,
+  "end": 14.34
+ },
+ {
+  "word": "held",
+  "start": 14.34,
+  "end": 14.58
+ },
+ {
+  "word": "his",
+  "start": 14.58,
+  "end": 14.75
+ },
+ {
+  "word": "coat",
+  "start": 14.75,
+  "end": 15.02
+ },
+ {
+  "word": "together",
+  "start": 15.02,
+  "end": 15.37
+ },
+ {
+  "word": "with",
+  "start": 15.37,
+  "end": 15.54
+ },
+ {
+  "word": "safety",
+  "start": 15.54,
+  "end": 15.92
+ },
+ {
+  "word": "pins",
+  "start": 15.92,
+  "end": 16.4
+ },
+ {
+  "word": "Neighbors",
+  "start": 16.57,
+  "end": 16.97
+ },
+ {
+  "word": "sometimes",
+  "start": 16.97,
+  "end": 17.43
+ },
+ {
+  "word": "worried",
+  "start": 17.43,
+  "end": 17.79
+ },
+ {
+  "word": "he",
+  "start": 17.79,
+  "end": 17.9
+ },
+ {
+  "word": "couldn't",
+  "start": 17.9,
+  "end": 18.17
+ },
+ {
+  "word": "afford",
+  "start": 18.17,
+  "end": 18.48
+ },
+ {
+  "word": "food",
+  "start": 18.48,
+  "end": 19.0
+ },
+ {
+  "word": "He",
+  "start": 19.15,
+  "end": 19.25
+ },
+ {
+  "word": "left",
+  "start": 19.25,
+  "end": 19.48
+ },
+ {
+  "word": "behind",
+  "start": 19.48,
+  "end": 19.98
+ },
+ {
+  "word": "almost",
+  "start": 19.98,
+  "end": 20.37
+ },
+ {
+  "word": "eight",
+  "start": 20.52,
+  "end": 20.8
+ },
+ {
+  "word": "million",
+  "start": 20.8,
+  "end": 21.32
+ },
+ {
+  "word": "dollars",
+  "start": 21.32,
+  "end": 21.88
+ },
+ {
+  "word": "No",
+  "start": 22.07,
+  "end": 22.29
+ },
+ {
+  "word": "inheritance",
+  "start": 22.29,
+  "end": 23.02
+ },
+ {
+  "word": "No",
+  "start": 23.13,
+  "end": 23.3
+ },
+ {
+  "word": "lottery",
+  "start": 23.3,
+  "end": 23.94
+ },
+ {
+  "word": "No",
+  "start": 24.13,
+  "end": 24.33
+ },
+ {
+  "word": "secret",
+  "start": 24.33,
+  "end": 24.73
+ },
+ {
+  "word": "business",
+  "start": 24.73,
+  "end": 25.23
+ },
+ {
+  "word": "Just",
+  "start": 25.43,
+  "end": 25.63
+ },
+ {
+  "word": "a",
+  "start": 25.63,
+  "end": 25.68
+ },
+ {
+  "word": "habit",
+  "start": 25.68,
+  "end": 26.24
+ },
+ {
+  "word": "For",
+  "start": 26.24,
+  "end": 26.4
+ },
+ {
+  "word": "decades",
+  "start": 26.4,
+  "end": 27.0
+ },
+ {
+  "word": "every",
+  "start": 27.14,
+  "end": 27.51
+ },
+ {
+  "word": "spare",
+  "start": 27.51,
+  "end": 27.87
+ },
+ {
+  "word": "dollar",
+  "start": 27.87,
+  "end": 28.22
+ },
+ {
+  "word": "went",
+  "start": 28.22,
+  "end": 28.44
+ },
+ {
+  "word": "into",
+  "start": 28.44,
+  "end": 28.62
+ },
+ {
+  "word": "boring",
+  "start": 28.62,
+  "end": 29.26
+ },
+ {
+  "word": "blue-chip",
+  "start": 29.26,
+  "end": 29.79
+ },
+ {
+  "word": "stocks",
+  "start": 29.79,
+  "end": 30.45
+ },
+ {
+  "word": "and",
+  "start": 30.45,
+  "end": 30.64
+ },
+ {
+  "word": "every",
+  "start": 30.64,
+  "end": 30.94
+ },
+ {
+  "word": "dividend",
+  "start": 30.94,
+  "end": 31.45
+ },
+ {
+  "word": "went",
+  "start": 31.45,
+  "end": 31.63
+ },
+ {
+  "word": "straight",
+  "start": 31.63,
+  "end": 32.05
+ },
+ {
+  "word": "back",
+  "start": 32.05,
+  "end": 32.34
+ },
+ {
+  "word": "in",
+  "start": 32.34,
+  "end": 32.73
+ },
+ {
+  "word": "He",
+  "start": 32.73,
+  "end": 32.86
+ },
+ {
+  "word": "never",
+  "start": 32.86,
+  "end": 33.21
+ },
+ {
+  "word": "sold",
+  "start": 33.21,
+  "end": 33.71
+ },
+ {
+  "word": "He",
+  "start": 33.71,
+  "end": 33.83
+ },
+ {
+  "word": "never",
+  "start": 33.83,
+  "end": 34.09
+ },
+ {
+  "word": "touched",
+  "start": 34.09,
+  "end": 34.47
+ },
+ {
+  "word": "it",
+  "start": 34.47,
+  "end": 34.75
+ },
+ {
+  "word": "He",
+  "start": 34.75,
+  "end": 34.89
+ },
+ {
+  "word": "just",
+  "start": 34.89,
+  "end": 35.16
+ },
+ {
+  "word": "waited",
+  "start": 35.16,
+  "end": 35.81
+ },
+ {
+  "word": "Money",
+  "start": 35.81,
+  "end": 36.06
+ },
+ {
+  "word": "he",
+  "start": 36.06,
+  "end": 36.22
+ },
+ {
+  "word": "invested",
+  "start": 36.22,
+  "end": 36.69
+ },
+ {
+  "word": "in",
+  "start": 36.69,
+  "end": 36.78
+ },
+ {
+  "word": "his",
+  "start": 36.78,
+  "end": 36.95
+ },
+ {
+  "word": "thirties",
+  "start": 36.95,
+  "end": 37.47
+ },
+ {
+  "word": "was",
+  "start": 37.47,
+  "end": 37.65
+ },
+ {
+  "word": "still",
+  "start": 37.65,
+  "end": 38.07
+ },
+ {
+  "word": "quietly",
+  "start": 38.07,
+  "end": 38.64
+ },
+ {
+  "word": "doubling",
+  "start": 38.64,
+  "end": 39.2
+ },
+ {
+  "word": "in",
+  "start": 39.2,
+  "end": 39.26
+ },
+ {
+  "word": "his",
+  "start": 39.26,
+  "end": 39.48
+ },
+ {
+  "word": "eighties",
+  "start": 39.48,
+  "end": 40.04
+ },
+ {
+  "word": "That's",
+  "start": 40.19,
+  "end": 40.47
+ },
+ {
+  "word": "compound",
+  "start": 40.47,
+  "end": 41.02
+ },
+ {
+  "word": "interest",
+  "start": 41.02,
+  "end": 41.58
+ },
+ {
+  "word": "growth",
+  "start": 41.91,
+  "end": 42.31
+ },
+ {
+  "word": "that",
+  "start": 42.31,
+  "end": 42.53
+ },
+ {
+  "word": "earns",
+  "start": 42.53,
+  "end": 42.84
+ },
+ {
+  "word": "its",
+  "start": 42.84,
+  "end": 43.04
+ },
+ {
+  "word": "own",
+  "start": 43.04,
+  "end": 43.34
+ },
+ {
+  "word": "growth",
+  "start": 43.34,
+  "end": 43.88
+ },
+ {
+  "word": "slow",
+  "start": 43.88,
+  "end": 44.27
+ },
+ {
+  "word": "for",
+  "start": 44.27,
+  "end": 44.44
+ },
+ {
+  "word": "years",
+  "start": 44.44,
+  "end": 44.98
+ },
+ {
+  "word": "then",
+  "start": 44.98,
+  "end": 45.16
+ },
+ {
+  "word": "impossible",
+  "start": 45.16,
+  "end": 45.93
+ },
+ {
+  "word": "to",
+  "start": 45.93,
+  "end": 46.03
+ },
+ {
+  "word": "stop",
+  "start": 46.03,
+  "end": 46.6
+ },
+ {
+  "word": "The",
+  "start": 46.6,
+  "end": 46.69
+ },
+ {
+  "word": "local",
+  "start": 46.69,
+  "end": 47.07
+ },
+ {
+  "word": "library",
+  "start": 47.07,
+  "end": 47.61
+ },
+ {
+  "word": "got",
+  "start": 47.61,
+  "end": 47.82
+ },
+ {
+  "word": "nearly",
+  "start": 47.82,
+  "end": 48.08
+ },
+ {
+  "word": "five",
+  "start": 48.08,
+  "end": 48.59
+ },
+ {
+  "word": "million",
+  "start": 48.59,
+  "end": 49.06
+ },
+ {
+  "word": "dollars",
+  "start": 49.06,
+  "end": 49.78
+ },
+ {
+  "word": "From",
+  "start": 49.78,
+  "end": 49.99
+ },
+ {
+  "word": "a",
+  "start": 49.99,
+  "end": 50.02
+ },
+ {
+  "word": "janitor",
+  "start": 50.02,
+  "end": 50.81
+ }
+]
