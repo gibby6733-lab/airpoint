@@ -52,14 +52,14 @@ function lineChart(data, key, { w = 560, hgt = 180, fmt = n0, label = '' } = {})
   const X = x => P + ((x - x0) / (x1 - x0 || 1)) * (w - P - 8), Y = y => hgt - 20 - (y / y1) * (hgt - 30);
   const path = pts.map((d, i) => `${i ? 'L' : 'M'}${X(xs[i]).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join('');
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', `0 0 ${w} ${hgt}`); s.style.width = '100%';
-  s.innerHTML = `<path d="${path}" fill="none" stroke="#8b5cf6" stroke-width="2"/>${pts.map((d, i) => `<circle cx="${X(xs[i])}" cy="${Y(ys[i])}" r="3" fill="#a78bfa"><title>${(d.date || d.taken_at).slice(0, 10)}: ${fmt(ys[i])}</title></circle>`).join('')}<text x="2" y="12">${fmt(y1)}</text><text x="2" y="${hgt - 22}">0</text><text x="${P}" y="${hgt - 4}">${new Date(x0).toISOString().slice(5, 10)}</text><text x="${w - 40}" y="${hgt - 4}">${new Date(x1).toISOString().slice(5, 10)}</text>`;
+  s.innerHTML = `<path class="ln" d="${path}" fill="none" stroke-width="2"/>${pts.map((d, i) => `<circle cx="${X(xs[i])}" cy="${Y(ys[i])}" r="3" class="pt"><title>${(d.date || d.taken_at).slice(0, 10)}: ${fmt(ys[i])}</title></circle>`).join('')}<text x="2" y="12">${fmt(y1)}</text><text x="2" y="${hgt - 22}">0</text><text x="${P}" y="${hgt - 4}">${new Date(x0).toISOString().slice(5, 10)}</text><text x="${w - 40}" y="${hgt - 4}">${new Date(x1).toISOString().slice(5, 10)}</text>`;
   return h('div', {}, h('h3', {}, label), s);
 }
 function barChart(rows, { w = 560, hgt = 180, label = '', val: vk = 'avg_views' } = {}) {
   if (!rows?.length) return h('div', {}, h('h3', {}, label), h('div', { class: 'note' }, 'Not enough data yet.'));
   const max = Math.max(...rows.map(r => r[vk])) || 1, bw = (w - 20) / rows.length;
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', `0 0 ${w} ${hgt}`); s.style.width = '100%';
-  s.innerHTML = rows.map((r, i) => { const bh = (r[vk] / max) * (hgt - 44); return `<rect x="${10 + i * bw + 3}" y="${hgt - 24 - bh}" width="${bw - 6}" height="${bh}" rx="3" fill="#8b5cf6"><title>${r.label}: ${n0(r[vk])} (n=${r.n})</title></rect><text x="${10 + i * bw + bw / 2}" y="${hgt - 10}" text-anchor="middle">${r.label}</text><text x="${10 + i * bw + bw / 2}" y="${hgt - 28 - bh}" text-anchor="middle">${n0(r[vk])}·n${r.n}</text>`; }).join('');
+  s.innerHTML = rows.map((r, i) => { const bh = (r[vk] / max) * (hgt - 44); return `<rect x="${10 + i * bw + 3}" y="${hgt - 24 - bh}" width="${bw - 6}" height="${bh}" rx="3" class="bx"><title>${r.label}: ${n0(r[vk])} (n=${r.n})</title></rect><text x="${10 + i * bw + bw / 2}" y="${hgt - 10}" text-anchor="middle">${r.label}</text><text x="${10 + i * bw + bw / 2}" y="${hgt - 28 - bh}" text-anchor="middle">${n0(r[vk])}·n${r.n}</text>`; }).join('');
   return h('div', {}, h('h3', {}, label), s);
 }
 
@@ -74,10 +74,12 @@ async function render() {
   main.replaceChildren(h('div', { class: 'note' }, 'Loading…'));
   try { main.replaceChildren(await VIEWS[current]()); } catch (e) { main.replaceChildren(h('div', { class: 'banner' }, 'Error: ' + e.message)); }
 }
+function setTheme(t) { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; try { localStorage.setItem('theme', t); } catch {} }
+try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
 async function boot() {
   const st = await fetch('/api/state').then(r => r.json());
   if (!st.authed) return authScreen(st.users === 0);
-  $('#app').replaceChildren(h('div', { class: 'shell' }, h('nav', {}, h('div', { class: 'brand' }, 'Shorts ', h('b', {}, 'Command Center')), NAV.map(([k, l], i) => [h('button', { 'data-v': k, onclick: () => go(k) }, l)]), h('div', { class: 'sep' }), h('button', { onclick: async () => { await api('/logout', 'POST', {}); location.reload(); } }, 'Log out')), h('main')));
+  $('#app').replaceChildren(h('div', { class: 'shell' }, h('nav', {}, h('div', { class: 'brand' }, 'Shorts ', h('b', {}, 'Command Center')), NAV.map(([k, l], i) => [h('button', { 'data-v': k, onclick: () => go(k) }, l)]), h('div', { class: 'sep' }), h('div', { class: 'note', style: 'padding:4px 12px' }, 'Look: ', h('select', { class: 'inline', onchange: e => setTheme(e.target.value) }, [['', 'Violet (dark)'], ['clean', 'Clean light'], ['ocean', 'Ocean'], ['forest', 'Forest'], ['warm', 'Warm light']].map(([v, l]) => h('option', { value: v, selected: v === (document.documentElement.dataset.theme || '') }, l)))), h('button', { onclick: async () => { await api('/logout', 'POST', {}); location.reload(); } }, 'Log out')), h('main')));
   current = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; render();
 }
 function authScreen(first) {
