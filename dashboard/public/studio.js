@@ -1,7 +1,7 @@
 'use strict';
 // Studio Lab UI. Everything here is plain code; the only AI call is the explicit "Analyze Video Quality with Claude" button.
 let stTab = 'workspace', stProject = null, stVersion = null;
-const ST_TABS = [['workspace', 'Video Workspace'], ['quality', 'Quality Lab'], ['edits', 'Editing Experiments'], ['ab', 'A/B Testing'], ['check', 'Quality Checklist'], ['library', 'Experiment Library']];
+const ST_TABS = [['workspace', 'Files'], ['quality', 'Quality'], ['edits', 'Versions'], ['ab', 'A/B tests'], ['check', 'Checklist'], ['library', 'Saved work']];
 const RATINGS = ['Sharpness', 'Lighting', 'Shadows', 'Color grading', 'Motion smoothness', 'Animation consistency', 'Background quality', 'Character detail', 'Texture quality', 'Visual clarity', 'Compression / export'];
 const CHANGE_TAGS = ['Opening hook', 'Pacing', 'Scene transitions', 'Camera angles', 'Zoom effects', 'Text placement', 'Caption style', 'Sound effects', 'Background music', 'Voice / narration', 'Color grading', 'Scene composition', 'Animation timing', 'Lighting / rendering'];
 const vurl = v => (v.file_name ? '/media/' + encodeURIComponent(v.file_name) : null);
@@ -9,7 +9,7 @@ const player = v => (vurl(v) ? h('video', { src: vurl(v), controls: true, preloa
 const techRows = t => (t ? h('table', {}, [['Resolution', `${t.width}×${t.height}`], ['FPS', t.fps], ['Duration', t.duration_s?.toFixed(1) + 's'], ['Codec', t.codec], ['Bitrate', t.bitrate_kbps != null ? t.bitrate_kbps + ' kbps' : '—'], ['Size', t.size_mb + ' MB'], ['Audio', t.has_audio ? t.audio_codec : 'none'], ['Loudness', t.loudness_lufs != null ? t.loudness_lufs + ' LUFS' : '—'], ['True peak', t.true_peak_dbfs != null ? t.true_peak_dbfs + ' dBFS' : '—']].map(([k, x]) => h('tr', {}, h('th', {}, k), h('td', {}, String(x ?? '—'))))) : h('div', { class: 'note' }, 'No technical data (no file).'));
 const checksList = t => (t?.checks || []).map(c => h('div', { class: c.ok ? 'ok' : 'warn' }, (c.ok ? '✓ ' : '! ') + c.msg));
 
-VIEWS.studio = async () => {
+SUB.studio = async () => {
   const projects = await api('/studio/projects');
   if (!stProject || !projects.find(p => p.id === stProject)) stProject = projects[0]?.id ?? null;
   const proj = projects.find(p => p.id === stProject);
@@ -19,7 +19,7 @@ VIEWS.studio = async () => {
   const picker = h('div', { class: 'row' }, h('select', { class: 'inline', onchange: e => { stProject = +e.target.value; stVersion = null; render(); } }, !projects.length && h('option', {}, 'No projects'), projects.map(p => h('option', { value: p.id, selected: p.id === stProject }, p.name))),
     proj && h('select', { class: 'inline', onchange: e => { stVersion = +e.target.value; render(); } }, proj.versions.map(v => h('option', { value: v.id, selected: v.id === stVersion }, `${v.approved ? '✔ ' : ''}${v.label} [${v.kind}]`))),
     h('button', { class: 'btn', onclick: newProject }, '+ Project'));
-  return h('div', {}, h('div', { class: 'row sb' }, h('div', {}, h('h1', {}, 'Studio Lab'), h('div', { class: 'note' }, 'Test, compare and approve versions before publishing. Originals are stored read-only and never overwritten. Uploading, previewing, saving and comparing use no AI.')), picker),
+  return h('div', {}, h('div', { class: 'row sb' }, h('div', { class: 'note' }, 'Try versions of a video, compare them, and approve the best. Originals are never changed. No AI unless you press a ✦ button.'), picker),
     h('div', { class: 'tabs' }, ST_TABS.map(([k, l]) => h('button', { class: k === stTab ? 'on' : '', onclick: () => { stTab = k; render(); } }, l))), body);
 };
 function newProject() { modal([h('h2', {}, 'New project'), field('Name', inp('np_name')), field('Notes', h('textarea', { id: 'np_notes' })), h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { const r = await api('/studio/projects', 'POST', { name: $('#np_name').value, notes: $('#np_notes').value }).catch(e => toast(e.message, true)); if (r) { stProject = r.id; stVersion = null; closeModal(); render(); } } }, 'Create'), h('button', { class: 'btn', onclick: closeModal }, 'Cancel'))]); }

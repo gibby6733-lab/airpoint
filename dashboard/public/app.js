@@ -64,9 +64,9 @@ function barChart(rows, { w = 560, hgt = 180, label = '', val: vk = 'avg_views' 
 }
 
 // ---------- shell / routing ----------
-const NAV = [['overview', 'Overview'], ['library', 'Video Library'], ['calendar', 'Content Calendar'], ['publish', 'Publishing Center'], ['analytics', 'Analytics'], ['winning', 'Winning Videos'], ['scripts', 'Script Generator'], ['studio', 'Studio Lab'], ['reports', 'Reports'], ['settings', 'Settings']];
-const VIEWS = {};
-let current = 'overview';
+const NAV = [['home', '🏠  Home'], ['videos', '🎬  Videos'], ['publish', '🚀  Publish'], ['insights', '📈  Insights'], ['create', '✏️  Create'], ['settings', '⚙️  Settings']];
+const VIEWS = {}, SUB = {};
+let current = 'home';
 function go(v) { current = v; location.hash = v; render(); }
 async function render() {
   const main = $('main'); if (!main) return;
@@ -77,8 +77,8 @@ async function render() {
 async function boot() {
   const st = await fetch('/api/state').then(r => r.json());
   if (!st.authed) return authScreen(st.users === 0);
-  $('#app').replaceChildren(h('div', { class: 'shell' }, h('nav', {}, h('div', { class: 'brand' }, 'Shorts ', h('b', {}, 'Command Center')), NAV.map(([k, l], i) => [i === 7 || i === 8 ? h('div', { class: 'sep' }) : null, h('button', { 'data-v': k, onclick: () => go(k) }, l)]), h('div', { class: 'sep' }), h('button', { onclick: async () => { await api('/logout', 'POST', {}); location.reload(); } }, 'Log out')), h('main')));
-  current = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'overview'; render();
+  $('#app').replaceChildren(h('div', { class: 'shell' }, h('nav', {}, h('div', { class: 'brand' }, 'Shorts ', h('b', {}, 'Command Center')), NAV.map(([k, l], i) => [h('button', { 'data-v': k, onclick: () => go(k) }, l)]), h('div', { class: 'sep' }), h('button', { onclick: async () => { await api('/logout', 'POST', {}); location.reload(); } }, 'Log out')), h('main')));
+  current = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; render();
 }
 function authScreen(first) {
   const f = h('form', { class: 'dlg', style: 'margin:12vh auto', onsubmit: async e => { e.preventDefault(); try { await api(first ? '/setup' : '/login', 'POST', { username: $('#u').value, password: $('#p').value }); location.reload(); } catch (x) { toast(x.message, true); } } },
@@ -86,20 +86,37 @@ function authScreen(first) {
   $('#app').replaceChildren(f);
 }
 
+
+// ---------- simple page groups (each = a title, one-line purpose, and a few tabs) ----------
+const tabState = {};
+function group(key, title, purpose, tabs) {
+  return async () => {
+    const cur = tabState[key] && tabs.find(t => t[0] === tabState[key]) ? tabState[key] : tabs[0][0];
+    const body = await SUB[cur]();
+    return h('div', { class: 'sub' }, h('h1', {}, title), h('div', { class: 'note', style: 'margin-bottom:6px' }, purpose),
+      tabs.length > 1 && h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: k === cur ? 'on' : '', onclick: () => { tabState[key] = k; render(); } }, l))), body);
+  };
+}
+VIEWS.home = group('home', 'Home', 'Your channel at a glance.', [['overview', 'Overview']]);
+VIEWS.videos = group('videos', 'Videos', 'Every Short you’ve planned, made or posted.', [['library', 'List'], ['calendar', 'Calendar']]);
+VIEWS.insights = group('insights', 'Insights', 'What’s working, and what to make next.', [['winning', 'Winners & ideas'], ['analytics', 'Charts & patterns'], ['reports', 'AI reports']]);
+VIEWS.create = group('create', 'Create', 'Write scripts and polish videos before you publish.', [['scripts', 'Write a script'], ['studio', 'Studio Lab']]);
+
 // ---------- Overview ----------
 let ovRange = '30d', ovCustom = {};
-VIEWS.overview = async () => {
+SUB.overview = async () => {
   const q = `range=${ovRange}` + (ovRange === 'custom' ? `&from=${ovCustom.from || ''}&to=${ovCustom.to || ''}` : '');
-  const [o, c] = await Promise.all([api('/overview?' + q), api('/charts?' + q)]);
-  const rng = h('select', { onchange: e => { ovRange = e.target.value; render(); } }, [['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['90d', 'Last 90 days'], ['all', 'All time'], ['custom', 'Custom range']].map(([v, l]) => h('option', { value: v, selected: v === ovRange }, l)));
-  const empty = o.published === 0 && !o.sync.buffer_ok && !o.sync.youtube_ok;
-  return h('div', {}, h('div', { class: 'row sb' }, h('div', {}, h('h1', {}, 'Overview'), h('div', { class: 'note' }, 'All numbers are computed from stored data — no AI involved.')), h('div', { class: 'row' }, rng, ovRange === 'custom' && [h('input', { type: 'date', class: 'inline', value: ovCustom.from || '', onchange: e => { ovCustom.from = e.target.value; render(); } }), h('input', { type: 'date', class: 'inline', value: ovCustom.to || '', onchange: e => { ovCustom.to = e.target.value; render(); } })])),
-    syncBar(o.sync),
-    empty && h('div', { class: 'banner info' }, 'No data yet. Add API keys in Settings and press Sync Now, or add videos manually in Video Library. Nothing here is mock data.'),
-    h('div', { class: 'cards' }, card('Shorts published', o.published, o.videos_without_metrics ? `${o.videos_without_metrics} without metrics` : ''), card('Scheduled', o.scheduled), card('Total views', n0(o.views)), card('Total likes', n0(o.likes)), card('Total comments', n0(o.comments)), card('Avg views / Short', n0(o.avg_views)), card('Engagement rate', pct(o.engagement_rate, 2), '(likes+comments)/views'), card('Subscribers', n0(o.subscribers_now), o.subscriber_change != null ? `${o.subscriber_change >= 0 ? '+' : ''}${o.subscriber_change} in range` : o.subscriber_note || '')),
-    h('div', { class: 'grid2' }, h('div', { class: 'panel' }, h('h2', {}, 'Best vs worst'), o.best ? [h('p', {}, '🏆 ', h('b', {}, o.best.title), ` — ${n0(o.best.views)} views`), h('p', {}, '⚠ ', h('b', {}, o.worst.title), ` — ${n0(o.worst.views)} views`), h('div', { class: 'note' }, 'Raw lifetime views; newer videos have had less time. See Analytics for age-adjusted comparison.')] : h('div', { class: 'note' }, 'No videos with metrics in this range.')),
-      h('div', { class: 'panel' }, h('h2', {}, 'Alerts'), o.alerts.length ? o.alerts.map(a => h('p', {}, h('span', { class: 'pill' }, a.type), ' ', h('b', {}, a.title), ' — ', a.text)) : h('div', { class: 'note' }, 'No alerts. (Needs ≥4 videos with metrics.)'))),
-    h('div', { class: 'grid2', style: 'margin-top:14px' }, h('div', { class: 'panel' }, lineChart(c.timeline, 'views', { label: 'Views by publish date' })), h('div', { class: 'panel' }, lineChart(c.timeline, 'likes', { label: 'Likes by publish date' }))));
+  const [o, c, set] = await Promise.all([api('/overview?' + q), api('/charts?' + q), api('/settings')]);
+  const S = set.settings, needsSetup = !S.buffer_token && !S.youtube_api_key;
+  const rng = h('select', { class: 'inline', onchange: e => { ovRange = e.target.value; render(); } }, [['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['90d', 'Last 90 days'], ['all', 'All time'], ['custom', 'Pick dates…']].map(([v, l]) => h('option', { value: v, selected: v === ovRange }, l)));
+  const step = (done, text, btn) => h('div', { class: 'row', style: 'padding:6px 0' }, h('span', { class: done ? 'ok' : 'note' }, done ? '✓' : '○'), h('span', { class: 'grow' }, text), !done && btn);
+  return h('div', {},
+    needsSetup && h('div', { class: 'panel', style: 'margin-bottom:14px' }, h('h2', {}, 'Get started'), step(false, '1. Connect Buffer or YouTube so your numbers load', h('button', { class: 'btn pri sm', onclick: () => go('settings') }, 'Open Settings')), step(o.published > 0, '2. Press “Refresh data” to pull your videos', null), step(false, '3. Look at Insights to see what’s working', h('button', { class: 'btn sm', onclick: () => go('insights') }, 'Insights'))),
+    h('div', { class: 'row sb' }, h('div', { class: 'row' }, rng, ovRange === 'custom' && [h('input', { type: 'date', class: 'inline', value: ovCustom.from || '', onchange: e => { ovCustom.from = e.target.value; render(); } }), h('input', { type: 'date', class: 'inline', value: ovCustom.to || '', onchange: e => { ovCustom.to = e.target.value; render(); } })]), h('div', { class: 'row' }, h('span', { class: 'note' }, 'Last updated: ' + (o.sync.buffer_ok || o.sync.youtube_ok || 'never')), h('button', { class: 'btn pri', onclick: async e => { e.target.disabled = true; e.target.textContent = 'Refreshing…'; const r = await api('/sync/all', 'POST', {}); for (const k of ['buffer', 'youtube']) toast(`${k}: ${r[k].ok ? 'updated ' + r[k].count : r[k].error}`, !r[k].ok); render(); } }, 'Refresh data'))),
+    h('div', { class: 'cards' }, card('Videos posted', o.published), card('Scheduled', o.scheduled), card('Views', n0(o.views)), card('Likes', n0(o.likes)), card('Avg views per video', n0(o.avg_views)), card('Engagement', pct(o.engagement_rate, 1), 'likes + comments ÷ views')),
+    h('div', { class: 'grid2' },
+      h('div', { class: 'panel' }, lineChart(c.timeline, 'views', { label: 'Views by post date' })),
+      h('div', { class: 'panel' }, h('h2', {}, 'Worth a look'), o.best ? h('p', {}, '🏆 Top: ', h('b', {}, o.best.title), ` (${n0(o.best.views)} views)`) : h('div', { class: 'note' }, 'No numbers yet.'), o.alerts.slice(0, 3).map(a => h('p', {}, a.type === 'below' ? '⚠ ' : '⬆ ', h('b', {}, a.title), ' — ', a.text)), o.alerts.length > 3 && h('a', { href: '#', onclick: e => { e.preventDefault(); go('insights'); } }, 'See all in Insights'), h('div', { class: 'note', style: 'margin-top:8px' }, 'Everything on this page is calculated from your saved data — no AI is used.'))));
 };
 function syncBar(s) {
   const bar = h('div', { class: 'panel row sb', style: 'margin:12px 0' }, h('div', { class: 'note' }, `Buffer last OK sync: ${s.buffer_ok || 'never'} · YouTube last OK sync: ${s.youtube_ok || 'never'}`, s.buffer && !s.buffer.ok ? h('span', { class: 'bad' }, ' · Buffer: ' + s.buffer.message) : '', s.youtube && !s.youtube.ok ? h('span', { class: 'bad' }, ' · YouTube: ' + s.youtube.message) : ''),
@@ -109,7 +126,7 @@ function syncBar(s) {
 
 // ---------- Video Library ----------
 let libFilter = '', libSearch = '', libSel = new Set();
-VIEWS.library = async () => {
+SUB.library = async () => {
   const vids = await api('/videos');
   const rows = vids.filter(v => (!libFilter || v.status === libFilter) && (!libSearch || (v.title + v.hashtags + v.category).toLowerCase().includes(libSearch.toLowerCase())));
   return h('div', {}, h('div', { class: 'row sb' }, h('h1', {}, 'Video Library'), h('div', { class: 'row' }, h('input', { class: 'inline', placeholder: 'Search…', value: libSearch, oninput: e => { libSearch = e.target.value; clearTimeout(window._t); window._t = setTimeout(render, 300); } }), h('select', { class: 'inline', onchange: e => { libFilter = e.target.value; render(); } }, h('option', { value: '' }, 'All statuses'), STATUSES.map(s => h('option', { value: s, selected: s === libFilter }, s))), h('button', { class: 'btn', disabled: libSel.size < 2, onclick: () => showCompare([...libSel]) }, `Compare (${libSel.size})`), h('button', { class: 'btn pri', onclick: () => editVideo() }, '+ Add video'))),
@@ -139,7 +156,7 @@ async function showCompare(ids) {
 
 // ---------- Calendar ----------
 let calMonth = new Date(); calMonth.setDate(1);
-VIEWS.calendar = async () => {
+SUB.calendar = async () => {
   const vids = await api('/videos'), y = calMonth.getFullYear(), mo = calMonth.getMonth(), first = new Date(y, mo, 1), days = new Date(y, mo + 1, 0).getDate();
   const bucket = v => v.status === 'Published' || v.published_at ? 'Published' : v.status === 'Scheduled' ? 'Scheduled' : v.status === 'Ready to Publish' ? 'Ready' : 'Draft';
   const byDay = {}; for (const v of vids) { const d = (v.published_at || v.publish_at || '').slice(0, 10); if (d) (byDay[d] ||= []).push(v); }
@@ -170,7 +187,7 @@ VIEWS.publish = async () => {
 
 // ---------- Analytics ----------
 let rkMetric = 'views', rkWin = 'all';
-VIEWS.analytics = async () => {
+SUB.analytics = async () => {
   const [c, p, rk] = await Promise.all([api('/charts?range=all'), api('/patterns'), api(`/rankings?metric=${rkMetric}&window=${rkWin}`)]);
   const metrics = [['views', 'Most views'], ['engagement', 'Engagement rate'], ['likes', 'Likes'], ['comments', 'Comments'], ['shares', 'Shares'], ['sub_conversion', 'Subscriber conversion'], ['avg_view_duration', 'Avg view duration'], ['retention', 'Retention %'], ['fastest_growing', 'Fastest growing']];
   return h('div', {}, h('h1', {}, 'Analytics'), h('div', { class: 'note' }, 'Charts and patterns are computed in code. Age differences are handled by using views-per-day for videos ≥3 days old.'),
@@ -188,7 +205,7 @@ function patternsPanel(p) {
 }
 
 // ---------- Winning Videos ----------
-VIEWS.winning = async () => {
+SUB.winning = async () => {
   const [w, a, s] = await Promise.all([api('/winners'), api('/alerts'), api('/strategy')]);
   const out = h('div');
   const sec = (title, arr) => arr.length ? [h('h3', {}, title), h('ul', {}, arr.map(x => h('li', {}, x.label || x.base, x.lift ? ` — ${x.lift}× channel median (n=${x.n}${x.why ? ', ' + x.why : ''})` : x.change ? ` — ${x.change}× newer vs older (n=${x.n})` : x.idea ? ' — ' + x.idea : '')))] : [];
@@ -200,7 +217,7 @@ VIEWS.winning = async () => {
 };
 
 // ---------- Script Generator ----------
-VIEWS.scripts = async () => {
+SUB.scripts = async () => {
   const [scripts, vids] = await Promise.all([api('/scripts'), api('/videos')]);
   const out = h('div'); let currentId = null;
   const show = (id, text, vid) => { currentId = id; out.replaceChildren(h('h2', {}, 'Script (editable)'), h('textarea', { id: 'sbody', style: 'min-height:360px', value: text }), h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async () => { await api('/scripts/' + id, 'PUT', { body: $('#sbody').value, approved: 0 }); toast('Saved'); } }, 'Save edits'), h('button', { class: 'btn pri', onclick: async () => { await api('/scripts/' + id, 'PUT', { body: $('#sbody').value, approved: 1, video_id: +$('#slink').value || vid || null }); toast('Approved' + ($('#slink').value ? ' and attached to the video' : '')); render(); } }, 'Approve'), field('Attach to video on approve (optional)', h('select', { id: 'slink' }, h('option', { value: '' }, '— none —'), vids.map(v => h('option', { value: v.id }, v.title)))))); };
@@ -208,7 +225,7 @@ VIEWS.scripts = async () => {
     h('div', { class: 'grid2' }, h('div', { class: 'panel' }, field('Video concept', h('textarea', { id: 'sc', placeholder: 'e.g. The janitor who died with $8 million' })), field('Notes (tone, length, constraints)', inp('sn', '', 'text', '30 seconds, dry humor')), field('Improve an existing script (optional, paste)', h('textarea', { id: 'se' })), h('p'), aiBtn('generate-script', 'Generate Script with Claude', () => { if (!$('#sc').value.trim()) { toast('Enter a concept first', true); throw 0; } return { concept: $('#sc').value, notes: $('#sn').value, existing: $('#se').value }; }, r => show(r.script_id, r.text))), h('div', { class: 'panel' }, h('h2', {}, 'Saved scripts'), scripts.length ? scripts.map(s => h('p', {}, h('a', { href: '#', onclick: e => { e.preventDefault(); show(s.id, s.body); } }, (s.concept || '').slice(0, 60)), ' ', s.approved ? h('span', { class: 'pill s-Published' }, 'approved') : '', h('span', { class: 'note' }, ' ' + s.created_at))) : h('div', { class: 'note' }, 'None yet.'))), out);
 };
 // ---------- Reports ----------
-VIEWS.reports = async () => {
+SUB.reports = async () => {
   const reps = await api('/reports'), out = h('div');
   return h('div', {}, h('h1', {}, 'Reports'), h('div', { class: 'note' }, 'Every Claude analysis is saved here with its date. Nothing re-runs automatically.'), h('div', { class: 'row', style: 'margin:12px 0' }, aiBtn('analyze-performance', 'Analyze Performance with Claude', () => ({}), r => { render(); }), ), h('div', { class: 'grid2' }, h('div', { class: 'panel' }, reps.length ? reps.map(r => h('p', {}, h('span', { class: 'pill' }, r.kind), ' ', h('a', { href: '#', onclick: e => { e.preventDefault(); out.replaceChildren(h('h2', {}, r.title), h('div', { class: 'note' }, r.model + ' · ' + r.created_at), h('pre', { class: 'rep' }, r.body), h('button', { class: 'btn dng sm', onclick: async () => { if (await confirmDlg('Delete report?', r.title, 'Delete')) { await api('/reports/' + r.id, 'DELETE'); render(); } } }, 'Delete report')); } }, r.title))) : h('div', { class: 'note' }, 'No reports yet.')), h('div', { class: 'panel' }, out)));
 };
