@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS experiments(id INTEGER PRIMARY KEY, name TEXT NOT NUL
   changed TEXT DEFAULT '', tested_at TEXT, selected_version_id INTEGER, conclusion TEXT DEFAULT '', created_at TEXT DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS experiment_versions(experiment_id INTEGER, version_id INTEGER, PRIMARY KEY(experiment_id,version_id));
 CREATE TABLE IF NOT EXISTS exports(id INTEGER PRIMARY KEY, version_id INTEGER, out_name TEXT, settings TEXT, status TEXT, progress REAL DEFAULT 0, error TEXT, new_version_id INTEGER, created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS edit_ops(id INTEGER PRIMARY KEY, version_id INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE, kind TEXT NOT NULL, start_s REAL, end_s REAL, params TEXT DEFAULT '{}', created_at TEXT DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS comparisons(id INTEGER PRIMARY KEY, a INTEGER, b INTEGER, ssim REAL, psnr REAL, note TEXT, created_at TEXT DEFAULT (datetime('now')));
 `);
 const CHECKLIST = ['Is the animation complete?', 'Are all scenes finished?', 'Are backgrounds fully rendered?', 'Are characters visually consistent?', 'Are there any missing objects?', 'Are there NO visual glitches?', 'Are transitions smooth?', 'Is the camera movement natural?', 'Is the audio clear?', 'Are captions readable?', 'Is the opening hook strong?', 'Is the video correctly formatted for YouTube Shorts?', 'Is the final export clean?'];
@@ -146,4 +147,103 @@ function abResults(expId) {
   }
   return { experiment: e, rows, verdict, leader: leader?.version_id ?? null, caution: 'One published video per version cannot establish a winner on its own. Repeat the change on several videos before treating it as a rule.' };
 }
-module.exports = { CHECKLIST, OK_EXT, saveUpload, streamMedia, probe, startExport, compareVersions, extractFrames, abResults, filePath, jobs, techChecks };
+
+// ================= Editing Room: edit list -> ffmpeg =================
+const OP_KINDS = ['cut', 'speed', 'zoom', 'color', 'text', 'sharpen', 'audio', 'fade'];
+function fontFile() {
+  const c = process.platform === 'win32' ? ['C:/Windows/Fonts/arialbd.ttf', 'C:/Windows/Fonts/arial.ttf'] : process.platform === 'darwin' ? ['/System/Library/Fonts/Supplemental/Arial Bold.ttf', '/Library/Fonts/Arial Bold.ttf'] : ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/TTF/DejaVuSans-Bold.ttf'];
+  return c.find(f => fs.existsSync(f)) || null;
+}
+const fesc = p => p.replace(/\\/g, '/').replace(/:/g, '\\:');
+const R = x => (+x).toFixed(3);
+function validateOp(kind, o) {
+  if (!OP_KINDS.includes(kind)) throw new Error('unknown edit type');
+  const p = o.params || {}, s = o.start_s == null ? null : +o.start_s, e = o.end_s == null ? null : +o.end_s;
+  if (['cut', 'speed', 'zoom', 'text'].includes(kind) && !(s >= 0 && e > s)) throw new Error('This edit needs a start and an end (end after start).');
+  if (kind === 'speed' && !(p.factor >= 0.5 && p.factor <= 2)) throw new Error('Speed must be between 0.5× and 2×.');
+  if (kind === 'zoom' && !(p.scale >= 1.05 && p.scale <= 3)) throw new Error('Zoom must be between 1.05× and 3×.');
+  if (kind === 'text' && !String(p.text || '').trim()) throw new Error('Enter the text to show.');
+  return { start_s: s, end_s: e, params: JSON.stringify(p) };
+}
+// Pure function: edit list + source facts -> ffmpeg args (testable without running ffmpeg).
+function buildEditPlan(tech, ops, files = {}) {
+  const dur = tech.duration_s, W = tech.width, H = tech.height, hasA = !!tech.has_audio, texts = [];
+  const rng = o => (o.start_s != null && o.end_s != null ? `:enable='between(t,${R(o.start_s)},${R(o.end_s)})'` : '');
+  const pre = []; let cur = 'v0'; let n = 0; const chain = []; // chain of filter statements
+  const step = (flt, label) => { const nxt = label || `v${++n}`; chain.push(`[${cur}]${flt}[${nxt}]`); cur = nxt; };
+  chain.push('[0:v]null[v0]');
+  for (const o of ops) {
+    const p = typeof o.params === 'string' ? JSON.parse(o.params || '{}') : o.params || {};
+    if (o.kind === 'color') step(`eq=brightness=${p.brightness ?? 0}:contrast=${p.contrast ?? 1}:saturation=${p.saturation ?? 1}:gamma=${p.gamma ?? 1}${rng(o)}`);
+    if (o.kind === 'sharpen') step(`unsharp=5:5:${p.amount ?? 1}:5:5:0${rng(o)}`);
+    if (o.kind === 'text') {
+      const ff = files.font; if (!ff) throw new Error('No usable font found for text overlays on this computer.');
+      const tf = `text${texts.length}.txt`; texts.push({ name: tf, text: String(p.text) });
+      const y = { top: 'h*0.12', middle: '(h-text_h)/2', bottom: 'h*0.78' }[p.pos] || 'h*0.78';
+      step(`drawtext=fontfile='${fesc(ff)}':textfile=${tf}:fontsize=${Math.round((p.size || 6) * H / 100)}:fontcolor=white:borderw=${Math.max(3, Math.round(H / 400))}:bordercolor=black:x=(w-text_w)/2:y=${y}${rng(o)}`);
+    }
+    if (o.kind === 'zoom') {
+      const z = +p.scale, fx = p.fx ?? 0.5, fy = p.fy ?? 0.5, a = `zA${n}`, b = `zB${n}`, zz = `zZ${n}`, nxt = `v${++n}`;
+      chain.push(`[${cur}]split[${a}][${b}]`, `[${b}]scale=iw*${z}:ih*${z},crop=${W}:${H}:(iw-${W})*${fx}:(ih-${H})*${fy}[${zz}]`, `[${a}][${zz}]overlay=0:0:enable='between(t,${R(o.start_s)},${R(o.end_s)})'[${nxt}]`);
+      cur = nxt;
+    }
+  }
+  // segments (cuts remove, speed changes tempo)
+  const cuts = ops.filter(o => o.kind === 'cut'), speeds = ops.filter(o => o.kind === 'speed');
+  const pts = new Set([0, dur]); [...cuts, ...speeds].forEach(o => { pts.add(Math.max(0, Math.min(dur, o.start_s))); pts.add(Math.max(0, Math.min(dur, o.end_s))); });
+  const P = [...pts].sort((a, b) => a - b), segs = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const a = P[i], b = P[i + 1]; if (b - a < 0.04) continue; const mid = (a + b) / 2;
+    if (cuts.some(c => mid >= c.start_s && mid <= c.end_s)) continue;
+    const sp = [...speeds].reverse().find(sx => mid >= sx.start_s && mid <= sx.end_s); const f = sp ? (typeof sp.params === 'string' ? JSON.parse(sp.params) : sp.params).factor : 1;
+    segs.push({ a, b, f });
+  }
+  if (!segs.length) throw new Error('Everything is cut — nothing would be left.');
+  const outDur = segs.reduce((s, g) => s + (g.b - g.a) / g.f, 0);
+  if (segs.length > 1) { chain.push(`[${cur}]split=${segs.length}${segs.map((_, i) => `[c${i}]`).join('')}`); if (hasA) chain.push(`[0:a]asplit=${segs.length}${segs.map((_, i) => `[d${i}]`).join('')}`); }
+  segs.forEach((g, i) => { const vin = segs.length > 1 ? `c${i}` : cur, ain = hasA ? (segs.length > 1 ? `d${i}` : '0:a') : ''; chain.push(`[${vin}]trim=${R(g.a)}:${R(g.b)},setpts=(PTS-STARTPTS)/${g.f}[sv${i}]`); if (hasA) chain.push(`[${ain}]atrim=${R(g.a)}:${R(g.b)},asetpts=PTS-STARTPTS${g.f !== 1 ? `,atempo=${g.f}` : ''}[sa${i}]`); });
+  chain.push(`${segs.map((_, i) => `[sv${i}]${hasA ? `[sa${i}]` : ''}`).join('')}concat=n=${segs.length}:v=1:a=${hasA ? 1 : 0}[cv]${hasA ? '[ca]' : ''}`);
+  const fade = ops.find(o => o.kind === 'fade'), fp = fade && (typeof fade.params === 'string' ? JSON.parse(fade.params) : fade.params);
+  let vf = '[cv]null[ov]'; if (fp) { const parts = []; if (fp.in > 0) parts.push(`fade=t=in:st=0:d=${fp.in}`); if (fp.out > 0) parts.push(`fade=t=out:st=${R(Math.max(0, outDur - fp.out))}:d=${fp.out}`); if (parts.length) vf = `[cv]${parts.join(',')}[ov]`; }
+  chain.push(vf);
+  if (hasA) {
+    const au = ops.find(o => o.kind === 'audio'), ap = au && (typeof au.params === 'string' ? JSON.parse(au.params) : au.params), af = [];
+    if (ap?.volume_db) af.push(`volume=${ap.volume_db}dB`); if (ap?.loudnorm) af.push('loudnorm=I=-14:TP=-1.5:LRA=11');
+    if (fp?.in > 0) af.push(`afade=t=in:st=0:d=${fp.in}`); if (fp?.out > 0) af.push(`afade=t=out:st=${R(Math.max(0, outDur - fp.out))}:d=${fp.out}`);
+    chain.push(`[ca]${af.length ? af.join(',') : 'anull'}[oa]`);
+  }
+  return { filter: chain.join(';'), texts, outDur, hasA, segments: segs };
+}
+const jobDir = id => { const d = path.join(DATA, 'jobs', String(id)); fs.mkdirSync(d, { recursive: true }); return d; };
+function startEditRender(versionId) {
+  const v = get('SELECT * FROM versions WHERE id=?', versionId); if (!v?.file_name) throw new Error('Upload a video file first.');
+  const ops = all('SELECT * FROM edit_ops WHERE version_id=? ORDER BY id', versionId); if (!ops.length) throw new Error('Add at least one edit first.');
+  const tech = JSON.parse(v.tech), plan = buildEditPlan(tech, ops, { font: fontFile() });
+  const out = `edit-${v.id}-${Date.now()}.mp4`;
+  const eid = Number(run('INSERT INTO exports(version_id,out_name,settings,status) VALUES(?,?,?,?)', v.id, out, JSON.stringify({ kind: 'edits', count: ops.length }), 'running').lastInsertRowid);
+  const dir = jobDir(eid); plan.texts.forEach(t => fs.writeFileSync(path.join(dir, t.name), t.text));
+  const outp = path.join(EXPORTS, out);
+  const args = ['-y', '-hide_banner', '-loglevel', 'error', '-progress', 'pipe:1', '-i', filePath(v.file_name), '-filter_complex', plan.filter, '-map', '[ov]', ...(plan.hasA ? ['-map', '[oa]'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', ...(plan.hasA ? ['-c:a', 'aac', '-b:a', '192k'] : []), '-movflags', '+faststart', outp];
+  const p = spawn('ffmpeg', args, { cwd: dir }); let err = '';
+  p.stdout.on('data', d => { const m = /out_time_ms=(\d+)/.exec(String(d)); if (m) run('UPDATE exports SET progress=? WHERE id=?', Math.min(0.99, +m[1] / 1e6 / plan.outDur), eid); });
+  p.stderr.on('data', d => { err += d; });
+  p.on('close', async code => {
+    if (code !== 0) return run("UPDATE exports SET status='failed', error=? WHERE id=?", err.slice(-500), eid);
+    try { const t2 = await probe(outp); fs.copyFileSync(outp, filePath(out)); fs.chmodSync(filePath(out), 0o444);
+      const desc = ops.map(o => o.kind).join(', ');
+      const nv = Number(run('INSERT INTO versions(project_id,label,kind,file_name,changes,settings,tech) VALUES(?,?,?,?,?,?,?)', v.project_id, `${v.label} · edited`, 'experimental', out, `Edits applied to "${v.label}": ${desc}`, JSON.stringify({ change_tags: [...new Set(ops.map(o => ({ cut: 'Pacing', speed: 'Pacing', zoom: 'Zoom effects', color: 'Color grading', text: 'Caption style', sharpen: 'Lighting / rendering', audio: 'Sound effects', fade: 'Scene transitions' }[o.kind])))] }), JSON.stringify(t2)).lastInsertRowid);
+      run("UPDATE exports SET status='done', progress=1, new_version_id=? WHERE id=?", nv, eid);
+    } catch (e) { run("UPDATE exports SET status='failed', error=? WHERE id=?", String(e.message), eid); }
+  });
+  return eid;
+}
+// Thumbnail strip (one jpg, N tiles) for the timeline
+async function stripFor(versionId, n = 14) {
+  const v = get('SELECT * FROM versions WHERE id=?', versionId); if (!v?.file_name) return null;
+  const f = path.join(FRAMES, `strip-${v.id}-${n}.jpg`); if (fs.existsSync(f)) return f;
+  const dur = JSON.parse(v.tech || '{}').duration_s || 10;
+  await sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', filePath(v.file_name), '-vf', `fps=${n / dur},scale=-2:64,tile=${n}x1`, '-frames:v', '1', '-q:v', '5', f]);
+  return f;
+}
+
+module.exports = { OP_KINDS, validateOp, buildEditPlan, startEditRender, stripFor, fontFile, CHECKLIST, OK_EXT, saveUpload, streamMedia, probe, startExport, compareVersions, extractFrames, abResults, filePath, jobs, techChecks };

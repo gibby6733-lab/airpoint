@@ -184,6 +184,15 @@ async function api(req, res, url) {
   }
   if ((mm = p.match(/^\/api\/studio\/versions\/(\d+)\/checklist$/)) && m === 'PUT') { const b = await readBody(req); if (!studio.CHECKLIST.includes(b.item)) return send(res, 400, { error: 'unknown item' }); run('INSERT INTO checklist(version_id,item,checked) VALUES(?,?,?) ON CONFLICT(version_id,item) DO UPDATE SET checked=excluded.checked', +mm[1], b.item, b.checked ? 1 : 0); return send(res, 200, { ok: true }); }
   if ((mm = p.match(/^\/api\/studio\/versions\/(\d+)\/reprobe$/)) && m === 'POST') { const v = get('SELECT * FROM versions WHERE id=?', +mm[1]); if (!v?.file_name) return send(res, 400, { error: 'no file' }); const t = await studio.probe(studio.filePath(v.file_name)); run('UPDATE versions SET tech=? WHERE id=?', JSON.stringify(t), v.id); return send(res, 200, t); }
+
+  if ((mm = p.match(/^\/api\/studio\/versions\/(\d+)\/ops$/))) {
+    const id = +mm[1];
+    if (m === 'GET') return send(res, 200, all('SELECT * FROM edit_ops WHERE version_id=? ORDER BY id', id).map(o => ({ ...o, params: JSON.parse(o.params || '{}') })));
+    if (m === 'POST') { const b = await readBody(req); try { const o = studio.validateOp(b.kind, b); return send(res, 200, { id: Number(run('INSERT INTO edit_ops(version_id,kind,start_s,end_s,params) VALUES(?,?,?,?,?)', id, b.kind, o.start_s, o.end_s, o.params).lastInsertRowid) }); } catch (e) { return send(res, 400, { error: e.message }); } }
+  }
+  if ((mm = p.match(/^\/api\/studio\/ops\/(\d+)$/)) && m === 'DELETE') { run('DELETE FROM edit_ops WHERE id=?', +mm[1]); return send(res, 200, { ok: true }); }
+  if ((mm = p.match(/^\/api\/studio\/versions\/(\d+)\/render-edits$/)) && m === 'POST') { try { return send(res, 200, { export_id: studio.startEditRender(+mm[1]) }); } catch (e) { return send(res, 400, { error: e.message }); } }
+  if ((mm = p.match(/^\/api\/studio\/versions\/(\d+)\/strip$/))) { const f = await studio.stripFor(+mm[1]).catch(() => null); if (!f) return send(res, 404, { error: 'no strip' }); res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'max-age=3600' }); return fs.createReadStream(f).pipe(res); }
   if (p === '/api/studio/compare' && m === 'POST') { const b = await readBody(req); try { return send(res, 200, await studio.compareVersions(+b.a, +b.b)); } catch (e) { return send(res, 200, { error: e.message }); } }
   if ((mm = p.match(/^\/api\/studio\/versions\/(\d+)\/export$/)) && m === 'POST') { const b = await readBody(req); try { return send(res, 200, { export_id: studio.startExport(+mm[1], b) }); } catch (e) { return send(res, 400, { error: e.message }); } }
   if (p === '/api/studio/exports') return send(res, 200, all('SELECT * FROM exports ORDER BY id DESC LIMIT 50'));

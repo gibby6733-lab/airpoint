@@ -1,7 +1,7 @@
 'use strict';
 // Studio Lab UI. Everything here is plain code; the only AI call is the explicit "Analyze Video Quality with Claude" button.
-let stTab = 'workspace', stProject = null, stVersion = null;
-const ST_TABS = [['workspace', 'Files'], ['quality', 'Quality'], ['edits', 'Versions'], ['ab', 'A/B tests'], ['check', 'Checklist'], ['library', 'Saved work']];
+let stTab = 'edit', stProject = null, stVersion = null;
+const ST_TABS = [['edit', 'Edit'], ['workspace', 'Files'], ['quality', 'Quality'], ['edits', 'Versions'], ['ab', 'A/B tests'], ['check', 'Checklist'], ['library', 'Saved work']];
 const RATINGS = ['Sharpness', 'Lighting', 'Shadows', 'Color grading', 'Motion smoothness', 'Animation consistency', 'Background quality', 'Character detail', 'Texture quality', 'Visual clarity', 'Compression / export'];
 const CHANGE_TAGS = ['Opening hook', 'Pacing', 'Scene transitions', 'Camera angles', 'Zoom effects', 'Text placement', 'Caption style', 'Sound effects', 'Background music', 'Voice / narration', 'Color grading', 'Scene composition', 'Animation timing', 'Lighting / rendering'];
 const vurl = v => (v.file_name ? '/media/' + encodeURIComponent(v.file_name) : null);
@@ -15,7 +15,7 @@ SUB.studio = async () => {
   const proj = projects.find(p => p.id === stProject);
   if (proj && !proj.versions.find(v => v.id === stVersion)) stVersion = proj.versions[0]?.id ?? null;
   const ver = proj?.versions.find(v => v.id === stVersion);
-  const body = await ({ workspace: wsTab, quality: qualityTab, edits: editsTab, ab: abTab, check: checkTab, library: libTab }[stTab])(projects, proj, ver);
+  const body = await ({ edit: editorTab, workspace: wsTab, quality: qualityTab, edits: editsTab, ab: abTab, check: checkTab, library: libTab }[stTab])(projects, proj, ver);
   const picker = h('div', { class: 'row' }, h('select', { class: 'inline', onchange: e => { stProject = +e.target.value; stVersion = null; render(); } }, !projects.length && h('option', {}, 'No projects'), projects.map(p => h('option', { value: p.id, selected: p.id === stProject }, p.name))),
     proj && h('select', { class: 'inline', onchange: e => { stVersion = +e.target.value; render(); } }, proj.versions.map(v => h('option', { value: v.id, selected: v.id === stVersion }, `${v.approved ? '✔ ' : ''}${v.label} [${v.kind}]`))),
     h('button', { class: 'btn', onclick: newProject }, '+ Project'));
@@ -107,4 +107,100 @@ async function libTab(projects) {
   return h('div', {}, h('div', { class: 'row' }, h('input', { placeholder: 'Search projects, versions, changes…', value: libQ, oninput: e => { libQ = e.target.value; clearTimeout(window._t2); window._t2 = setTimeout(render, 300); } })),
     h('div', { class: 'grid2', style: 'margin-top:12px' }, fp.map(p => { const ap = p.versions.find(v => v.approved), orig = p.versions.find(v => v.kind === 'original'); return h('div', { class: 'panel' }, h('h2', {}, p.name), h('div', { class: 'note' }, `${p.versions.length} versions · created ${p.created_at}`), ap ? h('div', {}, h('span', { class: 'pill s-Published' }, 'approved: ' + ap.label), h('div', { class: 'note' }, JSON.stringify(ap.settings.ratings || {}))) : h('div', { class: 'note' }, 'No approved version yet.'), h('div', { class: 'grid2' }, orig && h('div', {}, h('b', {}, 'Before: ' + orig.label), player(orig)), ap && ap !== orig && h('div', {}, h('b', {}, 'After: ' + ap.label), player(ap))), h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { stProject = p.id; stTab = 'workspace'; render(); } }, 'Open'), h('button', { class: 'btn sm', onclick: async () => { await api(`/studio/projects/${p.id}/duplicate`, 'POST', {}); toast('Duplicated (settings reused, files shared read-only)'); render(); } }, 'Duplicate & reuse settings'))); }), !fp.length && h('div', { class: 'note' }, 'Nothing matches.')),
     h('h2', { style: 'margin-top:16px' }, 'Experiments'), h('div', { class: 'panel' }, h('table', {}, exps.filter(e => !q || (e.name + e.hypothesis + e.changed + e.conclusion).toLowerCase().includes(q)).map(e => h('tr', {}, h('td', {}, e.name), h('td', {}, e.changed || '—'), h('td', {}, e.tested_at || ''), h('td', {}, e.conclusion ? e.conclusion.slice(0, 80) : ''), h('td', {}, h('button', { class: 'btn sm', onclick: async () => { await api(`/studio/experiments/${e.id}/duplicate`, 'POST', {}); render(); } }, 'Duplicate'))))), !exps.length && h('div', { class: 'note' }, 'No experiments saved yet.')));
+}
+
+// ================= Editing Room =================
+let erTime = 0, erCutStart = null, erOpen = null, erSub = 'edit';
+const TOOLS = [
+  ['cut', '✂️', 'Cut out a section', 'Remove part of the video'],
+  ['speed', '⏩', 'Change speed', 'Speed up or slow down a part'],
+  ['zoom', '🔍', 'Zoom in', 'Push in on the action'],
+  ['color', '🎨', 'Color grade', 'Brightness, contrast, color'],
+  ['text', '🔤', 'Add text', 'Headline or caption on screen'],
+  ['sharpen', '✨', 'Sharpen', 'Crisper detail'],
+  ['audio', '🔊', 'Sound', 'Volume and loudness'],
+  ['fade', '🌗', 'Fade', 'Fade in / out'],
+];
+const OP_LABEL = { cut: 'Cut', speed: 'Speed', zoom: 'Zoom', color: 'Color', text: 'Text', sharpen: 'Sharpen', audio: 'Sound', fade: 'Fade' };
+const fmtT = t => { t = Math.max(0, t || 0); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
+
+function uploadFile(f, projectId, label, onProgress, done) {
+  const xhr = new XMLHttpRequest(); xhr.open('POST', `/api/studio/upload?project=${projectId}&name=${encodeURIComponent(f.name)}&label=${encodeURIComponent(label || '')}`);
+  xhr.setRequestHeader('x-requested-with', 'dashboard'); xhr.upload.onprogress = ev => onProgress(Math.round((ev.loaded / ev.total) * 100));
+  xhr.onload = () => { const r = JSON.parse(xhr.responseText || '{}'); r.ok ? done(r) : toast(r.error || 'Upload failed', true); onProgress(null); }; xhr.onerror = () => { toast('Upload failed', true); onProgress(null); }; xhr.send(f);
+}
+
+async function editorTab(projects, proj, ver) {
+  if (!proj) return h('div', { class: 'banner info' }, 'Create a project first (+ Project, top right).');
+  const ops = ver?.file_name ? await api(`/studio/versions/${ver.id}/ops`) : [];
+  const dur = ver?.tech?.duration_s || 0;
+  const root = h('div', { class: 'er' });
+  const prog = h('div', { class: 'note' });
+
+  // ---- left: upload + tools ----
+  const drop = h('label', { class: 'er-drop' }, h('div', { class: 'er-ic' }, '⬆'), h('b', {}, 'Upload video to edit'), h('span', { class: 'note' }, 'MP4, MOV, WebM, MKV'), prog,
+    h('input', { type: 'file', accept: '.mp4,.mov,.webm,.mkv,.m4v,video/*', style: 'display:none', onchange: e => { const f = e.target.files[0]; if (!f) return; prog.textContent = 'Uploading…'; uploadFile(f, proj.id, '', p => { prog.textContent = p == null ? '' : `Uploading… ${p}%`; }, r => { stVersion = r.id; erTime = 0; toast('Uploaded'); render(); }); } }));
+  const toolForm = kind => {
+    const t0 = Math.round(erTime * 10) / 10, t1 = Math.min(dur, Math.round((t0 + 2) * 10) / 10), whole = h('input', { type: 'checkbox', id: 'f_whole', checked: ['color', 'sharpen'].includes(kind) });
+    const num = (id, label, v, min, max, step) => h('div', {}, h('label', {}, label, h('b', { id: id + '_v', style: 'float:right;color:var(--text)' }, v)), h('input', { type: 'range', id, min, max, step, value: v, oninput: e => { $('#' + id + '_v').textContent = e.target.value; } }));
+    const range = [field('From (s)', inp('f_s', t0, 'number')), field('To (s)', inp('f_e', t1, 'number'))];
+    const body = { cut: [...range, h('div', { class: 'note' }, 'This section is removed from the final video.')], speed: [...range, num('f_factor', 'Speed ×', 1.5, 0.5, 2, 0.1)], zoom: [...range, num('f_scale', 'Zoom ×', 1.3, 1.1, 2.5, 0.05), num('f_fx', 'Focus left–right %', 50, 0, 100, 1), num('f_fy', 'Focus up–down %', 40, 0, 100, 1)],
+      color: [num('f_b', 'Brightness', 0, -0.3, 0.3, 0.01), num('f_c', 'Contrast', 1.1, 0.7, 1.5, 0.01), num('f_sa', 'Saturation', 1.15, 0, 2, 0.01), num('f_g', 'Gamma', 1, 0.7, 1.5, 0.01), h('label', { class: 'chk' }, whole, ' Whole video'), h('div', { id: 'f_rng' }, ...range)], text: [field('Text', inp('f_text', '', 'text', 'e.g. $8 MILLION')), field('Position', sel('f_pos', ['top', 'middle', 'bottom'], 'bottom')), num('f_size', 'Size', 6, 3, 12, 0.5), ...range],
+      sharpen: [num('f_amt', 'Amount', 1, 0.3, 2, 0.1)], audio: [num('f_vol', 'Volume change (dB)', 0, -12, 12, 1), h('label', { class: 'chk' }, h('input', { type: 'checkbox', id: 'f_ln', checked: true }), ' Normalize loudness to −14 LUFS')], fade: [num('f_in', 'Fade in (s)', 0.3, 0, 2, 0.1), num('f_out', 'Fade out (s)', 0.5, 0, 2, 0.1)] }[kind];
+    const get = id => $('#' + id)?.value;
+    return h('div', { class: 'er-form' }, ...body, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn pri sm', onclick: async () => {
+      const b = { kind }; if (['cut', 'speed', 'zoom', 'text'].includes(kind) || (['color'].includes(kind) && !$('#f_whole').checked)) { b.start_s = +get('f_s'); b.end_s = +get('f_e'); }
+      b.params = { cut: {}, speed: { factor: +get('f_factor') }, zoom: { scale: +get('f_scale'), fx: get('f_fx') / 100, fy: get('f_fy') / 100 }, color: { brightness: +get('f_b'), contrast: +get('f_c'), saturation: +get('f_sa'), gamma: +get('f_g') }, text: { text: get('f_text'), pos: get('f_pos'), size: +get('f_size') }, sharpen: { amount: +get('f_amt') }, audio: { volume_db: +get('f_vol'), loudnorm: $('#f_ln')?.checked }, fade: { in: +get('f_in'), out: +get('f_out') } }[kind];
+      try { await api(`/studio/versions/${ver.id}/ops`, 'POST', b); erOpen = null; render(); } catch (e) { toast(e.message, true); } } }, 'Add edit'), h('button', { class: 'btn sm', onclick: () => { erOpen = null; render(); } }, 'Close')));
+  };
+  const left = h('div', { class: 'er-left' }, h('div', { class: 'er-brand' }, h('b', {}, 'EDITING'), h('b', {}, 'ROOM')), drop,
+    ver?.file_name ? TOOLS.map(([k, ic, t, d]) => h('div', {}, h('div', { class: 'er-tool' + (erOpen === k ? ' on' : ''), onclick: () => { erOpen = erOpen === k ? null : k; render(); } }, h('span', { class: 'er-ic' }, ic), h('div', { class: 'grow' }, h('b', {}, t), h('div', { class: 'note' }, d)), h('span', {}, erOpen === k ? '⌄' : '›')), erOpen === k && toolForm(k)))
+      : h('div', { class: 'note', style: 'padding:10px' }, 'Upload a video (or pick one under "My videos") to start editing.'));
+
+  // ---- center: preview ----
+  const vFinal = ver?.file_name ? h('video', { src: vurl(ver), preload: 'auto', playsinline: true }) : null, vIn = ver?.file_name ? h('video', { src: vurl(ver), muted: true, preload: 'auto', playsinline: true }) : null;
+  const overlay = h('div', { class: 'er-text' }), frameF = h('div', { class: 'er-frame' }, vFinal, overlay, h('span', { class: 'er-tag' }, 'FINAL')), frameI = h('div', { class: 'er-frame' }, vIn, h('span', { class: 'er-tag' }, 'INPUT'));
+  const apply = () => {
+    if (!vFinal) return; const t = vFinal.currentTime; erTime = t;
+    let filt = [], tr = '', origin = '50% 50%', rate = 1, txt = null;
+    for (const o of ops) { const on = o.start_s == null || (t >= o.start_s && t <= o.end_s), p = o.params;
+      if (!on) continue;
+      if (o.kind === 'color') filt.push(`brightness(${1 + (p.brightness ?? 0)}) contrast(${p.contrast ?? 1}) saturate(${p.saturation ?? 1})`);
+      if (o.kind === 'zoom') { tr = `scale(${p.scale})`; origin = `${(p.fx ?? 0.5) * 100}% ${(p.fy ?? 0.5) * 100}%`; }
+      if (o.kind === 'speed') rate = p.factor;
+      if (o.kind === 'text') txt = o;
+      if (o.kind === 'cut' && !vFinal.paused) { vFinal.currentTime = o.end_s + 0.01; }
+    }
+    vFinal.style.filter = filt.join(' '); vFinal.style.transform = tr; vFinal.style.transformOrigin = origin; if (vFinal.playbackRate !== rate) vFinal.playbackRate = rate;
+    if (txt) { overlay.textContent = txt.params.text; overlay.style.display = 'block'; overlay.style.top = { top: '12%', middle: '45%', bottom: '78%' }[txt.params.pos] || '78%'; overlay.style.fontSize = `calc(var(--erh) * ${(txt.params.size || 6) / 100})`; } else overlay.style.display = 'none';
+    if (vIn && Math.abs(vIn.currentTime - t) > 0.25) vIn.currentTime = t;
+    ph.style.left = (dur ? (t / dur) * 100 : 0) + '%'; clock.textContent = `${fmtT(t)} / ${fmtT(dur)}`;
+  };
+  // ---- bottom: transport + timeline ----
+  const clock = h('span', { class: 'note' }, `${fmtT(0)} / ${fmtT(dur)}`), ph = h('div', { class: 'er-ph' }, h('span', {}));
+  const play = h('button', { class: 'er-ctl', onclick: () => { if (!vFinal) return; if (vFinal.paused) { vFinal.play(); vIn.play(); play.textContent = '❚❚'; } else { vFinal.pause(); vIn.pause(); play.textContent = '▶'; } } }, '▶');
+  const cutBtn = h('button', { class: 'er-cut', onclick: async () => { if (!ver?.file_name) return; if (erCutStart == null) { erCutStart = Math.round(erTime * 10) / 10; cutBtn.textContent = `✂ Cut to here (from ${fmtT(erCutStart)})`; toast('Move the playhead to where the cut should end, then press again.'); } else { const a = erCutStart, b = Math.round(erTime * 10) / 10; erCutStart = null; if (b <= a) return toast('End must be after start.', true); await api(`/studio/versions/${ver.id}/ops`, 'POST', { kind: 'cut', start_s: a, end_s: b, params: {} }); render(); } } }, erCutStart == null ? '✂ Cut here' : `✂ Cut to here (from ${fmtT(erCutStart)})`);
+  const kinds = [...new Set(ops.map(o => o.kind))], lanes = ['cut', 'speed', 'zoom', 'text', 'color', 'sharpen', 'audio', 'fade'].filter(k => kinds.includes(k));
+  const bar = o => { const a = o.start_s ?? 0, b = o.end_s ?? dur; return h('div', { class: 'er-bar k-' + o.kind, style: `left:${(a / dur) * 100}%;width:${((b - a) / dur) * 100}%`, title: 'Click to remove', onclick: async e => { e.stopPropagation(); if (await confirmDlg('Remove this edit?', `${OP_LABEL[o.kind]}${o.start_s != null ? ` ${fmtT(o.start_s)}–${fmtT(o.end_s)}` : ' (whole video)'}`, 'Remove')) { await api('/studio/ops/' + o.id, 'DELETE'); render(); } } }, OP_LABEL[o.kind] + (o.kind === 'text' ? ': ' + o.params.text : '')); };
+  const tl = h('div', { class: 'er-tl', onclick: e => { if (!vFinal) return; const r = e.currentTarget.getBoundingClientRect(); const t = ((e.clientX - r.left) / r.width) * dur; vFinal.currentTime = Math.max(0, Math.min(dur, t)); apply(); } },
+    h('div', { class: 'er-ruler' }, ...Array.from({ length: Math.floor(dur / 5) + 1 }, (_, i) => h('span', { style: `left:${((i * 5) / dur) * 100}%` }, fmtT(i * 5)))),
+    h('div', { class: 'er-strip', style: ver?.file_name ? `background-image:url(/api/studio/versions/${ver.id}/strip)` : '' }), ...lanes.map(k => h('div', { class: 'er-lane' }, ops.filter(o => o.kind === k).map(bar))), ph);
+  if (vFinal) { vFinal.addEventListener('timeupdate', apply); vFinal.addEventListener('seeked', apply); vFinal.addEventListener('ended', () => { play.textContent = '▶'; }); vFinal.addEventListener('loadedmetadata', () => { vFinal.currentTime = Math.min(erTime, dur - 0.1); apply(); }); const loop = () => { if (!document.body.contains(vFinal)) return; if (!vFinal.paused) apply(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
+  // ---- top bar ----
+  const exp = h('div', { id: 'er_prog', class: 'note' });
+  const poll = async () => { const el = $('#er_prog'); if (!el || !ver) return; const l = (await api('/studio/exports')).filter(e => e.version_id === ver.id && JSON.parse(e.settings).kind === 'edits'); const e0 = l[0]; if (!e0) return; if (e0.status === 'running') { el.textContent = `Rendering… ${Math.round(e0.progress * 100)}%`; setTimeout(poll, 1200); } else if (e0.status === 'done' && !e0._seen) { el.textContent = ''; } else if (e0.status === 'failed') { el.textContent = 'Render failed: ' + e0.error; el.className = 'bad'; } };
+  const hist = h('div', { class: 'er-pop', style: 'display:none' }, ops.length ? ops.map(o => h('div', { class: 'row sb' }, h('span', {}, `${OP_LABEL[o.kind]}${o.start_s != null ? ` ${fmtT(o.start_s)}–${fmtT(o.end_s)}` : ''}`), h('button', { class: 'btn sm', onclick: async () => { await api('/studio/ops/' + o.id, 'DELETE'); render(); } }, '✕'))) : h('div', { class: 'note' }, 'No edits yet'));
+  const top = h('div', { class: 'row sb er-top' }, h('div', { class: 'er-tabs' }, [['edit', 'Edit'], ['videos', 'My videos'], ['how', 'How it works']].map(([k, l]) => h('button', { class: k === erSub ? 'on' : '', onclick: () => { erSub = k; render(); } }, l))),
+    h('div', { class: 'row', style: 'position:relative' }, exp, h('button', { class: 'er-pill', onclick: () => { hist.style.display = hist.style.display === 'none' ? 'block' : 'none'; } }, `🕘 ${ops.length} edit${ops.length === 1 ? '' : 's'} ▾`), hist,
+      h('button', { class: 'er-export', disabled: !ops.length, title: ops.length ? 'Render these edits into a NEW version (original untouched)' : 'Add an edit first', onclick: async () => { try { await api(`/studio/versions/${ver.id}/render-edits`, 'POST', {}); toast('Rendering a new version — original stays untouched.'); poll(); } catch (e) { toast(e.message, true); } } }, '⬇ Export')));
+
+  let center;
+  if (erSub === 'videos') center = h('div', { class: 'vgrid' }, proj.versions.map(v => h('div', { class: 'er-vcard', onclick: () => { stVersion = v.id; erSub = 'edit'; erTime = 0; render(); } }, v.file_name ? h('video', { src: vurl(v), muted: true, preload: 'metadata' }) : h('div', { class: 'note' }, 'link only'), h('b', {}, v.label), h('div', { class: 'note' }, v.kind + (v.tech ? ` · ${v.tech.duration_s.toFixed(0)}s` : '')))));
+  else if (erSub === 'how') center = h('div', { class: 'er-how' }, h('h2', {}, 'How the editing room works'), h('ol', {}, h('li', {}, 'Upload a video (or pick one in “My videos”).'), h('li', {}, 'Pick a tool on the left and add edits. Each shows on the timeline.'), h('li', {}, 'The preview applies them live (an approximation). Press ▶ to watch.'), h('li', {}, '“Cut here”: press once to mark the start, move the playhead, press again to remove that section.'), h('li', {}, 'Press Export. A NEW version is rendered with ffmpeg — your original is never changed.')), h('div', { class: 'banner info' }, 'These are real, deterministic edits (cut, speed, zoom, color, text, sharpen, sound, fade). AI scene-changing tools such as swapping people, relighting or changing the camera angle are not part of this editor.'));
+  else center = ver?.file_name ? h('div', {}, h('div', { class: 'er-stage' }, frameI, frameF), h('div', { class: 'er-bar2' }, play, clock, h('div', { class: 'grow' }), cutBtn, h('div', { class: 'grow' }), h('span', { class: 'note' }, 'Preview is approximate; Export renders the real result.')), tl, ops.length ? '' : h('div', { class: 'note', style: 'text-align:center;margin-top:10px' }, 'Pick a tool on the left to add your first edit.'))
+    : h('div', { class: 'er-empty' }, h('div', { class: 'note' }, 'No video selected. Upload one on the left.'));
+  root.append(left, h('div', { class: 'er-main' }, top, center));
+  setTimeout(() => { const fr = $('.er-frame'); if (fr) root.style.setProperty('--erh', fr.clientHeight + 'px'); poll(); }, 50);
+  return root;
 }

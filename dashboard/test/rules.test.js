@@ -50,3 +50,11 @@ test('studio rejects unsupported formats and missing data is labelled, not faked
   const ex = (await call('/api/studio/experiments', 'POST', { name: 'e' })).json.id;
   assert.match((await call('/api/studio/experiments/' + ex)).json.verdict, /Not enough comparable data/);
 });
+test('edit plan: cuts remove time, speed shortens it, impossible edits are refused', () => {
+  const studio = require('../lib/studio'); const tech = { duration_s: 30, width: 1080, height: 1920, has_audio: true };
+  const p = studio.buildEditPlan(tech, [{ kind: 'cut', start_s: 2, end_s: 5, params: {} }, { kind: 'speed', start_s: 10, end_s: 14, params: { factor: 2 } }], { font: null });
+  assert.ok(Math.abs(p.outDur - (30 - 3 - 2)) < 0.01, 'cut 3s + 4s at 2x saves 2s');
+  assert.throws(() => studio.buildEditPlan(tech, [{ kind: 'cut', start_s: 0, end_s: 30, params: {} }], {}), /nothing would be left/);
+  assert.throws(() => studio.validateOp('speed', { start_s: 1, end_s: 2, params: { factor: 5 } }), /0.5/);
+  assert.throws(() => studio.validateOp('zoom', { start_s: 3, end_s: 2, params: { scale: 1.5 } }), /end after start/);
+});
