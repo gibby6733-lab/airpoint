@@ -75,11 +75,11 @@ async function render() {
   try { main.replaceChildren(await VIEWS[current]()); } catch (e) { main.replaceChildren(h('div', { class: 'banner' }, 'Error: ' + e.message)); }
 }
 function setTheme(t) { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; try { localStorage.setItem('theme', t); } catch {} }
-try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+try { const t = localStorage.getItem('theme'); document.documentElement.dataset.theme = t === null ? 'redwhite' : t; if (t === '') delete document.documentElement.dataset.theme; } catch { document.documentElement.dataset.theme = 'redwhite'; }
 async function boot() {
   const st = await fetch('/api/state').then(r => r.json());
   if (!st.authed) return authScreen(st.users === 0);
-  $('#app').replaceChildren(h('div', { class: 'shell' }, h('nav', {}, h('div', { class: 'brand' }, 'Shorts ', h('b', {}, 'Command Center')), NAV.map(([k, l], i) => [h('button', { 'data-v': k, onclick: () => go(k) }, l)]), h('div', { class: 'sep' }), h('div', { class: 'note', style: 'padding:4px 12px' }, 'Look: ', h('select', { class: 'inline', onchange: e => setTheme(e.target.value) }, [['', 'Violet (dark)'], ['clean', 'Clean light'], ['ocean', 'Ocean'], ['forest', 'Forest'], ['warm', 'Warm light']].map(([v, l]) => h('option', { value: v, selected: v === (document.documentElement.dataset.theme || '') }, l)))), h('button', { onclick: async () => { await api('/logout', 'POST', {}); location.reload(); } }, 'Log out')), h('main')));
+  $('#app').replaceChildren(h('div', { class: 'shell' }, h('nav', {}, h('div', { class: 'brand' }, 'Shorts ', h('b', {}, 'Command Center')), NAV.map(([k, l], i) => [h('button', { 'data-v': k, onclick: () => go(k) }, l)]), h('div', { class: 'sep' }), h('div', { class: 'note', style: 'padding:4px 12px' }, 'Look: ', h('select', { class: 'inline', onchange: e => setTheme(e.target.value) }, [['redwhite', 'White & red'], ['', 'Violet (dark)'], ['clean', 'Clean light'], ['ocean', 'Ocean'], ['forest', 'Forest'], ['warm', 'Warm light']].map(([v, l]) => h('option', { value: v, selected: v === (document.documentElement.dataset.theme || '') }, l)))), h('button', { onclick: async () => { await api('/logout', 'POST', {}); location.reload(); } }, 'Log out')), h('main')));
   current = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; render();
 }
 function authScreen(first) {
