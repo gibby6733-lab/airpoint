@@ -149,8 +149,12 @@ export function makeCharacter(spec = {}) {
   const limb = (geo, m, px, py, off) => { const p = new THREE.Group(); p.position.set(px, py, 0); const o = mesh(geo, m, 0, off, 0); p.add(o); group.add(p); return p; };
   parts.legL = limb(rbox(.98, 2, .98, .08, 4), pantsM, -.5, 2, -1);
   parts.legR = limb(rbox(.98, 2, .98, .08, 4), pantsM, .5, 2, -1);
-  parts.armL = limb(rbox(.98, 2, .98, .08, 4), sleeveM, -1.5, 4, -1);
-  parts.armR = limb(rbox(.98, 2, .98, .08, 4), sleeveM, 1.5, 4, -1);
+  // arms pivot at the shoulder corner of the torso (not the arm centre) so they stay attached at every angle.
+  // Anything added to the pivot is redirected into `inner`, which sits where the old centred pivot was.
+  const arm = (side) => { const inner = limb(rbox(.98, 2, .98, .08, 4), sleeveM, 0, 0, -1); group.remove(inner);
+    const outer = new THREE.Group(); outer.position.set(side * .98, 3.9, 0); inner.position.set(side * .52, .1, 0); THREE.Group.prototype.add.call(outer, inner);
+    outer.add = (...o) => { inner.add(...o); return outer; }; group.add(outer); return outer; };
+  parts.armL = arm(-1); parts.armR = arm(1);
   [parts.armL, parts.armR].forEach((a) => { const hand = mesh(rbox(.9, .62, .9, .07, 4), skinM, 0, -1.72, 0); a.add(hand); });
   if (S.shoes) [parts.legL, parts.legR].forEach((l) => l.add(mesh(rbox(1.0, .42, 1.12, .12, 4), mat(S.shoes, { rough: .5 }), 0, -1.79, .07)));
 
