@@ -1,0 +1,16 @@
+{
+  "scenes_complete": false,
+  "characters_consistent": false,
+  "no_body_defects": false,
+  "expressions_ok": false,
+  "lipsync_ok": false,
+  "camera_framing_ok": false,
+  "lighting_ok": false,
+  "background_ok": false,
+  "audio_levels_ok": false,
+  "captions_ok": false,
+  "hook_ok": false,
+  "payoff_ok": false,
+  "pacing_ok": false,
+  "no_render_artifacts": false
+}
