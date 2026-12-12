@@ -87,6 +87,9 @@ class WorkflowTests(unittest.TestCase):
             res = {n: ok for n, ok, _ in studio.auto_checks(good)}
             self.assertTrue(res["loudness -16..-12 LUFS"])
             self.assertTrue(res["resolution>=1080x1920"] and res["aspect_9:16"] and res["duration_20-60s"] and res["audio_stream"])
+            long_ = Path(t, "l.mp4"); make_video(long_, 1080, 1920, 90)
+            self.assertFalse(dict((n, ok) for n, ok, _ in studio.auto_checks(long_, "short"))["duration_20-60s"])
+            self.assertTrue(dict((n, ok) for n, ok, _ in studio.auto_checks(long_, "story"))["duration_60-180s"])
             self.assertFalse({n: ok for n, ok, _ in studio.auto_checks(small)}["resolution>=1080x1920"])
             self.assertFalse({n: ok for n, ok, _ in studio.auto_checks(mute)}["audio_stream"])
 

@@ -10,7 +10,7 @@ Read `roblox-shorts/docs/channel-bible.md` first if you haven't this session.
 
 ## Non-negotiables
 - Every video belongs to one category: `school`, `richpoor`, `funny`.
-- Vertical 9:16, ≥1080×1920, 20–60 s, hook inside 2 s, no intro, clear payoff, loop where natural.
+- Vertical 9:16, ≥1080×1920, `short` = 20–60 s (default) or `story` = 60–180 s narrated (`new --format story`, see `docs/format-in-this-town.md`), hook inside 2 s, no intro, clear payoff, loop where natural.
 - **One lead: Rey** (reference `art/rey-reference.jpg`, spec in `data/characters.json`): messy dark fringe, black rectangular glasses, white earbuds, grey tee, dark jeans, black sneakers, **always smiling by default** (frown only as a deliberate beat). Calm, kind, observant — he reacts to town chaos, he doesn't cause it. Never change his locked spec mid-series; make a v2 "makeover" episode instead.
 - **Everyone else is a civilian** from the archetype kit in `characters.json` (rich kid, bully, gossip, teacher, cop, barista, grandma, delivery driver) with 2 randomized swatches. Civilians get names/sheets only after the promotion rule. Concept art: `art/character-lineup.png`.
 - Setting: a Brookhaven-style town (streets, cafe, school, mansion, park, shops). Reuse sets.

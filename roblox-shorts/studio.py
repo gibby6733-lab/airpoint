@@ -14,6 +14,7 @@ CATEGORIES = {"school": "Roblox School Stories", "richpoor": "Rich vs. Poor Robl
               "funny": "Funny Roblox Animations"}
 STATUSES = ["idea", "scripted", "animating", "rendering", "qc", "approved", "published"]
 WEIGHTS = {"hook_strength": .25, "viral": .20, "entertainment": .20, "retention": .25, "ease": .10}
+FORMATS = {"short": (20, 60), "story": (60, 180)}  # seconds; "story" = narrated multi-minute Short (YouTube allows up to 3 min)
 GREENLIGHT = 80
 MIN_VIDEOS_TO_JUDGE = 3
 CATEGORY_FLOOR = 0.20
@@ -115,7 +116,7 @@ def cmd_new(a):
     (d / "script.md").write_text(render_template(tpl, id=a.id, title=a.title, category=a.category,
                                                  character=a.character, hook_type=a.hook_type))
     (d / "meta.json").write_text(json.dumps({"id": a.id, "title": a.title, "category": a.category,
-                                             "status": "scripted", "created": date.today().isoformat()}, indent=2))
+                                             "format": a.format, "status": "scripted", "created": date.today().isoformat()}, indent=2))
     (d / "qc.json").write_text(json.dumps({k: False for k in MANUAL_QC}, indent=2))
     (d / "credits.md").write_text("# Audio & asset credits\n\n| asset | source | license |\n|---|---|---|\n")
     (d / "publish.md").write_text(f"# Publish\nTitle:\nDescription:\nHashtags: #Shorts #Roblox\nMade for kids: set in Studio\n")
@@ -152,8 +153,9 @@ def loudness(path):
     return float(m[-1]) if m else None
 
 
-def auto_checks(path):
+def auto_checks(path, fmt="short"):
     """Return list of (name, ok, detail)."""
+    lo, hi = FORMATS[fmt]
     info = probe(path)
     v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
     au = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
@@ -164,7 +166,7 @@ def auto_checks(path):
     dur = float(info["format"]["duration"])
     res.append(("resolution>=1080x1920", w >= 1080 and h >= 1920, f"{w}x{h}"))
     res.append(("aspect_9:16", abs(w / h - 9 / 16) < 0.01, f"{w / h:.4f}"))
-    res.append(("duration_20-60s", 20 <= dur <= 60, f"{dur:.1f}s"))
+    res.append((f"duration_{lo}-{hi}s", lo <= dur <= hi, f"{dur:.1f}s ({fmt} format)"))
     res.append(("audio_stream", au is not None, au["codec_name"] if au else "missing"))
     if au:
         lu = loudness(path)
@@ -180,7 +182,9 @@ def cmd_qc(a):
         return 1
     ok = True
     print(f"QC for {a.id}: {video}")
-    for name, good, detail in auto_checks(video):
+    meta = json.loads((d / "meta.json").read_text()) if (d / "meta.json").exists() else {}
+    fmt = a.format or meta.get("format", "short")
+    for name, good, detail in auto_checks(video, fmt):
         print(f"  [{'PASS' if good else 'FAIL'}] {name}: {detail}")
         ok &= good
     qc = json.loads((d / "qc.json").read_text()) if (d / "qc.json").exists() else {k: False for k in MANUAL_QC}
@@ -369,9 +373,10 @@ def main(argv=None):
         s.add_argument("--" + k.replace("_", "-"), dest=k, type=int, choices=range(1, 6), required=True)
     s.add_argument("--force", action="store_true"); s.set_defaults(f=cmd_add)
     s = sub.add_parser("new"); s.add_argument("id"); s.add_argument("--category", required=True, choices=CATEGORIES)
-    s.add_argument("--title", required=True); s.add_argument("--character", default="-"); s.add_argument("--hook-type", default="-"); s.set_defaults(f=cmd_new)
+    s.add_argument("--title", required=True); s.add_argument("--character", default="-"); s.add_argument("--hook-type", default="-")
+    s.add_argument("--format", choices=FORMATS, default="short"); s.set_defaults(f=cmd_new)
     s = sub.add_parser("status"); s.add_argument("id"); s.add_argument("status", choices=STATUSES); s.set_defaults(f=cmd_status)
-    s = sub.add_parser("qc"); s.add_argument("id"); s.add_argument("--file"); s.set_defaults(f=cmd_qc)
+    s = sub.add_parser("qc"); s.add_argument("id"); s.add_argument("--file"); s.add_argument("--format", choices=FORMATS); s.set_defaults(f=cmd_qc)
     s = sub.add_parser("report"); s.set_defaults(f=cmd_report)
     s = sub.add_parser("dashboard"); s.add_argument("--out"); s.set_defaults(f=cmd_dashboard)
     a = p.parse_args(argv)
