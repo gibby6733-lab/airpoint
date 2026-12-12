@@ -152,7 +152,7 @@ function stage(i) {
   while ((g[0] > MX || g[1] > MY) && adj < 90) { adj++; cam.position.copy(tgt).addScaledVector(dir0, 1 + adj * .03); clampP(); cam.lookAt(tgt); if (d.roll) cam.rotateZ(d.roll); cam.updateMatrixWorld(); g = maxNdc(pts); }
   if (g[0] > MX || g[1] > MY) { let k = 0; while ((g[0] > MX || g[1] > MY) && k++ < 40) { cam.fov *= 1.03; g = maxNdc(pts); } }
   let ymin = 9, ymax = -9; for (const q of pts) { v.copy(q).project(cam); ymin = Math.min(ymin, v.y); ymax = Math.max(ymax, v.y); }
-  log[i] = { i, shot: s.id, ymin: +ymin.toFixed(3), ymax: +ymax.toFixed(3), adj, fovAdd: +(cam.fov / (d.fov || 46)).toFixed(3), mx: +g[0].toFixed(3), my: +g[1].toFixed(3) };
+  log[i] = { cx: +cam.position.x.toFixed(4), cy: +cam.position.y.toFixed(4), cz: +cam.position.z.toFixed(4), i, shot: s.id, ymin: +ymin.toFixed(3), ymax: +ymax.toFixed(3), adj, fovAdd: +(cam.fov / (d.fov || 46)).toFixed(3), mx: +g[0].toFixed(3), my: +g[1].toFixed(3) };
   return { d, L };
 }
 window.checkAll = () => { for (let i = 0; i < window.TOTAL_FRAMES; i++) stage(i); return log; };
