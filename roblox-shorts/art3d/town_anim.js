@@ -1,5 +1,6 @@
 // Animated town flythrough: traffic with working lights, pedestrians, spinning Ferris wheel. Frame-addressable, so it renders in parallel.
 import * as THREE from 'three';
+import { makeLook } from './look.js';
 import { buildTown } from './town.js';
 import { createSim } from './town_sim.js';
 const q = new URLSearchParams(location.search), W = +q.get('w') || 720, H = +q.get('h') || 1280, FPS = +q.get('fps') || 24, DUR = +q.get('dur') || 12, theme = q.get('theme') || 'maple', seed = +q.get('seed') || 7;
@@ -16,5 +17,5 @@ window.TOTAL_FRAMES = Math.round(DUR * FPS);
 window.renderFrame = (n) => { const t = n / FPS; sim.advance(t); const u = t / DUR; // map time -> curve parameter by keyframe times so speed follows the keyframes
   let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const f = ease(Math.min(1, Math.max(0, (t - K[i][0]) / (K[i + 1][0] - K[i][0])))), s = (i + f) / (K.length - 1);
   cp.getPoint(s, tmp); cam.position.copy(tmp); cl.getPoint(s, tmp); cam.lookAt(tmp); cam.updateMatrixWorld(); const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd);
-  T.fitSun(cam.position.x + fwd.x * 70, cam.position.z + fwd.z * 70, cam.position.y > 30 ? 330 : 160); r.render(sc, cam); return r.domElement.toDataURL('image/jpeg', .9); };
+  T.fitSun(cam.position.x + fwd.x * 70, cam.position.z + fwd.z * 70, cam.position.y > 30 ? 330 : 160); (window.__look ||= makeLook(r, sc, cam, W, H)).render(); return r.domElement.toDataURL('image/jpeg', .92); };
 window.__ready = true;

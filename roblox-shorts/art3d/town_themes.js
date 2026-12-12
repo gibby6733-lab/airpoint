@@ -1,9 +1,9 @@
 // Theme palettes for the town generator. Add a theme = a new entry here.
 export const THEMES = {
-  maple: { walls: ['brick','siding','stucco'], name: 'Maple Crossing', sky: ['#4ea4ee', '#d4ebff'], fog: '#d4e9fa', fogN: 90, fogF: 260, sun: ['#fff1dc', 2.6], sunPos: [40, 70, 60], hemi: ['#e2eeff', '#e8d8c4', 1.0],
+  maple: { walls: ['brick','siding','stucco'], name: 'Maple Crossing', sky: ['#1c6fe6', '#b9dcff'], fog: '#c6def8', fogN: 90, fogF: 260, sun: ['#fff1dc', 2.6], sunPos: [40, 70, 60], hemi: ['#e2eeff', '#e8d8c4', 1.0],
     bld: ['#f4c7a1', '#a8d4f0', '#f2a6a6', '#c3e2b0', '#f6e08f', '#c9b5ea', '#fbf6ea'], roof: ['#a0503c', '#6b4a8a', '#3e6a8a', '#8a3c3c'], trim: '#ffffff', door: ['#8a5a3a', '#3e6a8a', '#b2453e', '#2f7a5a'],
     grass: '#6dbf5a', ground: '#6dbf5a', road: '#5b606a', walk: '#d9dde2', tree: ['#4fa65c', '#5cb868', '#7acb6d'], flowers: ['#ff7a9c', '#ffd23f', '#ffffff', '#c58bff'], cars: ['#d94f4f', '#3f7ad9', '#f2c230', '#ffffff', '#3aa66a'], windows: 0, glass: '#bfe6ff', hills: '#7fc27a' },
-  seaside: { walls: ['stucco','siding','stucco'], name: 'Pastel Bay', sky: ['#2fb4ee', '#eafaff'], fog: '#dff4ff', fogN: 100, fogF: 280, sun: ['#fffaf0', 2.8], sunPos: [-30, 80, 55], hemi: ['#e6f6ff', '#f6e9cf', 1.05],
+  seaside: { walls: ['stucco','siding','stucco'], name: 'Pastel Bay', sky: ['#0f9cf0', '#d9f3ff'], fog: '#dff4ff', fogN: 100, fogF: 280, sun: ['#fffaf0', 2.8], sunPos: [-30, 80, 55], hemi: ['#e6f6ff', '#f6e9cf', 1.05],
     bld: ['#ffd6df', '#d2f3ea', '#fff0c0', '#d3e3ff', '#ffe0c4', '#f6d7ff'], roof: ['#35b3ad', '#ff8a7a', '#4a7ad0', '#ffb347'], trim: '#ffffff', door: ['#35b3ad', '#ff8a7a', '#4a7ad0'],
     grass: '#8fd47a', ground: '#f1dfae', road: '#6a7079', walk: '#f3efe6', tree: ['#58c47a', '#7ad68a'], flowers: ['#ff8fb1', '#ffffff', '#ffe066'], cars: ['#ff8a7a', '#4ac7d9', '#ffe066', '#ffffff'], windows: 0, glass: '#c6efff', hills: '#8fd9c4', water: '#35b8e8' },
   autumn: { walls: ['brick','siding','brick'], name: 'Amber Hollow', sky: ['#f08c5a', '#ffe6c2'], fog: '#ffd8ae', fogN: 70, fogF: 230, sun: ['#ffc98f', 2.3], sunPos: [-70, 36, 50], hemi: ['#ffe6cc', '#c9a27a', .95],

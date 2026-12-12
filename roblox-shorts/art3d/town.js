@@ -32,8 +32,8 @@ export function buildTown(themeKey = 'maple', seed = 7, opts = {}) {
     const g = new THREE.Group(); g.position.set(x, 0, z); type = type || (T.pines ? pick(['round', 'pine', 'pine']) : pick(['round', 'round', 'round', 'pine', 'poplar'])); const c = pick(T.tree);
     put(g, new THREE.CylinderGeometry(.4 * s, .62 * s, 5 * s, 8), M(type === 'poplar' && false ? '#e8e0d0' : '#7a5330'), 0, 2.5 * s, 0);
     if (type === 'pine') for (let k = 0; k < 4; k++) put(g, new THREE.ConeGeometry((4.2 - k * .9) * s, 4.2 * s, 9), M(shade('#2f7a4a', .9 + k * .08), { roughness: .9, flatShading: true }), 0, (5 + k * 2.6) * s, 0);
-    else if (type === 'poplar') { const m = put(g, new THREE.IcosahedronGeometry(2.4 * s, 1), M(c, { roughness: .9, flatShading: true }), 0, 9 * s, 0); m.scale.set(1, 2.3, 1); }
-    else [[0, 7.5, 0, 3.8], [-1.9, 6, .5, 2.8], [2, 6.3, -.4, 3], [.3, 9.4, .2, 2.5]].forEach(([a, b, d, r]) => put(g, new THREE.IcosahedronGeometry(r * s, 1), M(c, { roughness: .9, flatShading: true }), a * s, b * s, d * s));
+    else if (type === 'poplar') { const m = put(g, new THREE.IcosahedronGeometry(2.4 * s, 2), M(c, { roughness: .85 }), 0, 9 * s, 0); m.scale.set(1, 2.3, 1); }
+    else [[0, 7.5, 0, 3.8], [-1.9, 6, .5, 2.8], [2, 6.3, -.4, 3], [.3, 9.4, .2, 2.5]].forEach(([a, b, d, r], i) => put(g, new THREE.IcosahedronGeometry(r * s, 2), M(shade(c, [1, .9, 1.06, 1.12][i]), { roughness: .85 }), a * s, b * s, d * s));
     root.add(g); return g;
   };
   const bush = (x, z, s = 1, c) => { const g = new THREE.Group(); g.position.set(x, 0, z); const col = c || pick(T.tree); for (let k = 0; k < 3; k++) put(g, new THREE.IcosahedronGeometry((1.1 - k * .12) * s, 0), M(col, { roughness: .9, flatShading: true }), (k - 1) * .9 * s, .9 * s, (k % 2) * .4 * s); root.add(g); };
@@ -95,7 +95,7 @@ export function buildTown(themeKey = 'maple', seed = 7, opts = {}) {
     const bx0 = XS[i] + ROAD / 2, bx1 = XS[i + 1] - ROAD / 2, bz0 = ZS[j] + ROAD / 2, bz1 = ZS[j + 1] - ROAD / 2, ix0 = bx0 + WALK, ix1 = bx1 - WALK, iz0 = bz0 + WALK, iz1 = bz1 - WALK, zone = zoneAt(j, i);
     blocks.push({ i, j, zone, bx0, bx1, bz0, bz1, ix0, ix1, iz0, iz1 });
     // sidewalk ring
-    const strip = (x0, x1, z0, z1) => { const w = x1 - x0, d = z1 - z0; box(root, w, .5, d, T.walk, (x0 + x1) / 2, .25, (z0 + z1) / 2, {}, .08); planeT(root, w, d, walkM, (x0 + x1) / 2, .51, (z0 + z1) / 2, w / 10, d / 10); };
+    const strip = (x0, x1, z0, z1) => { const w = x1 - x0, d = z1 - z0; box(root, w, .5, d, T.walk, (x0 + x1) / 2, .25, (z0 + z1) / 2, {}, .08); planeT(root, w, d, walkM, (x0 + x1) / 2, .51, (z0 + z1) / 2, w / 8, d / 8); };
     strip(bx0, bx1, bz0, bz0 + WALK); strip(bx0, bx1, bz1 - WALK, bz1); strip(bx0, bx0 + WALK, bz0 + WALK, bz1 - WALK); strip(bx1 - WALK, bx1, bz0 + WALK, bz1 - WALK);
     if (['down', 'civic', 'hospital', 'mall', 'gasres', 'school'].includes(zone)) planeT(root, ix1 - ix0, iz1 - iz0, lotM, (ix0 + ix1) / 2, .06, (iz0 + iz1) / 2, (ix1 - ix0) / 14, (iz1 - iz0) / 14);
     // street furniture along the block's sidewalk outer edge

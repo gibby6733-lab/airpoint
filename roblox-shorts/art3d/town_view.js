@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { makeLook } from './look.js';
 import { buildTown } from './town.js';
 import { createSim } from './town_sim.js';
 import { makeRey } from './rig.js';
@@ -51,4 +52,4 @@ T.fitSun(V.shadow[0], V.shadow[1], V.shadow[2]);
 const sim = createSim(T, sc, { seed: seed + 11, center: [V.pop[0], V.pop[1]], radius: V.pop[2] + 40, cars: Math.round(V.pop[3] * 1.1), peds: V.pop[3] }); sim.advance(tNow);
 if (V.rey) { const rey = makeRey(); rey.group.position.set(reyX, .5, reyZ + sd * .8); rey.group.rotation.y = sd > 0 ? -1.8 : -1.34; sc.add(rey.group); rey.parts.armR.rotation.z = 2.5; rey.parts.armR.rotation.x = -.1; rey.setExpression('smile'); }
 if (q.get('hide')) { T.buildings.filter((b) => b.kind.startsWith(q.get('hide'))).forEach((b) => { b.group.visible = false; }); }
-cam.position.set(...V.cam); cam.lookAt(...V.look); cam.fov = V.fov; cam.updateProjectionMatrix(); r.render(sc, cam); window.__done = true; window.__T = T;
+cam.position.set(...V.cam); cam.lookAt(...V.look); cam.fov = V.fov; cam.updateProjectionMatrix(); if (q.get('look') === '0') r.render(sc, cam); else makeLook(r, sc, cam, W, H).render(); window.__done = true; window.__T = T;

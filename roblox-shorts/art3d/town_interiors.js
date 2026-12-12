@@ -1,11 +1,17 @@
 // Film-set interiors for the town: five rooms (cafe, bakery, living room, classroom, hospital room) built as open-front sets.
 // These are SETS, not enterable buildings: the camera side is open, and each room has a window backdrop. Scale matches the town (character ~5 tall).
 import * as THREE from 'three';
-import { rng, M, box, put, shade, textTex, planeT } from './town_kit.js';
+import { rng, M, box, put, shade, textTex, planeT, uvBox, wallMat } from './town_kit.js';
 export const INTERIORS = ['cafe', 'bakery', 'living', 'classroom', 'hospital'];
 export const INTERIOR_FOR = { cafe: 'cafe', shop: 'bakery', house: 'living', apartment: 'living', school: 'classroom', hospital: 'hospital' }; // building kind -> room
 const PAL = { maple: ['#f1e6d0', '#d9c4a0', '#9a6b43'], seaside: ['#e8f4f6', '#b9dfe4', '#c79a62'], autumn: ['#f3dcc0', '#d9a56b', '#7d4a2a'], night: ['#d8d3e6', '#9aa0c8', '#5a4a6a'] };
-function floorTex(a, b, n = 16) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const s = 256 / 8; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = (i + j) % 2 ? a : b; g.fillRect(i * s, j * s, s, s); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n / 8, n / 8 * .8); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function floorMat(kind, a, b) { // wood planks for cafe/living/classroom, glazed tile for bakery/hospital; colour + height so grout/plank gaps catch light
+  const S = 512, mk = () => { const c = document.createElement('canvas'); c.width = c.height = S; return c; }, cc = mk(), hc = mk(), g = cc.getContext('2d'), h = hc.getContext('2d'); let sd = 7; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  if (kind === 'wood') { h.fillStyle = '#101010'; h.fillRect(0, 0, S, S); const pw = 64; for (let y = 0; y < 8; y++) { let x = -R() * 200; while (x < S) { const len = 180 + R() * 200; g.fillStyle = shade(R() > .5 ? a : b, .88 + R() * .24); g.fillRect(x + 1, y * pw + 1, len - 2, pw - 2); for (let k = 0; k < 7; k++) { g.strokeStyle = 'rgba(40,20,5,.10)'; g.lineWidth = 1.5; g.beginPath(); const yy = y * pw + 6 + R() * (pw - 12); g.moveTo(x, yy); g.bezierCurveTo(x + len * .3, yy + R() * 5 - 2.5, x + len * .6, yy + R() * 5 - 2.5, x + len, yy); g.stroke(); } const hv = 150 + R() * 60; h.fillStyle = `rgb(${hv},${hv},${hv})`; h.fillRect(x + 2, y * pw + 2, len - 4, pw - 4); x += len; } } }
+  else { const n = 8, ts = S / n; g.fillStyle = shade(a, .7); g.fillRect(0, 0, S, S); h.fillStyle = '#101010'; h.fillRect(0, 0, S, S); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = shade((i + j) % 2 ? a : b, .94 + R() * .1); g.fillRect(i * ts + 2, j * ts + 2, ts - 4, ts - 4); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(i * ts + 2, j * ts + 2, ts - 4, 3); h.fillStyle = '#d0d0d0'; h.fillRect(i * ts + 2, j * ts + 2, ts - 4, ts - 4); } }
+  const w = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; const k = kind === 'wood' ? 9 : 6; t.repeat.set(k, k * .8); return t; };
+  return new THREE.MeshStandardMaterial({ map: w(cc, true), bumpMap: w(hc, false), bumpScale: 2, roughness: kind === 'wood' ? .55 : .6, metalness: 0 });
+}
 const chair = (g, x, z, ry, c) => { const h = new THREE.Group(); h.position.set(x, 0, z); h.rotation.y = ry; box(h, 2.2, .4, 2.2, c, 0, 2, 0, {}, .08); box(h, 2.2, 2.4, .35, c, 0, 3.4, -1, {}, .08); for (const sx of [-.9, .9]) for (const sz of [-.9, .9]) box(h, .3, 2, .3, shade(c, .6), sx, 1, sz, {}, .04); g.add(h); };
 const table = (g, x, z, w = 5, d = 3.2, c = '#9a6b43') => { box(g, w, .35, d, c, x, 3, z, {}, .08); for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, .4, 3, .4, shade(c, .7), x + sx * (w / 2 - .5), 1.5, z + sz * (d / 2 - .5), {}, .05); };
 const plant = (g, x, z, s = 1) => { box(g, 1.6 * s, 1.6 * s, 1.6 * s, '#b5651d', x, .8 * s, z, {}, .15); put(g, new THREE.IcosahedronGeometry(1.4 * s, 0), M('#3f9a4a'), x, 2.6 * s, z); put(g, new THREE.IcosahedronGeometry(1 * s, 0), M('#52b05c'), x + .5 * s, 3.5 * s, z); };
@@ -19,8 +25,8 @@ export function buildInterior(kind, themeKey = 'maple', seed = 3) {
   const root = new THREE.Group(), W = 52, D = 38, H = 15, hw = W / 2, hd = D / 2; const sky = night ? '#2b3070' : '#bfe3ff';
   const wall = { cafe: '#e9c9a0', bakery: '#f6d5d5', living: pal[0], classroom: '#e8efd0', hospital: '#e4f1f3' }[kind] || pal[0], floorA = { cafe: '#8a5a3a', bakery: '#f2e4d0', living: '#b98a5a', classroom: '#c9a46a', hospital: '#e6eef0' }[kind], floorB = { cafe: '#7a4a2f', bakery: '#d9b99a', living: '#a97a4a', classroom: '#b8935a', hospital: '#c9d9dd' }[kind];
   // shell: floor, back wall, side walls, skirting, ceiling beams (the front, camera side, is open)
-  put(root, new THREE.PlaneGeometry(W + 40, D + 40), new THREE.MeshStandardMaterial({ map: floorTex(floorA, floorB, 22), roughness: .7 }), 0, 0, 0).rotation.x = -Math.PI / 2;
-  box(root, W + 2, H, 1, wall, 0, H / 2, -hd - .5, {}, .02); for (const s of [-1, 1]) box(root, 1, H, D + 1, shade(wall, .94), s * (hw + .5), H / 2, 0, {}, .02);
+  put(root, new THREE.PlaneGeometry(W + 40, D + 40), floorMat(['cafe', 'living', 'classroom'].includes(kind) ? 'wood' : 'tile', floorA, floorB), 0, 0, 0).rotation.x = -Math.PI / 2;
+  uvBox(root, W + 2, H, 1, wallMat(kind === 'classroom' || kind === 'hospital' ? 'stucco' : 'stucco', wall), 0, H / 2, -hd - .5, .02, 10); for (const s of [-1, 1]) uvBox(root, 1, H, D + 1, wallMat('stucco', shade(wall, .94)), s * (hw + .5), H / 2, 0, .02, 10);
   box(root, W + 2, 1.4, .3, '#ffffff', 0, .7, -hd + .1, {}, .03); for (const s of [-1, 1]) box(root, .3, 1.4, D, '#ffffff', s * (hw - .1), .7, 0, {}, .03);
   box(root, W + 2, 1, 1.6, '#fff', 0, H - .2, -hd + .3, {}, .03);
   // the sky behind the open windows is a flat colour plus a distant street strip so it isn't a void
@@ -61,7 +67,7 @@ export function buildInterior(kind, themeKey = 'maple', seed = 3) {
   for (const win of WIN) { const col = night ? '#8fa0ff' : '#fff0d0', sp = new THREE.SpotLight(col, night ? 70 : 150, 70, .95, 1, 1.1); sp.position.set(win.x, win.y, win.z + 1.5); sp.target.position.set(win.x + (win.x > 0 ? -3 : 3), 0, win.z + 22); g.add(sp); g.add(sp.target);
     const mk = (geo, op) => new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })), L = 20, sh = new THREE.BufferGeometry(), x0 = win.x - win.w / 2, x1 = win.x + win.w / 2, dx = win.x > 0 ? -4 : 4;
     sh.setAttribute('position', new THREE.Float32BufferAttribute([x0, win.y + win.h / 2, win.z + .6, x1, win.y + win.h / 2, win.z + .6, x1 + dx, .1, win.z + L, x0, win.y + win.h / 2, win.z + .6, x1 + dx, .1, win.z + L, x0 + dx, .1, win.z + L], 3)); const shaft = mk(sh, night ? .05 : .09); shaft.renderOrder = 2; g.add(shaft);
-    const patch = mk(new THREE.PlaneGeometry(win.w * .95, 10), night ? .12 : .2); patch.rotation.x = -Math.PI / 2; patch.position.set(win.x + dx * .8, .12, win.z + L * .55); patch.renderOrder = 2; g.add(patch); }
+    const patch = mk(new THREE.PlaneGeometry(win.w * .95, 10), night ? .1 : .12); patch.rotation.x = -Math.PI / 2; patch.position.set(win.x + dx * .8, .12, win.z + L * .55); patch.renderOrder = 2; g.add(patch); }
   if (night) { for (const [x, z] of [[-12, 4], [12, 4], [0, 16]]) { const pl = new THREE.PointLight('#ffcf8a', 28, 40, 1.4); pl.position.set(x, 11, z); g.add(pl); } }
   // lighting: soft fill + a key from front-top; window "sky" planes are unlit so they read as bright daylight
   const hemi = new THREE.HemisphereLight(night ? '#9aa4ff' : '#ffffff', night ? '#2a2540' : '#d9c6a8', night ? .95 : .9); root.add(hemi);
