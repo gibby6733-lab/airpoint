@@ -11,8 +11,8 @@ Read `roblox-shorts/docs/channel-bible.md` first if you haven't this session.
 ## Non-negotiables
 - Every video belongs to one category: `school`, `richpoor`, `funny`.
 - Vertical 9:16, ≥1080×1920, `short` = 20–60 s (default) or `story` = 60–180 s narrated (`new --format story`, see `docs/format-in-this-town.md`), hook inside 2 s, no intro, clear payoff, loop where natural.
-- **One lead: Rey** (reference `art/rey-reference.jpg`, spec in `data/characters.json`): messy dark fringe, no glasses (removed by owner), white earbuds, grey tee, dark jeans, black sneakers, **always smiling by default** (frown only as a deliberate beat). Calm, kind, observant — he reacts to town chaos, he doesn't cause it. Never change his locked spec mid-series; make a v2 "makeover" episode instead.
-- **Everyone else is a civilian** from the archetype kit in `characters.json` (rich kid, bully, gossip, teacher, cop, barista, grandma, delivery driver) with 2 randomized swatches. Civilians get names/sheets only after the promotion rule. Rey is a reusable 3D rig (`art3d/rig.js` `makeRey()`; renders in `art/rey-turnaround.png`, `art/rey-expressions.png`). Civilians are rigged too (`art3d/civilians.js`; sheet `art/cast-3d.png`). Re-render with `cd roblox-shorts/art3d && node render.js cast|turnaround|expressions`.
+- **One lead: Rey** (reference `art/rey-reference.jpg`, spec in `data/characters.json`): messy dark fringe, no glasses (removed by owner), white earbuds, light-grey tee with a black chest label (text "TAKE ME HOME" is a guess, owner hasn't confirmed), dark washed-grey jeans, no shoes, **always smiling by default** (frown only as a deliberate beat). Calm, kind, observant — he reacts to town chaos, he doesn't cause it. Never change his locked spec mid-series; make a v2 "makeover" episode instead.
+- **Everyone else is a civilian** from the archetype kit in `characters.json` (rich kid, bully, gossip, teacher, cop, barista, grandma, delivery driver) with 2 randomized swatches. Civilians get names/sheets only after the promotion rule. Rey is a reusable 3D rig (`art3d/rig.js` `makeRey()`; renders in `art/rey-turnaround.png`, `art/rey-expressions.png`). Civilians are rigged too (`art3d/civilians.js`; sheet `art/cast-3d.png`). Re-render sheets with `cd roblox-shorts/art3d && node render.js cast|turnaround|expressions`. **Read `docs/rig-and-animation.md` before touching the rig or animation.**
 - Setting: a Brookhaven-style town (streets, cafe, school, mansion, park, shops). Reuse sets.
 - Original characters/worlds. Don't copy competitor scripts or use real Roblox users' avatars or usernames. Check `docs/channel-bible.md` → Policy guardrails before publish.
 - **A finished render is not a finished video.** Approval requires `studio.py qc <id>` to print APPROVED (automated checks + all manual QC items true). Fix, re-render, re-run. Never tick manual items you haven't actually watched.
@@ -33,3 +33,15 @@ Characters talk like people (interruptions, short lines, personality-specific vo
 
 ## When asked for "a new episode"
 Pick the top-scoring unused idea (balance categories, avoid repeating the last hook type), scaffold it, write the full script, then stop and show it before any generation spend.
+
+## Project state (update when it changes)
+- **Approved by owner:** Rey's 3D design (no glasses, smile, v2 hair), the 8 civilians, and the motion test (`art/anim/rey-motion-test.mp4`: idle, walk, run, wave, jump+spin, double-take, laugh, shrug). Arms must stay attached to the shoulder in every pose.
+- **RS-001 "In This Town Nobody Ever Gets Lost" is a draft ON HOLD.** The owner said "don't make the first story yet". Do not progress it until told.
+- **Chosen story format:** funny "In this town…" mystery, short version 45–60 s, narrated, one-word-at-a-time captions (see `docs/format-in-this-town.md`). The reference video is for structure only; never reuse its story or monster.
+- **Open:** confirm the chest-label text; the R6 rig has no elbows/knees (biggest known animation limitation); motion test is 720×1280 and the final must be ≥1080×1920; no audio/voice/music pipeline yet; no set/prop library beyond the test street.
+- **Spend rule:** never use paid generation tools (Higgs, ElevenLabs, Boozeie, Flashloop) without quoting the cost and getting a go.
+
+## Working agreements with the owner
+- Show visuals (image or video via SendUserFile) before claiming something looks good, and view your own renders first; say what you did NOT check.
+- Be honest about limitations; don't oversell.
+- Commit on `claude/roblox-shorts-channel-system-jx7oxe`, push there only, no pull request unless asked. Don't chain commit/push after `| tail` (it hides failures); run tests first (`python3 -m unittest discover roblox-shorts/tests`).

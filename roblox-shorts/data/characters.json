@@ -48,7 +48,9 @@
         "shrug"
       ],
       "render": "cd art3d && npm install && node render.js turnaround|expressions",
-      "hair_version": "v2 (tapered locks over a dome; replaced stacked-box hair)"
+      "hair_version": "v2 (tapered locks over a dome; replaced stacked-box hair)",
+      "motion": "art3d/motion.js (idle, walk, run, wave, jump_spin, double_take, laugh, shrug)",
+      "arms": "shoulder-corner pivot"
     }
   },
   "civilian_rules": [
