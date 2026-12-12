@@ -1,0 +1,10 @@
+import * as THREE from 'three';
+import { buildInterior } from './town_interiors.js';
+import { makeRey } from './rig.js';
+import { CIVILIANS } from './civilians.js';
+const q = new URLSearchParams(location.search), theme = q.get('theme') || 'maple', kind = q.get('view') || 'cafe', W = +q.get('w') || 1280, H = +q.get('h') || 720, seed = +q.get('seed') || 3;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('out'), antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const I = buildInterior(kind, theme, seed); r.toneMappingExposure = I.exposure; const sc = new THREE.Scene(); sc.add(I.root); sc.background = I.background;
+const rey = makeRey(); rey.group.position.set(...I.spots.rey); rey.group.rotation.y = .25; rey.setExpression('smile'); rey.parts.armR.rotation.z = 2.4; sc.add(rey.group);
+const keys = Object.keys(CIVILIANS); (I.spots.civ || []).forEach((p, i) => { const c = CIVILIANS[keys[(seed + i * 3) % keys.length]](); c.group.position.set(...p); c.group.rotation.y = (i % 2 ? .5 : -.5); sc.add(c.group); });
+const cam = new THREE.PerspectiveCamera(I.camera.fov, W / H, .5, 400); cam.position.set(...I.camera.pos); cam.lookAt(...I.camera.look); r.render(sc, cam); window.__done = true;

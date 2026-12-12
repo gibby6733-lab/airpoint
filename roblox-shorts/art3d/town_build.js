@@ -117,10 +117,10 @@ export function makeBuildings(C) {
   }
   function cafe(w, d) {
     const g = shop(w, d, 2, 'CAFE', '#7a4a2f', '#fff1d6');
-    for (let i = 0; i < 3; i++) { const x = -w / 2 + 4 + i * (w - 6) / 2.4, t = new THREE.Group(); t.position.set(x, 0, 7.2); put(t, new THREE.CylinderGeometry(1.2, 1.2, .25, 20), M('#f4f4f4'), 0, 2.6, 0); put(t, new THREE.CylinderGeometry(.18, .18, 2.5, 8), darkM, 0, 1.3, 0);
+    for (let i = 0; i < 3; i++) { const x = -w / 2 + 4 + i * (w - 6) / 2.4, t = new THREE.Group(); t.position.set(x, 0, 3.9); put(t, new THREE.CylinderGeometry(1.2, 1.2, .25, 20), M('#f4f4f4'), 0, 2.6, 0); put(t, new THREE.CylinderGeometry(.18, .18, 2.5, 8), darkM, 0, 1.3, 0);
       for (const s of [-1, 1]) { box(t, 1.4, .3, 1.4, T.door[0], s * 2.1, 1.6, 0, {}, .1); box(t, .3, 1.6, 1.4, T.door[0], s * 2.7, 2.4, 0, {}, .08); }
-      put(t, new THREE.CylinderGeometry(.08, .08, 6, 8), M('#ccc'), 0, 3, 0); put(t, new THREE.ConeGeometry(3.2, 1.2, 12), M(pick(['#ff6b6b', '#ffd23f', '#4ecdc4'])), 0, 6.3, 0); g.add(t); }
-    for (const s of [-1, 1]) { put(g, new THREE.CylinderGeometry(.7, .6, 1, 10), M('#8a8f98'), s * (w / 2 - 2), 1, 9); } return g;
+      put(t, new THREE.CylinderGeometry(.08, .08, 6, 8), M('#ccc'), 0, 3, 0); put(t, new THREE.ConeGeometry(2.2, 1.2, 12), M(pick(['#ff6b6b', '#ffd23f', '#4ecdc4'])), 0, 6.3, 0); g.add(t); }
+    for (const s of [-1, 1]) { put(g, new THREE.CylinderGeometry(.7, .6, 1, 10), M('#8a8f98'), s * (w / 2 - 2), 1, 3.6); } return g;
   }
   function bank(w, d) { const g = new THREE.Group(), h = FLOOR * 2.4; body(g, w, h, d, '#e6dfcf', 'stucco'); quoins(g, w, h);
     for (let i = -2; i <= 2; i++) put(g, new THREE.CylinderGeometry(.85, .95, 12, 16), M('#fff'), i * 3.2, 6.4, 3.4); box(g, 17, 1.4, 6.6, '#fff', 0, 12.9, 3.2, {}, .15); box(g, 20, .7, 8, '#cfcfcf', 0, .35, 3.6, {}, .1);

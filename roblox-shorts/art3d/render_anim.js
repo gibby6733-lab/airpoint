@@ -1,3 +1,4 @@
+// PAGE=town_anim.html QS='theme=maple&seed=7&dur=12' node render_anim.js ... renders the town flythrough instead of the Rey motion test
 // node render_anim.js <outDir> <w> <h> <fps> [workers] [startFrame] [endFrame]
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -8,7 +9,7 @@ const server = http.createServer((q, r) => { const f = path.join(__dirname, deco
   if (!f.startsWith(__dirname) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const url = `http://localhost:${server.address().port}/anim.html?w=${W}&h=${H}&fps=${FPS}`;
+  const url = `http://localhost:${server.address().port}/${process.env.PAGE || 'anim.html'}?w=${W}&h=${H}&fps=${FPS}${process.env.QS ? '&' + process.env.QS : ''}`;
   const first = await b.newPage(); first.on('pageerror', (e) => console.log('[error]', e.message)); await first.goto(url); await first.waitForFunction('window.__ready', null, { timeout: 60000 });
   const total = await first.evaluate('window.TOTAL_FRAMES'); const end = +E < 0 ? total : Math.min(+E, total); console.log('frames', total, 'rendering', S, '->', end);
   const pages = [first]; for (let k = 1; k < +WORKERS; k++) { const p = await b.newPage(); p.on('pageerror', (e) => console.log('[error]', e.message)); await p.goto(url); await p.waitForFunction('window.__ready'); pages.push(p); }
