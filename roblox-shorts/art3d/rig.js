@@ -142,7 +142,7 @@ const HAIR_ZONES = {
     { n: 22, th: [140, 220], ph: [40, 100], len: [.3, .5], w: [.12, .17], out: .35, down: 1, bias: [0, 0, 0], grav: [.03, .15], wave: .08 },
   ],
 };
-for (const zs of Object.values(HAIR_ZONES)) for (const z of zs) { z.n = Math.round(z.n * 2.3); z.w = z.w.map((x) => x * 1.3); z.grav = [z.grav[0] + .12, z.grav[1] + .4]; z.out *= .55; z.hor = z.hor ?? .6; z.len = z.len.map((x) => x * .92); if (Math.abs(z.th[0]) >= 55 && z.th[1] - z.th[0] < 130 || z.th[0] >= 130) { z.n = Math.round(z.n * 1.7); z.len = z.len.map((x) => x * 1.2); z.w = z.w.map((x) => x * 1.15); } }
+for (const zs of Object.values(HAIR_ZONES)) for (const z of zs) { z.n = Math.round(z.n * 2.3); z.w = z.w.map((x) => x * 1.3); z.grav = [z.grav[0] + .12, z.grav[1] + .4]; z.out *= .55; z.hor = z.hor ?? .6; z.len = z.len.map((x) => x * ((z.th[1] - z.th[0] <= 100 && z.th[0] <= -35 && z.bias[2] > .1) ? .72 : .92)); if (Math.abs(z.th[0]) >= 55 && z.th[1] - z.th[0] < 130 || z.th[0] >= 130) { z.n = Math.round(z.n * 1.7); z.len = z.len.map((x) => x * 1.2); z.w = z.w.map((x) => x * 1.15); } }
 export function styledHair(color, style = 'rey') {
   const g = new THREE.Group(), m = hairMats(color, .5); let seed = 11; for (const ch of style) seed = (seed * 31 + ch.charCodeAt(0)) | 0;
   const R = rng(Math.abs(seed) % 9973 + 1);
@@ -151,12 +151,12 @@ export function styledHair(color, style = 'rey') {
   const dark = shade(color, .03);
   const capM = new THREE.MeshStandardMaterial({ color: dark, roughness: .6, emissive: dark, emissiveIntensity: .5 });
   // dark scalp cap so no skin shows between strands
-  if (style !== 'short') P(new RoundedBoxGeometry(1.42, .5, 1.4, 5, .22), capM, 0, 5.16, -.02);
-  P(new RoundedBoxGeometry(1.4, style === 'short' ? .62 : .9, .4, 5, .18), capM, 0, style === 'short' ? 4.78 : 4.62, -.52);
-  P(new RoundedBoxGeometry(.14, .55, .72, 4, .06), capM, -.64, 4.82, -.12); P(new RoundedBoxGeometry(.14, .55, .72, 4, .06), capM, .64, 4.82, -.12);
+  if (style !== 'short') P(new RoundedBoxGeometry(1.3, .42, 1.3, 5, .2), capM, 0, 5.1, 0);
+  P(new RoundedBoxGeometry(1.24, style === 'short' ? .55 : .8, .26, 5, .12), capM, 0, style === 'short' ? 4.78 : 4.7, -.62);
+  P(new RoundedBoxGeometry(.12, .55, .7, 4, .05), capM, -.62, 4.85, -.08); P(new RoundedBoxGeometry(.12, .55, .7, 4, .05), capM, .62, 4.85, -.08);
   // strand ribbons
   const pos = [], col = [], idx = [], V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), C0 = new THREE.Color(), C1 = new THREE.Color();
-  const cen = V(0, 5.0, 0), rad = V(.74, .5, .74), baseC = new THREE.Color(color);
+  const cen = V(0, 4.9, 0), rad = V(.64, .42, .64), baseC = new THREE.Color(color);
   const strand = (S, nrm, dir, len, w, grav, wave, phase, rootC, tipC) => {
     const segs = 9, step = len / segs, p = S.clone(), d = dir.clone().normalize(), side0 = new THREE.Vector3().crossVectors(d, nrm).normalize(); if (side0.lengthSq() < 1e-4) side0.set(1, 0, 0);
     const pts = []; const ds = [];
@@ -164,7 +164,7 @@ export function styledHair(color, style = 'rey') {
     for (const cross of [0, 1]) {
       const base = pos.length / 3;
       for (let i = 0; i <= segs; i++) {
-        const t = i / segs, wi = w * (1 - .9 * Math.pow(t, 1.3)), dd = ds[i];
+        const t = i / segs, wi = w * (1 - .8 * Math.pow(t, 1.8)), dd = ds[i];
         let sd = new THREE.Vector3().crossVectors(dd, nrm); if (sd.lengthSq() < 1e-4) sd.copy(side0); sd.normalize();
         if (cross) sd = new THREE.Vector3().crossVectors(dd, sd).normalize().multiplyScalar(.75);
         const a = pts[i].clone().addScaledVector(sd, wi), b2 = pts[i].clone().addScaledVector(sd, -wi);
