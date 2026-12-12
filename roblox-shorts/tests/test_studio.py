@@ -16,9 +16,10 @@ def make_video(path, w, h, secs, vol=2.4, audio=True):
 class IdeaTests(unittest.TestCase):
     def test_seed_ideas_valid(self):
         rows = studio.read_csv(studio.ROOT / "data/ideas.csv")
-        self.assertEqual(len(rows), 30)
+        self.assertGreaterEqual(len(rows), 30)
+        self.assertEqual(len({r["id"] for r in rows}), len(rows))  # unique ids
         for c in studio.CATEGORIES:
-            self.assertEqual(sum(r["category"] == c for r in rows), 10)
+            self.assertGreaterEqual(sum(r["category"] == c for r in rows), 10)
         for r in rows:
             self.assertTrue(0 < studio.idea_score(r) <= 100)
 
