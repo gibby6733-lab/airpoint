@@ -7,7 +7,7 @@ import { makeBuildings } from './town_build.js';
 import { THEMES } from './town_themes.js';
 export { THEMES, rng };
 
-export const ROAD = 18, WALK = 5;
+export const ROAD = 26, WALK = 5;
 const XNAMES = ['LAKE RD', '1ST ST', '2ND ST', '3RD ST', '4TH ST'], ZNAMES = ['PINE AVE', 'OAK AVE', 'MAIN ST', 'ELM AVE', 'CEDAR AVE'];
 
 export function buildTown(themeKey = 'maple', seed = 7, opts = {}) {
@@ -16,7 +16,7 @@ export function buildTown(themeKey = 'maple', seed = 7, opts = {}) {
   const C = { T, R, pick, night }; const B = makeBuildings(C); const H = B.helpers;
   // ---- seeded layout: street spacing, district assignment, lake side all vary per seed ----
   const shuffle = (p) => { const a = p.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (R() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const wd = () => 98 + R() * 12, gd = () => 84 + R() * 10, [wa, wb, wc, wdd] = [wd(), wd(), wd(), wd()], [ga, gb, gc, gdd] = [gd(), gd(), gd(), gd()];
+  const wd = () => 106 + R() * 12, gd = () => 92 + R() * 10, [wa, wb, wc, wdd] = [wd(), wd(), wd(), wd()], [ga, gb, gc, gdd] = [gd(), gd(), gd(), gd()];
   const XS = [-(wa + wb), -wb, 0, wc, wc + wdd], ZS = [-(ga + gb), -gb, 0, gc, gc + gdd];
   const centralZones = shuffle(['park', 'civic', 'school', 'down', 'down', 'down', 'res', 'res']), outerZones = shuffle(['hospital', 'mall', 'church', 'gasres', 'res', 'res', 'res', 'res']);
   const zoneAt = (j, i) => (j === 1 || j === 2 ? centralZones[(j - 1) * 4 + i] : outerZones[(j === 0 ? 0 : 4) + i]);
@@ -216,8 +216,8 @@ export function buildTown(themeKey = 'maple', seed = 7, opts = {}) {
   // church block also needs houses on its south row – handled above; res blocks use resBlock
   // parked cars along the curbs (moving traffic comes from town_sim.js)
   const PK = ROAD / 2 - 2.5;
-  for (const z of ZS) for (let k = 0; k < 16; k++) { const x = XMIN + 20 + R() * (XMAX - XMIN - 40); if (near(x, XS, ROAD / 2 + 8)) continue; car(x, z + (R() < .5 ? PK : -PK), R() < .5 ? 0 : Math.PI, 'sedan'); }
-  for (const x of XS) for (let k = 0; k < 10; k++) { const z = ZMIN + 20 + R() * (ZMAX - ZMIN - 40); if (near(z, ZS, ROAD / 2 + 12)) continue; car(x + (R() < .5 ? PK : -PK), z, R() < .5 ? Math.PI / 2 : -Math.PI / 2, 'sedan'); }
+  for (const z of ZS) for (let k = 0; k < 9; k++) { const x = XMIN + 20 + R() * (XMAX - XMIN - 40); if (near(x, XS, ROAD / 2 + 8)) continue; car(x, z + (R() < .5 ? PK : -PK), R() < .5 ? 0 : Math.PI, 'sedan'); }
+  for (const x of XS) for (let k = 0; k < 6; k++) { const z = ZMIN + 20 + R() * (ZMAX - ZMIN - 40); if (near(z, ZS, ROAD / 2 + 12)) continue; car(x + (R() < .5 ? PK : -PK), z, R() < .5 ? Math.PI / 2 : -Math.PI / 2, 'sedan'); }
 
   // ================= outskirts: lake (side varies per seed), forest, hills, landmarks, sky =================
   const LR = 160, lk = { W: [XS[0] - 55 - LR, 0, 1, 1.5], E: [XS[4] + 55 + LR, 0, 1, 1.5], N: [0, ZS[0] - 55 - LR, 1.6, 1], S: [0, ZS[4] + 55 + LR, 1.6, 1] }[lakeSide];

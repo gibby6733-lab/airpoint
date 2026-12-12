@@ -6,8 +6,8 @@ const q = new URLSearchParams(location.search), W = +q.get('w') || 720, H = +q.g
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('out'), antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMappingExposure = theme === 'night' ? 1.35 : 1.05;
 const sc = new THREE.Scene(), T = buildTown(theme, seed); sc.add(T.root); sc.background = T.background; sc.fog = T.fog; T.fog.near *= 1.6; T.fog.far *= 1.6;
 const cam = new THREE.PerspectiveCamera(W < H ? 62 : 48, W / H, .5, 2500);
-const { info, ext } = T, mainZ = info.mainZ, A = info.lakeSide === 'W' ? -1 : 1, L = A > 0 ? ext[0] + 25 : ext[1] - 25, d = A, lane = mainZ + d * 2.4;
-const sim = createSim(T, sc, { seed: seed + 11, center: [0, 0], radius: 260, cars: 110, peds: 46 });
+const { info, ext } = T, mainZ = info.mainZ, A = info.lakeSide === 'W' ? -1 : 1, L = A > 0 ? ext[0] + 25 : ext[1] - 25, d = A, lane = mainZ + d * 4.2;
+const sim = createSim(T, sc, { seed: seed + 11, center: [0, 0], radius: 260, cars: 55, peds: 46 });
 // camera path (time, position, look-at): high arc in, swoop down onto Main St, then glide along it above the traffic
 const K = [[0, [L - A * 30, 120, mainZ + 150], [L + d * 120, 0, mainZ]], [3.2, [L + d * 20, 46, mainZ + 70], [L + d * 200, 4, mainZ]], [6, [L + d * 95, 12, lane], [L + d * 260, 6, mainZ]], [9, [L + d * 215, 9, lane], [L + d * 380, 6, mainZ]], [DUR, [L + d * 330, 9, lane], [L + d * 480, 7, mainZ + A * 10]]];
 const cp = new THREE.CatmullRomCurve3(K.map((k) => new THREE.Vector3(...k[1])), false, 'centripetal'), cl = new THREE.CatmullRomCurve3(K.map((k) => new THREE.Vector3(...k[2])), false, 'centripetal');

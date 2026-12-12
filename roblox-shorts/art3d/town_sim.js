@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { rng } from './town_kit.js';
 import { CIVILIANS } from './civilians.js';
 
-const PERIOD = 25, LANE = 2.4, DT = 1 / 30;
+const PERIOD = 25, LANE = 4.2, DT = 1 / 30;
 export function lightState(t) {
   const f = (tt) => (tt < 9 ? 'g' : tt < 11 ? 'y' : 'r'), tx = ((t % PERIOD) + PERIOD) % PERIOD, tz = (tx + 12.5) % PERIOD;
   return { x: f(tx), z: f(tz) };

@@ -36,19 +36,19 @@ if (view === 'hero' || view === 'vertical') { // pick a spot on the Main St side
 const reyZ = heroCfg.rz, camZ = heroCfg.camZ, sd = heroCfg.side;
 const V = {
   aerial: { cam: [xs[0] - 90, 300, zs[4] + 260], look: [0, 0, 10], fov: 40, shadow: [0, 0, 380], pop: [0, 0, 240, 40] },
-  street: { cam: [mainEnd, 13, mainZ + (away > 0 ? 2.4 : -2.4)], look: [mainEnd + away * 240, 8, mainZ], fov: 52, shadow: [mainEnd + away * 110, mainZ, 200], pop: [mainEnd + away * 90, mainZ, 100, 26] },
+  street: { cam: [mainEnd, 13, mainZ + (away > 0 ? 4.2 : -4.2)], look: [mainEnd + away * 240, 8, mainZ], fov: 52, shadow: [mainEnd + away * 110, mainZ, 200], pop: [mainEnd + away * 90, mainZ, 100, 26] },
   downtown: blockView(db(0)), park: blockView(info.park), house: blockView(rb(0), 28, 55), civic: blockView(info.civic), school: blockView(info.school),
   hospital: blockView(info.hospital), mall: blockView(info.mall), church: blockView(info.church), gas: blockView(info.gas),
   corner: { cam: [xs[0] - 28, 30, zs[0] - 28], look: [xs[1], 4, zs[1]], fov: 50, shadow: [xs[1], zs[1], 140], pop: [xs[1], zs[1], 70, 18] },
   corner2: { cam: [xs[4] + 28, 30, zs[4] + 28], look: [xs[3], 4, zs[3]], fov: 50, shadow: [xs[3], zs[3], 140], pop: [xs[3], zs[3], 70, 18] },
-  edge: { cam: [xs[4] + 2.4, 9, zs[3]], look: [xs[4], 8, zs[0] - 60], fov: 60, shadow: [xs[4], (zs[0] + zs[3]) / 2, 160], pop: [xs[4], (zs[0] + zs[3]) / 2, 90, 16] },
+  edge: { cam: [xs[4] + 4.2, 9, zs[3]], look: [xs[4], 8, zs[0] - 60], fov: 60, shadow: [xs[4], (zs[0] + zs[3]) / 2, 160], pop: [xs[4], (zs[0] + zs[3]) / 2, 90, 16] },
   hero: { cam: [reyX - 14, 5.4, camZ], look: [reyX + 4, 5.4, reyZ + sd * .8], fov: 46, shadow: [reyX, reyZ, 80], pop: [reyX, reyZ, 80, 14], rey: true },
   vertical: { cam: [reyX - 10, 6.2, camZ], look: [reyX + 1, 5.9, reyZ + sd * .6], fov: 62, shadow: [reyX, reyZ, 80], pop: [reyX, reyZ, 80, 14], rey: true },
 }[view];
 if (!V) throw new Error('unknown view ' + view);
 if (view === 'aerial') { T.fog.near *= 5; T.fog.far *= 5; }
 T.fitSun(V.shadow[0], V.shadow[1], V.shadow[2]);
-const sim = createSim(T, sc, { seed: seed + 11, center: [V.pop[0], V.pop[1]], radius: V.pop[2] + 40, cars: Math.round(V.pop[3] * 2.2), peds: V.pop[3] }); sim.advance(tNow);
+const sim = createSim(T, sc, { seed: seed + 11, center: [V.pop[0], V.pop[1]], radius: V.pop[2] + 40, cars: Math.round(V.pop[3] * 1.1), peds: V.pop[3] }); sim.advance(tNow);
 if (V.rey) { const rey = makeRey(); rey.group.position.set(reyX, .5, reyZ + sd * .8); rey.group.rotation.y = sd > 0 ? -1.8 : -1.34; sc.add(rey.group); rey.parts.armR.rotation.z = 2.5; rey.parts.armR.rotation.x = -.1; rey.setExpression('smile'); }
 if (q.get('hide')) { T.buildings.filter((b) => b.kind.startsWith(q.get('hide'))).forEach((b) => { b.group.visible = false; }); }
 cam.position.set(...V.cam); cam.lookAt(...V.look); cam.fov = V.fov; cam.updateProjectionMatrix(); r.render(sc, cam); window.__done = true; window.__T = T;
