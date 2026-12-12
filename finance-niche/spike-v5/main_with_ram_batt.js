@@ -605,7 +605,7 @@ const c01 = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x);
       cafe:    { bg: '#2a1c3a', fog: ['#2a1c3a', 30, 90], hemi: ['#ffe2c0', '#3a2a50', .55], key: ['#ffe2c0', 1.5, [-3, 7, 6]], rim: ['#c898ff', .9, [4, 3, -3]], exp: 1.0, bloom: [.35, .8, 1.1], env: .1 },
       beach:   { bg: '#a8dcf8', fog: ['#bfe4f8', 45, 120], hemi: ['#ffffff', '#e8cd8e', .75], key: ['#fff1c8', 2.3, [-4, 9, 6]], rim: ['#ffe8b0', .5, [4, 3, -3]], exp: .95, bloom: [.3, .7, 1.3], env: .2 },
       repair:  { bg: '#2f6a6a', fog: ['#2f6a6a', 30, 80], hemi: ['#fff0d8', '#6a6a58', .5], key: ['#fff0d8', 1.6, [-3, 7, 6]], rim: ['#bfe8ff', .6, [4, 3, -3]], exp: .98, bloom: [.3, .7, 1.3], env: .12 } });
-    sk.bedroom = skyTex('#1a1f40', '#1a1f40', '#1a1f40'); sk.cafe = skyTex('#2a1c3a', '#2a1c3a', '#2a1c3a'); sk.beach = skyTex('#5fb8ee', '#a8dcf8', '#f4f0d8'); sk.repair = skyTex('#2f6a6a', '#2f6a6a', '#2f6a6a');
+    sk.bedroom = skyTex('#1a1f40', '#1a1f40', '#1a1f40'); sk.cafe = skyTex('#2a1c3a', '#2a1c3a', '#2a1c3a'); sk.beach = ctex(1024, 512, (c, w, h) => { const gg = c.createLinearGradient(0, 0, 0, h); gg.addColorStop(0, '#4aa8e8'); gg.addColorStop(.55, '#a8dcf8'); gg.addColorStop(1, '#f4f0d8'); c.fillStyle = gg; c.fillRect(0, 0, w, h); let q = 91; const rr = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 90; i++) { const x = rr() * w, y = h * (.12 + rr() * .5), r = 12 + rr() * 34; c.fillStyle = `rgba(255,255,255,${.35 + rr() * .5})`; for (let k = 0; k < 5; k++) { c.beginPath(); c.ellipse(x + (k - 2) * r * .8, y + (rr() - .5) * r * .4, r * (1.2 + rr() * .6), r * .55, 0, 0, 7); c.fill(); } } for (let i = 0; i < 2500; i++) { c.fillStyle = `rgba(255,255,255,${rr() * .12})`; c.fillRect(rr() * w, rr() * h, 3, 2); } }); sk.repair = skyTex('#2f6a6a', '#2f6a6a', '#2f6a6a');
     const BH = { THREE, std, box, ctex, clouds, cloudTex, comet, person, makeChar, S };
     const addB = (fn, look, bg, label) => { const g = mkC(); fn(g, BH); SCN.push({ g, look, bg, t0: 0, t1: 1, a: { p: [0, 2, 8], l: [0, 2, 0], fov: 50 }, b: { p: [0, 2, 8], l: [0, 2, 0], fov: 50 }, ap: .0004, mb: .008, sharp: true, act: () => { }, label }); return SCN[SCN.length - 1]; };
     const SBt = [addB(SB_.bedroom, 'bedroom', 'bedroom', 'BEDROOM'), addB(SB_.cellLab, 'lab', 'lab', 'CELL LAB'), addB(SB_.chargeCafe, 'cafe', 'cafe', 'CAFE'), addB(SB_.beach, 'beach', 'beach', 'BEACH'), addB(SB_.repairShop, 'repair', 'repair', 'REPAIR')];
@@ -617,17 +617,17 @@ const c01 = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x);
       { p: [0, 7, 19], l: [0, .5, 0], fov: 44, hand: 0 },
       { p: [0, 4.2, 9.5], l: [0, .9, .3], fov: 36, hand: 0 },
       { p: [-7, 1.2, -.5], l: [2, 1.4, -6.2], fov: 44 },
-      { p: [1.2, .8, 2.8], l: [.2, 1.7, -1.8], fov: 40 },
+      { p: [2.2, .35, 6.4], l: [.2, 2.0, -1.8], fov: 48 },
       { p: [3, 5, 8], l: [-1, 1, -8], fov: 48 },
       { p: [-3, 5.5, 9], l: [0, 2, -4], fov: 50 },
-      { p: [-1, 3.0, 9.5], l: [-.3, .8, -2.5], fov: 38, hand: 0 },
-      { p: [.6, 1.8, 1.5], l: [.5, 1.8, -4.2], fov: 40 },
+      { p: [-1, 6, 15], l: [-.3, .8, -2.5], fov: 38, hand: 0 },
+      { p: [.6, 2.0, 2.6], l: [.5, 1.8, -4.2], fov: 46 },
       { p: [-4, 1.0, 9], l: [2, 3, -9], fov: 54 } ];
     const BTL = {
       0: { sleepy: [[0, 'sad', 'rest', null, { yaw: .2 }], [1.7, 'shock', 'rest', 'take', { yaw: -.1 }], [2.6, 'worry', 'shrug', 'shrug', {}], [19.25, 'sad', 'rest', null, { yaw: .2 }], [20.4, 'worry', 'shrug', 'shrug', {}]] },
       2: { girl: [[3.28, 'happy', 'rest', null, { yaw: -.1 }], [4.6, 'think', 'chin', null, {}], [12.3, 'think', 'point', null, { yaw: .2 }], [14.2, 'awe', 'point', 'nod', {}], [15.8, 'shock', 'rest', 'take', {}]] },
       3: { sweaty: [[17.8, 'sick', 'rest', null, { yaw: -.1 }], [18.6, 'sick', 'shrug', null, {}], [21.2, 'sick', 'rest', 'take', {}], [22.2, 'worry', 'shrug', 'shrug', {}]] },
-      4: { tech: [[26.05, 'proud', 'rest', null, { yaw: .05 }], [27.4, 'happy', 'cheer', null, {}], [28.6, 'proud', 'wave', null, {}]] } };
+      4: { tech: [[26.05, 'proud', 'rest', null, { yaw: .05 }], [28.2, 'happy', 'cheer', null, {}], [29.6, 'proud', 'wave', null, {}]] } };
     const bAct = (k) => (s2, lt, T) => { const cast = SBt[k].g.userData.cast || {}, tl = BTL[k] || {}; let i = 0; for (const key in cast) actOne(cast[key], tl[key] || IDLE2, i++, T); };
     const BPlan = MO.planShots(BAN.map((a, n) => ({ id: n, anchor: { p: a.p, l: a.l, fov: a.fov }, dur: BB[n + 1] - BB[n], hand: a.hand }))), BTr = MO.planTransitions(BAN.length - 1, 21);
     const BV = BPlan.shots.map((sh, n) => ({ ...SBt[BSC[n]], ...sh, t0: BB[n], t1: BB[n + 1], tr: n ? BTr[n - 1] : null, trDir: n % 2 ? 1 : -1, act: bAct(BSC[n]) }));
