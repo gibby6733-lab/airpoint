@@ -6,3 +6,6 @@
 
 ## Dec 2026 — battery video: NEW sets
 night bedroom, battery-cutaway lab bench, charging cafe, hot beach, phone-repair shop (src/b/scenes_batt.js)
+
+## Battery v8 re-render (2026-12-12)
+Same cast and 5 sets as battery v2, re-rendered on the v8 engine (arm gestures, look pass). Cafe floor set to fr .75 / fm 0 to stop sparkle.
