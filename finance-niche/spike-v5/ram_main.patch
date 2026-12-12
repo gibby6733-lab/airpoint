@@ -1,0 +1,49 @@
+--- /tmp/orig/src/b/main.js	2026-12-11 23:58:10.000000000 +0000
++++ src/b/main.js	2026-12-12 00:21:51.756371794 +0000
+@@ -12,6 +12,7 @@
+ import * as S from './sets.js';
+ import * as SC from './scenes.js';
+ import * as MO from './motion.js';
++import * as SR_ from './scenes_ram.js';
+ 
+ const QP = new URLSearchParams(location.search), W = +(QP.get('w') || 720), H = +(QP.get('h') || 1280), canvas = document.getElementById('gl'), cap = document.getElementById('cap').getContext('2d');
+ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true }); renderer.localClippingEnabled = true;
+@@ -539,6 +540,38 @@
+   window.animReport = () => ({ shots: APlan.report, transitions: ATr, cuts: AV.map(s => [s.t0, s.t1, s.id, s.move, s.tr]) }); window.animShots = AV;
+   window.renderAnim = (T) => mkRender(AV, 15, [])(T);
+ 
++  // ======================= RAM PREVIEW (15 s, silent, NEW sets + NEW cast) =======================
++  { Object.assign(LOOK, {
++      store:  { bg: '#e9e4d8', fog: ['#e6e1d4', 30, 90], hemi: ['#fff6e6', '#b7a98f', .5], key: ['#fff0d6', 1.6, [-3, 7, 6]], rim: ['#ffe2b0', .6, [4, 3, -3]], exp: .95, bloom: [.25, .7, 1.4], env: .14 },
++      server: { bg: '#10151f', fog: ['#10151f', 20, 60], hemi: ['#6a8cc8', '#10151f', .28], key: ['#9cc4ff', 1.2, [-3, 8, 6]], rim: ['#ff5ad0', 1.2, [4, 3, -4]], exp: 1.0, bloom: [.45, .8, 1.0], env: .08 },
++      lab:    { bg: '#cfd6df', fog: ['#cfd6df', 25, 80], hemi: ['#ffffff', '#9a8f80', .45], key: ['#fff6e8', 1.7, [-3, 6, 6]], rim: ['#c8e0ff', .8, [4, 3, -3]], exp: .95, bloom: [.25, .7, 1.4], env: .14 },
++      fab:    { bg: '#e8ebf1', fog: ['#e4e8ee', 28, 85], hemi: ['#fffbe8', '#a8a69a', .5], key: ['#fff8dc', 1.5, [-3, 7, 6]], rim: ['#bcd8ff', .7, [4, 3, -3]], exp: .95, bloom: [.3, .7, 1.3], env: .14 },
++      warehouse: { bg: '#a8adb4', fog: ['#a8adb4', 28, 80], hemi: ['#eef0f4', '#6a6a62', .42], key: ['#ffe9c4', 1.5, [-3, 8, 6]], rim: ['#cfe0f5', .6, [4, 3, -3]], exp: .95, bloom: [.25, .7, 1.4], env: .12 } });
++    sk.store = skyTex('#e9e4d8', '#e9e4d8', '#e9e4d8'); sk.server = skyTex('#10151f', '#10151f', '#10151f'); sk.lab = skyTex('#cfd6df', '#cfd6df', '#cfd6df'); sk.fab = skyTex('#e8ebf1', '#e8ebf1', '#e8ebf1'); sk.warehouse = skyTex('#a8adb4', '#a8adb4', '#a8adb4');
++    const RH = { THREE, std, box, ctex, clouds, cloudTex, comet, person, makeChar, S }; const r0 = SCN.length;
++    const addR = (fn, look, bg, label) => { const g = mkC(); fn(g, RH); SCN.push({ g, look, bg, t0: 0, t1: 1, a: { p: [0, 2, 8], l: [0, 2, 0], fov: 50 }, b: { p: [0, 2, 8], l: [0, 2, 0], fov: 50 }, ap: .0004, mb: .008, sharp: true, act: () => { }, label }); return SCN[SCN.length - 1]; };
++    const SR = [addR(SR_.storeScene, 'store', 'store', 'STORE'), addR(SR_.serverHall, 'server', 'server', 'SERVER HALL'), addR(SR_.benchMacro, 'lab', 'lab', 'BENCH'), addR(SR_.fabRoom, 'fab', 'fab', 'FAB'), addR(SR_.warehouse, 'warehouse', 'warehouse', 'WAREHOUSE')];
++    window.RAMSCN = SR.map((s, i) => r0 + i);
++    const IDLE2 = [[0, 'deadpan', 'rest']];
++    const RTL = {
++      0: { shopper: [[0, 'worry', 'rest', null, { yaw: .2 }], [1.15, 'shock', 'rest', 'take', { yaw: -.1 }], [2.1, 'worry', 'shrug', 'shrug', {}]], clerk: [[0, 'smug', 'rest', null, { yaw: .3 }], [1.9, 'wink', 'hips', null, {}]] },
++      1: { tech: [[3, 'awe', 'rest', null, { yaw: -.3 }], [4.0, 'shock', 'point', 'take', { yaw: -.2 }], [5.2, 'awe', 'point', 'nod', {}]] },
++      3: { eng: [[9, 'think', 'chin', null, { yaw: .3 }], [10.2, 'worry', 'shrug', 'shrug', { yaw: -.2 }], [11.3, 'sad', 'rest', 'nod', {}]] },
++      4: { wk: [[12, 'worry', 'rest', null, { yaw: -.2 }], [13.2, 'think', 'chin', null, { yaw: .2 }], [14.1, 'sad', 'shrug', 'shrug', {}]] } };
++    const ramAct = (k) => (s2, lt, T) => { const cast = SR[k].g.userData.cast || {}, tl = RTL[k] || {}; let i = 0; for (const key in cast) actOne(cast[key], tl[key] || IDLE2, i++, T); };
++    const RSPEC = [
++      { id: SR[0], anchor: { p: [.3, 2.1, 7.4], l: [.3, 2.1, -4], fov: 46 }, dur: 3.0 },
++      { id: SR[1], anchor: { p: [.5, 1.0, 4.6], l: [.4, 3.2, -6.4], fov: 50 }, dur: 3.0 },
++      { id: SR[2], anchor: { p: [0, 6.4, 10.2], l: [0, .4, .6], fov: 40 }, dur: 3.0, hand: 0 },
++      { id: SR[3], anchor: { p: [-1.2, 3.0, 7.0], l: [.3, 3.0, -8], fov: 50 }, dur: 3.0 },
++      { id: SR[4], anchor: { p: [3.0, 1.3, 6.5], l: [-.8, 4.2, -9], fov: 52 }, dur: 3.0 } ];
++    const RIDX = RSPEC.map(x => SR.indexOf(x.id));
++    const RPlan = MO.planShots(RSPEC.map((x, n) => ({ ...x, id: n }))), RTr = MO.planTransitions(RSPEC.length - 1, 4); let Rt = 0;
++    const RV = RPlan.shots.map((sh, n) => { const t0 = Rt; Rt += sh.dur; return { ...SR[n], ...sh, t0, t1: Rt, tr: n ? RTr[n - 1] : null, trDir: n % 2 ? 1 : -1, act: ramAct(n) }; });
++    window.ramReport = () => ({ shots: RPlan.report, transitions: RTr, cuts: RV.map(s => [s.t0, s.t1, s.label, s.move, s.tr]) }); window.ramShots = RV;
++    const RCAP = [['WHY IS RAM', 0, 1.4], ['SO EXPENSIVE?', 1.4, 3.0], ['AI ATE IT.', 3.1, 4.4], ['SPECIAL CHIPS:', 4.5, 5.5], ['HBM', 5.5, 6.2], ['~3X THE SILICON', 6.2, 8.0], ['FACTORIES SWITCHED.', 8.1, 9.9], ['FEWER CHIPS,', 9.9, 11.0], ['HIGHER PRICES.', 11.0, 12.0], ['CRUCIAL ENDS', 12.1, 13.2], ['FEB 2026', 13.2, 13.9], ['2027? 2028?', 13.9, 15]];
++    window.renderRam = (T) => mkRender(RV, 15, RCAP)(T); }
++
+   const FV = (() => {
+     const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), V3 = THREE.Vector3;
+     const mkA = (i, kind, t0, t1, a, b, extra) => mkM(i, t0, t1, a, b, (sh, lt, T) => { if (kind) window.animActors(SCN[i].g, kind, T); if (extra) extra(sh, lt, T); });
