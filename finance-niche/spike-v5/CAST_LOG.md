@@ -18,3 +18,6 @@
 - girl: purple suit (#7a4ad0), hair bun, white tie — charging cafe
 - sweaty: yellow suit (#f2c230), straw flat hat, orange tie — beach
 - tech: purple overalls (#6a3ab0), black flat cap, glasses — repair shop
+
+## 3 AM video (2026-12-12)
+New sets: 3AM bedroom, alarm-center control room, talent-show stage 2012, memory archive, dawn desk. New cast: teal-pyjama insomniac, red-haired operator, blue-suit speaker, grey fedora archivist, mustard-overalls writer.

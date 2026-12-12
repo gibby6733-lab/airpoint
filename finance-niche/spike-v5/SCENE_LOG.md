@@ -9,3 +9,6 @@ night bedroom, battery-cutaway lab bench, charging cafe, hot beach, phone-repair
 
 ## Battery v8 re-render (2026-12-12)
 Same cast and 5 sets as battery v2, re-rendered on the v8 engine (arm gestures, look pass). Cafe floor set to fr .75 / fm 0 to stop sparkle.
+
+## 3 AM video (2026-12-12)
+New sets: 3AM bedroom, alarm-center control room, talent-show stage 2012, memory archive, dawn desk. New cast: teal-pyjama insomniac, red-haired operator, blue-suit speaker, grey fedora archivist, mustard-overalls writer.
