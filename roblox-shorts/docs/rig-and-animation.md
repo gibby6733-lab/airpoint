@@ -22,3 +22,7 @@ idle, walk (1 Hz), run (ramps to ~2.1 Hz, lean, hops, brake), wave, jump + 360°
 
 ## Known gaps / next
 Elbows/knees, hands that grip props, mouth lip-sync, civilians in animation scenes, sets and props, camera moves, final 1080×1920 render, audio.
+
+## Towns (`art3d/town.js`)
+`buildTown(themeKey, seed)` returns `{root, background, fog, sun}`. Same street plan every time (main street along X, a cross street at x=22, shops/cafe/houses/school/mansion/park, lamps, trees, cars, welcome arch); each **episode picks a theme + seed** so the town looks different. Themes: `maple` (Maple Crossing, sunny), `seaside` (Pastel Bay), `autumn` (Amber Hollow, golden hour), `night` (Neon Hollow, lit windows + lamp glow). Add a theme by adding an entry to `THEMES` (sky, fog, sun, palettes, `windows` glow, optional `water`).
+Stills: `node render_town.js <theme> <street|aerial|hero|corner|vertical> out.png [w h]` (`hero`/`vertical` include Rey + civilians for scale). Renders in `art/town/`. Scale: a character is ~5 units tall, a floor is 7. Next: more building kinds, interior sets, moving cars/NPC crowds, camera paths for animation shots.
