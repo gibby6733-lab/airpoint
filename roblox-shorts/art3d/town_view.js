@@ -35,7 +35,7 @@ if (view === 'hero' || view === 'vertical') { // pick a spot on the Main St side
 }
 const reyZ = heroCfg.rz, camZ = heroCfg.camZ, sd = heroCfg.side;
 const V = {
-  aerial: { cam: [xs[0] - 90, 300, zs[4] + 260], look: [0, 0, 10], fov: 40, shadow: [0, 0, 380], pop: [0, 0, 240, 40] },
+  aerial: { cam: [xs[0] - 90, 300, zs[4] + 260], look: [0, 0, 10], fov: 40, shadow: [0, 0, 380], pop: [0, 0, 700, 70] },
   street: { cam: [mainEnd, 13, mainZ + (away > 0 ? 4.2 : -4.2)], look: [mainEnd + away * 240, 8, mainZ], fov: 52, shadow: [mainEnd + away * 110, mainZ, 200], pop: [mainEnd + away * 90, mainZ, 100, 26] },
   downtown: blockView(db(0)), park: blockView(info.park), house: blockView(rb(0), 28, 55), civic: blockView(info.civic), school: blockView(info.school),
   hospital: blockView(info.hospital), mall: blockView(info.mall), church: blockView(info.church), gas: blockView(info.gas),

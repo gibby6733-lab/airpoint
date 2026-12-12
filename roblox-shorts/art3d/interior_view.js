@@ -7,4 +7,5 @@ const r = new THREE.WebGLRenderer({ canvas: document.getElementById('out'), anti
 const I = buildInterior(kind, theme, seed); r.toneMappingExposure = I.exposure; const sc = new THREE.Scene(); sc.add(I.root); sc.background = I.background;
 const rey = makeRey(); rey.group.position.set(...I.spots.rey); rey.group.rotation.y = .25; rey.setExpression('smile'); rey.parts.armR.rotation.z = 2.4; sc.add(rey.group);
 const keys = Object.keys(CIVILIANS); (I.spots.civ || []).forEach((p, i) => { const c = CIVILIANS[keys[(seed + i * 3) % keys.length]](); c.group.position.set(...p); c.group.rotation.y = (i % 2 ? .5 : -.5); sc.add(c.group); });
-const cam = new THREE.PerspectiveCamera(I.camera.fov, W / H, .5, 400); cam.position.set(...I.camera.pos); cam.lookAt(...I.camera.look); r.render(sc, cam); window.__done = true;
+const asp = W / H, vfov = asp >= 1 ? I.camera.fov : 2 * Math.atan(Math.tan(I.camera.fov * Math.PI / 360) * (16 / 9) * .52 / asp) * 180 / Math.PI; // portrait (Shorts): keep ~60% of the set's width, so the vertical fov grows
+const cam = new THREE.PerspectiveCamera(vfov, asp, .5, 400); cam.position.set(...I.camera.pos); cam.lookAt(I.camera.look[0], I.camera.look[1] + (asp < 1 ? -2.2 : 0), I.camera.look[2]); r.render(sc, cam); window.__done = true;

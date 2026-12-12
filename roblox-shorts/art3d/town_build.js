@@ -29,6 +29,7 @@ export function makeBuildings(C) {
   }
   function door(g, x, color, o = {}) {
     const h = o.h || 5.4, w = o.w || 2.8;
+    if (g.userData.doorX === undefined) g.userData.doorX = x; // read by town_sim.js so pedestrians can walk in
     box(g, w + 1, h + .8, .45, trimM, x, (h + .8) / 2, .05, {}, .08); box(g, w, h, .5, color, x, h / 2, .12, {}, .08);
     for (const sx of [-1, 1]) for (const sy of [.3, .72]) box(g, w * .36, h * .28, .12, shade(color, .8), x + sx * w * .22, h * sy, .4, {}, .04);
     put(g, new THREE.SphereGeometry(.2, 8, 8), M('#f2d35b', { metalness: .6, roughness: .3 }), x + w * .36, h * .5, .5);
@@ -150,7 +151,7 @@ export function makeBuildings(C) {
     const tw = new THREE.Group(); tw.position.set(0, h, -d * .45); box(tw, 9, 10, 9, '#d9b48a', 0, 5, 0, {}, .3); const ck = put(tw, new THREE.CylinderGeometry(2.7, 2.7, .5, 32), M('#fff'), 0, 6.5, 4.6); ck.rotation.x = Math.PI / 2;
     box(tw, .25, 2, .2, '#222', 0, 6.9, 4.95, {}, .05); box(tw, 1.5, .25, .2, '#222', .5, 6.5, 4.95, {}, .05); const rf = new THREE.Mesh(new THREE.ConeGeometry(7, 6, 4), roofMat(roofColor())); rf.rotation.y = Math.PI / 4; rf.position.set(0, 13, 0); rf.castShadow = true; tw.add(rf); g.add(tw);
     sign(g, 'TOWN SCHOOL', '#2f4f9a', '#ffffff', 14, h - 2.5, 3.1, 3); flatRoof(g, w, d, h, '#e8e4dc'); put(g, new THREE.CylinderGeometry(.14, .14, 14, 8), M('#bbb'), w / 2 + 3, 7, 7); box(g, 4, 2.4, .12, '#d94f4f', w / 2 + 5, 12.6, 7, {}, .03);
-    for (let i = 0; i < 3; i++) { box(g, 1.6, .15, .6, '#aaa', -w / 2 + 4 + i * 2.6, 1.1, 6, {}, .02); for (let k = 0; k < 4; k++) put(g, new THREE.TorusGeometry(.6, .06, 6, 12), M('#666'), -w / 2 + 4 + i * 2.6, 1.5, 6 + k * 0).rotation.y = Math.PI / 2; }
+    for (let i = 0; i < 3; i++) { box(g, 1.6, .15, .6, '#aaa', -w / 2 + 4 + i * 2.6, 1.1, 1.7, {}, .02); for (let k = 0; k < 4; k++) put(g, new THREE.TorusGeometry(.6, .06, 6, 12), M('#666'), -w / 2 + 4 + i * 2.6, 1.5, 1.7 + k * 0).rotation.y = Math.PI / 2; }
     return g; }
   function townhall(w, d) { const g = new THREE.Group(), h = FLOOR * 2.3; body(g, w, h, d, '#efe7d6', 'stucco'); quoins(g, w, h); windowRow(g, w, 0, { skip: (x) => Math.abs(x) < 8 }); windowRow(g, w, 1, { skip: (x) => Math.abs(x) < 8 });
     for (let i = -3; i <= 3; i++) put(g, new THREE.CylinderGeometry(.9, 1, 12.5, 16), M('#fff'), i * 2.6, 6.8, 4.2); box(g, 21, 1.5, 7, '#fff', 0, 13.3, 3.8, {}, .15); box(g, 22, .6, 9, '#cfcfcf', 0, .3, 4.4, {}, .1); for (let k = 0; k < 4; k++) box(g, 20 - k, .5, 2 + k * 0, '#d6d6d6', 0, .8 + k * .45, 6.2 - k * .5, {}, .06);
