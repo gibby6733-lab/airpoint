@@ -153,8 +153,8 @@ export function styledHair(color, style = 'rey') {
   const clump = (rx, ry, rz, x, y, z, rotx = 0, roty = 0, rotz = 0, mt = m[R() < .5 ? 0 : 2]) => { const o = P(new THREE.SphereGeometry(1, 18, 12), mt, x, y, z, rotx, roty, rotz); o.scale.set(rx, ry, rz); return o; };
   const short = style === 'short', slick = style === 'slick' || style === 'teacher' || style === 'pony' || style === 'buns';
   if (!short) P(new RoundedBoxGeometry(1.3, .5, 1.3, 6, .22), capM, 0, 5.07, 0);
-  P(new RoundedBoxGeometry(1.3, short ? .55 : .85, .9, 6, .16), capM, 0, short ? 4.85 : 4.8, -.2);
-  P(new RoundedBoxGeometry(.12, short ? .4 : .62, .62, 4, .05), capM, -.625, short ? 4.9 : 4.82, .1); P(new RoundedBoxGeometry(.12, short ? .4 : .62, .62, 4, .05), capM, .625, short ? 4.9 : 4.82, .1);
+  P(short ? new RoundedBoxGeometry(1.22, .5, .34, 5, .12) : new RoundedBoxGeometry(1.26, .85, .9, 6, .16), capM, 0, short ? 4.85 : 4.8, short ? -.46 : -.2);
+  if (!short) { P(new RoundedBoxGeometry(.12, .62, .62, 4, .05), capM, -.625, 4.82, .1); P(new RoundedBoxGeometry(.12, .62, .62, 4, .05), capM, .625, 4.82, .1); }
   if (style !== 'grandma') {
     // top volume
     if (!short) { const nT = style === 'rey' ? 9 : 6; for (let i = 0; i < nT; i++) { const a2 = i / nT * Math.PI * 2 + R() * .5, rad2 = i ? rr(.18, .42) : 0; clump(rr(.26, .34), rr(.16, .22), rr(.26, .34), Math.cos(a2) * rad2, 5.27 + (slick ? -.02 : rr(0, .06)), Math.sin(a2) * rad2 - .05, rr(-.2, .2), R() * 3, rr(-.3, .3)); } }
@@ -162,9 +162,10 @@ export function styledHair(color, style = 'rey') {
     if (!short && style !== 'teacher') { const n = style === 'slick' ? 4 : 7, side = style === 'rey' ? 1 : -1; for (let i = 0; i < n; i++) { const t = i / (n - 1), x = (t - .5) * 1.1, ln = rr(.15, .21) * (style === 'slick' ? .7 : 1) * (1 - Math.abs(t - .5) * .5); const sw = side * (t - .5) * .5 + side * .08;
       clump(.19, ln, .1, x, 5.07 - ln * .3, .63 + rr(0, .04) + (i % 2) * .03, rr(-.1, .15), 0, sw + rr(-.1, .1)); } }
     // side burns + side volume
-    for (const s of [-1, 1]) { clump(.08, short ? .22 : .3, .22, s * .65, 4.8, .08, 0, 0, 0, m[0]); if (!short) clump(.08, .2, .18, s * .65, 4.55, -.1, 0, 0, 0, m[0]); if (!short && !slick) clump(.14, .2, .24, s * .6, 5.05, .25, 0, 0, s * .4); }
-    // back layers
-    for (let row = 0; row < 3; row++) for (let i = 0; i < 4; i++) { const x = (i / 3 - .5) * 1.0; clump(.34, .26, .14, x, 5.0 - row * .22, -.66 - row * .01, rr(-.05, .05), 0, rr(-.1, .1), m[row === 1 ? 2 : 0]); }
+    if (!short) for (const s of [-1, 1]) { clump(.07, .26, .2, s * .64, 4.78, .1, 0, 0, 0, m[0]); if (!slick) clump(.12, .18, .22, s * .6, 5.06, .22, 0, 0, s * .4); }
+    // back layers: few wide flat overlapping clumps (smooth nape)
+    if (short) { for (let i = 0; i < 3; i++) clump(.27, .2, .09, (i - 1) * .3, 4.8, -.6, 0, 0, 0, m[0]); }
+    else for (let row = 0; row < 2; row++) for (let i = 0; i < 3; i++) clump(.33, .27, .1, (i - 1) * .3, 5.0 - row * .3, -.6 - row * .02, 0, 0, rr(-.05, .05), m[row ? 2 : 0]);
   }
   if (style === 'buns') [-1, 1].forEach((s) => ball(.34, s * .52, 5.55, -.1, m[1]));
   if (style === 'teacher') ball(.36, 0, 5.62, -.38, m[1]);
