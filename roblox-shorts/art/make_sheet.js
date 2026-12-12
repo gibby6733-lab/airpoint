@@ -27,13 +27,12 @@ function body(o) {
   return s;
 }
 const chars = [
-  { name: 'Rey', role: 'MAIN CHARACTER', hero: true, note: 'messy dark hair + fringe · black glasses · white earbuds · grey tee · dark jeans · smiling', f: () => {
+  { name: 'Rey', role: 'MAIN CHARACTER', hero: true, note: 'messy dark hair + fringe · white earbuds · grey tee · dark jeans · smiling', f: () => {
     let s = body({ torso: '#d9d9d9', sleeve: '#d9d9d9', legUpper: '#3b3b3e', shoe: '#1d1d1d' });
     s += `<path d="M82 124 Q78 160 96 190" stroke="#fff" stroke-width="2" fill="none"/>`; // earbud wire down chest
     s += rect(88, 132, 28, 8, '#1a1a1a', 1) + `<rect x="91" y="135" width="22" height="2" fill="#777"/>`; // chest label
     s += `<path d="M71 74 L69 56 Q74 44 88 46 L94 38 L101 47 L110 38 L114 48 Q128 46 131 58 L129 76 L126 70 L122 86 L116 76 L110 90 L102 78 L96 88 L90 77 L82 90 L78 76 L74 84z" fill="#2a2220" stroke="#0004" stroke-width="2" stroke-linejoin="round"/>`; // messy hair with jagged fringe
     s += `<circle cx="89" cy="93" r="3.2" fill="#222"/><circle cx="111" cy="93" r="3.2" fill="#222"/>`;
-    s += `<rect x="77" y="86" width="19" height="14" rx="2" fill="none" stroke="#111" stroke-width="3"/><rect x="104" y="86" width="19" height="14" rx="2" fill="none" stroke="#111" stroke-width="3"/><path d="M96 91 h8" stroke="#111" stroke-width="3"/>`;
     s += `<path d="M88 106 Q100 118 112 106" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>`; // SMILE
     s += `<circle cx="125" cy="100" r="3" fill="#fff" stroke="#bbb"/>`; // earbud
     return s; } },

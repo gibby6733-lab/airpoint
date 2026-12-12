@@ -84,7 +84,7 @@ function reyHair(color) {
   add(1.30, .78, .30, 0, T - .42, -.62, 0, 0, 0, .1);            // back of head
   add(.20, .62, .95, -.62, T - .40, -.08, 0, 0, .02, .08);       // left sideburn/hair over ear
   add(.20, .62, .95, .62, T - .40, -.08, 0, 0, -.02, .08);       // right
-  // fringe: strands combed to Rey's left (viewer's right), ending just above the glasses (eyes ~y4.7)
+  // fringe: strands combed to Rey's left (viewer's right), ending above the eyes (~y4.7)
   const strands = [[-.55, .27], [-.36, .34], [-.17, .27], [.02, .38], [.21, .30], [.40, .36], [.57, .25]];
   strands.forEach(([x, len], i) => {
     const o = add(.25, len, .12, x, T - .06 - len / 2, .625, .18, 0, -.16 + (r() - .5) * .14, .05);
@@ -159,7 +159,7 @@ export function makeRey(over = {}) {
     name: 'Rey', skin: '#f1d5c4', shirt: '#cfcfd2', sleeve: '#d6d6d9', pants: '#55565c', shoes: null,
     hairColor: '#2b2421', hairBuilder: reyHair,
     extras(group, parts, { mat, mesh, rbox, canvasTex }) {
-      parts.glasses = glasses(4.65); group.add(parts.glasses);
+      if (over.glasses) { parts.glasses = glasses(4.65); group.add(parts.glasses); } // Rey has no glasses (owner decision); option kept for civilians
       // chest label decal
       const lab = canvasTex(512, 128, (g, w, h) => {
         g.fillStyle = '#121214'; g.fillRect(0, 0, w, h); g.strokeStyle = '#5a5a5e'; g.lineWidth = 4; g.strokeRect(6, 6, w - 12, h - 12);
