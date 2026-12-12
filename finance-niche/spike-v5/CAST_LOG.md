@@ -12,3 +12,9 @@
 | ram | data-center tech | overalls | #b8d62a hi-vis lime | white hard hat | dark | - |
 | ram | fab engineer | lab coat | #d9def2 lavender-white | white cap | dark, glasses | purple tie |
 | ram | warehouse worker | overalls | #e0702a orange | blue hard hat | black | - |
+
+## Dec 2026 — "Why is your phone battery dying faster every year?"
+- sleepy: pink pyjama suit (#e0709a), dark hair, tears — bedroom
+- girl: purple suit (#7a4ad0), hair bun, white tie — charging cafe
+- sweaty: yellow suit (#f2c230), straw flat hat, orange tie — beach
+- tech: purple overalls (#6a3ab0), black flat cap, glasses — repair shop
