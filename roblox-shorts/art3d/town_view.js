@@ -12,7 +12,7 @@ const mainEnd = away > 0 ? ext[0] + 25 : ext[1] - 25, mainZ = info.mainZ;
 // a 3/4 view over any block: camera sits above the street on its south-west side
 const blockView = (b, h = 40, back = 62, fov = 46) => { const [cx, cz] = ctr(b); return { cam: [cx - 48, h, b.bz1 + back], look: [cx, 6, cz + 4], fov, shadow: [cx, cz, 130], pop: [cx, cz, 70, 22] }; };
 const rb = (k) => info.res[k % info.res.length], db = (k) => info.down[k % info.down.length];
-const heroCfg = { rz: mainZ + ROAD / 2 + 2.5, camZ: mainZ + ROAD / 2 - 3, side: 1 }; let reyX = xs[2] + 40;
+const heroCfg = { rz: mainZ + ROAD / 2 + 5.5, camZ: mainZ + ROAD / 2 - 3, side: 1 }; let reyX = xs[2] + 40;
 if (view === 'hero' || view === 'vertical') { // pick a spot on the Main St sidewalk whose camera line and background are clear of trees/walls
   const hit = (a, b) => { const A = new THREE.Vector3(...a), D = new THREE.Vector3(...b).sub(A), L = D.length(), ray = new THREE.Ray(A, D.normalize()), p = new THREE.Vector3(); return T.buildings.some((bd) => bd.box && ray.intersectBox(bd.box, p) && p.distanceTo(A) < L); };
   // occlusion probe: render a tiny distance image from the candidate camera and check the lens-to-Rey corridor is empty
@@ -23,7 +23,7 @@ if (view === 'hero' || view === 'vertical') { // pick a spot on the Main St side
     return near / tot + 3 * tiny / (PW * PH); };
   let best = null, bestScore = 1e9, tried = 0;
   const rows = zs.slice(1, 4).flatMap((zz) => [[zz, 1], [zz, -1]]);
-  outer: for (const [zz, side] of rows) { const rz = zz + side * (ROAD / 2 + 2.5), camZ = zz + side * (ROAD / 2 - .6);
+  outer: for (const [zz, side] of rows) { const rz = zz + side * (ROAD / 2 + 5.5), camZ = zz + side * (ROAD / 2 - .6);
     for (let x = xs[0] + 30; x < xs[4] - 30; x += 6) { if (!xs.every((c) => Math.abs(x - c) > ROAD / 2 + 14)) continue;
       const r0 = [x, 5, rz]; let ok = false; for (const dist of [9, 12, 16, 22, 30]) if (hit(r0, [x, 5, rz + side * dist])) { ok = true; break; }
       if (hit(r0, [x, 5, rz + side * 8]) || !ok) continue; // want a building 9-30 units behind him (a front yard), not a wall or open field

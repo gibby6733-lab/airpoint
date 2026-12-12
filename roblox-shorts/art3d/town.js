@@ -7,7 +7,7 @@ import { makeBuildings } from './town_build.js';
 import { THEMES } from './town_themes.js';
 export { THEMES, rng };
 
-export const ROAD = 26, WALK = 5;
+export const ROAD = 26, WALK = 9;
 const XNAMES = ['LAKE RD', '1ST ST', '2ND ST', '3RD ST', '4TH ST'], ZNAMES = ['PINE AVE', 'OAK AVE', 'MAIN ST', 'ELM AVE', 'CEDAR AVE'];
 
 export function buildTown(themeKey = 'maple', seed = 7, opts = {}) {
@@ -16,7 +16,7 @@ export function buildTown(themeKey = 'maple', seed = 7, opts = {}) {
   const C = { T, R, pick, night }; const B = makeBuildings(C); const H = B.helpers;
   // ---- seeded layout: street spacing, district assignment, lake side all vary per seed ----
   const shuffle = (p) => { const a = p.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (R() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const wd = () => 106 + R() * 12, gd = () => 92 + R() * 10, [wa, wb, wc, wdd] = [wd(), wd(), wd(), wd()], [ga, gb, gc, gdd] = [gd(), gd(), gd(), gd()];
+  const wd = () => 114 + R() * 12, gd = () => 100 + R() * 10, [wa, wb, wc, wdd] = [wd(), wd(), wd(), wd()], [ga, gb, gc, gdd] = [gd(), gd(), gd(), gd()];
   const XS = [-(wa + wb), -wb, 0, wc, wc + wdd], ZS = [-(ga + gb), -gb, 0, gc, gc + gdd];
   const centralZones = shuffle(['park', 'civic', 'school', 'down', 'down', 'down', 'res', 'res']), outerZones = shuffle(['hospital', 'mall', 'church', 'gasres', 'res', 'res', 'res', 'res']);
   const zoneAt = (j, i) => (j === 1 || j === 2 ? centralZones[(j - 1) * 4 + i] : outerZones[(j === 0 ? 0 : 4) + i]);
@@ -99,8 +99,8 @@ export function buildTown(themeKey = 'maple', seed = 7, opts = {}) {
     const bxm = (bx0 + bx1) / 2;
     for (let x = bx0 + 12; x < bx1 - 8; x += 24) { lamp(x, bz0 + 1.2, Math.PI, R() < .5); lamp(x + 12, bz1 - 1.2, 0, R() < .5); }
     for (let x = bx0 + 18; x < bx1 - 10; x += 26) { tree(x, bz0 + 2.4, .62); tree(x + 13, bz1 - 2.4, .62); }
-    if (zone !== 'park') { hydrant(bx0 + 3.5, bz0 + 5.5); trash(bx1 - 4, bz1 - 6); }
-    if (['down', 'civic'].includes(zone)) { busStop(bxm, bz1 - 2.6, 0); trash(bxm + 10, bz0 + 3); bench(bxm - 22, bz1 - 3, Math.PI); }
+    if (zone !== 'park') { hydrant(bx0 + 3, bz0 + 3.2); trash(bx1 - 3, bz1 - 3.4); }
+    if (['down', 'civic'].includes(zone)) { busStop(bxm, bz1 - 2.6, 0); trash(bxm + 10, bz0 + 3.2); bench(bxm - 22, bz1 - 3, Math.PI); }
   }
   // ================= zone fillers =================
   const buildings = [], L = (kind, g) => { g.userData.kind = kind; return g; };
@@ -142,7 +142,7 @@ export function buildTown(themeKey = 'maple', seed = 7, opts = {}) {
       else if (t < .42) { const g = new THREE.Group(); g.position.set(x, 0, zm); put(g, new THREE.CylinderGeometry(2.4, 2.4, .4, 18), M('#1d2a4a'), 0, 2.2, 0); for (let k = 0; k < 4; k++) put(g, new THREE.CylinderGeometry(.1, .1, 2.2, 6), M('#888'), Math.cos(k * 1.57) * 2.2, 1.1, Math.sin(k * 1.57) * 2.2); root.add(g); }
       else if (t < .6) { box(root, 3.4, 3.6, 3.4, pick(['#8a5a3a', '#a8a29a']), x, 1.8, zm, {}, .15); box(root, 4, .5, 4, '#5a3a2a', x, 3.8, zm, {}, .1); }
       else { tree(x, zm + (R() - .5) * 4, 1.0 + R() * .3); bush(x + 3, zm + 2, .8); } }
-    for (let x = b.ix0 + 3; x < b.ix1 - 3; x += 22) tree(x + R() * 8, zm + (R() - .5) * 8, .9 + R() * .4);
+    for (let x = b.ix0 + 3; x < b.ix1 - 3; x += 22) tree(Math.min(x + R() * 8, b.ix1 - 3), zm + (R() - .5) * 8, .9 + R() * .4);
     box(root, b.ix1 - b.ix0 - 2, 2.4, .25, '#d9d2c2', (b.ix0 + b.ix1) / 2, 1.2, mid0 + 1, {}, .03); box(root, b.ix1 - b.ix0 - 2, 2.4, .25, '#d9d2c2', (b.ix0 + b.ix1) / 2, 1.2, mid1 - 1, {}, .03);
   }
   function parkingLot(x0, x1, z0, z1, density = .6) {

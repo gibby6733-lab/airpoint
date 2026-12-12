@@ -24,9 +24,13 @@ export function createSim(town, scene, { seed = 5, center = [0, 0], radius = 150
   // pedestrians walking the sidewalk ring of nearby blocks
   const kindsC = Object.keys(CIVILIANS), walkers = [];
   const near = town.blocks.filter((b) => Math.abs((b.bx0 + b.bx1) / 2 - center[0]) < radius + 40 && Math.abs((b.bz0 + b.bz1) / 2 - center[1]) < radius + 40);
+  // each side of a block's sidewalk ring gets its own inset, chosen so the path keeps clear of lamps, trees, benches, hydrants (town.obst)
+  const ringCache = new Map(), clearAt = (x, z) => { let m = 99; for (const [ox, oz, r] of town.obst) { const dx = Math.abs(ox - x), dz = Math.abs(oz - z); if (dx > 14 || dz > 14) continue; m = Math.min(m, Math.hypot(dx, dz) - (.5 * r + 1.1)); } return m; };
+  const ring = (b) => { if (ringCache.has(b)) return ringCache.get(b); const best = (fn, len) => { let bi = 5.5, bs = -99; for (let ins = 3; ins <= 8; ins += .25) { let mn = 99; for (let t = 0; t <= len; t += 2) mn = Math.min(mn, fn(ins, t)); const sc = Math.min(mn, 3) - Math.abs(ins - 5.5) * .05; if (sc > bs) { bs = sc; bi = ins; } } return [bi, bs]; };
+    const W = b.bx1 - b.bx0, D = b.bz1 - b.bz0, r = { x0: best((ins, t) => clearAt(b.bx0 + ins, b.bz0 + t), D), x1: best((ins, t) => clearAt(b.bx1 - ins, b.bz0 + t), D), z0: best((ins, t) => clearAt(b.bx0 + t, b.bz0 + ins), W), z1: best((ins, t) => clearAt(b.bx0 + t, b.bz1 - ins), W) }; ringCache.set(b, r); return r; };
   for (let i = 0; i < peds && near.length; i++) {
-    const b = near[(R() * near.length) | 0], c = CIVILIANS[pick(kindsC)](); const x0 = b.bx0 + 2.5, x1 = b.bx1 - 2.5, z0 = b.bz0 + 2.5, z1 = b.bz1 - 2.5, P = 2 * ((x1 - x0) + (z1 - z0));
-    const w = { c, b, x0, x1, z0, z1, P, s: R() * P, sp: R() < .15 ? 0 : 2.6 + R() * 1.8, ccw: R() < .5, off: (R() - .5) * 2.4, ph: R() * 6.28 }; scene.add(c.group); walkers.push(w);
+    const b = near[(R() * near.length) | 0], c = CIVILIANS[pick(kindsC)](), rg = ring(b); const x0 = b.bx0 + rg.x0[0], x1 = b.bx1 - rg.x1[0], z0 = b.bz0 + rg.z0[0], z1 = b.bz1 - rg.z1[0], P = 2 * ((x1 - x0) + (z1 - z0));
+    const w = { c, b, x0, x1, z0, z1, P, s: R() * P, sp: R() < .15 ? 0 : 2.6 + R() * 1.8, ccw: R() < .5, off: (R() - .5) * .5, ph: R() * 6.28 }; scene.add(c.group); walkers.push(w);
   }
   const wInit = walkers.map((w) => w.s);
   let simT = 0;
