@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { makeRey, EXPRESSIONS } from './rig.js';
+import { CIVILIANS } from './civilians.js';
 
 const mode = new URLSearchParams(location.search).get('mode') || 'turnaround';
 const VW = 560, VH = 900;
@@ -17,6 +18,7 @@ const fill = new THREE.DirectionalLight('#ffe9d6', .6); fill.position.set(-6, 3,
 const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 48), new THREE.ShadowMaterial({ opacity: .13 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
 const rey = makeRey(); scene.add(rey.group);
+const NAMES = { rich_kid: 'Rich Kid', bully: 'Bully', gossip: 'Gossip', teacher: 'Teacher', cop: 'Town Cop', barista: 'Barista', grandma: 'Grandma', delivery: 'Delivery Driver' };
 
 function shot(cam, w, h, x, y, ctx, bg) {
   renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
@@ -52,5 +54,28 @@ if (mode === 'turnaround') {
     rey.setExpression(e); shot(cam, S, S, x, y, ctx);
     ctx.fillStyle = '#142033'; ctx.font = 'bold 30px Arial'; ctx.textAlign = 'center'; ctx.fillText(e.toUpperCase(), x + S / 2, y + S + 40);
   });
+}
+if (mode === 'cast') {
+  const civ = Object.entries(CIVILIANS).map(([k, f]) => [NAMES[k], k, f()]); civ.forEach(([, , c]) => { c.group.visible = false; scene.add(c.group); });
+  const cast = [['Rey', 'MAIN CHARACTER', rey], ...civ.map(([n, k, c]) => [n, 'civilian', c])];
+  const PW = 460, PH = 640, cols = 5, gap = 28, W = cols * PW + (cols + 1) * gap, H = 150 + 2 * (PH + 70) + 560 + 60; out.width = W; out.height = H;
+  ctx.fillStyle = '#e8f1fa'; ctx.fillRect(0, 0, W, H); title('Rey + Town Civilians — 3D rig cast v1', 'one shared R6 rig · swap hair, outfit, expression · civilians have no locked names until promoted', W);
+  const cam = new THREE.PerspectiveCamera(26, PW / PH, .1, 100); cam.position.set(2.2, 3.6, 16); cam.lookAt(0, 2.85, 0);
+  const hide = () => cast.forEach(([, , c]) => (c.group.visible = false));
+  cast.forEach(([name, role, c], i) => {
+    const x = gap + (i % cols) * (PW + gap), y = 140 + Math.floor(i / cols) * (PH + 70); bgPanel(ctx, x, y, PW, PH);
+    hide(); c.group.visible = true; c.group.rotation.y = -.45; shot(cam, PW, PH, x, y, ctx);
+    ctx.fillStyle = '#142033'; ctx.font = 'bold 30px Arial'; ctx.textAlign = 'center'; ctx.fillText(name, x + PW / 2, y + PH + 36);
+    ctx.fillStyle = i === 0 ? '#d1561a' : '#5a6b82'; ctx.font = '20px Arial'; ctx.fillText(role.toUpperCase(), x + PW / 2, y + PH + 60);
+  });
+  // legend panel in the 10th slot
+  { const x = gap + 4 * (PW + gap) + 0, y = 140 + (PH + 70); ctx.fillStyle = '#fff'; ctx.fillRect(x, y, PW, PH); ctx.fillStyle = '#142033'; ctx.textAlign = 'left'; ctx.font = 'bold 28px Arial'; ctx.fillText('Promotion rule', x + 24, y + 56);
+    ctx.font = '22px Arial'; ctx.fillStyle = '#34465e'; ['A civilian gets a name and', 'locked sheet only after a Short', 'that beats the channel median', 'views AND retention, or after', 'viewers ask about them.', '', 'Each civilian = archetype +', '2 random swatches.'].forEach((t, i) => ctx.fillText(t, x + 24, y + 110 + i * 34)); }
+  // group shot
+  const gy = 140 + 2 * (PH + 70), gh = 560, gw = W - 2 * gap; bgPanel(ctx, gap, gy, gw, gh);
+  hide(); const all = cast.map(([, , c]) => c); all.forEach((c, i) => { c.group.visible = true; c.group.rotation.y = -.12 + (i % 3) * .12; c.group.position.set((i - (all.length - 1) / 2) * 3.5, 0, (i % 2) * -.7); });
+  const wcam = new THREE.PerspectiveCamera(22, gw / gh, .1, 100); wcam.position.set(0, 3.6, 21.5); wcam.lookAt(0, 2.6, 0);
+  shot(wcam, gw, gh, gap, gy, ctx);
+  ctx.fillStyle = '#142033'; ctx.font = 'bold 28px Arial'; ctx.textAlign = 'center'; ctx.fillText('Scale check: everyone on the same rig', W / 2, gy + gh + 40);
 }
 window.__done = true;

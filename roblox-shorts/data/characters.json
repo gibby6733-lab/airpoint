@@ -7,7 +7,7 @@
     "reference_image": "art/rey-reference.jpg",
     "look": {
       "rig": "Classic blocky Roblox R6-style proportions, pale skin tone",
-      "hair": "Dark brown/near-black, messy side-swept, long fringe covering the forehead, shorter at the back",
+      "hair": "Dark brown/near-black, messy layered locks (dome + curved tapered fringe combed to viewer's right, soft top tufts), left ear left clear so the earbud shows",
       "face": "SMILE (friendly closed-mouth smile; wider open smile allowed for laughing lines). Frown only as a deliberate expression beat, never the default",
       "glasses": "None. Glasses were in the reference avatar but the owner removed them (pre-launch change, no episodes affected)",
       "earphones": "White wired earbuds, thin wire draped down the chest",
@@ -47,7 +47,8 @@
         "walk",
         "shrug"
       ],
-      "render": "cd art3d && npm install && node render.js turnaround|expressions"
+      "render": "cd art3d && npm install && node render.js turnaround|expressions",
+      "hair_version": "v2 (tapered locks over a dome; replaced stacked-box hair)"
     }
   },
   "civilian_rules": [
@@ -105,5 +106,19 @@
       "look": "Brown uniform, cap, parcel",
       "use": "funny chaos"
     }
-  ]
+  ],
+  "civilian_rig": {
+    "source": "art3d/civilians.js CIVILIANS.<id>()",
+    "ids": [
+      "rich_kid",
+      "bully",
+      "gossip",
+      "teacher",
+      "cop",
+      "barista",
+      "grandma",
+      "delivery"
+    ],
+    "render": "cd art3d && node render.js cast"
+  }
 }

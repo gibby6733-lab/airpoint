@@ -47,6 +47,9 @@ export function faceTexture(expr, o = {}) {
         eye(L, EY + 4, 17, 26); eye(R, EY + 4, 17, 26);
         g.beginPath(); g.moveTo(190, 398); g.quadraticCurveTo(256, 354, 322, 398); g.stroke();
         g.fillStyle = '#7fd0ff'; g.beginPath(); g.ellipse(L - 6, 300, 7, 15, 0, 0, Math.PI * 2); g.fill(); break;
+      case 'neutral':
+        eye(L, EY, 17, 26); eye(R, EY, 17, 26);
+        g.beginPath(); g.moveTo(206, 364); g.lineTo(306, 364); g.stroke(); break;
       case 'frown':
         eye(L, EY, 17, 25); eye(R, EY, 17, 25);
         g.beginPath(); g.moveTo(180, 390); g.quadraticCurveTo(256, 342, 332, 390); g.stroke(); break;
@@ -75,36 +78,57 @@ function fabricTexture(base, o = {}) {
   });
 }
 
+// ---- hair toolkit: tapered, curved locks over a dome (shared by Rey and civilians) ----
+export function lockGeo(len, rTop, rBot, depth = .5, bend = 0) {
+  const g = new THREE.CylinderGeometry(rTop, rBot, len, 10, 6);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const t = (len / 2 - p.getY(i)) / len; p.setX(i, p.getX(i) + bend * t * t * len); p.setZ(i, p.getZ(i) * depth); }
+  g.translate(0, -len / 2, 0); g.computeVertexNormals(); return g;
+}
+export function shade(hex, k) { const c = new THREE.Color(hex); c.offsetHSL(0, 0, k); return c; }
+export function hairMats(color, rough = .55) {
+  return [0, .035, -.03].map((k) => new THREE.MeshStandardMaterial({ color: shade(color, k), roughness: rough, metalness: .05 }));
+}
+export function addLock(g, mats, r, o) { // o: x,y,z,len,w,tip,rx,ry,rz,bend,depth
+  const m = mats[Math.floor(r() * mats.length)];
+  const mesh_ = new THREE.Mesh(lockGeo(o.len, o.w ?? .12, o.tip ?? .035, o.depth ?? .5, o.bend ?? 0), m);
+  mesh_.position.set(o.x, o.y, o.z); mesh_.rotation.set(o.rx ?? 0, o.ry ?? 0, o.rz ?? 0); mesh_.castShadow = true; mesh_.receiveShadow = true; g.add(mesh_); return mesh_;
+}
+export function addDome(g, mats, { y = 5.03, rx = .7, ry = .4, rz = .7 } = {}) {
+  const d = new THREE.Mesh(new THREE.SphereGeometry(1, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), mats[0]);
+  d.scale.set(rx, ry, rz); d.position.y = y; d.castShadow = true; d.receiveShadow = true; g.add(d); return d;
+}
+export { rng, mat, mesh, rbox, canvasTex };
+
 // ---- Rey's hair: chunky blocks, seeded so it is identical in every render ----
 function reyHair(color) {
-  const g = new THREE.Group(); const m = mat(color, { rough: .85 }); const r = rng(11);
-  const add = (w, h, d, x, y, z, rx = 0, ry = 0, rz = 0, rad = .07) => { const o = mesh(rbox(w, h, d, rad, 3), m, x, y, z); o.rotation.set(rx, ry, rz); g.add(o); return o; };
-  const T = 5.25; // top of head
-  add(1.28, .24, 1.28, 0, T + .05, -.02, 0, 0, 0, .12);          // crown (sits just on top of the head)
-  add(1.30, .78, .30, 0, T - .42, -.62, 0, 0, 0, .1);            // back of head
-  add(.20, .62, .95, -.62, T - .40, -.08, 0, 0, .02, .08);       // left sideburn/hair over ear
-  add(.20, .62, .95, .62, T - .40, -.08, 0, 0, -.02, .08);       // right
-  // fringe: strands combed to Rey's left (viewer's right), ending above the eyes (~y4.7)
-  const strands = [[-.55, .27], [-.36, .34], [-.17, .27], [.02, .38], [.21, .30], [.40, .36], [.57, .25]];
-  strands.forEach(([x, len], i) => {
-    const o = add(.25, len, .12, x, T - .06 - len / 2, .625, .18, 0, -.16 + (r() - .5) * .14, .05);
-  });
-  add(.24, .30, .1, -.6, T - .26, .6, .1, 0, .2, .05); add(.24, .30, .1, .61, T - .26, .6, .1, 0, -.22, .05); // side-fringe
-  for (let i = 0; i < 6; i++) { // short messy tufts, kept low so the silhouette stays Roblox-compact
-    const x = (r() - .5) * 1.0, z = (r() - .5) * .9, h = .18 + r() * .14;
-    add(.24 + r() * .08, h, .24 + r() * .08, x, T + .24 + h / 2 - .06, z, (r() - .5) * .5, r() * 3, (r() - .5) * .7, .05);
+  const g = new THREE.Group(); const mats = hairMats(color); const r = rng(21);
+  addDome(g, mats, { y: 5.0, rx: .71, ry: .46, rz: .71 });
+  // back + nape locks
+  for (let i = 0; i < 9; i++) { const x = -.58 + i * .145; addLock(g, mats, r, { x, y: 5.05, z: -.6, len: .5 + r() * .12, w: .12, tip: .05, rx: .08 + r() * .08, rz: (r() - .5) * .12, depth: .6 }); }
+  // side locks: left (viewer's left) short so the earbud shows, right longer over the ear
+  [-.1, .1, .3].forEach((z, i) => addLock(g, mats, r, { x: -.64, y: 5.0, z, len: .3 + i * .03, w: .1, tip: .04, rz: .04, depth: .9 }));
+  [-.3, -.05, .2, .38].forEach((z, i) => addLock(g, mats, r, { x: .64, y: 5.0, z, len: .42 + (i % 2) * .08, w: .1, tip: .04, rz: -.05, depth: .9, rx: 0 }));
+  // fringe: tapered strands over the forehead, combed toward viewer's right
+  const F = [[-.58, .30, .10], [-.44, .36, .18], [-.29, .33, .26], [-.14, .38, .3], [.01, .34, .34], [.16, .4, .4], [.31, .46, .5], [.46, .36, .42], [.58, .3, .3]];
+  F.forEach(([x, len, rz]) => addLock(g, mats, r, { x, y: 5.2, z: .55, len, w: .13, tip: .045, rx: -.2 - r() * .1, rz, bend: .1 + r() * .12, depth: .45 }));
+  // soft, short tufts that break up the dome silhouette (follow the dome surface, lean outward)
+  for (let i = 0; i < 12; i++) {
+    const a = r() * Math.PI * 2, rad = .12 + r() * .5; const x = Math.cos(a) * rad, z = Math.sin(a) * rad * .9;
+    const surf = 5.0 + .46 * Math.sqrt(Math.max(0, 1 - (x * x + z * z) / .5));
+    addLock(g, mats, r, { x, y: surf + .02, z, len: .16 + r() * .12, w: .15, tip: .07, rx: Math.sin(a) * -.7, ry: 0, rz: Math.PI + Math.cos(a) * .7, bend: (r() - .5) * .08, depth: .75 });
   }
   return g;
 }
 
-function glasses(headY) {
+export function glasses(headY, tint = false) {
   const g = new THREE.Group(); const m = mat('#0d0d0f', { rough: .35, metal: .1 }); const z = .625, t = .05, lw = .42, lh = .27, cx = .225, cy = headY + .065;
   [-1, 1].forEach((s) => {
     const x = s * cx;
     g.add(mesh(rbox(lw, t, .045, .018, 2), m, x, cy + lh / 2, z)); g.add(mesh(rbox(lw, t, .045, .018, 2), m, x, cy - lh / 2, z));
     g.add(mesh(rbox(t, lh + t, .045, .018, 2), m, x - lw / 2, cy, z)); g.add(mesh(rbox(t, lh + t, .045, .018, 2), m, x + lw / 2, cy, z));
     g.add(mesh(rbox(.04, .04, .62, .015, 2), m, s * (cx + lw / 2 + .0), cy + lh / 2 - .02, z - .31)); // temple arm
-    const lens = new THREE.Mesh(new THREE.PlaneGeometry(lw - .02, lh - .02), new THREE.MeshPhysicalMaterial({ color: '#cfe8ff', transparent: true, opacity: .10, roughness: .05, clearcoat: 0, depthWrite: false }));
+    const lens = new THREE.Mesh(new THREE.PlaneGeometry(lw - .02, lh - .02), new THREE.MeshPhysicalMaterial({ color: tint ? '#050505' : '#cfe8ff', transparent: true, opacity: tint ? .92 : .10, roughness: .05, clearcoat: 0, depthWrite: false }));
     lens.position.set(x, cy, z + .005); g.add(lens);
   });
   g.add(mesh(rbox(.14, .04, .04, .015, 2), m, 0, cy + .08, z)); // bridge
