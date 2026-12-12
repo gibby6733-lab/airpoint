@@ -8,11 +8,15 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 const Grade = {
-  uniforms: { tDiffuse: { value: null }, sat: { value: 1.28 }, con: { value: 1.08 }, vig: { value: .22 }, tint: { value: 1 }, px: { value: new THREE.Vector2(1, 1) }, soft: { value: .35 } },
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.28 }, con: { value: 1.08 }, vig: { value: .22 }, tint: { value: 1 }, px: { value: new THREE.Vector2(1, 1) }, soft: { value: .35 }, blur: { value: 0 }, fade: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, con, vig, tint, soft; uniform vec2 px; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, con, vig, tint, soft, blur, fade; uniform vec2 px; varying vec2 vUv;
   void main(){
     vec3 c = texture2D(tDiffuse, vUv).rgb;
+    if (blur > 0.) { // whip-pan streak: horizontal blur that spares the centre column, so the character stays sharp
+      float m = smoothstep(.16, .46, abs(vUv.x - .5)); vec3 a = vec3(0.);
+      for (int i = -6; i <= 6; i++) a += texture2D(tDiffuse, vUv + vec2(float(i) / 6. * blur * m, 0.)).rgb;
+      c = mix(c, a / 13., min(1., m * 1.4 + .15)); }
     vec3 b = (texture2D(tDiffuse, vUv + vec2(px.x, 0.)).rgb + texture2D(tDiffuse, vUv - vec2(px.x, 0.)).rgb + texture2D(tDiffuse, vUv + vec2(0., px.y)).rgb + texture2D(tDiffuse, vUv - vec2(0., px.y)).rgb) * .25;
     c = mix(c, b, soft * .5);                                   // slight softness
     float l = dot(c, vec3(.2126, .7152, .0722));
@@ -20,6 +24,7 @@ const Grade = {
     c = (c - .5) * con + .5;                                    // contrast around mid grey
     c += tint * mix(vec3(-.012, -.004, .022), vec3(.02, .008, -.012), smoothstep(.2, .85, l)) * .8; // cool shadows, warm highlights
     vec2 d = vUv - .5; c *= 1. - vig * dot(d, d) * 1.6;        // vignette
+    c *= 1. - fade;
     gl_FragColor = vec4(clamp(c, 0., 1.), 1.);
   }`,
 };
