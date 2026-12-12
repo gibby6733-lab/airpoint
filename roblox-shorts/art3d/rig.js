@@ -148,44 +148,24 @@ export function styledHair(color, style = 'rey') {
   const R = rng(Math.abs(seed) % 9973 + 1);
   const P = (geo, mt, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(geo, mt); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = true; g.add(o); return o; };
   const ball = (rad, x, y, z, mt = m[1], sx = 1, sy = 1, sz = 1) => { const o = P(new THREE.SphereGeometry(rad, 20, 14), mt, x, y, z); o.scale.set(sx, sy, sz); return o; };
-  const dark = shade(color, .03);
-  const capM = new THREE.MeshStandardMaterial({ color: dark, roughness: .6, emissive: dark, emissiveIntensity: .5 });
-  // dark scalp cap so no skin shows between strands
-  if (style !== 'short') P(new RoundedBoxGeometry(1.3, .42, 1.3, 5, .2), capM, 0, 5.1, 0);
-  P(new RoundedBoxGeometry(1.24, style === 'short' ? .55 : .8, .26, 5, .12), capM, 0, style === 'short' ? 4.78 : 4.7, -.62);
-  P(new RoundedBoxGeometry(.12, .55, .7, 4, .05), capM, -.62, 4.85, -.08); P(new RoundedBoxGeometry(.12, .55, .7, 4, .05), capM, .62, 4.85, -.08);
-  // strand ribbons
-  const pos = [], col = [], idx = [], V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), C0 = new THREE.Color(), C1 = new THREE.Color();
-  const cen = V(0, 4.9, 0), rad = V(.64, .42, .64), baseC = new THREE.Color(color);
-  const strand = (S, nrm, dir, len, w, grav, wave, phase, rootC, tipC) => {
-    const segs = 9, step = len / segs, p = S.clone(), d = dir.clone().normalize(), side0 = new THREE.Vector3().crossVectors(d, nrm).normalize(); if (side0.lengthSq() < 1e-4) side0.set(1, 0, 0);
-    const pts = []; const ds = [];
-    for (let i = 0; i <= segs; i++) { pts.push(p.clone()); ds.push(d.clone()); const t = i / segs; d.y -= (grav[0] + (grav[1] - grav[0]) * t * t) * step * 1.6; d.addScaledVector(side0, Math.sin(i * .85 + phase) * wave * step * 1.4); d.normalize(); p.addScaledVector(d, step); }
-    for (const cross of [0, 1]) {
-      const base = pos.length / 3;
-      for (let i = 0; i <= segs; i++) {
-        const t = i / segs, wi = w * (1 - .8 * Math.pow(t, 1.8)), dd = ds[i];
-        let sd = new THREE.Vector3().crossVectors(dd, nrm); if (sd.lengthSq() < 1e-4) sd.copy(side0); sd.normalize();
-        if (cross) sd = new THREE.Vector3().crossVectors(dd, sd).normalize().multiplyScalar(.75);
-        const a = pts[i].clone().addScaledVector(sd, wi), b2 = pts[i].clone().addScaledVector(sd, -wi);
-        pos.push(a.x, a.y, a.z, b2.x, b2.y, b2.z);
-        C0.copy(rootC).lerp(tipC, Math.pow(t, .8)); col.push(C0.r, C0.g, C0.b, C0.r, C0.g, C0.b);
-        if (i < segs) { const q = base + i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
-      }
-    }
-  };
-  for (const z of HAIR_ZONES[style] || []) for (let k = 0; k < z.n; k++) {
-    const th = (z.th[0] + R() * (z.th[1] - z.th[0])) * Math.PI / 180, ph = (z.ph[0] + R() * (z.ph[1] - z.ph[0])) * Math.PI / 180;
-    const S = V(cen.x + Math.sin(th) * Math.sin(ph) * rad.x, cen.y + Math.cos(ph) * rad.y, cen.z + Math.cos(th) * Math.sin(ph) * rad.z);
-    const nrm = V((S.x - cen.x) / (rad.x * rad.x), (S.y - cen.y) / (rad.y * rad.y), (S.z - cen.z) / (rad.z * rad.z)).normalize();
-    const hz = V(S.x - cen.x, 0, S.z - cen.z).normalize().multiplyScalar(z.hor); if (z.th[1] - z.th[0] < 130 && z.ph[0] > 20) hz.multiplyScalar(.15);
-    const dir = nrm.clone().multiplyScalar(z.out).add(hz).add(V(0, -z.down, 0)).add(V(z.bias[0] + (R() - .5) * .35, z.bias[1] + (R() - .5) * .2, z.bias[2] + (R() - .5) * .35)).normalize();
-    const len = z.len[0] + R() * (z.len[1] - z.len[0]), w = z.w[0] + R() * (z.w[1] - z.w[0]), hl = R() < .22, v = (R() - .5) * .08;
-    const tipC = baseC.clone().offsetHSL(0, 0, v + (hl ? .09 : .02)), rootC = baseC.clone().offsetHSL(0, 0, v - .07);
-    strand(S, nrm, dir, len, w, z.grav, z.wave, R() * 6, rootC, tipC);
+  // ---- solid sculpted hair (Roblox-catalog look): cap shell + smooth overlapping clumps ----
+  const V = (x, y, z) => new THREE.Vector3(x, y, z), capM = m[0], rr = (a, b2) => a + R() * (b2 - a);
+  const clump = (rx, ry, rz, x, y, z, rotx = 0, roty = 0, rotz = 0, mt = m[R() < .5 ? 0 : 2]) => { const o = P(new THREE.SphereGeometry(1, 18, 12), mt, x, y, z, rotx, roty, rotz); o.scale.set(rx, ry, rz); return o; };
+  const short = style === 'short', slick = style === 'slick' || style === 'teacher' || style === 'pony' || style === 'buns';
+  if (!short) P(new RoundedBoxGeometry(1.3, .5, 1.3, 6, .22), capM, 0, 5.07, 0);
+  P(new RoundedBoxGeometry(1.3, short ? .55 : .85, .9, 6, .16), capM, 0, short ? 4.85 : 4.8, -.2);
+  P(new RoundedBoxGeometry(.12, short ? .4 : .62, .62, 4, .05), capM, -.625, short ? 4.9 : 4.82, .1); P(new RoundedBoxGeometry(.12, short ? .4 : .62, .62, 4, .05), capM, .625, short ? 4.9 : 4.82, .1);
+  if (style !== 'grandma') {
+    // top volume
+    if (!short) { const nT = style === 'rey' ? 9 : 6; for (let i = 0; i < nT; i++) { const a2 = i / nT * Math.PI * 2 + R() * .5, rad2 = i ? rr(.18, .42) : 0; clump(rr(.26, .34), rr(.16, .22), rr(.26, .34), Math.cos(a2) * rad2, 5.27 + (slick ? -.02 : rr(0, .06)), Math.sin(a2) * rad2 - .05, rr(-.2, .2), R() * 3, rr(-.3, .3)); } }
+    // fringe over the forehead, swept to one side
+    if (!short && style !== 'teacher') { const n = style === 'slick' ? 4 : 7, side = style === 'rey' ? 1 : -1; for (let i = 0; i < n; i++) { const t = i / (n - 1), x = (t - .5) * 1.1, ln = rr(.15, .21) * (style === 'slick' ? .7 : 1) * (1 - Math.abs(t - .5) * .5); const sw = side * (t - .5) * .5 + side * .08;
+      clump(.19, ln, .1, x, 5.07 - ln * .3, .63 + rr(0, .04) + (i % 2) * .03, rr(-.1, .15), 0, sw + rr(-.1, .1)); } }
+    // side burns + side volume
+    for (const s of [-1, 1]) { clump(.08, short ? .22 : .3, .22, s * .65, 4.8, .08, 0, 0, 0, m[0]); if (!short) clump(.08, .2, .18, s * .65, 4.55, -.1, 0, 0, 0, m[0]); if (!short && !slick) clump(.14, .2, .24, s * .6, 5.05, .25, 0, 0, s * .4); }
+    // back layers
+    for (let row = 0; row < 3; row++) for (let i = 0; i < 4; i++) { const x = (i / 3 - .5) * 1.0; clump(.34, .26, .14, x, 5.0 - row * .22, -.66 - row * .01, rr(-.05, .05), 0, rr(-.1, .1), m[row === 1 ? 2 : 0]); }
   }
-  if (idx.length) { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-    const mt = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .42, metalness: 0, side: THREE.DoubleSide, emissive: shade(color, -.01), emissiveIntensity: .2 }); const hm = new THREE.Mesh(geo, mt); hm.castShadow = true; g.add(hm); }
   if (style === 'buns') [-1, 1].forEach((s) => ball(.34, s * .52, 5.55, -.1, m[1]));
   if (style === 'teacher') ball(.36, 0, 5.62, -.38, m[1]);
   if (style === 'pony') { P(new THREE.TorusGeometry(.2, .05, 8, 16), mat('#e85d75', { rough: .5 }), 0, 5.0, -.7, 1.1);
