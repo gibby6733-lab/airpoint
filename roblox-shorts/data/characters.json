@@ -1,35 +1,38 @@
 {
-  "_note": "Source of truth for recurring characters. Never change a locked spec mid-series; version it (v2) and announce as a 'makeover' episode instead.",
-  "characters": [
-    {"id": "kai", "name": "Kai", "role": "Underdog lead (school + richpoor)", "version": 1,
-     "look": "Slim R15-style rig, faded orange hoodie with patched left elbow, grey cargo shorts, cracked-screen-print sneakers, messy dark-brown hair, freckles, tiny gap-tooth smile",
-     "personality": "Quietly clever, dry one-liners, never begs. Underestimates himself, never lies.",
-     "voice": "Soft, slightly raspy, calm even when panicked", "catchphrase": "It's fine. (it is not fine)",
-     "arc_hooks": ["secretly rich family", "gets glow-up", "forgives the wrong person"]},
-    {"id": "valentina", "name": "Valentina Vaughn", "role": "Rich queen bee, main antagonist", "version": 1,
-     "look": "Wide-shouldered rig, gold crown accessory, white fur-trim jacket, pink visor shades pushed up in hair, long platinum ponytail, three floating-style gem pets (parented to her, never loose)",
-     "personality": "Polished, theatrical, cruel when watched, panics when exposed. Has one soft spot (her grandma).",
-     "voice": "Bright, fast, sing-song sarcasm", "catchphrase": "Do you know who my dad is?",
-     "arc_hooks": ["gets exposed", "family goes broke", "unexpected redemption"]},
-    {"id": "tank", "name": "Tank", "role": "School bully with secret", "version": 1,
-     "look": "Bulky rig, backwards red cap, torn varsity jacket, one shoelace always untied, buzz cut",
-     "personality": "Loud and scary until anyone is kind to him. Secretly lonely, secretly loves baking.",
-     "voice": "Deep, slow, big voice cracks when nervous", "catchphrase": "Don't. Look. At me.",
-     "arc_hooks": ["bully exposed", "bakes cupcakes", "befriends Kai"]},
-    {"id": "mia", "name": "Mia", "role": "Loyal best friend / gossip hub", "version": 1,
-     "look": "Medium rig, teal headphones around neck, star-pattern backpack, twin buns, bright mismatched socks",
-     "personality": "Speaks 200 wpm, knows every rumor, terrible at keeping secrets, great at keeping friends.",
-     "voice": "Fast, high, breathless", "catchphrase": "Okay don't tell anyone but—",
-     "arc_hooks": ["rumor spreads", "friend falling out", "secret exposed by accident"]},
-    {"id": "bobo", "name": "Bobo", "role": "Chaos agent (funny)", "version": 1,
-     "look": "Short wide rig, traffic-cone hat, inside-out green hoodie, one giant sunglasses lens, rubber-chicken sidekick",
-     "personality": "Total confidence, zero plan. Takes everything literally.",
-     "voice": "Cheerful monotone, random volume spikes", "catchphrase": "I have done the math.",
-     "arc_hooks": ["literal misunderstandings", "ruins every plan", "accidentally right"]},
-    {"id": "pennywhistle", "name": "Ms. Pennywhistle", "role": "Teacher, deadpan authority", "version": 1,
-     "look": "Tall rig, purple cardigan, round glasses on chain, grey bun with a pencil stuck in it, mug reading WORLD'S OKAYEST TEACHER",
-     "personality": "Seen everything, unimpressed by everything, secretly the smartest person in the building.",
-     "voice": "Flat, precise, one eyebrow does the acting", "catchphrase": "Interesting. Detention.",
-     "arc_hooks": ["knows the secret all along", "dramatic reveal", "pop quiz chaos"]}
+  "_note": "ONE recurring lead (Rey). Everyone else is a civilian drawn from the archetype kit below. Never change Rey's locked spec mid-series: version it (v2) and make it a 'makeover' episode. Civilians do not recur unless promoted (see promotion_rule).",
+  "main": {
+    "id": "rey", "name": "Rey", "version": 1,
+    "reference_image": "art/rey-reference.jpg",
+    "look": {
+      "rig": "Classic blocky Roblox R6-style proportions, pale skin tone",
+      "hair": "Dark brown/near-black, messy side-swept, long fringe covering the forehead, shorter at the back",
+      "face": "SMILE (friendly closed-mouth smile; wider open smile allowed for laughing lines). Frown only as a deliberate expression beat, never the default",
+      "glasses": "Black rectangular frame glasses, always on",
+      "earphones": "White wired earbuds, thin wire draped down the chest",
+      "top": "Light grey/white t-shirt, small black text label on the chest",
+      "bottom": "Dark washed grey jeans",
+      "shoes": "Black sneakers (not visible in the reference; locked as black)"
+    },
+    "to_confirm_with_owner": ["exact words on the chest label (blurry in the reference)", "shoe colour"],
+    "personality": "Easygoing, observant, quietly funny. The calm center of a chaotic town: reacts, helps, and gets pulled into things. Never mean. Wins with kindness and wit.",
+    "voice": "Relaxed, friendly, deadpan when things go wrong",
+    "catchphrase": "Okay... so this is happening.",
+    "arc_hooks": ["helps a stranger who turns out to matter", "is judged by his look then proven right", "stuck in the middle of town drama", "accidental hero"]
+  },
+  "civilian_rules": [
+    "Every civilian is built from one archetype below with 2 randomized swatches (shirt colour, hair, accessory) so the town feels populated without a cast to maintain.",
+    "A civilian may be given a name and a locked sheet only after promotion.",
+    "Promotion rule: a civilian who appears in a Short that beats the channel median views AND retention, or whom commenters ask about by description, gets promoted to a recurring character with a sheet.",
+    "No civilian may copy a real Roblox user's avatar."
+  ],
+  "civilian_archetypes": [
+    {"id": "rich_kid", "role": "Rich kid / show-off", "look": "Gold chain, designer jacket, sunglasses, expensive-looking sneakers, arrives in a supercar", "use": "richpoor + school antagonist"},
+    {"id": "bully", "role": "Bully", "look": "Bulky, cap, scowl, crossed arms", "use": "school; gets exposed or softened"},
+    {"id": "gossip", "role": "Gossip / best friend type", "look": "Headphones, backpack, always mid-sentence", "use": "school drama"},
+    {"id": "teacher", "role": "Deadpan teacher", "look": "Cardigan, round glasses on chain, mug", "use": "school"},
+    {"id": "cop", "role": "Town police officer", "look": "Navy uniform, badge, cap", "use": "funny + town situations"},
+    {"id": "barista", "role": "Cafe barista", "look": "Apron, headband, name tag", "use": "funny + richpoor kindness"},
+    {"id": "grandma", "role": "Town grandma", "look": "Lilac cardigan, white bun, cane", "use": "richpoor twists, kindness"},
+    {"id": "delivery", "role": "Delivery driver", "look": "Brown uniform, cap, parcel", "use": "funny chaos"}
   ]
 }

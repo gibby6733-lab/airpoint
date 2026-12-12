@@ -11,7 +11,9 @@ Read `roblox-shorts/docs/channel-bible.md` first if you haven't this session.
 ## Non-negotiables
 - Every video belongs to one category: `school`, `richpoor`, `funny`.
 - Vertical 9:16, ≥1080×1920, 20–60 s, hook inside 2 s, no intro, clear payoff, loop where natural.
-- Cast comes only from `data/characters.json` (concept art: `art/character-lineup.png`). Never change a locked spec mid-series — make a v2 "makeover" episode instead.
+- **One lead: Rey** (reference `art/rey-reference.jpg`, spec in `data/characters.json`): messy dark fringe, black rectangular glasses, white earbuds, grey tee, dark jeans, black sneakers, **always smiling by default** (frown only as a deliberate beat). Calm, kind, observant — he reacts to town chaos, he doesn't cause it. Never change his locked spec mid-series; make a v2 "makeover" episode instead.
+- **Everyone else is a civilian** from the archetype kit in `characters.json` (rich kid, bully, gossip, teacher, cop, barista, grandma, delivery driver) with 2 randomized swatches. Civilians get names/sheets only after the promotion rule. Concept art: `art/character-lineup.png`.
+- Setting: a Brookhaven-style town (streets, cafe, school, mansion, park, shops). Reuse sets.
 - Original characters/worlds. Don't copy competitor scripts or use real Roblox users' avatars or usernames. Check `docs/channel-bible.md` → Policy guardrails before publish.
 - **A finished render is not a finished video.** Approval requires `studio.py qc <id>` to print APPROVED (automated checks + all manual QC items true). Fix, re-render, re-run. Never tick manual items you haven't actually watched.
 - Never claim analytics you can't see; numbers come from the user's YouTube Studio via `data/performance.csv`.
@@ -27,7 +29,7 @@ Read `roblox-shorts/docs/channel-bible.md` first if you haven't this session.
 7. **Analytics (after 48 h):** add a row to `data/performance.csv`, run `report` (category mix, hook retention) and `dashboard`. Log style/lighting/rig tests in `data/experiments.csv`.
 
 ## Script quality bar
-Characters talk like people (interruptions, short lines, personality-specific voice — see catchphrases), not exposition. Every second advances story or joke. Funny = a beat every 1–2 s. Rich-vs-poor revenge must come from the antagonist's own choices and end with an emotional beat, not mere cruelty. Bullying stories end with accountability.
+Characters talk like people (interruptions, short lines, personality-specific voice; Rey's catchphrase is used sparingly), not exposition. Every second advances story or joke. Funny = a beat every 1–2 s. Rich-vs-poor revenge must come from the antagonist's own choices and end with an emotional beat, not mere cruelty. Bullying stories end with accountability.
 
 ## When asked for "a new episode"
 Pick the top-scoring unused idea (balance categories, avoid repeating the last hook type), scaffold it, write the full script, then stop and show it before any generation spend.

@@ -18,8 +18,8 @@ docs/channel-bible.md   categories, format rules, quality bar, policy guardrails
 docs/pipeline.md        the 13-step production pipeline, inputs/outputs per step
 docs/qc-checklist.md    human QC checklist (mirrors episodes/<id>/qc.json)
 templates/script.md     full script template (hook → twist, cameras, SFX, music)
-data/characters.json    recurring cast with locked visual specs
-art/character-lineup.png concept lineup of the cast (regenerate: node art/make_sheet.js)
+data/characters.json    Rey (the one lead, locked spec) + civilian archetype kit
+art/character-lineup.png concept lineup (Rey + civilians); art/rey-reference.jpg = source avatar (regenerate: node art/make_sheet.js)
 docs/scoring-rubric.md  how to score ideas honestly (greenlight ≥ 80)
 data/ideas.csv          scored idea backlog (30 seeded ideas, 10 per category, scored on hook/viral/entertainment/retention/difficulty)
 data/performance.csv    analytics log, one row per published Short
