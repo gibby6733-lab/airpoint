@@ -14,7 +14,7 @@ CATEGORIES = {"school": "Roblox School Stories", "richpoor": "Rich vs. Poor Robl
               "funny": "Funny Roblox Animations"}
 STATUSES = ["idea", "scripted", "animating", "rendering", "qc", "approved", "published"]
 WEIGHTS = {"hook_strength": .25, "viral": .20, "entertainment": .20, "retention": .25, "ease": .10}
-GREENLIGHT = 70
+GREENLIGHT = 80
 MIN_VIDEOS_TO_JUDGE = 3
 CATEGORY_FLOOR = 0.20
 MANUAL_QC = ["scenes_complete", "characters_consistent", "no_body_defects", "expressions_ok", "lipsync_ok",

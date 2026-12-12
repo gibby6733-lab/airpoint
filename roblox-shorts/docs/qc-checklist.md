@@ -15,6 +15,7 @@ Manual (watch the whole video twice — once with sound, once muted, at full scr
 - [ ] `captions_ok` — spelling right, timed to speech, readable
 - [ ] `hook_ok` — something compelling happens in the first 2 seconds
 - [ ] `payoff_ok` — ending lands (twist/punchline/emotional beat); loop point checked
+- [ ] `pacing_ok` — no dead air; every second advances the story or joke; nothing can be cut without loss
 - [ ] `no_render_artifacts` — no banding, compression blocks, dropped frames
 
 If any item fails: fix → re-render → re-run QC. Never approve "to fix later".

@@ -4,7 +4,7 @@
 |---|------|--------|--------------|
 | 1 | Research trending Roblox content | notes in `data/ideas.csv` `source` column | ≥3 references per idea, none copied |
 | 2 | Generate original concepts | new rows via `studio.py add` | no hook overlap warning (>0.5) |
-| 3 | Score concepts (hook, viral, entertainment, retention, difficulty) | auto score in `studio.py ideas` | score ≥ 70 to greenlight |
+| 3 | Score concepts (hook, viral, entertainment, retention, difficulty) | auto score in `studio.py ideas` | score ≥ 80 to greenlight (see docs/scoring-rubric.md) |
 | 4 | Write full script | `episodes/<id>/script.md` | every section of the template filled; 20–60 s read-through timed |
 | 5 | Prep characters, rigs, environments, props | cast + sets confirmed vs `characters.json` | rig test: walk/run/jump/emote with no glitches |
 | 6 | Animate every scene | scene clips | no placeholder/unfinished shots |

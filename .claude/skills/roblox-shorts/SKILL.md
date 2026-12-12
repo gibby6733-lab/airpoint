@@ -1,0 +1,33 @@
+---
+name: roblox-shorts
+description: Produce faceless Roblox-inspired animated YouTube Shorts for the three-category channel (School Stories, Rich vs. Poor, Funny). Use for ideas, scoring, scripts, episode scaffolding, QC approval, publishing prep, and category analytics in roblox-shorts/.
+---
+
+# Roblox Shorts studio
+
+Work in `roblox-shorts/`. Run everything with `python3 roblox-shorts/studio.py <cmd>`.
+Read `roblox-shorts/docs/channel-bible.md` first if you haven't this session.
+
+## Non-negotiables
+- Every video belongs to one category: `school`, `richpoor`, `funny`.
+- Vertical 9:16, ≥1080×1920, 20–60 s, hook inside 2 s, no intro, clear payoff, loop where natural.
+- Cast comes only from `data/characters.json` (concept art: `art/character-lineup.png`). Never change a locked spec mid-series — make a v2 "makeover" episode instead.
+- Original characters/worlds. Don't copy competitor scripts or use real Roblox users' avatars or usernames. Check `docs/channel-bible.md` → Policy guardrails before publish.
+- **A finished render is not a finished video.** Approval requires `studio.py qc <id>` to print APPROVED (automated checks + all manual QC items true). Fix, re-render, re-run. Never tick manual items you haven't actually watched.
+- Never claim analytics you can't see; numbers come from the user's YouTube Studio via `data/performance.csv`.
+- One bad video never kills a category: report enforces ≥3 videos before judging and a 20% floor.
+
+## Workflow
+1. **Ideas:** `ideas --top 10`; add new with `add ...` (rejects near-duplicates). Greenlight ≥ 80 (`docs/scoring-rubric.md`). Score honestly: 3 = average.
+2. **Scaffold:** `new RS-### --category <c> --title "..." --character <id> --hook-type <type>`.
+3. **Script:** fill every section of `episodes/<id>/script.md` (title, hook, dialogue, scene table with camera/movement/expression/SFX, music, twist, loop). Read lines aloud; cut anything robotic. Time it: 20–60 s (~2.5 words/sec).
+4. **Assets → animate → audio → render** to `episodes/<id>/final.mp4` (update with `status <id> animating|rendering|qc`). Log music/SFX sources in `credits.md`.
+5. **QC:** watch twice (sound on, then muted, phone-size). Set items true in `qc.json` only when verified. Run `qc <id>`.
+6. **Publish prep:** fill `publish.md` (title ≤ 60 chars, `#Shorts` + 3–5 tags, made-for-kids setting). `status <id> published`.
+7. **Analytics (after 48 h):** add a row to `data/performance.csv`, run `report` (category mix, hook retention) and `dashboard`. Log style/lighting/rig tests in `data/experiments.csv`.
+
+## Script quality bar
+Characters talk like people (interruptions, short lines, personality-specific voice — see catchphrases), not exposition. Every second advances story or joke. Funny = a beat every 1–2 s. Rich-vs-poor revenge must come from the antagonist's own choices and end with an emotional beat, not mere cruelty. Bullying stories end with accountability.
+
+## When asked for "a new episode"
+Pick the top-scoring unused idea (balance categories, avoid repeating the last hook type), scaffold it, write the full script, then stop and show it before any generation spend.

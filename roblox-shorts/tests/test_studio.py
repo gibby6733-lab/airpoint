@@ -22,6 +22,11 @@ class IdeaTests(unittest.TestCase):
         for r in rows:
             self.assertTrue(0 < studio.idea_score(r) <= 100)
 
+    def test_scoring_discriminates(self):
+        sc = sorted(studio.idea_score(r) for r in studio.read_csv(studio.ROOT / "data/ideas.csv"))
+        self.assertGreaterEqual(sc[-1] - sc[0], 25)
+        self.assertLessEqual(sum(x >= studio.GREENLIGHT for x in sc), 18)  # greenlight must be selective
+
     def test_score_extremes(self):
         best = dict(hook_strength=5, viral=5, entertainment=5, retention=5, difficulty=1)
         worst = dict(hook_strength=1, viral=1, entertainment=1, retention=1, difficulty=5)
