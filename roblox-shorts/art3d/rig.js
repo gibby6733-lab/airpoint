@@ -20,6 +20,7 @@ export function faceTexture(expr, o = {}) {
   return canvasTex(512, 512, (g) => {
     g.clearRect(0, 0, 512, 512); g.lineCap = 'round'; g.lineJoin = 'round'; g.fillStyle = ink; g.strokeStyle = ink;
     const eye = (x, y, rx, ry, lid = 0) => {
+      if (o.blink) { g.save(); g.strokeStyle = ink; g.lineWidth = 9; g.beginPath(); g.moveTo(x - rx - 2, y + 4); g.quadraticCurveTo(x, y + 14, x + rx + 2, y + 4); g.stroke(); g.restore(); return; }
       g.save(); g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = ink; g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(x - rx * .3, y - ry * .35, rx * .26, 0, Math.PI * 2); g.fill();
       if (lid) { // half-closed lid, clipped to the eye so nothing spills outside it
@@ -160,6 +161,8 @@ export function makeCharacter(spec = {}) {
   if (S.hairBuilder) { parts.hair = S.hairBuilder(S.hairColor); group.add(parts.hair); }
   if (S.extras) S.extras(group, parts, { mat, mesh, rbox, canvasTex, skinM });
 
+  const hp = new THREE.Group(); hp.position.set(0, 4.1, 0); group.add(hp); parts.headPivot = hp; // head nods/turns about the neck
+  [parts.head, parts.face, parts.hair, parts.glasses, ...group.children.filter((c) => c.name === 'headAttach')].forEach((o) => o && hp.attach(o));
   group.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   face.castShadow = false;
   const poses = {
@@ -170,7 +173,7 @@ export function makeCharacter(spec = {}) {
   };
   const api = {
     group, parts, S,
-    setExpression(e) { faceMat.map.dispose(); faceMat.map = faceTexture(e, { skin: S.skin }); faceMat.needsUpdate = true; },
+    setExpression(e, blink = false) { const k = e + (blink ? ':b' : ''); if (api._k === k) return; api._k = k; (api._c ||= {})[k] ||= faceTexture(e, { skin: S.skin, blink }); faceMat.map = api._c[k]; faceMat.needsUpdate = true; },
     pose(n) { ['armL', 'armR', 'legL', 'legR'].forEach((k) => parts[k].rotation.set(0, 0, 0)); (poses[n] || poses.relaxed)(); },
   };
   api.pose('relaxed');
@@ -193,7 +196,7 @@ export function makeRey(over = {}) {
       label.position.set(.0, 3.35, .507); group.add(label);
       // white earbuds + draped wire
       const white = mat('#f4f4f4', { rough: .35 });
-      const bud = mesh(new THREE.SphereGeometry(.075, 16, 12), white, -.605, 4.58, .12); group.add(bud);
+      const bud = mesh(new THREE.SphereGeometry(.075, 16, 12), white, -.605, 4.58, .12); bud.name = 'headAttach'; group.add(bud);
       const curve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(-.6, 4.55, .12), new THREE.Vector3(-.58, 4.15, .22), new THREE.Vector3(-.5, 3.95, .45), new THREE.Vector3(-.42, 3.6, .525),
         new THREE.Vector3(-.2, 3.0, .53), new THREE.Vector3(.15, 2.55, .53), new THREE.Vector3(.5, 2.35, .52), new THREE.Vector3(.72, 2.3, .5)]);
