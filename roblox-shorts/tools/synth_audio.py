@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Free, local placeholder score + SFX for a short (no paid services): bass/arp/pad/drums in A minor, whooshes on cuts,
 impacts, sparkle and a riser into the final fade. usage: synth_audio.py shots.json out.wav [duration]"""
-import json, sys, numpy as np
+import os, json, sys, numpy as np
 from scipy import signal
 SR = 44100
 shots = json.load(open(sys.argv[1])); out = sys.argv[2]; DUR = float(sys.argv[3]) if len(sys.argv) > 3 else 15.0
@@ -26,7 +26,7 @@ prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]   # Am F C G
 nb = int(DUR / beat) + 1
 for b in range(nb):
     t0 = b * beat; ch = prog[(b // 4) % 4]
-    drums = t0 >= 2.2 and not (9.4 <= t0 < 11.5); bass = t0 >= 3.4 and not (9.4 <= t0 < 11.5); arp = t0 >= 3.4
+    BK = [float(x) for x in os.environ.get('BREAK', '9.4,11.5').split(',')]; drums = t0 >= 2.2 and not (BK[0] <= t0 < BK[1]); bass = t0 >= 3.4 and not (BK[0] <= t0 < BK[1]); arp = t0 >= 3.4
     # kick on every beat (sine drop), clap on 2/4, hats on offbeats
     k = np.sin(2 * np.pi * (55 + 90 * np.exp(-np.arange(int(.25 * SR)) / SR * 30)) * np.arange(int(.25 * SR)) / SR) * np.exp(-np.arange(int(.25 * SR)) / SR * 14); add(k, t0, .55) if drums else None
     if drums and b % 2 == 1: add(bp(rng.standard_normal(int(.18 * SR)), 1200, 5000) * env(int(.18 * SR), .002, .05), t0, .22)
