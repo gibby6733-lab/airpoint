@@ -26,15 +26,16 @@ prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]   # Am F C G
 nb = int(DUR / beat) + 1
 for b in range(nb):
     t0 = b * beat; ch = prog[(b // 4) % 4]
+    drums = t0 >= 2.2 and not (9.4 <= t0 < 11.5); bass = t0 >= 3.4 and not (9.4 <= t0 < 11.5); arp = t0 >= 3.4
     # kick on every beat (sine drop), clap on 2/4, hats on offbeats
-    k = np.sin(2 * np.pi * (55 + 90 * np.exp(-np.arange(int(.25 * SR)) / SR * 30)) * np.arange(int(.25 * SR)) / SR) * np.exp(-np.arange(int(.25 * SR)) / SR * 14); add(k, t0, .55)
-    if b % 2 == 1: add(bp(rng.standard_normal(int(.18 * SR)), 1200, 5000) * env(int(.18 * SR), .002, .05), t0, .22)
-    h = hp(rng.standard_normal(int(.06 * SR)), 7000) * env(int(.06 * SR), .001, .02); add(h, t0 + beat / 2, .10, .3)
+    k = np.sin(2 * np.pi * (55 + 90 * np.exp(-np.arange(int(.25 * SR)) / SR * 30)) * np.arange(int(.25 * SR)) / SR) * np.exp(-np.arange(int(.25 * SR)) / SR * 14); add(k, t0, .55) if drums else None
+    if drums and b % 2 == 1: add(bp(rng.standard_normal(int(.18 * SR)), 1200, 5000) * env(int(.18 * SR), .002, .05), t0, .22)
+    h = hp(rng.standard_normal(int(.06 * SR)), 7000) * env(int(.06 * SR), .001, .02); (add(h, t0 + beat / 2, .10, .3) if drums else None)
     # bass on 8ths
-    for j in range(2):
+    for j in range(2 if bass else 0):
         f = midi(ch[0] - 24); d = beat / 2 * .9; x = lp(tone(f, d, 'saw'), 420) * env(int(d * SR), .004, .18); add(x, t0 + j * beat / 2, .30)
     # plucked arpeggio on 16ths
-    for j in range(4):
+    for j in range(4 if arp else 0):
         n = ch[[0, 1, 2, 1][j]] + 12; d = beat / 4 * 1.6; x = lp(tone(midi(n), d, 'sq'), 2600) * env(int(d * SR), .002, .09); add(x, t0 + j * beat / 4, .085, -0.25 if j % 2 else .25)
     if b % 4 == 0:   # pad chord
         d = beat * 4; x = sum(lp(tone(midi(n), d, 'saw'), 1100) for n in ch) / 3 * (np.minimum(np.arange(int(d * SR)) / SR / .4, 1) * np.exp(-np.arange(int(d * SR)) / SR / 3.2)); add(x, t0, .22)
