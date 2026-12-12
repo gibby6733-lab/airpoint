@@ -1,7 +1,9 @@
 {
   "_note": "ONE recurring lead (Rey). Everyone else is a civilian drawn from the archetype kit below. Never change Rey's locked spec mid-series: version it (v2) and make it a 'makeover' episode. Civilians do not recur unless promoted (see promotion_rule).",
   "main": {
-    "id": "rey", "name": "Rey", "version": 1,
+    "id": "rey",
+    "name": "Rey",
+    "version": 1,
     "reference_image": "art/rey-reference.jpg",
     "look": {
       "rig": "Classic blocky Roblox R6-style proportions, pale skin tone",
@@ -9,15 +11,44 @@
       "face": "SMILE (friendly closed-mouth smile; wider open smile allowed for laughing lines). Frown only as a deliberate expression beat, never the default",
       "glasses": "Black rectangular frame glasses, always on",
       "earphones": "White wired earbuds, thin wire draped down the chest",
-      "top": "Light grey/white t-shirt, small black text label on the chest",
+      "top": "Light grey tee/long sleeves, black chest label reading TAKE ME HOME (best reading of a blurry reference: owner to confirm)",
       "bottom": "Dark washed grey jeans",
-      "shoes": "Black sneakers (not visible in the reference; locked as black)"
+      "shoes": "None: legs end in plain jeans, matching the reference avatar (no sneakers)",
+      "skin": "#f1d5c4 (pale)",
+      "jeans": "#55565c (dark washed grey)"
     },
-    "to_confirm_with_owner": ["exact words on the chest label (blurry in the reference)", "shoe colour"],
+    "to_confirm_with_owner": [
+      "exact words on the chest label (currently TAKE ME HOME)",
+      "whether Rey should be taller/older than default R6 proportions"
+    ],
     "personality": "Easygoing, observant, quietly funny. The calm center of a chaotic town: reacts, helps, and gets pulled into things. Never mean. Wins with kindness and wit.",
     "voice": "Relaxed, friendly, deadpan when things go wrong",
     "catchphrase": "Okay... so this is happening.",
-    "arc_hooks": ["helps a stranger who turns out to matter", "is judged by his look then proven right", "stuck in the middle of town drama", "accidental hero"]
+    "arc_hooks": [
+      "helps a stranger who turns out to matter",
+      "is judged by his look then proven right",
+      "stuck in the middle of town drama",
+      "accidental hero"
+    ],
+    "rig": {
+      "source": "art3d/rig.js makeRey()",
+      "proportions": "R6: torso 2x2x1, limbs 1x2x1, rounded head 1.2",
+      "expressions": [
+        "smile (default)",
+        "laugh",
+        "surprised",
+        "smug",
+        "sad",
+        "frown"
+      ],
+      "poses": [
+        "relaxed",
+        "wave",
+        "walk",
+        "shrug"
+      ],
+      "render": "cd art3d && npm install && node render.js turnaround|expressions"
+    }
   },
   "civilian_rules": [
     "Every civilian is built from one archetype below with 2 randomized swatches (shirt colour, hair, accessory) so the town feels populated without a cast to maintain.",
@@ -26,13 +57,53 @@
     "No civilian may copy a real Roblox user's avatar."
   ],
   "civilian_archetypes": [
-    {"id": "rich_kid", "role": "Rich kid / show-off", "look": "Gold chain, designer jacket, sunglasses, expensive-looking sneakers, arrives in a supercar", "use": "richpoor + school antagonist"},
-    {"id": "bully", "role": "Bully", "look": "Bulky, cap, scowl, crossed arms", "use": "school; gets exposed or softened"},
-    {"id": "gossip", "role": "Gossip / best friend type", "look": "Headphones, backpack, always mid-sentence", "use": "school drama"},
-    {"id": "teacher", "role": "Deadpan teacher", "look": "Cardigan, round glasses on chain, mug", "use": "school"},
-    {"id": "cop", "role": "Town police officer", "look": "Navy uniform, badge, cap", "use": "funny + town situations"},
-    {"id": "barista", "role": "Cafe barista", "look": "Apron, headband, name tag", "use": "funny + richpoor kindness"},
-    {"id": "grandma", "role": "Town grandma", "look": "Lilac cardigan, white bun, cane", "use": "richpoor twists, kindness"},
-    {"id": "delivery", "role": "Delivery driver", "look": "Brown uniform, cap, parcel", "use": "funny chaos"}
+    {
+      "id": "rich_kid",
+      "role": "Rich kid / show-off",
+      "look": "Gold chain, designer jacket, sunglasses, expensive-looking sneakers, arrives in a supercar",
+      "use": "richpoor + school antagonist"
+    },
+    {
+      "id": "bully",
+      "role": "Bully",
+      "look": "Bulky, cap, scowl, crossed arms",
+      "use": "school; gets exposed or softened"
+    },
+    {
+      "id": "gossip",
+      "role": "Gossip / best friend type",
+      "look": "Headphones, backpack, always mid-sentence",
+      "use": "school drama"
+    },
+    {
+      "id": "teacher",
+      "role": "Deadpan teacher",
+      "look": "Cardigan, round glasses on chain, mug",
+      "use": "school"
+    },
+    {
+      "id": "cop",
+      "role": "Town police officer",
+      "look": "Navy uniform, badge, cap",
+      "use": "funny + town situations"
+    },
+    {
+      "id": "barista",
+      "role": "Cafe barista",
+      "look": "Apron, headband, name tag",
+      "use": "funny + richpoor kindness"
+    },
+    {
+      "id": "grandma",
+      "role": "Town grandma",
+      "look": "Lilac cardigan, white bun, cane",
+      "use": "richpoor twists, kindness"
+    },
+    {
+      "id": "delivery",
+      "role": "Delivery driver",
+      "look": "Brown uniform, cap, parcel",
+      "use": "funny chaos"
+    }
   ]
 }
