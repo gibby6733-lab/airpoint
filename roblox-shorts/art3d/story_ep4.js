@@ -37,8 +37,8 @@ const interior = (kind) => { const I = buildInterior(kind, 'maple', 3); const s 
 const base_ = { maple: null, seaside: null, autumn: null, night: null };
 const TW = { maple: () => mkTown('maple', 7, 60, 70), seaside: () => mkTown('seaside', 3, 40, 50), autumn: () => mkTown('autumn', 5, 40, 50), night: () => mkTown('night', 4, 30, 40) }, TWc = {};
 const town = (k) => (TWc[k] ||= TW[k]());
-const CAML_K = { t: 2.4, n: 1.9, i: 0.9 };
-const camL = new THREE.PointLight('#fff3e4', 330, 80, 2);
+const CAML_K = { t: 1.5, n: 1.2, i: 0.55 };
+const camL = new THREE.PointLight('#fff3e4', 330, 0, 1);
 const mk = (k, dx = 0, useMain = false) => ({ get sc() { return town(k).sc; }, get T() { return town(k).T; }, get sim() { return town(k).sim; }, town: true, get o() { const t = town(k); return useMain ? V(t.o.x + 6, 0, t.mainZ) : t.o; }, F: V(1, 0, 0), RT: V(0, 0, 1), y0: 0 });
 let cafeI, classI; const ci = () => (cafeI ||= interior('cafe')), cl = () => (classI ||= interior('classroom'));
 const LOCS = {
@@ -55,7 +55,7 @@ const envTex = (kind) => { const c = document.createElement('canvas'); c.width =
   else { g.strokeStyle = '#b9a770'; g.lineWidth = 4; g.beginPath(); g.moveTo(4, 4); g.lineTo(128, 96); g.lineTo(252, 4); g.stroke(); if (kind === 'sealed') { g.fillStyle = '#ffcf3a'; g.beginPath(); g.arc(128, 96, 24, 0, 7); g.fill(); g.fillStyle = '#fff6c0'; g.font = 'bold 30px sans-serif'; g.textAlign = 'center'; g.fillText('?', 128, 107); } }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const TEX = { sealed: envTex('sealed'), plain: envTex('plain'), open: envTex('open') };
-for (const [id, c] of Object.entries(cast)) { c.id = id; c.group.rotation.order = 'YXZ'; const m = new THREE.MeshBasicMaterial({ map: TEX.sealed, toneMapped: false }); const e = new THREE.Mesh(new THREE.PlaneGeometry(.86, .6), m); e.position.set(0, id === 'rey' ? 2.55 : 3.0, .515); c.group.add(e); c.env = e; c.group.visible = false; c.home = null; }
+for (const [id, c] of Object.entries(cast)) { c.group.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); c.id = id; c.group.rotation.order = 'YXZ'; const m = new THREE.MeshBasicMaterial({ map: TEX.sealed, toneMapped: false }); const e = new THREE.Mesh(new THREE.PlaneGeometry(.86, .6), m); e.position.set(0, id === 'rey' ? 2.55 : 3.0, .515); c.group.add(e); c.env = e; c.group.visible = false; c.home = null; }
 const prop = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.3), new THREE.MeshBasicMaterial({ map: TEX.sealed, toneMapped: false, side: THREE.DoubleSide, color: new THREE.Color(1.5, 1.5, 1.5) })); prop.visible = false;
 const setEnv = (c, k) => { c.env.material.map = TEX[k]; c.env.material.color.setScalar(k === 'sealed' ? 1.25 : 1); c.env.scale.setScalar(k === 'open' ? 1.15 : 1); };
 const E = { out: (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 4), sm: (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, lin: (x) => Math.min(1, Math.max(0, x)) };
@@ -109,7 +109,7 @@ const SHOTS = [
   { id: 'openB', loc: 'nt', dur: 1.1, fn(t, u) { return { p: orb(mix(0, 8, u), mix(7, 5.2, u), 3.8), t: [0, 3.5, 0], fov: 42, prop: [1.8, 2.6, .2], propScale: .8, propTex: 'open', propSpin: .0, who: [REY({ expr: 'surprised', kind: 'bust', env: 'plain' })] }; } },
   { id: 'blank', loc: 'nt', dur: 1.8, fn(t, u) { return { p: orb(mix(6, -22, u), mix(7.4, 4.8, u), mix(4.4, 3.8, u)), t: [0, 3.9, 0], fov: 42, roll: mix(12, -6, u) * PI / 180, who: [REY({ expr: 'sad', kind: 'bust', headX: .3 })] }; } },
   { id: 'nothing', loc: 'nt', dur: .9, fn(t, u) { return { p: orb(20, mix(5.2, 3.2, u), 4.3), t: [0, 4.0, 0], fov: 32, roll: 7 * PI / 180, who: [REY({ expr: 'sad', kind: 'bust', headX: .35 })] }; } },
-  { id: 'slow', loc: 'st', dur: 1.6, fn(t, u) { return { p: [6.5, 1.8, mix(13, 6, u)], t: [-5, 3.6, 0], fov: 48, who: [REY({ expr: 'sad' }), ...CROWD({ t, face: 180, turnK: 0, n: 5 })] }; } },
+  { id: 'slow', loc: 'st', dur: 1.6, fn(t, u) { return { p: [6.5, 3.6, mix(13, 6, u)], t: [-5, 3.6, 0], fov: 48, who: [REY({ expr: 'sad' }), ...CROWD({ t, face: 180, turnK: 0, n: 5 })] }; } },
   { id: 'turn', loc: 'dt', dur: 1.8, fn(t, u) { const tr = t > .5; return { p: [mix(12.5, 7.5, E.sm(u)), mix(6, 3.6, E.sm(u)), mix(2.5, 0, u)], t: [-3.2, 3.2, 0], who: [REY({ expr: tr ? 'surprised' : 'sad' }), ...CROWD({ t, expr: tr ? 'frown' : 'smile', face: 180, turnK: tr ? E.sm((t - .5) / .25) : 0, n: 5 })] }; } },
   { id: 'reveal', loc: 'aut', dur: 1.4, fn(t, u) { return { p: [mix(12, 6.5, E.sm(u)), 1.2, mix(3, 1, u)], t: [-4.5, 3.8, 0], fov: 50, who: [REY({ expr: 'surprised' }), ...CROWD({ t, expr: 'frown', face: 180, turnK: 1, n: 5 })] }; } },
   { id: 'glow', loc: 'nt', dur: 2.8, fn(t, u) { const g = t > .35; return { p: orb(5, mix(4.8, 12, E.sm(u)), mix(3.9, 7.5, E.sm(u))), t: [0, 3.4, 0], fov: 44, fade: t > 2.4 ? E.sm((t - 2.4) / .4) : 0, who: [REY({ expr: g ? 'surprised' : 'smug', env: g ? 'sealed' : 'plain', glow: g })] }; } },
@@ -150,7 +150,7 @@ function stage(i, rawOnly) {
   }
   prop.visible = !!d.prop; if (d.prop) { prop.position.copy(W3(L, d.prop[0], d.prop[1], d.prop[2])); prop.rotation.set(0, 0, Math.sin(gt * 5) * .12); prop.rotation.y = base + (d.propSpin ?? Math.sin(gt * 3) * .3); prop.scale.setScalar(d.propScale || 1); prop.material.map = TEX[d.propTex || 'sealed']; }
   const pos = W3(L, d.p[0], d.p[1], d.p[2]), tgt = W3(L, d.t[0], d.t[1], d.t[2]);
-  cam.position.copy(pos); cam.up.set(0, 1, 0); cam.fov = d.fov || 46; cam.lookAt(tgt); if (d.roll) cam.rotateZ(d.roll); cam.updateMatrixWorld(); camL.position.copy(cam.position).add(V(0, 2.2, 0)); { const dd = Math.max(3, cam.position.distanceTo(tgt)); camL.intensity = (CAML_K[L.I ? 'i' : (L.T && L.T.theme && L.T.theme.night ? 'n' : 't')]) * Math.min(dd, 16) * Math.min(dd, 16); }
+  cam.position.copy(pos); cam.up.set(0, 1, 0); cam.fov = d.fov || 46; cam.lookAt(tgt); if (d.roll) cam.rotateZ(d.roll); cam.updateMatrixWorld(); camL.position.copy(cam.position).add(V(0, 2.2, 0)); { const dd = Math.max(3, cam.position.distanceTo(tgt)); camL.intensity = (CAML_K[L.I ? 'i' : (L.T && L.T.theme && L.T.theme.night ? 'n' : 't')]) * Math.min(dd, 16); }
   const pts = feat.flatMap(([c, k, sc, yb]) => corners(L, c.pos, k, sc, yb)); let adj = 0, g = maxNdc(pts);
   const dir0 = pos.clone().sub(tgt), clampP = () => { cam.position.y = Math.max(.6, cam.position.y); if (L.clamp) { cam.position.x = Math.min(23, Math.max(-23, cam.position.x)); cam.position.y = Math.min(13, cam.position.y); } };
   const place = (k) => { cam.position.copy(tgt).addScaledVector(dir0, k); clampP(); cam.lookAt(tgt); if (d.roll) cam.rotateZ(d.roll); cam.updateMatrixWorld(); return maxNdc(pts); }, bad = (q) => q[0] > MX || q[1] > MY;
@@ -167,7 +167,7 @@ window.checkAll = () => { for (let i = 0; i < window.TOTAL_FRAMES; i++) stage(i)
 const looks = new Map();
 window.renderFrame = (i) => { const { d, L } = stage(i); const s2 = SHOTS.find((x) => i >= x.f0 && i < x.f0 + x.n) || SHOTS[SHOTS.length - 1];
   if (L.town) { L.sim.advance(i / FPS); for (const c of L.sim.cars) c.g.visible = Math.hypot(c.g.position.x - L.o.x, c.g.position.z - L.o.z) >= 130; L.T.fitSun(L.o.x, L.o.z, 160); }
-  const lk = (window.__lk ||= makeLook(r, L.sc, cam, W, H, { bloom: .27 })); lk.setScene(L.sc);
+  const lk = (window.__lk ||= makeLook(r, L.sc, cam, W, H, { bloom: .27, threshold: 1.4 })); lk.setScene(L.sc);
   r.toneMappingExposure = (L.I ? L.I.exposure : 1) * (L.T && L.T.theme && L.T.theme.night ? 1.25 : 1); const G = s2.grade || {}; lk.grade.fade.value = d.fade || 0; lk.grade.blur.value = d.blur || 0; lk.grade.sat.value = G.sat ?? 1.28; lk.grade.tint.value = G.tint ?? 1; lk.grade.vig.value = G.vig ?? .22; lk.grade.sepia.value = G.sepia ?? 0;
   lk.render(); return r.domElement.toDataURL('image/jpeg', .92); };
 window.__ready = true;
