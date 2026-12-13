@@ -1,0 +1,69 @@
+00:00.354  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.354  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] scene built in 0.1s; objects: 18
+[stall] RENDER_SECONDS stage=0 293.9
+[stall] TOTAL_SECONDS stage=0 294.0
+stage 0 wall 294 s
+00:00.350  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.351  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] forest trees: 360
+[stall] scene built in 1.1s; objects: 412
+[stall] RENDER_SECONDS stage=1 576.8
+[stall] TOTAL_SECONDS stage=1 577.8
+stage 1 wall 579 s
+00:00.402  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.402  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] forest trees: 360
+[stall] scene built in 1.1s; objects: 412
+[stall] RENDER_SECONDS stage=2 330.5
+[stall] TOTAL_SECONDS stage=2 331.5
+stage 2 wall 332 s
+00:00.473  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.474  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] forest trees: 360
+[stall] scene built in 1.4s; objects: 412
+[stall] RENDER_SECONDS stage=3 546.5
+[stall] TOTAL_SECONDS stage=3 547.9
+stage 3 wall 549 s
+00:00.342  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.342  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] forest trees: 360
+[stall] scene built in 1.2s; objects: 417
+[stall] RENDER_SECONDS stage=4 755.1
+[stall] TOTAL_SECONDS stage=4 756.3
+stage 4 wall 757 s
+00:00.277  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.277  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] forest trees: 360
+[stall] snow sheet min clearance over stones (outside patch): 0.0177 m
+[stall] scene built in 2.0s; objects: 784
+[stall] RENDER_SECONDS stage=5 1425.0
+[stall] TOTAL_SECONDS stage=5 1427.0
+stage 5 wall 1427 s
+00:00.364  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.365  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] forest trees: 360
+[stall] snow sheet min clearance over stones (outside patch): 0.0177 m
+[stall] flakes: 3870
+[stall] scene built in 2.7s; objects: 786
+[stall] RENDER_SECONDS stage=6 2499.4
+[stall] TOTAL_SECONDS stage=6 2502.1
+stage 6 wall 2503 s
+00:00.315  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.315  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] forest trees: 360
+[stall] snow sheet min clearance over stones (outside patch): 0.0177 m
+[stall] flakes: 3870
+[stall] scene built in 2.9s; objects: 786
+[stall] RENDER_SECONDS stage=7 2738.3
+[stall] TOTAL_SECONDS stage=7 2741.1
+stage 7 wall 2742 s
+ALLSTAGES_DONE

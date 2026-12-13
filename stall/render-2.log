@@ -1,0 +1,7 @@
+00:00.402  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.402  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] forest trees: 360
+[stall] scene built in 1.1s; objects: 412
+[stall] RENDER_SECONDS stage=2 330.5
+[stall] TOTAL_SECONDS stage=2 331.5

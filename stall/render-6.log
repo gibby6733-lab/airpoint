@@ -1,0 +1,9 @@
+00:00.364  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.365  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] forest trees: 360
+[stall] snow sheet min clearance over stones (outside patch): 0.0177 m
+[stall] flakes: 3870
+[stall] scene built in 2.7s; objects: 786
+[stall] RENDER_SECONDS stage=6 2499.4
+[stall] TOTAL_SECONDS stage=6 2502.1

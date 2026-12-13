@@ -1,0 +1,6 @@
+00:00.354  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.354  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[stall] device: CPU
+[stall] scene built in 0.1s; objects: 18
+[stall] RENDER_SECONDS stage=0 293.9
+[stall] TOTAL_SECONDS stage=0 294.0
