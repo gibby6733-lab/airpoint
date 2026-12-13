@@ -1,9 +1,11 @@
-import json
+import json, os
 S='/tmp/claude-0/s/552804862114/scratchpad'
-log=json.load(open(S+'/logF.json')); import os; FPS=int(os.environ.get('FPS','24'))
+log=json.load(open(os.environ.get('LOGF',S+'/logF.json'))); import os; FPS=int(os.environ.get('FPS','24'))
 W=[l.split() for l in open(S+'/words.txt')]
 hot={'secret','envelope','envelopes','blank','him','silent','nothing'}
 F='/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+THIN=os.environ.get('THIN')=='1'  # THIN=1: small, quiet captions (reference-video style)
+STYLE='fontsize=64:borderw=4:bordercolor=black@0.85:' if THIN else 'fontsize=92:borderw=9:bordercolor=black:shadowx=3:shadowy=4:shadowcolor=black@0.6:'
 out=[]
 for i,(w,a,b) in enumerate(W):
     a=float(a); b=float(b); nxt=float(W[i+1][1]) if i+1<len(W) else b+.3
@@ -17,5 +19,5 @@ for i,(w,a,b) in enumerate(W):
     yc=min(max(yc,0.11),0.89)
     clean=w.strip('.,?!').lower(); col='0xffd23a' if clean in hot else 'white'
     tx=w.replace("'","’").replace(',','\\,').replace('...','…').replace(':','\\:')
-    out.append(f"drawtext=fontfile={F}:text='{tx}':fontcolor={col}:fontsize=92:borderw=9:bordercolor=black:shadowx=3:shadowy=4:shadowcolor=black@0.6:x=(w-text_w)/2:y=h*{yc:.4f}-text_h/2:enable='between(t,{t0:.2f},{t1:.2f})'")
+    out.append(f"drawtext=fontfile={F}:text='{tx}':fontcolor={col}:{STYLE}x=(w-text_w)/2:y=h*{yc:.4f}-text_h/2:enable='between(t,{t0:.2f},{t1:.2f})'")
 open(S+'/vfE.txt','w').write(','.join(out)); print(len(out))

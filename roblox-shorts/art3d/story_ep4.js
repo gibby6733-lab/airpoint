@@ -8,7 +8,7 @@ import { CIVILIANS } from './civilians.js';
 import { blinkAt } from './motion.js';
 import { buildInterior } from './town_interiors.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-const q = new URLSearchParams(location.search), W = +q.get('w') || 1080, H = +q.get('h') || 1920, FPS = +q.get('fps') || 24, seed = +q.get('seed') || 7;
+const q = new URLSearchParams(location.search), W = +q.get('w') || 1080, H = +q.get('h') || 1920, FPS = +q.get('fps') || 24, seed = +q.get('seed') || 7, HQ = q.get('hq') === '1';
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('out'), antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping;
 const cam = new THREE.PerspectiveCamera(46, W / H, .3, 2500), PI = Math.PI;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -202,5 +202,9 @@ window.renderFrame = (i) => { const { d, L } = stage(i); const s2 = SHOTS.find((
   if (L.town) { L.sim.advance(i / FPS); for (const c of L.sim.cars) c.g.visible = Math.hypot(c.g.position.x - L.o.x, c.g.position.z - L.o.z) >= 130; L.T.fitSun(L.o.x, L.o.z, 160); }
   const lk = (window.__lk ||= makeLook(r, L.sc, cam, W, H, { bloom: .27, threshold: 1.4 })); lk.setScene(L.sc);
   r.toneMappingExposure = (L.I ? L.I.exposure : 1) * (L.T && L.T.theme && L.T.theme.night ? 1.25 : 1); const G = s2.grade || {}; lk.grade.fade.value = d.fade || 0; lk.grade.blur.value = d.blur || 0; lk.grade.sat.value = G.sat ?? 1.28; lk.grade.tint.value = G.tint ?? 1; lk.grade.vig.value = G.vig ?? .22; lk.grade.sepia.value = G.sepia ?? 0;
+  if (HQ) { // v8 quality pass: stronger contrast/vignette + depth of field on close-ups (focus = Rey, or nearest visible cast member)
+    lk.grade.con.value = 1.15; lk.grade.vig.value = (G.vig ?? .22) + .1; lk.bloom.strength = .34;
+    let fd = null; for (const c of Object.values(cast)) { if (!c.group.visible) continue; const dd = cam.position.distanceTo(c.group.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 3.5, 0))); if (c.id === 'rey' || fd === null || dd < fd) fd = c.id === 'rey' ? dd : (fd === null ? dd : Math.min(fd, dd)); }
+    lk.setDof(fd !== null && fd < 16 ? { focus: fd, ap: .0007, max: .018 } : null); } else lk.setDof(null);
   lk.render(); return r.domElement.toDataURL('image/jpeg', .92); };
 window.__ready = true;

@@ -39,3 +39,8 @@ Blender/Maya/Roblox Studio project** — the editable source *is* `art3d/` (`sto
 * I cannot hear audio (loudness measured only: -15.7 LUFS).
 * Rig has no elbows/knees (design limit, not a glitch). Ponytail is a stiff tube. Locations repeat from episode to episode until a new town is built.
 * Full-motion viewing was done by frame sheets, not by playing the video.
+
+## v8 (quality upgrade)
+`art/anim/ep001-voiceover-v8.mp4`: same story and voiceover as v7. 1080x1920, 60 fps, ~11.5 Mb/s, 35 s.
+Changes: 60 fps; `?hq=1` pass in `story_ep4.js` (contrast 1.15, stronger vignette, bloom .34, depth of field focused on Rey / nearest cast member within 16 units); thin captions (`THIN=1 FPS=60 LOGF=<log> python3 tools/mkcap_ep001.py`); firefly clamp in `look.js`.
+Checks: `check_ep4.js` at 60 fps ALL FRAMES OK; `qc_video.py` 0 issues; only the 5 end-fade frames are small. Not reviewed in motion. Not changed: town/prop textures (already bump-mapped), cast patterns.
