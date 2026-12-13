@@ -26,8 +26,8 @@ export const CIVILIANS = {
   bully: () => makeCharacter({ name: 'Bully', skin: '#d9a77f', shirt: '#243a8c', sleeve: '#243a8c', pants: '#3a3a40', shoes: '#151517', expr: 'frown', denim: false,
     extras(group, parts) { cap(group, '#c9302c', { backwards: true });
       group.add(styledHair('#3c2b20', 'short'));
-      [parts.armL, parts.armR].forEach((a) => { stripe(a, '#f1e4b8', 0, -.3, 0, 1.0, .1, 1.0); stripe(a, '#f1e4b8', 0, -.5, 0, 1.0, .1, 1.0); });
-      stripe(group, '#f1e4b8', 0, 3.95, .0, 2.0, .1, 1.0); parts.armL.rotation.z = -.2; parts.armR.rotation.z = .2; } }),
+      [parts.armL, parts.armR].forEach((a) => { stripe(a, '#f1e4b8', 0, -.3, 0, 1.05, .1, 1.05); stripe(a, '#f1e4b8', 0, -.5, 0, 1.05, .1, 1.05); });
+      stripe(group, '#f1e4b8', 0, 3.97, .0, 2.06, .1, 1.06); parts.armL.rotation.z = -.2; parts.armR.rotation.z = .2; } }),
 
   gossip: () => makeCharacter({ name: 'Gossip', skin: '#e6b995', shirt: '#f2f2f4', sleeve: '#f2f2f4', pants: '#37497a', shoes: '#f6f6f6', expr: 'laugh', denim: true, hairColor: '#4a3022',
     hairBuilder(c) { const g = styledHair(c, 'buns'); return g; },

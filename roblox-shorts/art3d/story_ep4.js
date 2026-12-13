@@ -191,6 +191,8 @@ window.auditFrame = (i) => {
     // T5/T4 feet on ground
     g.updateMatrixWorld(true); const legs = new THREE.Box3().setFromObject(P.legL).union(new THREE.Box3().setFromObject(P.legR)), dy = (legs.min.y - g.position.y) / (w.scale || 1), airborne = w.jump || w.airY || w.fall || w.anim === 'run' || w.anim === 'walk';
     if (!airborne && dy > .12) flag('T4', 'floating ' + dy.toFixed(2)); if (!airborne && dy < -.12) flag('T4', 'sinking ' + dy.toFixed(2));
+    // T7 head-height items (caps, hats, badges, glasses, beards) must be parented under the head pivot so they turn with the head
+    for (const ch of g.children) { if (ch === hp || Object.values(P).includes(ch) || ch === c.env || !ch.visible) continue; const bx = new THREE.Box3().setFromObject(ch), sc = w.scale || 1, lo = (bx.min.y - g.position.y) / sc, hi = (bx.max.y - g.position.y) / sc; if (hi > 4.25 && lo > 3.4) flag('T7', 'head item not on head pivot: ' + ch.type + ' ' + (ch.geometry ? ch.geometry.type : '') + ' y ' + lo.toFixed(1) + '-' + hi.toFixed(1)); }
     // T6 face
     if (!P.face.material || !P.face.material.map) flag('T6', 'face texture missing'); if (!P.face.visible) flag('T6', 'face hidden');
   }

@@ -10,7 +10,7 @@ function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 10139
 function canvasTex(w, h, draw, srgb = true) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c); t.anisotropy = 8;
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 16;
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
@@ -265,7 +265,10 @@ export function makeCharacter(spec = {}) {
   if (S.extras) S.extras(group, parts, { mat, mesh, rbox, canvasTex, skinM });
 
   const hp = new THREE.Group(); hp.position.set(0, 4.1, 0); group.add(hp); parts.headPivot = hp; // head nods/turns about the neck
-  [parts.head, parts.face, parts.hair, parts.glasses, ...group.children.filter((c) => c.name === 'headAttach')].forEach((o) => o && hp.attach(o));
+  // anything else sitting up at head height (caps, hats, badges on caps, beards, bows...) must turn with the head, not stay behind when it shakes
+  group.updateMatrixWorld(true); const bodyParts = new Set([parts.torso, parts.armL, parts.armR, parts.legL, parts.legR, hp, parts.head, parts.face, parts.hair, parts.glasses]);
+  const headStuff = group.children.filter((c) => !bodyParts.has(c) && c.name !== 'headAttach' && new THREE.Box3().setFromObject(c).max.y > 4.25);
+  [parts.head, parts.face, parts.hair, parts.glasses, ...group.children.filter((c) => c.name === 'headAttach'), ...headStuff].forEach((o) => o && hp.attach(o));
   group.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   face.castShadow = false;
   const poses = {
@@ -296,7 +299,7 @@ export function makeRey(over = {}) {
         g.fillStyle = '#d9d9dc'; g.font = 'bold 54px Arial, Helvetica, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TAKE ME HOME', w / 2, h / 2 + 3);
       });
       const label = new THREE.Mesh(new THREE.PlaneGeometry(.92, .23), new THREE.MeshStandardMaterial({ map: lab, roughness: .7 }));
-      label.position.set(.0, 3.35, .507); group.add(label);
+      label.position.set(.0, 3.35, .512); group.add(label);
       // white earbuds + draped wire
       const white = mat('#f4f4f4', { rough: .35 });
       const bud = mesh(new THREE.SphereGeometry(.075, 16, 12), white, -.605, 4.58, .12); bud.name = 'headAttach'; group.add(bud);

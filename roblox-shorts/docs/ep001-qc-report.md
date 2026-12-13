@@ -44,3 +44,10 @@ Blender/Maya/Roblox Studio project** — the editable source *is* `art3d/` (`sto
 `art/anim/ep001-voiceover-v8.mp4`: same story and voiceover as v7. 1080x1920, 60 fps, ~11.5 Mb/s, 35 s.
 Changes: 60 fps; `?hq=1` pass in `story_ep4.js` (contrast 1.15, stronger vignette, bloom .34, depth of field focused on Rey / nearest cast member within 16 units); thin captions (`THIN=1 FPS=60 LOGF=<log> python3 tools/mkcap_ep001.py`); firefly clamp in `look.js`.
 Checks: `check_ep4.js` at 60 fps ALL FRAMES OK; `qc_video.py` 0 issues; only the 5 end-fade frames are small. Not reviewed in motion. Not changed: town/prop textures (already bump-mapped), cast patterns.
+
+## v9 (glitch fixes on v8)
+`art/anim/ep001-voiceover-v9.mp4`. Fixes from review of v8:
+- Caps, cap badges, headphones, beards and other head-height props were parented to the body, so they stayed behind when a head turned or shook (cop cap, delivery/bully caps, Mia headphones). `rig.js` now parents every head-height child to `headPivot`.
+- z-fighting: the bully's cream collar yoke and sleeve stripes were exactly the size of the torso/arms (coplanar faces, flickered). Now slightly oversized. Rey's chest label nudged proud of the torso. Texture anisotropy 8 -> 16.
+- New audit test T7 (`audit_ep4.js`): head-height items must sit under the head pivot. Verified it flags the old rig (cop/delivery/bully/Mia) and passes the fixed one: 2100 frames, 0 issues.
+- Checked from frame crops (cop shake, bully close-up). `qc_video.py` 0 issues. Not reviewed in motion.
