@@ -116,13 +116,13 @@ const SHOTS = [
 ];
 let acc = 0; for (const s of SHOTS) { s.f0 = acc; s.n = Math.round(s.dur * FPS); acc += s.n; }
 window.TOTAL_FRAMES = acc; window.SHOTS = SHOTS.map((s) => ({ id: s.id, text: s.text, size: s.size || 58, f0: s.f0, n: s.n }));
-const MX = .92, MY = .8, v = new THREE.Vector3();
+const SMW = Math.round(14 * FPS / 24), SM2 = 2 * SMW, MX = .92, MY = .8, v = new THREE.Vector3();
 function corners(L, base, kind, sc = 1, yb = 0) { const [hw, y0, y1] = (kind === 'bust' ? [1.05, 2.7, 5.5] : kind === 'chest' ? [1.05, 2.2, 5.5] : [1.6, -.05, 5.5]).map((x, i) => i ? x * sc + yb : x * sc), c = []; for (const sx of [-1, 1]) for (const sf of [-1, 1]) for (const y of [y0, y1]) c.push(V(base.x + L.F.x * sf * .7 + L.RT.x * sx * hw, y, base.z + L.F.z * sf * .7 + L.RT.z * sx * hw)); return c; }
 const maxNdc = (pts) => { cam.updateMatrixWorld(); cam.updateProjectionMatrix(); let mx = 0, my = 0; for (const p of pts) { v.copy(p).project(cam); if (v.z > 1 || v.z < -1) return [9, 9]; mx = Math.max(mx, Math.abs(v.x)); my = Math.max(my, Math.abs(v.y)); } return [mx, my]; };
 const log = [];
 const RAWS = [];
 function stage(i, rawOnly) {
-  const s = SHOTS.find((x) => i >= x.f0 && i < x.f0 + x.n) || SHOTS[SHOTS.length - 1]; if (!rawOnly) for (let j = Math.max(s.f0, i - 28); j <= Math.min(s.f0 + s.n - 1, i + 28); j++) if (RAWS[j] === undefined) stage(j, true);
+  const s = SHOTS.find((x) => i >= x.f0 && i < x.f0 + x.n) || SHOTS[SHOTS.length - 1]; if (!rawOnly) for (let j = Math.max(s.f0, i - SM2); j <= Math.min(s.f0 + s.n - 1, i + SM2); j++) if (RAWS[j] === undefined) stage(j, true);
   const L = LOCS[s.loc], t = (i - s.f0) / FPS, u = (i - s.f0) / Math.max(1, s.n - 1), d = s.fn(t, u), gt = i / FPS, base = Math.atan2(L.F.x, L.F.z);
   Object.values(cast).forEach((c) => { c.group.visible = false; L.sc.add(c.group); }); L.sc.add(prop); L.sc.add(camL); camL.intensity = L.I ? 110 : (L.T && L.T.theme && L.T.theme.night ? 260 : 330);
   const feat = []; palm.visible = !!s.hand; if (s.hand) { palm.position.copy(W3(L, 0, 0, 0)); palm.rotation.y = base; L.sc.add(palm); }
@@ -156,7 +156,7 @@ function stage(i, rawOnly) {
   const place = (k) => { cam.position.copy(tgt).addScaledVector(dir0, k); clampP(); cam.lookAt(tgt); if (d.roll) cam.rotateZ(d.roll); cam.updateMatrixWorld(); return maxNdc(pts); }, bad = (q) => q[0] > MX || q[1] > MY;
   let raw = 1; g = place(1); if (bad(g)) { let hi = 1.04; while (bad(place(hi)) && hi < 14) hi *= 1.25; let lo = Math.max(1, hi / 1.25); for (let q = 0; q < 14; q++) { const mid = (lo + hi) / 2; if (bad(place(mid))) lo = mid; else hi = mid; } raw = hi; }
   RAWS[i] = raw; let sc = raw;
-  if (!rawOnly) { const W = 14, lo2 = Math.max(s.f0, i - 2 * W), hi2 = Math.min(s.f0 + s.n - 1, i + 2 * W); const env = (j) => { let m = 1; for (let q = Math.max(s.f0, j - W); q <= Math.min(s.f0 + s.n - 1, j + W); q++) m = Math.max(m, RAWS[q] ?? 1); return m; }; let sum = 0, cnt = 0; for (let j = Math.max(s.f0, i - W); j <= Math.min(s.f0 + s.n - 1, i + W); j++) { sum += env(j); cnt++; } sc = Math.max(sum / cnt, raw); }
+  if (!rawOnly) { const W = SMW, lo2 = Math.max(s.f0, i - 2 * W), hi2 = Math.min(s.f0 + s.n - 1, i + 2 * W); const env = (j) => { let m = 1; for (let q = Math.max(s.f0, j - W); q <= Math.min(s.f0 + s.n - 1, j + W); q++) m = Math.max(m, RAWS[q] ?? 1); return m; }; let sum = 0, cnt = 0; for (let j = Math.max(s.f0, i - W); j <= Math.min(s.f0 + s.n - 1, i + W); j++) { sum += env(j); cnt++; } sc = Math.max(sum / cnt, raw); }
   adj = sc > 1.001 ? 1 : 0; g = place(sc);
   if (g[0] > MX || g[1] > MY) { let k = 0; while ((g[0] > MX || g[1] > MY) && k++ < 40) { cam.fov *= 1.03; g = maxNdc(pts); } }
   let ymin = 9, ymax = -9; for (const q of pts) { v.copy(q).project(cam); ymin = Math.min(ymin, v.y); ymax = Math.max(ymax, v.y); }
@@ -164,6 +164,39 @@ function stage(i, rawOnly) {
   return { d, L };
 }
 window.checkAll = () => { for (let i = 0; i < window.TOTAL_FRAMES; i++) stage(i); return log; };
+
+// ---- automated character/scene audit (QC test 1, 2, 4, 5, 6): node audit_ep4.js ----
+const REST = {}, HAIR = {};
+window.__cast = cast;
+window.auditFrame = (i) => {
+  const { d } = stage(i), shot = SHOTS.find((x) => i >= x.f0 && i < x.f0 + x.n) || SHOTS[SHOTS.length - 1], out = [], B3 = new THREE.Box3(), vv = new THREE.Vector3();
+  for (const w of d.who) {
+    const c = cast[w.id], P = c.parts, g = c.group, hp = P.headPivot, flag = (test, msg) => out.push({ i, shot: shot.id, id: w.id, test, msg });
+    g.updateMatrixWorld(true);
+    // T1 character integrity: all parts present, visible, finite, attached to the right parent, rest transform unchanged
+    for (const k of ['head', 'face', 'torso', 'armL', 'armR', 'legL', 'legR', 'headPivot']) { const o = P[k]; if (!o) { flag('T1', 'missing part ' + k); continue; } if (!g.visible || o.visible === false) flag('T1', k + ' hidden'); const e = o.matrixWorld.elements; if (e.some((x) => !Number.isFinite(x))) flag('T1', k + ' NaN transform'); }
+    for (const k of ['torso', 'armL', 'armR', 'legL', 'legR', 'headPivot']) if (P[k] && P[k].parent !== g) flag('T1', k + ' detached from body');
+    for (const k of ['head', 'face', 'hair']) if (P[k] && P[k].parent !== hp) flag('T2', k + ' not attached to head pivot');
+    const rest = (REST[w.id] ||= Object.fromEntries(['head', 'face', 'torso', 'armL', 'armR', 'legL', 'legR', 'headPivot', 'hair'].filter((k) => P[k]).map((k) => [k, [P[k].position.toArray(), P[k].scale.toArray()]])));
+    for (const k in rest) { const o = P[k], [p0, s0] = rest[k]; if (o.position.distanceTo(vv.fromArray(p0)) > 1e-4) flag('T1', k + ' moved off its joint by ' + o.position.distanceTo(vv.fromArray(p0)).toFixed(3)); if (o.scale.distanceTo(vv.fromArray(s0)) > 1e-4) flag('T1', k + ' scale changed'); }
+    if (Math.abs(g.scale.x - g.scale.y) > 1e-6 || Math.abs(g.scale.x - g.scale.z) > 1e-6) flag('T1', 'non-uniform stretch');
+    // joint limits (T4)
+    for (const k of ['armL', 'armR']) { const r = P[k].rotation; if (Math.abs(r.x) > 3.3 || Math.abs(r.z) > 3.3) flag('T4', k + ' beyond joint limit'); }
+    for (const k of ['legL', 'legR']) { const r = P[k].rotation; if (Math.abs(r.x) > 1.2 || Math.abs(r.z) > .6) flag('T4', k + ' beyond joint limit'); }
+    if (Math.abs(hp.rotation.x) > .9 || Math.abs(hp.rotation.z) > .5) flag('T4', 'head tilt beyond limit');
+    // T2 hair: single hairstyle, same mesh count, stays on head
+    if (P.hair) { const n = P.hair.children.length; (HAIR[w.id] ||= {}).n ??= n; if (n !== HAIR[w.id].n) flag('T2', 'hair mesh count changed'); if (!P.hair.visible) flag('T2', 'hair hidden');
+      if (!HAIR[w.id].hairBox) { const sv = hp.rotation.clone(); hp.rotation.set(0, 0, 0); g.updateMatrixWorld(true); const gi = g.matrixWorld.clone().invert(), hb = new THREE.Box3().setFromObject(P.hair).applyMatrix4(gi), hd = new THREE.Box3().setFromObject(P.head).applyMatrix4(gi); HAIR[w.id].hairBox = [hb.min.toArray(), hb.max.toArray(), hd.min.toArray(), hd.max.toArray()]; hp.rotation.copy(sv); g.updateMatrixWorld(true); }
+      const [a, b, hm, hM] = HAIR[w.id].hairBox; if (i === shot.f0 && !HAIR[w.id].hairChecked) { HAIR[w.id].hairChecked = 1; if (b[1] < hM[1] - .05) flag('T2', 'hair does not reach head top'); if (b[1] > hM[1] + .95) flag('T2', 'hair floats ' + (b[1] - hM[1]).toFixed(2) + ' above head'); if (a[2] > hm[2] + .1) flag('T2', 'hair does not cover back of head'); if (b[0] < hM[0] - .05 || a[0] > hm[0] + .05) flag('T2', 'hair narrower than head'); if (a[1] > hM[1] - .15 && w.id !== 'c3') flag('T2', 'hair only above head, no side coverage'); } }
+    // T5/T4 feet on ground
+    g.updateMatrixWorld(true); const legs = new THREE.Box3().setFromObject(P.legL).union(new THREE.Box3().setFromObject(P.legR)), dy = (legs.min.y - g.position.y) / (w.scale || 1), airborne = w.jump || w.airY || w.fall || w.anim === 'run' || w.anim === 'walk';
+    if (!airborne && dy > .12) flag('T4', 'floating ' + dy.toFixed(2)); if (!airborne && dy < -.12) flag('T4', 'sinking ' + dy.toFixed(2));
+    // T6 face
+    if (!P.face.material || !P.face.material.map) flag('T6', 'face texture missing'); if (!P.face.visible) flag('T6', 'face hidden');
+  }
+  if (d.prop && !(prop.visible && prop.material.map)) out.push({ i, shot: shot.id, id: 'prop', test: 'T5', msg: 'prop hidden or untextured' });
+  return out;
+};
 const looks = new Map();
 window.renderFrame = (i) => { const { d, L } = stage(i); const s2 = SHOTS.find((x) => i >= x.f0 && i < x.f0 + x.n) || SHOTS[SHOTS.length - 1];
   if (L.town) { L.sim.advance(i / FPS); for (const c of L.sim.cars) c.g.visible = Math.hypot(c.g.position.x - L.o.x, c.g.position.z - L.o.z) >= 130; L.T.fitSun(L.o.x, L.o.z, 160); }
