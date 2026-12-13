@@ -7,6 +7,7 @@ import { sseHandler, emit, changed, recentEvents } from './lib/events.mjs';
 import { saveSkill, listSkills, getSkill, updateSkillMeta, deleteSkill, skillFile, skillConfig } from './lib/skills.mjs';
 import { listFiles, readFile, writeFile, history, restore } from './lib/files.mjs';
 import { providerStatus } from './lib/llm.mjs';
+import { bufferStatus, bufferEnv, sendToBuffer, bufferPosts } from './lib/buffer.mjs';
 import { renderHealth, startRenderWorker, enqueueRender } from './lib/render.mjs';
 import { startScheduler, startProject, agentControl, projectControl, agentsSnapshot, createTask, ROLES, ROLE_IDS, setProjectStatus } from './lib/agents.mjs';
 import { sceneIds, sceneStatus, resolveScene, projectRow, projectSettings } from './lib/scene.mjs';
@@ -43,7 +44,7 @@ function sceneViews(pid) {
 const routes = [];
 const R = (method, re, fn) => routes.push({ method, re: new RegExp('^' + re + '$'), fn });
 
-R('GET', '/api/health', async () => ({ provider: providerStatus(), render: renderHealth(), node: process.version, dataDir: DATA, roles: ROLE_IDS.map((r) => ({ id: r, name: ROLES[r].name, color: ROLES[r].color, model: setting('models', {})[r] || ROLES[r].model })) }));
+R('GET', '/api/health', async () => ({ provider: providerStatus(), render: renderHealth(), node: process.version, buffer: bufferEnv(), dataDir: DATA, roles: ROLE_IDS.map((r) => ({ id: r, name: ROLES[r].name, color: ROLES[r].color, model: setting('models', {})[r] || ROLES[r].model })) }));
 R('GET', '/api/settings', async () => ({ provider: setting('provider', 'auto'), models: setting('models', {}), concurrency: setting('concurrency', {}), max_llm_calls: setting('max_llm_calls', 400), max_parallel_llm: setting('max_parallel_llm', 4), defaults: setting('defaults', { width: 960, height: 540, fps: 15, target_scenes: 3, scene_seconds: 5 }), roles: ROLE_IDS.map((r) => ({ id: r, name: ROLES[r].name, model: ROLES[r].model, concurrency: ROLES[r].concurrency })) }));
 R('PUT', '/api/settings', async (q, b) => { for (const k of ['provider', 'models', 'concurrency', 'max_llm_calls', 'max_parallel_llm', 'defaults']) if (b[k] !== undefined) setSetting(k, b[k]); changed('settings'); return { ok: true }; });
 
@@ -74,7 +75,7 @@ R('POST', '/api/projects', async (q, b) => {
 });
 R('GET', '/api/projects/([\\w-]+)', async (q, b, m) => {
   const p = get('SELECT * FROM projects WHERE id=?', m[1]); if (!p) return 404; const pid = p.id;
-  return { project: projectCard(p), agents: agentsSnapshot(pid), tasks: all('SELECT * FROM tasks WHERE project_id=? ORDER BY created_at', pid).map((t) => ({ ...t, depends_on: J(t.depends_on, []) })), scenes: sceneViews(pid), files: listFiles(pid), renders: all('SELECT * FROM renders WHERE project_id=? ORDER BY created_at DESC LIMIT 60', pid).map(renderView), events: recentEvents(pid, 200).filter((e) => e.type !== 'llm'), messages: all('SELECT * FROM messages WHERE project_id=? ORDER BY id DESC LIMIT 120', pid).reverse(), exports: all('SELECT * FROM exports WHERE project_id=? ORDER BY created_at DESC', pid).map((e) => ({ ...e, url: `/media/${pid}/exports/${e.path}` })), cost: all("SELECT data FROM events WHERE project_id=? AND type='llm'", pid).reduce((a, r) => { const d = J(r.data, {}); return { calls: a.calls + 1, usd: a.usd + (d.cost || 0) }; }, { calls: 0, usd: 0 }) };
+  return { project: projectCard(p), agents: agentsSnapshot(pid), tasks: all('SELECT * FROM tasks WHERE project_id=? ORDER BY created_at', pid).map((t) => ({ ...t, depends_on: J(t.depends_on, []) })), scenes: sceneViews(pid), files: listFiles(pid), renders: all('SELECT * FROM renders WHERE project_id=? ORDER BY created_at DESC LIMIT 60', pid).map(renderView), events: recentEvents(pid, 200).filter((e) => e.type !== 'llm'), messages: all('SELECT * FROM messages WHERE project_id=? ORDER BY id DESC LIMIT 120', pid).reverse(), buffer: bufferPosts(pid), exports: all('SELECT * FROM exports WHERE project_id=? ORDER BY created_at DESC', pid).map((e) => ({ ...e, url: `/media/${pid}/exports/${e.path}` })), cost: all("SELECT data FROM events WHERE project_id=? AND type='llm'", pid).reduce((a, r) => { const d = J(r.data, {}); return { calls: a.calls + 1, usd: a.usd + (d.cost || 0) }; }, { calls: 0, usd: 0 }) };
 });
 R('DELETE', '/api/projects/([\\w-]+)', async (q, b, m) => { projectControl(m[1], 'stop'); for (const t of ['tasks', 'messages', 'events', 'file_versions', 'renders', 'qc_reports', 'exports', 'agent_state']) run(`DELETE FROM ${t} WHERE project_id=?`, m[1]); run('DELETE FROM projects WHERE id=?', m[1]); fs.rmSync(projectDir(m[1]), { recursive: true, force: true }); changed('projects'); return { ok: true }; });
 R('PATCH', '/api/projects/([\\w-]+)', async (q, b, m) => { if (b.skill_ids) run('UPDATE projects SET skill_ids=? WHERE id=?', JSON.stringify(b.skill_ids.filter((id) => getSkill(id))), m[1]); if (b.brief) run('UPDATE projects SET brief=? WHERE id=?', b.brief, m[1]); changed('projects', m[1]); return projectCard(get('SELECT * FROM projects WHERE id=?', m[1])); });
@@ -119,6 +120,14 @@ R('GET', '/api/renders', async (q) => { const pid = q.get('project'); return all
 R('GET', '/api/qc', async (q) => {
   const pid = q.get('project'); const rows = all(pid ? 'SELECT * FROM qc_reports WHERE project_id=? ORDER BY created_at DESC LIMIT 80' : 'SELECT * FROM qc_reports ORDER BY created_at DESC LIMIT 80', ...(pid ? [pid] : []));
   return rows.map((r) => { const rd = get('SELECT poster,analysis,project_id FROM renders WHERE id=?', r.render_id) || {}; const an = J(rd.analysis, {}); return { ...r, ...J(r.issues, {}), issues: (J(r.issues, {}).issues) || [], checks: J(r.checks, []), poster: rd.poster ? `/media/${r.project_id}/${rd.poster}` : null, lum: (an.frames || []).map((f) => f.lum), diff: (an.frames || []).map((f) => f.diff), projectName: (get('SELECT name FROM projects WHERE id=?', r.project_id) || {}).name }; });
+});
+R('GET', '/api/buffer/status', async () => bufferStatus());
+R('GET', '/api/projects/([\\w-]+)/buffer', async (q, b, m) => bufferPosts(m[1]));
+R('POST', '/api/projects/([\\w-]+)/buffer', async (q, b, m) => {
+  const pid = m[1], p = projectRow(pid); if (p.status !== 'completed') throw new Error('Approve and export the project first (status: ' + p.status + ').');
+  const mp4 = get("SELECT path FROM exports WHERE project_id=? AND kind='mp4' ORDER BY created_at DESC", pid); if (!mp4) throw new Error('No exported MP4 found.');
+  const r = await sendToBuffer({ projectId: pid, channelId: b.channelId, channelName: b.channelName, text: b.text, mp4: mp4.path });
+  emit(pid, 'user', 'milestone', 'Queued final video to Buffer (' + (b.channelName || b.channelId) + ')'); changed('projects', pid); return r;
 });
 R('POST', '/api/projects/([\\w-]+)/approve', async (q, b, m) => {
   const pid = m[1], p = projectRow(pid); if (p.status !== 'awaiting_approval') throw new Error('Project is not awaiting approval (status: ' + p.status + ').');

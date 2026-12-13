@@ -26,3 +26,9 @@ If neither is available, starting a project fails with a clear error.
 - Reference images in skills are stored but agents cannot view them.
 - Each agent call costs model usage (the full 3-scene test project cost about $1.2).
 - Agent progress is turn-based unless the agent reports it.
+
+## Buffer publishing (optional)
+After a project is approved, the Rendering Center offers "Queue final MP4 in Buffer".
+Set `BUFFER_ACCESS_TOKEN` (server environment only) and `STUDIO_PUBLIC_URL` (Buffer downloads the
+video from this public URL, so the studio must be internet-reachable). `BUFFER_API_URL` overrides the endpoint.
+Status: tested against a local mock of the GraphQL API only, not the live Buffer service.
