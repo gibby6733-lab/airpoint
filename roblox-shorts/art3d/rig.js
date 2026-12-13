@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export const EXPRESSIONS = ['smile', 'laugh', 'surprised', 'smug', 'sad', 'frown'];
+export const EXPRESSIONS = ['smile', 'laugh', 'surprised', 'smug', 'sad', 'frown', 'cry', 'worried', 'wide', 'sleep'];
 
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
@@ -48,6 +48,21 @@ export function faceTexture(expr, o = {}) {
         eye(L, EY + 4, 17, 26); eye(R, EY + 4, 17, 26);
         g.beginPath(); g.moveTo(190, 398); g.quadraticCurveTo(256, 354, 322, 398); g.stroke();
         g.fillStyle = '#7fd0ff'; g.beginPath(); g.ellipse(L - 6, 300, 7, 15, 0, 0, Math.PI * 2); g.fill(); break;
+      case 'cry': {
+        eye(L, EY + 6, 17, 24, .3); eye(R, EY + 6, 17, 24, .3);
+        g.beginPath(); g.moveTo(186, 404); g.quadraticCurveTo(256, 356, 326, 404); g.stroke();
+        g.fillStyle = '#6cc4ff'; for (const x of [L - 8, R + 8]) { g.beginPath(); g.moveTo(x, 262); g.quadraticCurveTo(x - 30, 330, x - 4, 372); g.quadraticCurveTo(x + 22, 330, x + 10, 262); g.fill(); g.beginPath(); g.ellipse(x - 2, 396, 9, 15, 0, 0, Math.PI * 2); g.fill(); }
+        g.strokeStyle = '#6cc4ff'; g.lineWidth = 7; g.beginPath(); g.moveTo(L - 14, 238); g.lineTo(L - 12, 372); g.moveTo(R + 14, 238); g.lineTo(R + 12, 372); g.stroke(); break; }
+      case 'worried':
+        eye(L, EY + 6, 17, 27); eye(R, EY + 6, 17, 27);
+        g.lineWidth = 11; g.beginPath(); g.moveTo(L - 28, EY - 40); g.lineTo(L + 24, EY - 62); g.moveTo(R + 28, EY - 40); g.lineTo(R - 24, EY - 62); g.stroke();
+        g.lineWidth = 12; g.beginPath(); g.moveTo(196, 386); g.quadraticCurveTo(226, 362, 256, 386); g.quadraticCurveTo(286, 410, 316, 384); g.stroke(); break;
+      case 'wide':
+        for (const x of [L, R]) { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, EY - 2, 36, 44, 0, 0, Math.PI * 2); g.fill(); g.lineWidth = 9; g.stroke(); g.fillStyle = ink; g.beginPath(); g.arc(x, EY, 9, 0, Math.PI * 2); g.fill(); }
+        g.beginPath(); g.ellipse(256, 392, 20, 26, 0, 0, Math.PI * 2); g.fillStyle = '#2a0f10'; g.fill(); g.stroke(); break;
+      case 'sleep':
+        for (const x of [L, R]) { g.lineWidth = 10; g.beginPath(); g.moveTo(x - 24, EY + 2); g.quadraticCurveTo(x, EY + 24, x + 24, EY + 2); g.stroke(); }
+        g.lineWidth = 9; g.beginPath(); g.moveTo(216, 376); g.quadraticCurveTo(256, 396, 296, 376); g.stroke(); break;
       case 'neutral':
         eye(L, EY, 17, 26); eye(R, EY, 17, 26);
         g.beginPath(); g.moveTo(206, 364); g.lineTo(306, 364); g.stroke(); break;
@@ -80,6 +95,17 @@ function fabricTexture(base, o = {}) {
 }
 
 // ---- hair toolkit: tapered, curved locks over a dome (shared by Rey and civilians) ----
+export function patTex(kind, c1, c2, n = 8) { // clothing patterns for the cast: hstripe, vstripe, plaid, stars, dots
+  return canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = c1; g.fillRect(0, 0, w, h); const s = w / n;
+    if (kind === 'hstripe') for (let i = 0; i < n; i += 2) { g.fillStyle = c2; g.fillRect(0, i * s, w, s); }
+    if (kind === 'vstripe') for (let i = 0; i < n; i += 2) { g.fillStyle = c2; g.fillRect(i * s, 0, s, h); }
+    if (kind === 'plaid') { g.globalAlpha = .55; g.fillStyle = c2; for (let i = 0; i < n; i += 2) { g.fillRect(i * s, 0, s, h); g.fillRect(0, i * s, w, s); } g.globalAlpha = 1; g.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < n; i += 2) for (let j = 0; j < n; j += 2) g.fillRect(i * s, j * s, s, s); }
+    if (kind === 'stars') { g.fillStyle = c2; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const x = (i + .5 + (j % 2) * .5) * w / 3, y = (j + .5) * h / 3; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 9 : 22; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fill(); } }
+    if (kind === 'dots') { g.fillStyle = c2; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.beginPath(); g.arc((i + .5 + (j % 2) * .5) * w / 4, (j + .5) * h / 4, 11, 0, 7); g.fill(); } }
+    const r = rng(5); for (let i = 0; i < 900; i++) { g.fillStyle = r() > .5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.06)'; g.fillRect(r() * w, r() * h, 2, 2); }
+  });
+}
 export function lockGeo(len, rTop, rBot, depth = .5, bend = 0) {
   const g = new THREE.CylinderGeometry(rTop, rBot, len, 10, 6);
   const p = g.attributes.position;
@@ -155,16 +181,29 @@ export function styledHair(color, style = 'rey') {
   if (!short) P(new RoundedBoxGeometry(1.3, .5, 1.3, 6, .22), capM, 0, 5.07, 0);
   P(short ? new RoundedBoxGeometry(1.22, .5, .34, 5, .12) : new RoundedBoxGeometry(1.26, .85, .9, 6, .16), capM, 0, short ? 4.85 : 4.8, short ? -.46 : -.2);
   if (!short) { P(new RoundedBoxGeometry(.12, .62, .62, 4, .05), capM, -.625, 4.82, .1); P(new RoundedBoxGeometry(.12, .62, .62, 4, .05), capM, .625, 4.82, .1); }
-  if (style !== 'grandma') {
+  const sty = style === 'spiky' || style === 'bowl' || style === 'long';
+  if (style === 'spiky') {
+    const cone = (rad, h, x, y, z, rx, rz) => { const o = P(new THREE.ConeGeometry(rad, h, 8), m[R() < .5 ? 0 : 2], x, y, z, rx, 0, rz); return o; };
+    for (let i = 0; i < 15; i++) { const a = i / 15 * Math.PI * 2 + R() * .3, rad2 = i ? rr(.2, .5) : 0, h = rr(.55, .85); cone(.17, h, Math.cos(a) * rad2, 5.3 + h * .25, Math.sin(a) * rad2 - .05, Math.sin(a) * rad2 * .9, -Math.cos(a) * rad2 * .9); }
+    for (let i = 0; i < 6; i++) { const x = (i / 5 - .5) * 1.0; cone(.14, .5, x, 5.02, .6, 1.2 + rr(-.2, .2), -x * .5); }
+    for (const s of [-1, 1]) { clump(.07, .26, .2, s * .64, 4.8, .1, 0, 0, 0, m[0]); cone(.14, .5, s * .6, 5.0, .1, 0, -s * 1.15); }
+    for (let i = 0; i < 3; i++) clump(.33, .27, .1, (i - 1) * .3, 5.0 - (i % 2) * .05, -.6, 0, 0, 0, m[0]);
+    clump(.5, .3, .1, 0, 4.78, -.62, 0, 0, 0, m[0]);
+  } else if (style !== 'grandma') {
     // top volume
-    if (!short) { const nT = style === 'rey' ? 9 : 6; for (let i = 0; i < nT; i++) { const a2 = i / nT * Math.PI * 2 + R() * .5, rad2 = i ? rr(.18, .42) : 0; clump(rr(.26, .34), rr(.16, .22), rr(.26, .34), Math.cos(a2) * rad2, 5.27 + (slick ? -.02 : rr(0, .06)), Math.sin(a2) * rad2 - .05, rr(-.2, .2), R() * 3, rr(-.3, .3)); } }
+    if (!short && style !== 'bowl') { const nT = style === 'rey' ? 9 : 6; for (let i = 0; i < nT; i++) { const a2 = i / nT * Math.PI * 2 + R() * .5, rad2 = i ? rr(.18, .42) : 0; clump(rr(.26, .34), rr(.16, .22), rr(.26, .34), Math.cos(a2) * rad2, 5.27 + (slick ? -.02 : rr(0, .06)), Math.sin(a2) * rad2 - .05, rr(-.2, .2), R() * 3, rr(-.3, .3)); } }
+    if (style === 'bowl') { clump(.62, .2, .62, 0, 5.22, -.02, 0, 0, 0, m[0]); for (let i = 0; i < 7; i++) { const x = (i / 6 - .5) * 1.16; clump(.19, .17, .09, x, 5.02, .64 - Math.abs(x) * .06, .05, 0, 0, m[i % 2 ? 2 : 0]); } }
     // fringe over the forehead, swept to one side
-    if (!short && style !== 'teacher') { const n = style === 'slick' ? 4 : 7, side = style === 'rey' ? 1 : -1; for (let i = 0; i < n; i++) { const t = i / (n - 1), x = (t - .5) * 1.1, ln = rr(.15, .21) * (style === 'slick' ? .7 : 1) * (1 - Math.abs(t - .5) * .5); const sw = side * (t - .5) * .5 + side * .08;
+    else if (!short && style !== 'teacher') { const n = style === 'slick' ? 4 : 7, side = style === 'rey' ? 1 : -1; for (let i = 0; i < n; i++) { const t = i / (n - 1), x = (t - .5) * 1.1, ln = rr(.15, .21) * (style === 'slick' ? .7 : 1) * (1 - Math.abs(t - .5) * .5); const sw = side * (t - .5) * .5 + side * .08;
       clump(.19, ln, .1, x, 5.07 - ln * .3, .63 + rr(0, .04) + (i % 2) * .03, rr(-.1, .15), 0, sw + rr(-.1, .1)); } }
     // side burns + side volume
-    if (!short) for (const s of [-1, 1]) { clump(.07, .26, .2, s * .64, 4.78, .1, 0, 0, 0, m[0]); if (!slick) clump(.12, .18, .22, s * .6, 5.06, .22, 0, 0, s * .4); }
+    if (!short) for (const s of [-1, 1]) { clump(.07, .26, .2, s * .64, 4.78, .1, 0, 0, 0, m[0]); if (!slick && !sty) clump(.12, .18, .22, s * .6, 5.06, .22, 0, 0, s * .4); }
     // back layers: few wide flat overlapping clumps (smooth nape)
     if (short) { for (let i = 0; i < 3; i++) clump(.27, .2, .09, (i - 1) * .3, 4.8, -.6, 0, 0, 0, m[0]); }
+    else if (style === 'long') {
+      for (const s of [-1, 1]) for (let k = 0; k < 3; k++) clump(.1, .5, .26 - k * .03, s * .63, 4.5 - k * .5, .05 - k * .04, 0, 0, s * .02 * k, m[k % 2 ? 2 : 0]);
+      for (let k = 0; k < 4; k++) for (let i = 0; i < 3; i++) clump(.33 - k * .03, .34, .11, (i - 1) * .32 * (1 - k * .12), 4.95 - k * .5, -.62 - k * .02, 0, 0, 0, m[(i + k) % 2 ? 2 : 0]);
+    }
     else for (let row = 0; row < 2; row++) for (let i = 0; i < 3; i++) clump(.33, .27, .1, (i - 1) * .3, 5.0 - row * .3, -.6 - row * .02, 0, 0, rr(-.05, .05), m[row ? 2 : 0]);
   }
   if (style === 'buns') [-1, 1].forEach((s) => ball(.34, s * .52, 5.55, -.1, m[1]));
@@ -200,9 +239,9 @@ export function makeCharacter(spec = {}) {
   const S = Object.assign({ skin: '#f0d4c2', shirt: '#d4d4d4', sleeve: null, pants: '#3c3c40', shoes: null, expr: 'smile', hair: null, name: 'char' }, spec);
   const group = new THREE.Group(); group.name = S.name; const parts = {};
   const skinM = mat(S.skin, { rough: .5 });
-  const shirtM = mat(S.shirt, { map: fabricTexture(S.shirt, { seed: 3, folds: 55 }), rough: .8 });
-  const sleeveM = mat(S.sleeve || S.shirt, { map: fabricTexture(S.sleeve || S.shirt, { seed: 9, folds: 45 }), rough: .8 });
-  const pantsM = mat(S.pants, { map: fabricTexture(S.pants, { seed: 5, folds: 0, dark: true, denim: !!S.denim }), rough: .7 });
+  const shirtM = mat(S.shirt, { map: S.shirtMap || fabricTexture(S.shirt, { seed: 3, folds: 55 }), rough: .8 });
+  const sleeveM = mat(S.sleeve || S.shirt, { map: S.sleeveMap || S.shirtMap || fabricTexture(S.sleeve || S.shirt, { seed: 9, folds: 45 }), rough: .8 });
+  const pantsM = mat(S.pants, { map: S.pantsMap || fabricTexture(S.pants, { seed: 5, folds: 0, dark: true, denim: !!S.denim }), rough: .7 });
 
   parts.torso = mesh(rbox(2, 2, 1, .09, 5), shirtM, 0, 3, 0); group.add(parts.torso);
   // legs & arms pivot at hip/shoulder so poses rotate naturally

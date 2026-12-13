@@ -6,6 +6,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 const Grade = {
   uniforms: { tDiffuse: { value: null }, sat: { value: 1.28 }, con: { value: 1.08 }, vig: { value: .22 }, tint: { value: 1 }, px: { value: new THREE.Vector2(1, 1) }, soft: { value: .35 }, blur: { value: 0 }, fade: { value: 0 }, sepia: { value: 0 } },
@@ -33,8 +34,11 @@ export function makeLook(r, scene, camera, W, H, o = {}) {
   const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
   const comp = new EffectComposer(r, rt); comp.setPixelRatio(1); comp.setSize(W, H);
   comp.addPass(new RenderPass(scene, camera));
+  const dof = new BokehPass(scene, camera, { focus: 10, aperture: .0008, maxblur: .02 }); dof.enabled = false; comp.addPass(dof);
+  // firefly guard: a single specular spike (very bright or NaN texel) would otherwise smear through bloom into a big white blob
+  comp.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); if(!(c.r==c.r&&c.g==c.g&&c.b==c.b)) c=vec4(0.,0.,0.,1.); gl_FragColor=vec4(min(c.rgb,vec3(6.)),c.a); }' }));
   const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), o.bloom ?? .28, .55, o.threshold ?? .82); comp.addPass(bloom);
   comp.addPass(new OutputPass());
   const gp = new ShaderPass(Grade); gp.uniforms.px.value.set(1 / W, 1 / H); if (o.sat) gp.uniforms.sat.value = o.sat; if (o.vig !== undefined) gp.uniforms.vig.value = o.vig; comp.addPass(gp);
-  return { render() { comp.render(); }, bloom, grade: gp.uniforms, setCamera(c) { comp.passes[0].camera = c; }, setScene(sc) { comp.passes[0].scene = sc; } };
+  return { render() { comp.render(); }, bloom, setDof(o) { dof.enabled = !!o; if (o) { dof.uniforms.focus.value = o.focus; dof.uniforms.aperture.value = o.ap ?? .0008; dof.uniforms.maxblur.value = o.max ?? .02; } }, grade: gp.uniforms, setCamera(c) { comp.passes[0].camera = c; }, setScene(sc) { comp.passes[0].scene = sc; dof.scene = sc; } };
 }

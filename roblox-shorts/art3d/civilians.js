@@ -1,6 +1,6 @@
 // Eight reusable town civilians built on the same R6 rig as Rey.
 import * as THREE from 'three';
-import { makeCharacter, makeRey, styledHair, glasses, hairMats, addLock, addDome, rng, mat, mesh, rbox, canvasTex } from './rig.js';
+import { makeCharacter, makeRey, patTex, styledHair, glasses, hairMats, addLock, addDome, rng, mat, mesh, rbox, canvasTex } from './rig.js';
 
 const G = (parent, m) => { parent.add(m); return m; };
 const cap = (g, color, { backwards = false, flat = false, brim = true } = {}) => {
@@ -71,6 +71,18 @@ export const CIVILIANS = {
       box.add(mesh(rbox(1.52, .16, .3, .02, 2), mat('#e9d8b0'), 0, .1, 0)); box.add(mesh(rbox(.4, .3, .02, .01, 2), mat('#ffffff'), .4, -.1, .56));
       group.add(styledHair('#3a2616', 'short'));
       parts.armL.rotation.x = parts.armR.rotation.x = -1.35; parts.armL.rotation.z = .15; parts.armR.rotation.z = -.15; } }),
+
+  stripe_kid: () => makeCharacter({ name: 'Stripe Kid', skin: '#f2d6c4', shirt: '#d93a3a', shirtMap: patTex('hstripe', '#d93a3a', '#17171b', 8), pants: '#2c2f3a', shoes: '#f0f0f2', expr: 'worried', hairColor: '#e8431a', hairBuilder(c) { return styledHair(c, 'spiky'); } }),
+  bee_kid: () => makeCharacter({ name: 'Bee Kid', skin: '#f0d0b8', shirt: '#f2c230', shirtMap: patTex('hstripe', '#f2d230', '#17171b', 8), pants: '#2c52a8', shoes: '#f0f0f2', expr: 'wide', hairColor: '#5a3b25', hairBuilder(c) { return styledHair(c, 'rey'); } }),
+  plaid_dad: () => makeCharacter({ name: 'Plaid Dad', skin: '#e9c7a8', shirt: '#2c52a8', shirtMap: patTex('plaid', '#2c52a8', '#8fb4ff', 8), pants: '#2c3a6a', shoes: '#3a2a1c', expr: 'frown', denim: true, hairColor: '#d9b66a', hairBuilder(c) { return styledHair(c, 'bowl'); } }),
+  yellow_mom: () => makeCharacter({ name: 'Yellow Mom', skin: '#f0d4c2', shirt: '#f2c230', sleeve: '#f2c230', pants: '#e0b020', shoes: '#7a4a2a', expr: 'worried', hairColor: '#b5541f', hairBuilder(c) { return styledHair(c, 'long'); },
+    extras(group) { group.add(mesh(rbox(2.04, .35, 1.04, .05, 2), mat('#fff3c0'), 0, 3.95, 0)); group.add(mesh(rbox(2.04, .14, 1.04, .03, 2), mat('#c98a14'), 0, 2.15, 0)); } }),
+  pj_girl: () => makeCharacter({ name: 'Pajama Girl', skin: '#f6dccb', shirt: '#f3b6d2', shirtMap: patTex('stars', '#f3b6d2', '#fff3a0', 8), pantsMap: patTex('stars', '#c9a0f0', '#fff3a0', 8), pants: '#c9a0f0', shoes: '#fff', expr: 'sleep', hairColor: '#c8501c', hairBuilder(c) { return styledHair(c, 'long'); } }),
+  pj_boy: () => makeCharacter({ name: 'Pajama Boy', skin: '#e8c4a0', shirt: '#cfe0ff', shirtMap: patTex('vstripe', '#f4f4ff', '#6a8ae0', 8), pantsMap: patTex('vstripe', '#f4f4ff', '#6a8ae0', 8), pants: '#cfe0ff', shoes: '#fff', expr: 'cry', hairColor: '#2a1d14', hairBuilder(c) { return styledHair(c, 'rey'); } }),
+  elder: () => makeCharacter({ name: 'Elder', skin: '#e8c8b0', shirt: '#8a6a3a', shirtMap: patTex('plaid', '#8a6a3a', '#d8c59a', 6), pants: '#4a4a52', shoes: '#2a2018', expr: 'neutral', hairColor: '#c9c9d0', hairBuilder(c) { return styledHair(c, 'short'); },
+    extras(group) { group.add(glasses(4.65)); const bm = mat('#d2d2d8', { rough: .85 }), b = new THREE.Group(); b.name = 'headAttach';
+      const e = (rx, ry, rz, x, y, z) => { const o = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), bm); o.scale.set(rx, ry, rz); o.position.set(x, y, z); o.castShadow = true; b.add(o); };
+      e(.5, .34, .15, 0, 4.17, .55); e(.2, .3, .28, -.52, 4.3, .3); e(.2, .3, .28, .52, 4.3, .3); e(.28, .07, .08, 0, 4.42, .6); group.add(b); } }),
 };
 
 export const CAST = [['Rey', 'MAIN', () => makeRey()], ...Object.entries(CIVILIANS).map(([k, f]) => [f.name || k, k, f])];
