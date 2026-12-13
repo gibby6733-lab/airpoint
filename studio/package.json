@@ -1,0 +1,10 @@
+{
+  "name": "ai-animation-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-agent AI animation production studio (standalone Node server; not for Vercel serverless).",
+  "scripts": { "start": "node server.mjs", "test": "node test/qc.test.mjs" },
+  "engines": { "node": ">=22.5" },
+  "dependencies": { "playwright": "^1.49.0" }
+}
