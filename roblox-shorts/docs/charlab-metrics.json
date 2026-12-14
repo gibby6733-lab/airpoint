@@ -1,0 +1,1644 @@
+[
+ {
+  "id": "idle",
+  "ver": 1,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 474,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": -0.011,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "idle",
+  "ver": 2,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 474,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.002,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "walk",
+  "ver": 1,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 4.8,
+  "slide": {
+   "max": 8.88,
+   "mean": 3.96,
+   "badFrames": 313,
+   "contactFrames": 340,
+   "worst": [
+    [
+     140,
+     8.88,
+     "L",
+     20
+    ],
+    [
+     187,
+     8.84,
+     "L",
+     20
+    ],
+    [
+     22,
+     8.82,
+     "R",
+     20
+    ],
+    [
+     234,
+     8.8,
+     "L",
+     20
+    ],
+    [
+     69,
+     8.77,
+     "R",
+     20
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.079,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "walk",
+  "ver": 2,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 10.97,
+  "slide": {
+   "max": 0.3,
+   "mean": 0.08,
+   "badFrames": 0,
+   "contactFrames": 214,
+   "worst": [
+    [
+     90,
+     0.3,
+     "L",
+     29
+    ],
+    [
+     120,
+     0.3,
+     "R",
+     30
+    ],
+    [
+     89,
+     0.24,
+     "L",
+     28
+    ],
+    [
+     119,
+     0.24,
+     "R",
+     29
+    ],
+    [
+     149,
+     0.24,
+     "L",
+     29
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.031,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": -0.056,
+   "frames": 51
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "walkTrack",
+  "ver": 1,
+  "fps": 60,
+  "frames": 181,
+  "travelDist": 21.3,
+  "slide": {
+   "max": 14.78,
+   "mean": 7.12,
+   "badFrames": 241,
+   "contactFrames": 258,
+   "worst": [
+    [
+     140,
+     14.78,
+     "L",
+     20
+    ],
+    [
+     22,
+     14.72,
+     "R",
+     20
+    ],
+    [
+     69,
+     14.67,
+     "R",
+     20
+    ],
+    [
+     116,
+     14.63,
+     "R",
+     20
+    ],
+    [
+     163,
+     14.58,
+     "R",
+     20
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.079,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "walkTrack",
+  "ver": 2,
+  "fps": 60,
+  "frames": 181,
+  "travelDist": 8.65,
+  "slide": {
+   "max": 0.3,
+   "mean": 0.09,
+   "badFrames": 0,
+   "contactFrames": 160,
+   "worst": [
+    [
+     90,
+     0.3,
+     "L",
+     29
+    ],
+    [
+     120,
+     0.3,
+     "R",
+     30
+    ],
+    [
+     89,
+     0.24,
+     "L",
+     28
+    ],
+    [
+     119,
+     0.24,
+     "R",
+     29
+    ],
+    [
+     149,
+     0.24,
+     "L",
+     29
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.031,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": -0.056,
+   "frames": 39
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "run",
+  "ver": 1,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 36,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 0,
+   "worst": []
+  },
+  "floating": {
+   "max": 0.207,
+   "badFrames": 134
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.2,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "run",
+  "ver": 2,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 39.62,
+  "slide": {
+   "max": 0.1,
+   "mean": 0.04,
+   "badFrames": 0,
+   "contactFrames": 102,
+   "worst": [
+    [
+     13,
+     0.1,
+     "L",
+     13
+    ],
+    [
+     14,
+     0.1,
+     "L",
+     14
+    ],
+    [
+     15,
+     0.1,
+     "L",
+     15
+    ],
+    [
+     12,
+     0.09,
+     "L",
+     12
+    ],
+    [
+     16,
+     0.09,
+     "L",
+     16
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.073,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": -0.071,
+   "frames": 40
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.12,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "sprint",
+  "ver": 1,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 36,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 0,
+   "worst": []
+  },
+  "floating": {
+   "max": 0.207,
+   "badFrames": 134
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.2,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "sprint",
+  "ver": 2,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 60.38,
+  "slide": {
+   "max": 0.59,
+   "mean": 0.15,
+   "badFrames": 0,
+   "contactFrames": 56,
+   "worst": [
+    [
+     160,
+     0.59,
+     "L",
+     5
+    ],
+    [
+     56,
+     0.33,
+     "R",
+     5
+    ],
+    [
+     79,
+     0.33,
+     "R",
+     5
+    ],
+    [
+     102,
+     0.33,
+     "R",
+     5
+    ],
+    [
+     125,
+     0.32,
+     "R",
+     5
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.07,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": -0.111,
+   "frames": 31
+  },
+  "pops": {
+   "count": 3,
+   "worst": [
+    [
+     183,
+     "y",
+     0.4
+    ],
+    [
+     160,
+     "y",
+     0.39
+    ],
+    [
+     56,
+     "y",
+     0.32
+    ]
+   ]
+  },
+  "entryPop": 0.1,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "jump",
+  "ver": 1,
+  "fps": 60,
+  "frames": 157,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 180,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": -0.011,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "jump",
+  "ver": 2,
+  "fps": 60,
+  "frames": 157,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 206,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.012,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": -0.063,
+   "frames": 1
+  },
+  "pops": {
+   "count": 4,
+   "worst": [
+    [
+     27,
+     "aLx",
+     0.47
+    ],
+    [
+     27,
+     "aRx",
+     0.47
+    ],
+    [
+     23,
+     "aLx",
+     0.29
+    ],
+    [
+     23,
+     "aRx",
+     0.29
+    ]
+   ]
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "turn",
+  "ver": 1,
+  "fps": 60,
+  "frames": 133,
+  "travelDist": 0,
+  "slide": {
+   "max": 10.5,
+   "mean": 0.82,
+   "badFrames": 30,
+   "contactFrames": 258,
+   "worst": [
+    [
+     38,
+     10.5,
+     "L",
+     38
+    ],
+    [
+     38,
+     10.5,
+     "R",
+     38
+    ],
+    [
+     37,
+     10.31,
+     "L",
+     37
+    ],
+    [
+     37,
+     10.31,
+     "R",
+     37
+    ],
+    [
+     39,
+     10.31,
+     "L",
+     39
+    ]
+   ]
+  },
+  "floating": {
+   "max": -0.011,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "turn",
+  "ver": 2,
+  "fps": 60,
+  "frames": 133,
+  "travelDist": 0,
+  "slide": {
+   "max": 0.37,
+   "mean": 0.09,
+   "badFrames": 0,
+   "contactFrames": 126,
+   "worst": [
+    [
+     36,
+     0.37,
+     "R",
+     36
+    ],
+    [
+     37,
+     0.37,
+     "R",
+     37
+    ],
+    [
+     72,
+     0.37,
+     "L",
+     19
+    ],
+    [
+     73,
+     0.37,
+     "L",
+     20
+    ],
+    [
+     35,
+     0.36,
+     "R",
+     35
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.003,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": -0.056,
+   "frames": 8
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "stop",
+  "ver": 1,
+  "fps": 60,
+  "frames": 157,
+  "travelDist": 8.85,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 186,
+   "worst": [
+    [
+     64,
+     0,
+     "L",
+     4
+    ],
+    [
+     64,
+     0,
+     "R",
+     4
+    ],
+    [
+     65,
+     0,
+     "L",
+     5
+    ],
+    [
+     65,
+     0,
+     "R",
+     5
+    ],
+    [
+     66,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.207,
+   "badFrames": 33
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 4,
+   "worst": [
+    [
+     59,
+     "lLx",
+     0.41
+    ],
+    [
+     59,
+     "lRx",
+     0.41
+    ],
+    [
+     59,
+     "aLx",
+     0.37
+    ],
+    [
+     59,
+     "aRx",
+     0.37
+    ]
+   ]
+  },
+  "entryPop": 0,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "stop",
+  "ver": 2,
+  "fps": 60,
+  "frames": 157,
+  "travelDist": 7.41,
+  "slide": {
+   "max": 1.02,
+   "mean": 0.09,
+   "badFrames": 6,
+   "contactFrames": 113,
+   "worst": [
+    [
+     16,
+     1.02,
+     "L",
+     16
+    ],
+    [
+     15,
+     0.95,
+     "L",
+     15
+    ],
+    [
+     14,
+     0.89,
+     "L",
+     14
+    ],
+    [
+     13,
+     0.81,
+     "L",
+     13
+    ],
+    [
+     4,
+     0.72,
+     "L",
+     4
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.036,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": -0.145,
+   "frames": 33
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "sitstand",
+  "ver": 1,
+  "fps": 60,
+  "frames": 253,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 0,
+   "worst": []
+  },
+  "floating": {
+   "max": 0,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "sitstand",
+  "ver": 2,
+  "fps": 60,
+  "frames": 253,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 0,
+   "worst": []
+  },
+  "floating": {
+   "max": 0,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": -0.117,
+   "frames": 30
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "fall",
+  "ver": 1,
+  "fps": 60,
+  "frames": 157,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 0,
+   "worst": []
+  },
+  "floating": {
+   "max": 0.262,
+   "badFrames": 12
+  },
+  "penetration": {
+   "min": -0.586,
+   "frames": 95
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "fall",
+  "ver": 2,
+  "fps": 60,
+  "frames": 157,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 0,
+   "worst": []
+  },
+  "floating": {
+   "max": 0,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "wave",
+  "ver": 1,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 474,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": -0.011,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 2.41,
+  "jitter": 0,
+  "clipping": {
+   "armR/torso": {
+    "frames": 131,
+    "maxDepth": 0.12,
+    "first": 0
+   },
+   "armR/head": {
+    "frames": 241,
+    "maxDepth": 0.45,
+    "first": 0
+   }
+  }
+ },
+ {
+  "id": "wave",
+  "ver": 2,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 474,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.002,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 1,
+   "worst": [
+    [
+     21,
+     "aRx",
+     0.33
+    ]
+   ]
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "gestures",
+  "ver": 1,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 474,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": -0.011,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 16,
+   "worst": [
+    [
+     59,
+     "aLz",
+     2.28
+    ],
+    [
+     60,
+     "aLz",
+     2.28
+    ],
+    [
+     59,
+     "aRz",
+     2.28
+    ],
+    [
+     60,
+     "aRz",
+     2.28
+    ],
+    [
+     119,
+     "aLz",
+     1.85
+    ]
+   ]
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {
+   "armL/torso": {
+    "frames": 60,
+    "maxDepth": 0.11,
+    "first": 60
+   },
+   "armR/torso": {
+    "frames": 60,
+    "maxDepth": 0.11,
+    "first": 60
+   },
+   "armL/head": {
+    "frames": 60,
+    "maxDepth": 0.45,
+    "first": 60
+   },
+   "armR/head": {
+    "frames": 60,
+    "maxDepth": 0.44,
+    "first": 60
+   }
+  }
+ },
+ {
+  "id": "gestures",
+  "ver": 2,
+  "fps": 60,
+  "frames": 241,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 474,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.002,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "head",
+  "ver": 1,
+  "fps": 60,
+  "frames": 253,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 498,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": -0.011,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 8,
+   "worst": [
+    [
+     119,
+     "hy",
+     1.4
+    ],
+    [
+     120,
+     "hy",
+     1.4
+    ],
+    [
+     59,
+     "hy",
+     0.7
+    ],
+    [
+     60,
+     "hy",
+     0.7
+    ],
+    [
+     179,
+     "hy",
+     0.7
+    ]
+   ]
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "head",
+  "ver": 2,
+  "fps": 60,
+  "frames": 253,
+  "travelDist": 0,
+  "slide": {
+   "max": 0.58,
+   "mean": 0.1,
+   "badFrames": 0,
+   "contactFrames": 498,
+   "worst": [
+    [
+     26,
+     0.58,
+     "L",
+     26
+    ],
+    [
+     26,
+     0.58,
+     "R",
+     26
+    ],
+    [
+     86,
+     0.58,
+     "L",
+     86
+    ],
+    [
+     86,
+     0.58,
+     "R",
+     86
+    ],
+    [
+     27,
+     0.56,
+     "L",
+     27
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.002,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "expressions",
+  "ver": 1,
+  "fps": 60,
+  "frames": 601,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 1194,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": -0.011,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.02,
+  "jitter": 0,
+  "clipping": {}
+ },
+ {
+  "id": "expressions",
+  "ver": 2,
+  "fps": 60,
+  "frames": 601,
+  "travelDist": 0,
+  "slide": {
+   "max": 0,
+   "mean": 0,
+   "badFrames": 0,
+   "contactFrames": 1194,
+   "worst": [
+    [
+     4,
+     0,
+     "L",
+     4
+    ],
+    [
+     4,
+     0,
+     "R",
+     4
+    ],
+    [
+     5,
+     0,
+     "L",
+     5
+    ],
+    [
+     5,
+     0,
+     "R",
+     5
+    ],
+    [
+     6,
+     0,
+     "L",
+     6
+    ]
+   ]
+  },
+  "floating": {
+   "max": 0.002,
+   "badFrames": 0
+  },
+  "penetration": {
+   "min": 0,
+   "frames": 0
+  },
+  "pops": {
+   "count": 0,
+   "worst": []
+  },
+  "entryPop": 0.05,
+  "jitter": 0,
+  "clipping": {}
+ }
+]
