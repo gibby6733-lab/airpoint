@@ -81,6 +81,15 @@ const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color: o.map ? '
 const rbox = (w, h, d, r = .06, seg = 4) => new RoundedBoxGeometry(w, h, d, seg, r);
 function mesh(geo, m, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; return o; }
 
+let _weave = {};
+function weaveBump(twill = false) { // woven-thread height map: plain weave for shirts, diagonal twill for denim; tiled so the threads read at real scale
+  const k = twill ? 'tw' : 'pl'; if (_weave[k]) return _weave[k];
+  const t = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    if (twill) { for (let i = -h; i < w + h; i += 4) { g.strokeStyle = (i / 4) % 2 ? '#a8a8a8' : '#585858'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(i, 0); g.lineTo(i + h, h); g.stroke(); } }
+    else { for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) { const up = ((x + y) / 4) % 2 === 0; g.fillStyle = up ? '#b4b4b4' : '#5c5c5c'; g.fillRect(x, y + (up ? 0 : 1), 4, up ? 2 : 3); g.fillStyle = up ? '#9a9a9a' : '#707070'; g.fillRect(x + (up ? 1 : 0), y, up ? 3 : 2, 4); } } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); t.colorSpace = THREE.NoColorSpace; return (_weave[k] = t);
+}
+
 function fabricTexture(base, o = {}) {
   return canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = base; g.fillRect(0, 0, w, h);
@@ -239,9 +248,9 @@ export function makeCharacter(spec = {}) {
   const S = Object.assign({ skin: '#f0d4c2', shirt: '#d4d4d4', sleeve: null, pants: '#3c3c40', shoes: null, expr: 'smile', hair: null, name: 'char' }, spec);
   const group = new THREE.Group(); group.name = S.name; const parts = {};
   const skinM = mat(S.skin, { rough: .5 });
-  const shirtM = mat(S.shirt, { map: S.shirtMap || fabricTexture(S.shirt, { seed: 3, folds: 55 }), rough: .8 });
-  const sleeveM = mat(S.sleeve || S.shirt, { map: S.sleeveMap || S.shirtMap || fabricTexture(S.sleeve || S.shirt, { seed: 9, folds: 45 }), rough: .8 });
-  const pantsM = mat(S.pants, { map: S.pantsMap || fabricTexture(S.pants, { seed: 5, folds: 0, dark: true, denim: !!S.denim }), rough: .7 });
+  const shirtM = mat(S.shirt, { map: S.shirtMap || fabricTexture(S.shirt, { seed: 3, folds: 20 }), rough: .88, extra: { bumpMap: weaveBump(), bumpScale: .9 } });
+  const sleeveM = mat(S.sleeve || S.shirt, { map: S.sleeveMap || S.shirtMap || fabricTexture(S.sleeve || S.shirt, { seed: 9, folds: 16 }), rough: .88, extra: { bumpMap: weaveBump(), bumpScale: .9 } });
+  const pantsM = mat(S.pants, { map: S.pantsMap || fabricTexture(S.pants, { seed: 5, folds: 0, dark: true, denim: !!S.denim }), rough: .8, extra: { bumpMap: weaveBump(!!S.denim), bumpScale: 1.1 } });
 
   parts.torso = mesh(rbox(2, 2, 1, .09, 5), shirtM, 0, 3, 0); group.add(parts.torso);
   // legs & arms pivot at hip/shoulder so poses rotate naturally
@@ -257,6 +266,14 @@ export function makeCharacter(spec = {}) {
   [parts.armL, parts.armR].forEach((a) => { const hand = mesh(rbox(.9, .62, .9, .07, 4), skinM, 0, -1.72, 0); a.add(hand); });
   if (S.shoes) [parts.legL, parts.legR].forEach((l) => l.add(mesh(rbox(1.0, .42, 1.12, .12, 4), mat(S.shoes, { rough: .5 }), 0, -1.79, .07)));
 
+  // garment construction: shirt hem band, collar, sleeve cuffs, pants waistband + cuffs + pockets, shoe soles and tongues, so clothes read as fitted garments instead of coloured blocks
+  { const sh = (c, f) => { const o = new THREE.Color(c); o.multiplyScalar(f); return '#' + o.getHexString(); }, trim = (c, f, o = {}) => mat(sh(c, f), { rough: .85, ...o });
+    const hem = mesh(rbox(2.04, .26, 1.04, .05, 3), trim(S.shirt, .9), 0, 2.13, 0); group.add(hem);
+    const collar = mesh(rbox(1.02, .12, .7, .04, 3), trim(S.shirt, .8), 0, 4.0, -.02); group.add(collar);
+    const wb = mesh(rbox(2.04, .26, 1.04, .05, 3), trim(S.pants, .78), 0, 1.87, 0); group.add(wb); [-.62, .62].forEach((x) => group.add(mesh(rbox(.1, .3, .06, .02, 2), trim(S.pants, .6), x, 1.87, .53))); // belt loops
+    [parts.armL, parts.armR].forEach((a) => a.add(mesh(rbox(1.03, .18, 1.03, .04, 3), trim(S.sleeve || S.shirt, .86), 0, -1.36, 0)));
+    [parts.legL, parts.legR].forEach((l, i) => { l.add(mesh(rbox(1.02, .16, 1.02, .04, 3), trim(S.pants, .84), 0, -1.5, 0)); l.add(mesh(rbox(.56, .52, .035, .02, 2), trim(S.pants, .88), (i ? -1 : 1) * .12, -.42, .505)); });
+    if (S.shoes) { const lite = new THREE.Color(S.shoes).getHSL({ h: 0, s: 0, l: 0 }).l > .55; [parts.legL, parts.legR].forEach((l) => { l.add(mesh(rbox(1.05, .13, 1.17, .05, 3), mat(lite ? '#6a6a70' : '#ececec', { rough: .7 }), 0, -1.96, .07)); l.add(mesh(rbox(.52, .05, .42, .02, 2), mat(lite ? '#c9c9cf' : '#f2f2f2', { rough: .8 }), 0, -1.575, .3)); }); } }
   parts.head = mesh(rbox(1.2, 1.2, 1.2, .34, 7), skinM, 0, 4.65, 0); group.add(parts.head);
   const neck = mesh(rbox(.5, .2, .5, .05, 2), skinM, 0, 4.05, 0); group.add(neck);
   const faceMat = new THREE.MeshBasicMaterial({ map: faceTexture(S.expr, { skin: S.skin }), transparent: true, depthWrite: false, toneMapped: false });
