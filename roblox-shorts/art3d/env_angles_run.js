@@ -1,0 +1,8 @@
+// node env_angles_run.js <outDir> ; renders before/after for cafe+classroom from 6 angles each
+const http = require('http'), fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
+const out = process.argv[2]; fs.mkdirSync(out, { recursive: true }); const types = { '.js': 'text/javascript', '.html': 'text/html' };
+const server = http.createServer((q, r) => { const f = path.join(__dirname, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', types[path.extname(f)] || 'application/octet-stream'); fs.createReadStream(f).pipe(r); });
+const ANG = { front: '0,8,29,0,4.4,-6', wideL: '-22,9,30,6,4.4,-8', wideR: '22,9,30,-6,4.4,-8', closeBack: '0,6,-2,0,5,-19', side: '24,7,6,-20,5,-2', door: '10,6,22,-26,4.5,6', ceil: '0,6,26,0,11,-10' };
+server.listen(0, async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage(); p.on('pageerror', (e) => console.log('[err]', e.message));
+  for (const kind of ['cafe', 'classroom']) for (const old of [0, 1]) for (const [n, cam] of Object.entries(ANG)) { await p.goto(`http://localhost:${server.address().port}/env_angles.html?view=${kind}&old=${old}&cam=${cam}&w=640&h=480`); await p.waitForFunction('window.__done', null, { timeout: 120000 }); const d = await p.evaluate(() => document.getElementById('out').toDataURL('image/jpeg', .9)); fs.writeFileSync(path.join(out, `${kind}_${old ? 'before' : 'after'}_${n}.jpg`), Buffer.from(d.split(',')[1], 'base64')); }
+  await b.close(); server.close(); console.log('done'); });

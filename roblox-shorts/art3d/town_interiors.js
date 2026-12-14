@@ -1,6 +1,7 @@
 // Film-set interiors for the town: five rooms (cafe, bakery, living room, classroom, hospital room) built as open-front sets.
 // These are SETS, not enterable buildings: the camera side is open, and each room has a window backdrop. Scale matches the town (character ~5 tall).
 import * as THREE from 'three';
+import { dressInterior, leafPlant, shelfNatural } from './env_detail.js';
 import { rng, M, box, put, shade, textTex, planeT, uvBox, wallMat } from './town_kit.js';
 export const INTERIORS = ['cafe', 'bakery', 'living', 'classroom', 'hospital'];
 export const INTERIOR_FOR = { cafe: 'cafe', shop: 'bakery', house: 'living', apartment: 'living', school: 'classroom', hospital: 'hospital' }; // building kind -> room
@@ -14,8 +15,8 @@ function floorMat(kind, a, b) { // wood planks for cafe/living/classroom, glazed
 }
 const chair = (g, x, z, ry, c) => { const h = new THREE.Group(); h.position.set(x, 0, z); h.rotation.y = ry; box(h, 2.2, .4, 2.2, c, 0, 2, 0, {}, .08); box(h, 2.2, 2.4, .35, c, 0, 3.4, -1, {}, .08); for (const sx of [-.9, .9]) for (const sz of [-.9, .9]) box(h, .3, 2, .3, shade(c, .6), sx, 1, sz, {}, .04); g.add(h); };
 const table = (g, x, z, w = 5, d = 3.2, c = '#9a6b43') => { box(g, w, .35, d, c, x, 3, z, {}, .08); for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, .4, 3, .4, shade(c, .7), x + sx * (w / 2 - .5), 1.5, z + sz * (d / 2 - .5), {}, .05); };
-const plant = (g, x, z, s = 1) => { box(g, 1.6 * s, 1.6 * s, 1.6 * s, '#b5651d', x, .8 * s, z, {}, .15); put(g, new THREE.IcosahedronGeometry(1.4 * s, 0), M('#3f9a4a'), x, 2.6 * s, z); put(g, new THREE.IcosahedronGeometry(1 * s, 0), M('#52b05c'), x + .5 * s, 3.5 * s, z); };
-const shelf = (g, x, y, z, w, rows, items, c = '#8a5a3a') => { box(g, w, rows * 2.6 + .4, 1.4, c, x, y + (rows * 2.6 + .4) / 2, z, {}, .05); for (let r = 0; r < rows; r++) { box(g, w - .5, .2, 1.3, shade(c, 1.15), x, y + .5 + r * 2.6, z + .1, {}, .02); for (let i = 0; i < items.length && i < w / 1.1; i++) box(g, .8, 1.6 + (i % 3) * .3, .8, items[(i + r) % items.length], x - w / 2 + 1 + i * 1.1, y + 1.4 + r * 2.6, z + .2, {}, .1); } };
+const plant = (g, x, z, s = 1) => leafPlant(g, x, z, s * .95, (x * 7 + z * 3) | 0, s > 1.2);
+const shelf = (g, x, y, z, w, rows, items, c = '#8a5a3a') => shelfNatural(g, x, y, z, w, rows, c, (x * 3 + z) | 0);
 const pendant = (g, x, z, c = '#ffd987', y = 13) => { put(g, new THREE.CylinderGeometry(.06, .06, 14 - y + 4, 6), M('#333'), x, (y + 14) / 2 + 1, z); const lamp = put(g, new THREE.ConeGeometry(1.5, 1.3, 14, 1, true), M(c, { side: THREE.DoubleSide, emissive: c, emissiveIntensity: .5 }), x, y, z); lamp.castShadow = false; const pl = new THREE.PointLight(c, 14, 30, 1.6); pl.position.set(x, y - 1, z); g.add(pl); };
 const WIN = [];
 function windowOn(g, x, y, w, h, z, hue) { WIN.push({ x, y, w, h, z }); box(g, w + 1, h + 1, .5, '#fff', x, y, z + .1, {}, .05); const gl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: hue })); gl.position.set(x, y, z + .4); g.add(gl); box(g, .3, h, .3, '#fff', x, y, z + .55, {}, .02); box(g, w, .3, .3, '#fff', x, y, z + .55, {}, .02); }
@@ -67,16 +68,17 @@ export function buildInterior(kind, themeKey = 'maple', seed = 3) {
     const AB = ['#d94f4f', '#e0a82e', '#4a7fb5', '#5a9a5a', '#b06a8a']; for (let i = 0; i < 13; i++) box(g, 1.2, 1.4, .1, AB[i % 5], -19.5 + i * 1.9, 12.4, -hd + .5, {}, .02);
     box(g, 5.6, 4.4, .3, '#5a3a22', 22, 8.6, -hd + .4, {}, .04); box(g, 4.8, 3.6, .15, '#cfd8e0', 22, 8.6, -hd + .58, {}, .03);
     put(g, new THREE.SphereGeometry(1.5, 18, 14), M('#3a78c2'), -hd + 6 + 25, 5.5, -hd + 5); box(g, .3, 2, .3, '#444', -hd + 31, 3.4, -hd + 5, {}, .02);
-    shelf(g, hw - 3, 0, 10, 10, 4, ['#d94f4f', '#4a7fb5', '#e0a82e', '#5a9a5a'], '#8a5a3a'); box(g, .2, 7, 3.2, '#5a3a22', -hw + .3, 3.5, 6, {}, .03); spots.rey = [-14, .5, -4]; spots.civ = [[-15, .5, 6.5], [-5.5, .5, 6.5], [4, .5, 15], [13.5, .5, 15]]; cam = { pos: [0, 9, 34], look: [0, 4.4, -2], fov: 50 };
+    shelf(g, hw - 3, 0, 10, 10, 4, ['#d94f4f', '#4a7fb5', '#e0a82e', '#5a9a5a'], '#8a5a3a'); spots.rey = [-14, .5, -4]; spots.civ = [[-15, .5, 6.5], [-5.5, .5, 6.5], [4, .5, 15], [13.5, .5, 15]]; cam = { pos: [0, 9, 34], look: [0, 4.4, -2], fov: 50 };
   } else if (kind === 'hospital') {
     windowOn(g, 14, 8, 12, 7, -hd, sky); box(g, 8, 2.2, 15, '#fff', -8, 2.1, -hd + 10, {}, .3); box(g, 8.4, 1.2, 15.4, '#9fc4d2', -8, 1.2, -hd + 10, {}, .2); box(g, 8, .8, 6, '#cfe6ee', -8, 3.4, -hd + 14, {}, .3); box(g, 8, 4.4, .4, '#9fc4d2', -8, 4.4, -hd + 2.8, {}, .1);
     put(g, new THREE.CylinderGeometry(.12, .12, 9, 8), M('#bbb'), -14, 4.5, -hd + 9); box(g, 1.4, 2.2, .4, '#9fe0d0', -14, 8.4, -hd + 9, {}, .1); box(g, 4, 4.2, 1.6, '#e8eef0', -2, 2.1, -hd + 3, {}, .08); box(g, 3.2, 2.6, .2, '#101820', -2, 5.4, -hd + 2.4, {}, .03); const ek = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2), new THREE.MeshBasicMaterial({ map: textTex('♥ 72', '#101820', '#44ff88', 256, 128, 'bold 56px Arial', false) })); ek.position.set(-2, 5.4, -hd + 2.52); g.add(ek);
     box(g, 6, 8, .4, '#fff', 18, 8, -hd + .35, {}, .03); box(g, 4.4, 1.2, .2, '#d94f4f', 18, 8, -hd + .6, {}, .02); box(g, 1.2, 4.4, .2, '#d94f4f', 18, 8, -hd + .6, {}, .02); chair(g, 14, 14, Math.PI, '#4a7fb5'); chair(g, 19, 14, Math.PI, '#4a7fb5'); box(g, 9, 6.4, 3, '#f0f6f8', hw - 6, 3.2, -hd + 3, {}, .1); plant(g, hw - 3, 10, 1.1);
     for (const x of [-8, 12]) { const pl = new THREE.PointLight('#ffffff', 12, 32, 1.5); pl.position.set(x, 13, 6); g.add(pl); box(g, 7, .4, 2, '#fff', x, 14.6, 6, { emissive: '#fff', emissiveIntensity: .9 }, .05); } spots.rey = [2, .5, 12]; spots.civ = [[-2, .5, 3.5], [10, .5, 8]]; cam = { pos: [0, 7.8, 28], look: [0, 4.4, -4], fov: 46 };
   } else throw new Error('unknown interior ' + kind);
+  dressInterior(kind, g, { W, H, D, themeKey, night, WIN, wall });
   { const cl = new THREE.Mesh(new THREE.PlaneGeometry(W + 2, D + 44), M(shade(wall, .86), { roughness: 1 })); cl.rotation.x = Math.PI / 2; cl.position.set(0, H, 12); cl.castShadow = false; cl.receiveShadow = false; root.add(cl); } // ceiling plane so the open top never shows a void
   // window light: every window throws a daylight (or moonlight) spot into the room, a soft shaft and a bright patch on the floor
-  for (const win of WIN) { const col = night ? '#8fa0ff' : '#fff0d0', sp = new THREE.SpotLight(col, night ? 70 : 150, 70, .95, 1, 1.1); sp.position.set(win.x, win.y, win.z + 1.5); sp.target.position.set(win.x + (win.x > 0 ? -3 : 3), 0, win.z + 22); g.add(sp); g.add(sp.target);
+  for (const win of WIN) { const col = night ? '#8fa0ff' : '#fff0d0', sp = new THREE.SpotLight(col, night ? 70 : 105, 70, .95, 1, 1.1); sp.position.set(win.x, win.y, win.z + 1.5); sp.target.position.set(win.x + (win.x > 0 ? -3 : 3), 0, win.z + 22); g.add(sp); g.add(sp.target);
     const mk = (geo, op) => new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })), L = 20, sh = new THREE.BufferGeometry(), x0 = win.x - win.w / 2, x1 = win.x + win.w / 2, dx = win.x > 0 ? -4 : 4;
     sh.setAttribute('position', new THREE.Float32BufferAttribute([x0, win.y + win.h / 2, win.z + .6, x1, win.y + win.h / 2, win.z + .6, x1 + dx, .1, win.z + L, x0, win.y + win.h / 2, win.z + .6, x1 + dx, .1, win.z + L, x0 + dx, .1, win.z + L], 3)); const shaft = mk(sh, night ? .05 : .09); shaft.renderOrder = 2; g.add(shaft);
     const patch = mk(new THREE.PlaneGeometry(win.w * .95, 10), night ? .1 : .12); patch.rotation.x = -Math.PI / 2; patch.position.set(win.x + dx * .8, .12, win.z + L * .55); patch.renderOrder = 2; g.add(patch); }

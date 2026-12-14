@@ -8,7 +8,7 @@ import { CIVILIANS } from './civilians.js';
 import { blinkAt } from './motion.js';
 import { buildInterior } from './town_interiors.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-const q = new URLSearchParams(location.search), W = +q.get('w') || 1080, H = +q.get('h') || 1920, FPS = +q.get('fps') || 24, seed = +q.get('seed') || 7, HQ = q.get('hq') === '1';
+const q = new URLSearchParams(location.search), W = +q.get('w') || 1080, H = +q.get('h') || 1920, FPS = +q.get('fps') || 24, seed = +q.get('seed') || 7, HQ = q.get('hq') === '1', NOCAST = q.get('nocast') === '1';
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('out'), antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping;
 const cam = new THREE.PerspectiveCamera(46, W / H, .3, 2500), PI = Math.PI;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -127,7 +127,7 @@ function stage(i, rawOnly) {
   Object.values(cast).forEach((c) => { c.group.visible = false; L.sc.add(c.group); }); L.sc.add(prop); L.sc.add(camL); camL.intensity = L.I ? 110 : (L.T && L.T.theme && L.T.theme.night ? 260 : 330);
   const feat = []; palm.visible = !!s.hand; if (s.hand) { palm.position.copy(W3(L, 0, 0, 0)); palm.rotation.y = base; L.sc.add(palm); }
   for (const w of d.who) {
-    const c = cast[w.id], pt = c.parts; c.group.visible = true; c.group.position.copy(W3(L, w.f, L.y0 + (w.y || 0), w.s)); c.group.scale.setScalar(w.scale || 1); c.pos = c.group.position.clone(); c.pos.y = 0;
+    const c = cast[w.id], pt = c.parts; c.group.visible = !NOCAST; c.group.position.copy(W3(L, w.f, L.y0 + (w.y || 0), w.s)); c.group.scale.setScalar(w.scale || 1); c.pos = c.group.position.clone(); c.pos.y = 0;
     c.pose('relaxed'); pt.headPivot.rotation.set(w.headX || 0, w.headY || 0, 0); pt.torso.rotation.set(0, 0, 0); c.group.rotation.set(0, base + (w.face || 0) * PI / 180 + (w.spin || 0), 0);
     if (w.faceTo) { const T = W3(L, w.faceTo[0], 0, w.faceTo[1]); c.group.rotation.y = Math.atan2(T.x - c.group.position.x, T.z - c.group.position.z); }
     if (w.turnK !== undefined) c.group.rotation.y = base + PI * (1 - w.turnK);
