@@ -196,6 +196,17 @@ window.auditFrame = (i) => {
     // T6 face
     if (!P.face.material || !P.face.material.map) flag('T6', 'face texture missing'); if (!P.face.visible) flag('T6', 'face hidden');
   }
+  // T8 objects: characters must not stand inside solid scene objects (walls, lamps, trees, furniture); held envelopes must stay on their owner. Sampled ~10x/s (static boxes cached per location).
+  if (i % Math.max(1, Math.round(FPS / 10)) === 0) {
+    const { L } = stage(i); const groups = new Set(Object.values(cast).map((c) => c.group)); const simG = L.town ? [...L.sim.cars.map((c) => c.g), ...L.sim.walkers.map((w) => w.c.group)] : []; simG.forEach((g) => groups.add(g)); // moving traffic/pedestrians are tested dynamically below, exactly as renderFrame positions them
+    const dyn = []; if (L.town) { L.sim.advance(i / FPS); for (const c of L.sim.cars) c.g.visible = Math.hypot(c.g.position.x - L.o.x, c.g.position.z - L.o.z) >= 130; for (const g0 of simG) { if (!g0.visible) continue; g0.updateMatrixWorld(true); const b0 = new THREE.Box3().setFromObject(g0); if (b0.max.y > 1.2) { dyn.push(b0); (L._solidO ||= new Map()).set(b0, g0); } } }
+    if (!L._solid) { L._solid = []; L.sc.updateMatrixWorld(true); L.sc.traverse((o) => { if (!o.isMesh || !o.geometry || o.material.transparent || !o.visible) return; let q = o, skip = false; while (q) { if (groups.has(q)) { skip = true; break; } q = q.parent; } if (skip) return; const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()); if (sz.y > 1.2 && b.max.y > 1.4 && sz.x < 40 && sz.z < 40 && sz.x > .15 && sz.z > .15) L._solid.push(b); (L._solidO ||= new Map()).set(b, o); }); }
+    for (const w of d.who) { const c = cast[w.id], g = c.group, P = c.parts; g.updateMatrixWorld(true);
+      if (window.__injectT8) { const q = window.__injectT8(L); if (q) { g.position.set(q.x, 0, q.z); g.updateMatrixWorld(true); } } // self-test hook: drop a character into a known solid
+      const cb = new THREE.Box3().setFromObject(P.torso).union(new THREE.Box3().setFromObject(P.legL)).union(new THREE.Box3().setFromObject(P.legR)); cb.expandByScalar(-.2);
+      const shown = (o) => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
+      for (const sb of [...L._solid, ...dyn]) { if (!cb.intersectsBox(sb) || !shown(L._solidO.get(sb))) continue; const ox = Math.min(cb.max.x, sb.max.x) - Math.max(cb.min.x, sb.min.x), oy = Math.min(cb.max.y, sb.max.y) - Math.max(cb.min.y, sb.min.y), oz = Math.min(cb.max.z, sb.max.z) - Math.max(cb.min.z, sb.min.z); if (ox > .4 && oz > .4 && oy > 1.0) { out.push({ i, shot: shot.id, id: w.id, test: 'T8', msg: 'inside solid object (overlap ' + ox.toFixed(1) + 'x' + oy.toFixed(1) + 'x' + oz.toFixed(1) + ') obj@' + sb.getCenter(new THREE.Vector3()).toArray().map((x) => x.toFixed(0)) + ' size ' + sb.getSize(new THREE.Vector3()).toArray().map((x) => x.toFixed(1)) + ' [' + (() => { let n = [], q = L._solidO.get(sb); while (q && n.length < 5) { n.push(q.type + (q.name ? ':' + q.name : '') + '[' + q.children.length + ']' + (q.geometry ? q.geometry.type : '')); q = q.parent; } return n.join('<'); })() + '] char@' + g.position.toArray().map((x) => x.toFixed(0)) }); break; } }
+      if (c.env.visible) { const ep = c.env.getWorldPosition(vv), gp = g.getWorldPosition(new THREE.Vector3()); if (ep.distanceTo(gp.add(new THREE.Vector3(0, 3, 0))) > 3.2) out.push({ i, shot: shot.id, id: w.id, test: 'T8', msg: 'envelope detached from owner (' + ep.distanceTo(gp).toFixed(1) + ')' }); } } }
   if (d.prop && !(prop.visible && prop.material.map)) out.push({ i, shot: shot.id, id: 'prop', test: 'T5', msg: 'prop hidden or untextured' });
   return out;
 };
@@ -209,4 +220,4 @@ window.renderFrame = (i) => { const { d, L } = stage(i); const s2 = SHOTS.find((
     let fd = null; for (const c of Object.values(cast)) { if (!c.group.visible) continue; const dd = cam.position.distanceTo(c.group.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 3.5, 0))); if (c.id === 'rey' || fd === null || dd < fd) fd = c.id === 'rey' ? dd : (fd === null ? dd : Math.min(fd, dd)); }
     lk.setDof(fd !== null && fd < 16 ? { focus: fd, ap: .0007, max: .018 } : null); } else lk.setDof(null);
   lk.render(); return r.domElement.toDataURL('image/jpeg', .92); };
-window.__ready = true;
+window.__LOCS = LOCS; window.__ready = true;
