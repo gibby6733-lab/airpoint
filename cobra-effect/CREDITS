@@ -1,0 +1,5 @@
+The Cobra Effect: third-party assets
+- Jost typeface (fonts/Jost.ttf), SIL Open Font License 1.1, https://github.com/google/fonts/tree/main/ofl/jost (licence text in fonts/OFL-jost.txt)
+- Render and mix tools: Lemo-Opuscar core (render, events, sfx helpers), https://github.com/lemomo-ai/lemo-opuscar, used under its licence; the Stick-figure Explainer style grammar followed
+- Music and sound effects: synthesized in mix.py with numpy/scipy; no samples, no recordings, no voice engine
+- No images, footage or music from the uploaded reference video were used; only its format (vertical, word-timed captions, a counter as the clock) informed the design

@@ -1,0 +1,346 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The Cobra Effect</title>
+<style>
+@font-face{font-family:Jost;src:url(fonts/Jost.ttf);font-weight:100 900}
+html,body{margin:0;background:#F3F0EA;overflow:hidden}
+canvas{display:block}
+</style>
+<canvas id="c"></canvas>
+<script type="module">
+import {clamp,lerp,seg,ss,eio,eo,back,hash,mulberry,TAU} from '/core/lib.js';
+
+/* ───────── constants ───────── */
+const INK='#24242C', PAPER='#F3F0EA', MUTE='#9C978C', TINT='#E2DDD2', ACC='#EB4A2A';
+const VW=1080, VH=1920, GY=1210;               // virtual canvas, ground line (screen y at world y=0)
+const FH=340;                                  // figure height (world px)
+const cv=document.getElementById('c');
+const W=innerWidth, H=innerHeight, S=W/VW;
+cv.width=W; cv.height=H;
+const ctx=cv.getContext('2d');
+window.DUR=46.5;
+
+/* ───────── paper (drawn once) ───────── */
+const paper=document.createElement('canvas'); paper.width=VW; paper.height=VH;
+{ const p=paper.getContext('2d'); p.fillStyle=PAPER; p.fillRect(0,0,VW,VH);
+  const id=p.getImageData(0,0,VW,VH), r=mulberry(11);
+  for(let i=0;i<id.data.length;i+=4){ const n=Math.round((r()-.5)*5); id.data[i]+=n; id.data[i+1]+=n; id.data[i+2]+=n; }
+  p.putImageData(id,0,0); }
+
+/* ───────── camera keyframes ───────── */
+const CAM=[[0,20,1.6],[3.2,40,1.45],[8,20,1.32],[15,40,1.36],[16.5,40,1.36],[19.5,-330,.66],[25,-330,.66],[25.8,150,1.1],
+           [28,150,1.1],[30.2,-150,.62],[36,-150,.52],[46.5,-150,.52]];
+function cam(t){
+  let i=0; while(i<CAM.length-2 && t>CAM[i+1][0]) i++;
+  const a=CAM[i], b=CAM[i+1], u=eio(seg(t,a[0],b[0]));
+  return {cx:lerp(a[1],b[1],u), z:Math.exp(lerp(Math.log(a[2]),Math.log(b[2]),u))};
+}
+
+/* ───────── drawing primitives (world units) ───────── */
+let C=null, LW=8;
+function quad(c,a,k,b){ c.beginPath(); c.moveTo(a.x,a.y); c.quadraticCurveTo(k.x,k.y,b.x,b.y); c.stroke(); }
+function bend(a,e,b,k=.8){ const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2}; return {x:m.x+(e.x-m.x)*2*k, y:m.y+(e.y-m.y)*2*k}; }
+
+/* one stick figure; returns hand positions and head centre */
+function figure(c,x,gy,h,P,col=INK){
+  const d=P.dir>=0?1:-1, cr=P.crouch||0, lean=(P.lean||0);
+  const legL=.47*h*(1-.12*cr), hipY=gy-legL-(P.up||0), hx=x+(P.hip||0)*d;
+  c.strokeStyle=col; c.lineWidth=LW; c.lineCap='round'; c.lineJoin='round';
+  // legs
+  let feet;
+  if(P.ph!=null){ const st=(P.stride||.13)*h, a=Math.sin(P.ph), b=Math.sin(P.ph+Math.PI);
+    feet=[{x:hx+a*st*d,y:gy-Math.max(0,Math.cos(P.ph))*.07*h-(P.up||0)},{x:hx+b*st*d,y:gy-Math.max(0,Math.cos(P.ph+Math.PI))*.07*h-(P.up||0)}]; }
+  else feet=[{x:hx-.07*h*(1+cr*.3),y:gy-(P.up||0)},{x:hx+.07*h*(1+cr*.3),y:gy-(P.up||0)}];
+  const hip={x:hx,y:hipY};
+  feet.forEach((f,i)=>{ const mid={x:(hip.x+f.x)/2,y:(hip.y+f.y)/2};
+    const lift=Math.max(0,(gy-f.y))/h; const kn={x:mid.x+d*(.02+lift*1.2+cr*.07)*h, y:mid.y};
+    quad(c,hip,bend(hip,kn,f,.8),f); });
+  // torso
+  const neck={x:hx+lean*h*d, y:hipY-.31*h};
+  const tk={x:hx+(lean*.25+(P.bend||0))*h*d, y:hipY-.16*h};
+  quad(c,hip,tk,neck);
+  const sh={x:lerp(lerp(hip.x,tk.x,.9),lerp(tk.x,neck.x,.9),.9), y:neck.y+.03*h};
+  // arms
+  const hands=[];
+  (P.arms||[[.1,.12],[-.1,-.05]]).forEach(a=>{
+    const e={x:sh.x+Math.sin(a[0])*.15*h*d, y:sh.y+Math.cos(a[0])*.15*h};
+    const hd={x:e.x+Math.sin(a[1])*.15*h*d, y:e.y+Math.cos(a[1])*.15*h};
+    quad(c,sh,bend(sh,e,hd,.8),hd); hands.push(hd); });
+  // head (rotates about neck only)
+  const r=.075*h, tilt=(P.tilt||0), hc={x:neck.x+Math.sin(tilt)*r*1.1*d, y:neck.y-Math.cos(tilt)*r*1.1-r*.0};
+  c.fillStyle=col===INK?PAPER:col; c.beginPath(); c.arc(hc.x,hc.y-r*.0,r,0,TAU); c.fill(); c.stroke();
+  return {hands,head:hc,neck,sh};
+}
+
+/* snakes */
+function slither(c,x,gy,len,ph,amp,dir,lw,col=ACC){
+  c.strokeStyle=col; c.lineWidth=lw; c.lineCap='round'; c.lineJoin='round';
+  c.beginPath(); let last=null,prev=null;
+  for(let s=0;s<=len;s+=6){ const u=s/len, X=x+dir*s, Y=gy-lw*.5+Math.sin(s*.05+ph)*amp*(.35+.65*u); if(s===0)c.moveTo(X,Y); else c.lineTo(X,Y); prev=last; last={x:X,y:Y}; }
+  c.stroke();
+  // head + tongue
+  c.fillStyle=col; c.beginPath(); c.ellipse(last.x+dir*lw*.3,last.y,lw*.9,lw*.7,0,0,TAU); c.fill();
+  const fl=Math.sin(ph*3)>.3; if(fl){ c.lineWidth=Math.max(2,lw*.22); c.beginPath(); c.moveTo(last.x+dir*lw*1.1,last.y); c.lineTo(last.x+dir*lw*2.6,last.y-1); c.moveTo(last.x+dir*lw*2.6,last.y-1); c.lineTo(last.x+dir*lw*3.2,last.y-lw*.4); c.moveTo(last.x+dir*lw*2.6,last.y-1); c.lineTo(last.x+dir*lw*3.2,last.y+lw*.4); c.stroke(); }
+}
+function raised(c,x,gy,s,ph,lw){ // coiled cobra with hood
+  c.strokeStyle=ACC; c.lineWidth=lw; c.lineCap='round';
+  for(let i=0;i<3;i++){ const w=(1-i*.18)*s*.62, y=gy-lw*.6-i*lw*1.25; c.beginPath(); c.ellipse(x,y,w,lw*.55,0,0,TAU); c.stroke(); }
+  const sw=Math.sin(ph)*s*.06, top={x:x+sw,y:gy-s*1.05};
+  c.beginPath(); c.moveTo(x,gy-lw*3.6); c.quadraticCurveTo(x-sw*2,gy-s*.6,top.x,top.y+s*.14); c.stroke();
+  c.fillStyle=ACC; c.beginPath(); c.ellipse(top.x,top.y,s*.2,s*.16,0,0,TAU); c.fill();
+  if(Math.sin(ph*2.3)>.4){ c.lineWidth=Math.max(2,lw*.25); c.beginPath(); c.moveTo(top.x,top.y-s*.14); c.lineTo(top.x,top.y-s*.3); c.stroke(); }
+}
+function limp(c,hx,hy,len,sway,lw){ // dead snake hanging from a hand
+  c.strokeStyle=ACC; c.lineWidth=lw; c.lineCap='round'; c.beginPath(); c.moveTo(hx,hy);
+  for(let s=8;s<=len;s+=8){ c.lineTo(hx+Math.sin(s*.09+sway)*lw*1.1*(s/len)+(s/len)*Math.sin(sway*.5)*7, hy+s); } c.stroke();
+}
+
+/* ───────── scene description ───────── */
+const GOV={x:310,t0:3.2};
+const TABLE={x0:105,x1:235,y:-.27*FH};
+const HAND_X=48;                              // where people stand to hand in
+const rnd=mulberry(5);
+
+// queue people ----------------------------------------------------
+const Q=[];
+{ let t=7.7;
+  for(let i=0;i<9;i++){ Q.push({g:'A',i,t0:t,T:2.1,x0:-480,w:140,lane:0}); t+=lerp(1.0,.42,i/8); }
+  t=18.4;
+  for(let i=0;i<9;i++){ Q.push({g:'B',i,t0:t,T:1.5,x0:-640,w:260+i*170,lane:0}); t+=lerp(.9,.2,i/8); }
+}
+Q.forEach((p,k)=>{ p.th=p.t0+p.T; p.stay=.55; p.te=p.th+p.stay; p.Te=p.g==='A'?2.4:1.5; p.k=k; p.sc=.96+.08*hash(k+3); });
+
+// street snakes ----------------------------------------------------
+const NS=72, SN=[];
+{ const r=mulberry(21);
+  for(let i=0;i<NS;i++){ SN.push({x:-980+r()*1960, ph:r()*6.28, len:70+r()*60, dir:r()<.5?1:-1, amp:7+r()*7, sp:.6+r()*.7, dy:r()*62}); }
+  // base snakes sit among the first 16: spread them so some stand near people
+  const base=[-430,-300,-180,-60,70,180,300,390,-520,-360,-120,10,220,330,-250,450];
+  for(let i=0;i<16;i++) SN[i].x=base[i];
+  for(let i=0;i<NS;i++){ SN[i].ta=i<16? 0.15+i*.11 : 28.9+(SN[i].x+980)/1960*5.2+ r()*.35;
+    SN[i].tr=i<13? 8.6+i*.5 : 1e9; } }
+const snakeVis=(i,t)=>t>=SN[i].ta && t<SN[i].tr;
+const streetCount=t=>{ let n=0; for(let i=0;i<NS;i++) if(snakeVis(i,t)) n++; return n; };
+
+// barn / pens -------------------------------------------------------
+const BARN={x:-1000,w:330};
+const PENS=[]; for(let r=0;r<2;r++)for(let c=0;c<4;c++)PENS.push({x:BARN.x+55+c*72,y:-70-r*115,t:16.9+(r*4+c)*.28});
+
+// crowd at the end + opening people -----------------------------------
+const OPEN=[-240,-130,-20,90].map((x,i)=>({x,i}));
+const CROWD=[-470,-380,-290,-200,-110,-20,60].map((x,i)=>({x,i,ta:29.0+i*.12,tf:35.9+i*.07,tx:-0}));
+
+/* ───────── poses ───────── */
+const idle=(t,s)=>({dir:1,lean:.006*Math.sin(t*1.7+s),hip:2*Math.sin(t*1.1+s),arms:[[.1+.03*Math.sin(t*1.3+s),.14],[-.1,-.08]],tilt:.05*Math.sin(t*.9+s)});
+const walk=(ph,dir,carry)=>({dir,ph,lean:.03,up:Math.abs(Math.sin(ph))*2,
+  arms:carry?[[1.0,1.15],[-.35*Math.sin(ph),-.2*Math.sin(ph)]]:[[.4*Math.sin(ph),.55*Math.sin(ph)],[-.4*Math.sin(ph),-.55*Math.sin(ph)]]});
+
+/* ───────── per-frame helpers ───────── */
+function personAt(p,t){
+  const dist=p.xh-p.x0, sp=dist/p.T;
+  if(t<p.t0||t>p.te+p.Te) return null;
+  if(t<p.th){ const u=seg(t,p.t0,p.th); const x=lerp(p.x0,p.xh,u); return {x,lane:0,dir:1,P:walk(u*dist/46,1,true),snake:'hand',u:0}; }
+  if(t<p.te){ const u=seg(t,p.th,p.te), a=eo(seg(u,0,.3));
+    const P={dir:1,lean:.04+.03*a,arms:[[lerp(1.0,1.5,a),lerp(1.15,1.4,a)],[-.1,-.1]],tilt:.1}; return {x:p.xh,lane:0,dir:1,P,snake:u<.5?'hand':'drop',u}; }
+  const u=seg(t,p.te,p.te+p.Te), x=lerp(p.xh,p.x0,eo(u)*.85+u*.15); // walks back on the near lane
+  return {x,lane:1,dir:-1,P:walk(u*(p.xh-p.x0)/46*1.0+3,-1,false),snake:null,u:1,coin:seg(t,p.te,p.te+.9)};
+}
+const bump=(t,a,w=.28)=>{ const u=(t-a)/w; return u<0||u>1?0:Math.sin(u*Math.PI); };
+
+/* ───────── caption design ───────── */
+const CUES=[
+ [0.3,3.6,'A city. Too many cobras.'],
+ [3.6,8.0,'The governor pays for every dead one.'],
+ [8.0,12.4,'It works. The streets clear.'],
+ [16.0,19.4,'Then someone runs the numbers.'],
+ [19.6,25.0,'Breed one. Hand it in. Get paid.'],
+ [26.0,29.1,'He cancels the scheme.'],
+ [29.2,34.8,'Now they’re worthless. So they let them go.'],
+ [35.4,39.4,'More cobras than when he started.'],
+];
+const ENDCARD=39.7;
+function wrapLines(text,c,maxW){ const words=text.split(' '),lines=[[]]; let cur='';
+  words.forEach((w,i)=>{ const test=cur?cur+' '+w:w; if(c.measureText(test).width>maxW&&cur){ lines.push([]); cur=w; } else cur=test; lines[lines.length-1].push(i); }); return lines; }
+function drawCaption(c,t){
+  for(const [a,b,text] of CUES){ if(t<a||t>b+.25) continue;
+    c.font='600 66px Jost'; c.textBaseline='alphabetic';
+    const words=text.split(' '), lines=wrapLines(text,c,860);
+    const fade=Math.min(seg(t,a,a+.15),1-seg(t,b,b+.25));
+    const x0=118, base=1640+(2-lines.length)*0; let ytop=base-lines.length*82+60;
+    c.fillStyle=INK; c.globalAlpha=1; c.fillRect(100,ytop-52,5,lines.length*82-6);
+    lines.forEach((idx,li)=>{ let x=x0; idx.forEach(wi=>{ const wd=c.measureText(words[wi]+' ').width, tw=a+wi*.13, u=seg(t,tw,tw+.2);
+        c.globalAlpha=fade*u; c.fillStyle=INK; c.fillText(words[wi],x,ytop+li*82-(1-eo(u))*14); x+=wd; }); });
+    c.globalAlpha=1; }
+}
+window.TEXTS=t=>{ const out=[];
+  for(const [a,b,text] of CUES) if(t>=a+.05&&t<b) out.push({id:'cap'+a,text,x0:100,y0:1560,x1:980,y1:1700});
+  if(t>=ENDCARD+.1) out.push({id:'end',text:'Pay for the number. Get the number. A tale of colonial Delhi. Part history, part legend.',x0:100,y0:1330,x1:980,y1:1700});
+  if(t>=7.8) out.push({id:'hud1',text:'PAID FOR',x0:100,y0:140,x1:600,y1:340,pass:true});
+  if(t>=1.0) out.push({id:'hud2',text:'COBRAS IN THE STREETS',x0:100,y0:400,x1:700,y1:600,pass:true});
+  return out; };
+
+/* ───────── HUD ───────── */
+const paidValue=t=>{ let v=0; for(const p of Q) v+=p.w*ss(seg(t,p.th-.05,p.th+.3)); return Math.round(v); };
+function drawHUD(c,t){
+  const a1=ss(seg(t,7.4,8.0)), a2=ss(seg(t,.8,1.4));
+  c.textBaseline='alphabetic';
+  if(a2>0){ c.globalAlpha=a2; c.fillStyle=MUTE; c.font='500 26px Jost'; ltr(c,'COBRAS IN THE STREETS',100,432,3);
+    const n=streetCount(t), r=n/16; c.fillStyle=INK; c.font='600 118px Jost';
+    c.globalAlpha=a2; c.fillStyle=(r>1.02||r<.98)?ACC:INK; c.fillText('×'+r.toFixed(1),100,540); c.globalAlpha=1; }
+  if(a1>0){ const v=paidValue(t); c.globalAlpha=a1; c.fillStyle=MUTE; c.font='500 26px Jost'; ltr(c,'PAID FOR',100,170,3);
+    c.fillStyle=ACC; c.font='600 150px Jost'; c.fillText(v.toLocaleString('en-US'),100,300); c.globalAlpha=1; }
+}
+function ltr(c,s,x,y,sp){ for(const ch of s){ c.fillText(ch,x,y); x+=c.measureText(ch).width+sp; } }
+
+/* ───────── events for the mixer ───────── */
+const EV=[];
+{ EV.push({t:.6,type:'hiss',d:2.4,v:.5});
+  OPEN.forEach((o,i)=>EV.push({t:.35+i*.16,type:'pop',p:.9+i*.06}));
+  EV.push({t:GOV.t0,type:'pop',p:.7}); EV.push({t:GOV.t0+.5,type:'coin'});
+  EV.push({t:5.4,type:'tap'});
+  Q.forEach((p,k)=>{ EV.push({t:p.th+.25,type:'tick',g:p.g,i:p.i}); EV.push({t:p.th+.28,type:'coin'}); EV.push({t:p.th+.2,type:'tap'}); });
+  PENS.forEach(p=>EV.push({t:p.t,type:'bred'}));
+  EV.push({t:15.0,type:'silence'});
+  EV.push({t:25.5,type:'silence'});
+  EV.push({t:27.6,type:'drop'}); EV.push({t:27.7,type:'hit'});
+  EV.push({t:29.0,type:'sweep',d:6.2});
+  SN.forEach((s,i)=>{ if(i>=16&&i%3===0) EV.push({t:s.ta,type:'hiss',d:.5,v:.25}); });
+  CROWD.forEach(c=>EV.push({t:c.ta,type:'pop',p:.8}));
+  EV.push({t:35.9,type:'tap'}); EV.push({t:36.6,type:'tap'});
+  EV.push({t:39.7,type:'chord'});
+  EV.push({t:8.0,type:'section',name:'works'});
+}
+window.EV=EV;
+
+/* ───────── render ───────── */
+function render(t){
+  const c=ctx; c.setTransform(S,0,0,S,0,0);
+  c.drawImage(paper,0,0);
+  const cm=cam(t), z=cm.z; LW=8*(.55+.45/z);
+  c.save(); c.translate(540-cm.cx*z,GY); c.scale(z,z);
+  const x0=cm.cx-540/z-40, x1=cm.cx+540/z+40;
+  // ground line + pebbles
+  c.strokeStyle=TINT; c.lineWidth=5*(.6+.4/z); c.lineCap='round'; c.beginPath(); c.moveTo(x0,0); c.lineTo(x1,0); c.stroke();
+  c.strokeStyle=TINT; c.lineWidth=4; for(let i=0;i<70;i++){ const px=-1900+hash(i*3.1)*3800, py=12+hash(i*7.7)*26; if(px<x0||px>x1)continue; c.beginPath(); c.moveTo(px,py); c.lineTo(px+8+hash(i)*14,py); c.stroke(); }
+
+  drawBarn(c,t);
+
+  // opening people -----------------------------------------------------
+  OPEN.forEach(o=>{ const ta=.35+o.i*.16, sc=back(seg(t,ta,ta+.45),1.7);
+    if(t<ta) return;
+    const walkT=5.2+o.i*.18, away=t>walkT;
+    let x=o.x, P=idle(t,o.i*2), d=o.i%2?1:-1;
+    // snakes passing make them hop
+    const hop=Math.max(...SN.slice(0,16).map((s,i)=>bump(t,2.0+ (i%5)*.7+o.i*.3,.35)))*.0;
+    P.dir=d; P.arms=[[.5+.4*Math.sin(t*3+o.i),.9],[-.5-.3*Math.sin(t*2.6+o.i),-.9]]; P.tilt=.2*Math.sin(t*2+o.i);
+    if(away){ const u=t-walkT; x=o.x-u*u*45-u*50; if(x<-900) return; P=walk(u*6,-1,false); d=-1; }
+    const sy=GY; c.save(); c.translate(x,0); c.scale(sc,sc); c.translate(-x,0);
+    figure(c,x,0,FH,P); c.restore(); });
+
+  // street snakes ------------------------------------------------------
+  const front=lerp(-980,980,seg(t,28.9,34.2));
+  SN.map((s,i)=>i).sort((a,b)=>SN[a].dy-SN[b].dy).forEach(i=>{ const s=SN[i]; if(!snakeVis(i,t)) return;
+    const age=t-s.ta, pop=i<16? back(seg(age,0,.4),1.4): 1;
+    let x=s.x; if(i>=16){ x-= (1-ss(seg(age,0,1.1)))*170; }
+    if(pop<=0) return;
+    const move=Math.sin(t*s.sp*2+s.ph)*14;
+    c.save(); c.translate(x+move,s.dy); c.scale(pop*(1+s.dy/160),pop*(1+s.dy/160));
+    slither(c,0,0,s.len,t*3*s.sp+s.ph,s.amp,s.dir,8.5,ACC); c.restore(); });
+
+  // queue people ----------------------------------------------------------
+  Q.forEach(p=>{ p.xh=HAND_X-(p.k%2)*80; });
+  const lanes=[[],[]];
+  Q.forEach(p=>{ const st=personAt(p,t); if(st) lanes[st.lane].push([p,st]); });
+  lanes[0].forEach(([p,st])=>drawQueuePerson(c,p,st,t,0));
+  drawTable(c,t);
+  drawGovernor(c,t);
+  lanes[1].forEach(([p,st])=>drawQueuePerson(c,p,st,t,1));
+
+  // crowd + flood reactions -------------------------------------------------
+  CROWD.forEach(o=>{ if(t<o.ta) return; const sc=back(seg(t,o.ta,o.ta+.45),1.7);
+    const react=bump(t,lerp(28.9,34.1,(o.x+980)/1960)+.1,.55)*.0;
+    // each person hops as the flood front passes them
+    const tf=28.9+(o.x+980)/1960*5.2, hopU=seg(t,tf-.15,tf+.45), hop=Math.sin(hopU*Math.PI)*34*(hopU>0&&hopU<1?1:0);
+    const turn=seg(t,o.tf,o.tf+.35); const d=turn>.5?1:-1;
+    const P=idle(t,o.i*1.7); P.dir=d; P.up=hop; P.crouch=hopU>0&&hopU<.25?.8:0;
+    P.arms=t<o.tf?[[.9+.2*Math.sin(t*5+o.i),1.1],[.6,.9]]:[[.2,.3],[-.1,-.2]]; P.lean=t<o.tf?(-.03):.03; P.tilt=t<o.tf?.15:0;
+    c.save(); c.translate(o.x,0); c.scale(sc,sc); c.translate(-o.x,0); figure(c,o.x,0,FH,P); c.restore(); });
+  c.restore();
+
+  // ---- screen space ----
+  c.setTransform(S,0,0,S,0,0);
+  drawHUD(c,t);
+  drawCaption(c,t);
+  drawEnd(c,t);
+}
+
+function drawBarn(c,t){
+  const x=BARN.x, w=BARN.w, h=330; c.strokeStyle=INK; c.lineWidth=LW*.8; c.lineJoin='round'; c.lineCap='round';
+  c.beginPath(); c.moveTo(x,0); c.lineTo(x,-h); c.lineTo(x+w/2,-h-110); c.lineTo(x+w,-h); c.lineTo(x+w,0); c.stroke();
+  c.strokeStyle=TINT; c.lineWidth=LW*.7; for(let r=0;r<2;r++){ const y=-34-r*115; c.beginPath(); c.moveTo(x+14,y); c.lineTo(x+w-14,y); c.stroke(); }
+  PENS.forEach(p=>{ if(t<p.t) return; const u=back(seg(t,p.t,p.t+.5),1.6); c.save(); c.translate(p.x,p.y+34); c.scale(u,u); c.translate(-p.x,-(p.y+34)); raised(c,p.x,p.y+34,48,t*2+p.x,6); c.restore(); });
+  // pens open: let go
+  if(t>28.7){ c.strokeStyle=PAPER; c.lineWidth=LW*2.2; c.beginPath(); c.moveTo(x+w-3,-6); c.lineTo(x+w-3,-h+10); c.stroke(); }
+}
+
+function drawTable(c,t){
+  c.strokeStyle=INK; c.lineWidth=LW; c.lineCap='round';
+  c.beginPath(); c.moveTo(TABLE.x0,TABLE.y); c.lineTo(TABLE.x1,TABLE.y); c.moveTo(TABLE.x0+12,TABLE.y); c.lineTo(TABLE.x0+12,0); c.moveTo(TABLE.x1-12,TABLE.y); c.lineTo(TABLE.x1-12,0); c.stroke();
+  // basket
+  c.lineWidth=LW*.8; c.beginPath(); c.moveTo(TABLE.x0+22,TABLE.y-4); c.quadraticCurveTo((TABLE.x0+TABLE.x1)/2,TABLE.y+44,TABLE.x1-22,TABLE.y-4); c.stroke();
+  // sign on a stick: coin = dead snake
+  const tg=GOV.t0+.5, a=back(seg(t,tg,tg+.5),1.5), fall=ss(seg(t,27.6,28.1));
+  if(t>=tg){ c.save(); const sx=(TABLE.x0+TABLE.x1)/2, sy=TABLE.y-90;
+    c.translate(sx,TABLE.y); c.rotate(fall*1.45); c.scale(a,a); c.translate(-sx,-TABLE.y);
+    const grey=fall>.2;
+    c.strokeStyle=grey?MUTE:INK; c.lineWidth=LW*.8; c.beginPath(); c.moveTo(sx,TABLE.y); c.lineTo(sx,sy-70); c.stroke();
+    c.fillStyle=PAPER; c.beginPath(); c.roundRect(sx-86,sy-148,172,88,12); c.fill(); c.stroke();
+    c.strokeStyle=grey?MUTE:INK; c.lineWidth=LW*.7; c.beginPath(); c.arc(sx-44,sy-104,22,0,TAU); c.stroke(); c.lineWidth=LW*.5; c.beginPath(); c.moveTo(sx-44,sy-114); c.lineTo(sx-44,sy-94); c.stroke();
+    c.lineWidth=LW*.7; c.beginPath(); c.moveTo(sx+2,sy-104); c.lineTo(sx+14,sy-104); c.moveTo(sx+2,sy-96); c.lineTo(sx+14,sy-96); c.stroke();
+    c.strokeStyle=grey?MUTE:ACC; c.beginPath(); c.moveTo(sx+30,sy-92); c.bezierCurveTo(sx+40,sy-122,sx+52,sy-86,sx+66,sy-114); c.stroke(); c.restore(); }
+}
+
+function drawGovernor(c,t){
+  if(t<GOV.t0) return; const sc=back(seg(t,GOV.t0,GOV.t0+.45),1.7);
+  const bx=GOV.x, bh=46;
+  c.save(); c.translate(bx,0); c.scale(sc,sc); c.translate(-bx,0);
+  c.strokeStyle=INK; c.lineWidth=LW; c.lineCap='round'; c.fillStyle=TINT; c.beginPath(); c.roundRect(bx-52,-bh,104,bh,6); c.fill(); c.stroke();
+  // reaction to hand-ins (throws a coin) and to the verdict
+  let arm=0; Q.forEach(p=>{ arm=Math.max(arm,bump(t,p.th,.5)); });
+  const stunned=seg(t,24.6,25.5)*(1-seg(t,27.6,28.2));
+  const P={dir:-1,lean:.0,hip:0,arms:[[lerp(-.1,.8,arm)+stunned*1.2,lerp(.1,1.0,arm)+stunned*1.5],[-.1,-.1]],tilt:.1+stunned*.2};
+  if(t>=36.2){ const u=seg(t,36.2,36.7); P.arms=[[.5+u*1.0,.9+u*1.2],[.5+u*1.0,.9+u*1.2]]; P.tilt=-.15*u; P.hip=0; }
+  else if(t>=28.2){ P.arms=[[.4,.6],[.2,.4]]; P.tilt=.15; }
+  const idl=idle(t,3); P.lean=idl.lean; P.hip=idl.hip;
+  figure(c,bx,-bh,FH,P); c.restore();
+  // coin in flight
+  Q.forEach(p=>{ const u=seg(t,p.th+.1,p.th+.55); if(u<=0||u>=1) return; const x=lerp(bx-30,HAND_X+90,u), y=lerp(-bh-230,-210,u)-Math.sin(u*Math.PI)*60;
+    c.fillStyle=TINT; c.strokeStyle=INK; c.lineWidth=LW*.55; c.beginPath(); c.arc(x,y,14,0,TAU); c.fill(); c.stroke(); });
+}
+
+function drawQueuePerson(c,p,st,t,lane){
+  const gy=lane?34:0, sc=p.sc*(lane?1.07:1);
+  c.save(); c.translate(st.x,gy); c.scale(sc,sc); c.translate(-st.x,-gy);
+  const r=figure(c,st.x,gy,FH,st.P);
+  const hd=r.hands[0];
+  if(st.snake==='hand'){ limp(c,hd.x,hd.y,.26*FH,t*6+p.k,8); }
+  else if(st.snake==='drop'){ const u=seg(st.u,.28,.55); const bx=lerp(hd.x,TABLE.x0+70,eo(u)), by=lerp(hd.y,TABLE.y-6,eo(u));
+    if(u<1) limp(c,bx,by,.26*FH*(1-u*.8),t*6+p.k,8); }
+  if(lane===1 && st.coin!=null && st.coin<1){ const h2=r.hands[1]; c.fillStyle=TINT; c.strokeStyle=INK; c.lineWidth=LW*.55; c.beginPath(); c.arc(h2.x,h2.y,14,0,TAU); c.fill(); c.stroke(); }
+  c.restore();
+}
+
+function drawEnd(c,t){
+  if(t<ENDCARD) return;
+  const a=seg(t,ENDCARD,ENDCARD+.45), u1=eo(a), u2=eo(seg(t,ENDCARD+.55,ENDCARD+1.0)), u3=eo(seg(t,ENDCARD+1.3,ENDCARD+1.8));
+  c.textBaseline='alphabetic'; c.font='600 98px Jost';
+  c.globalAlpha=u1; c.fillStyle=INK; ph(c,'Pay for the ',ACC,'number',INK,'.',100,1440+ (1-u1)*18);
+  c.globalAlpha=u2; ph(c,'Get the ',ACC,'number',INK,'.',100,1548+(1-u2)*18);
+  c.globalAlpha=u3; c.fillStyle=MUTE; c.font='500 30px Jost'; c.fillText('A tale of colonial Delhi. Part history, part legend.',100,1640);
+  c.globalAlpha=1;
+}
+function ph(c,a,col,b,col2,d,x,y){ c.fillStyle=INK; c.fillText(a,x,y); x+=c.measureText(a).width; c.fillStyle=col; c.fillText(b,x,y); x+=c.measureText(b).width; c.fillStyle=col2; c.fillText(d,x,y); }
+
+window.render=render;
+document.fonts.load('600 66px Jost').then(()=>document.fonts.load('500 30px Jost')).then(()=>{ window.READY=true; });
+</script>

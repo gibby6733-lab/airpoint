@@ -1,0 +1,3 @@
+# Facts and caveats
+- The "cobra effect" story (a bounty on dead cobras in colonial Delhi leads to cobra breeding; the bounty is cancelled; the breeders release their now-worthless snakes) is a widely told anecdote. The film frames it as "a tale ... part history, part legend" because documentary evidence for it is thin. The term "cobra effect" is usually credited to the economist Horst Siebert (2001). These two points are from memory: no network source was checked while making the film.
+- All numbers on screen are an illustration, not data: "PAID FOR" counts the hand-ins shown (140 per early hand-in, rising to 9,720); "COBRAS IN THE STREETS" is the number of snakes visible relative to the opening scene (x1.0), shown as a ratio (x0.2 at the lowest, x3.7 at the end).
