@@ -1,11 +1,12 @@
 {
   "id": "RS-002",
-  "title": "Rey Became a Dealer",
+  "title": "I Became The Plug",
   "category": "richpoor",
   "format": "short",
-  "status": "scripted",
+  "status": "scripted-v3",
   "created": "2026-12-15",
   "audience": "general, not made for kids",
   "publish_order": 1,
-  "note": "Dealer story: now the channel's first video (publish order 1)"
+  "note": "Dealer story: now the channel's first video (publish order 1)",
+  "style": "first-person storytime, told as a memory from Rey's past"
 }

@@ -1,32 +1,33 @@
-# "Rey Became a Dealer" (folder RS-002; publish order 1 = the channel's FIRST video; draft v2, not yet voiced)
+# "I Became The Plug" (folder RS-002; publish order 1, the channel's FIRST video; draft v3, not yet voiced)
 
-Audience: general / teen+, NOT made for kids (owner decision). Category: richpoor (money pressure is the engine; Ep 1 was funny).
-Treatment: dark cautionary drama in the town's night grade. Rules we keep: no drug names, no process or how-to,
-no glamour (money and status never shown as a win), the story ends with a consequence and a choice to walk away.
-Expect YouTube to limit ads or age-gate a drug-themed Short; the Buffer post must keep madeForKids=false.
-Alternate light version (cookie-delivery misunderstanding) is kept at the bottom if you want a safer cut.
+Request: tell it like a true story from a kid's past. Adult/general audience, NOT made for kids. Category: richpoor.
+Framing: Rey narrates in first person, past tense, as a memory ("When I was sixteen..."). Rey is a fictional animated
+character, so the post description must say it is a fictional story (no claim that it happened to a real person).
+Rules kept: no drug names, no process or how-to, no glamour, ends with consequence and a choice to walk away.
 
-## Hook (first 2 s)
-Night alley, a hand slides a bag to Rey. Line one: "In this town, rent is due on the first."
+## Narration (~40 s, ~100 words, one calm storyteller voice)
+When I was sixteen, rent was due on the first, and Grandma was short. Again.
+A guy outside the corner store said, "Carry a bag. Don't ask." I said no. Then I said yes.
+The first week, I felt rich. The second week, I felt watched. The third week, the bag got heavier, and so did everything else.
+One night I came home late. Grandma's light was still on. She had waited up, proud of me, and I didn't deserve it.
+The next morning, I threw the bag in the river, and told her everything. She didn't yell. She just held my hand.
+Easy money? It cost me almost everything.
 
-## Narration (~34 s, ~85 words)
-In this town, rent is due on the first. Rey was short. Again. A stranger offered easy money. Just carry a bag. Don't ask. Rey said no.
-Then he said yes. The first week, he felt rich. The second week, he felt watched. The third week, the bag got heavier,
-and so did everything else. Then he saw grandma at her window, waiting up, proud of him. Rey stopped. He dropped the bag in the river
-and walked home empty-handed. Because in this town... easy money always costs the most.
+## Look (memory feel, same rig, no new characters)
+- Flashback grade: warm, slightly desaturated, soft vignette, light film grain, gentle camera drift. Night shots use the town's night theme.
+- Cold open on "When I was sixteen" over a corner-store streetlight; older-Rey narration is voice only (no new character model).
+- Cuts every <= 2 s, nobody cut off by the frame.
 
-## Shot plan (cut every <= 2 s, never lose the character)
-1. Night alley: stranger hands Rey a bag (hook).  2. Close: eviction notice on a door.  3. Rey's face, torn, earbuds in.
-4. Handoff montage x3 (hand, coin, hand) with a darker grade each time.  5. Rey in a new hoodie, a shop mirror: he looks tired, not rich.
-6. Cop car lights glide past, Rey freezes.  7. Grandma's lit window, her silhouette waiting.  8. Bridge: Rey drops the bag in the river (wide + splash).
-9. Walks home under streetlights.  10. Final close on Rey, a small relieved breath. End card.
+## Shot plan (about 20 shots)
+1 corner store at dusk, Rey and grandma's rent notice on a door (hook line).  2 Grandma counting coins at a kitchen table.
+3 stranger (civilian rig) outside the store, close on the bag.  4 Rey says no: walks away, stops, looks back.  5 "Then I said yes": hand takes the bag.
+6 week one: new sneakers, Rey grins, street looks bright.  7 week two: shadows, a car idles, Rey checks over his shoulder.
+8 week three: bag in close-up, heavier, Rey's tired face in a shop window.  9 night street, cop car lights slide past, Rey freezes.
+10 grandma's lit window.  11 Rey in the doorway, she looks up proud.  12 morning bridge: Rey drops the bag in the river (wide + splash).
+13 kitchen: Rey tells her, she holds his hand (two-shot).  14 final close on Rey, small breath, fade.
 
-## Reuse / build
-Town night theme, cop, grandma, civilians from Ep 1; new: alley/bridge/river dressing, paper bag, eviction notice, cop-car light bar.
-Build as `art3d/story_ep5.js` from `story_ep4.js`; env detail kit already applies.
-
-## Cost / open items
-Voiceover: ElevenLabs "Chase" (eleven_v4), ~230 credits, NOT generated; needs a go. Pick upload title: "Rey Became a Dealer" or "Easy Money Costs The Most".
-
-## Alternate light version
-Same hook, but the bags hold grandma's warm cookies; the cop bites one, pays double. (Ready if the drama version is too risky for monetisation.)
+## Build / cost
+Reuse the town, cop, grandma and civilians; new props: corner store dressing, bag, rent notice, bridge/river, cop-car light bar.
+Build as `art3d/story_ep5.js` from `story_ep4.js`; environment kit applies to the kitchen/cafe interior.
+Voiceover: ElevenLabs, one take, ~260 credits estimate (about 100 words); NOT generated, waiting for a go.
+Upload title candidates: "I Became The Plug", "Easy Money Almost Cost Me Everything". Description line: "A fictional story told by Rey."
