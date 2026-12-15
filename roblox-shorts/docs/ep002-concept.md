@@ -1,4 +1,4 @@
-# Ep 2: "Rey Became a Dealer" (draft v2, not yet voiced)
+# "Rey Became a Dealer" (folder RS-002; publish order 1 = the channel's FIRST video; draft v2, not yet voiced)
 
 Audience: general / teen+, NOT made for kids (owner decision). Category: richpoor (money pressure is the engine; Ep 1 was funny).
 Treatment: dark cautionary drama in the town's night grade. Rules we keep: no drug names, no process or how-to,

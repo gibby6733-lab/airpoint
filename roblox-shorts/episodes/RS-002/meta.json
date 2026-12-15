@@ -5,5 +5,7 @@
   "format": "short",
   "status": "scripted",
   "created": "2026-12-15",
-  "audience": "general, not made for kids"
+  "audience": "general, not made for kids",
+  "publish_order": 1,
+  "note": "Dealer story: now the channel's first video (publish order 1)"
 }

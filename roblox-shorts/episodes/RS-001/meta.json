@@ -3,6 +3,8 @@
   "title": "In This Town Nobody Ever Gets Lost",
   "category": "funny",
   "format": "short",
-  "status": "scripted",
-  "created": "2026-12-12"
+  "status": "built-on-hold",
+  "created": "2026-12-12",
+  "publish_order": 2,
+  "note": "Secret-envelope short: built (v12) but pulled from the Buffer schedule; hold for later"
 }
