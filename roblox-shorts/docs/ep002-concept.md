@@ -1,37 +1,32 @@
-# Ep 2: "Rey Became the Town's Dealer" (draft, not yet voiced)
+# Ep 2: "Rey Became a Dealer" (draft v2, not yet voiced)
 
-Request: a story titled "Rey Became a Drug Dealer". Kept as a misunderstanding gag with a clean reveal: Rey only
-delivers grandma's cookies. No drugs, drug props or drug talk on screen or in the voiceover. Only the *whisper-rumour*
-framing is kept, because the channel is likely "made for kids" and a literal drug story/title risks demonetisation or a strike.
-Category: funny (Ep 1 was also funny; school / rich-vs-poor are next in rotation).
+Audience: general / teen+, NOT made for kids (owner decision). Category: richpoor (money pressure is the engine; Ep 1 was funny).
+Treatment: dark cautionary drama in the town's night grade. Rules we keep: no drug names, no process or how-to,
+no glamour (money and status never shown as a win), the story ends with a consequence and a choice to walk away.
+Expect YouTube to limit ads or age-gate a drug-themed Short; the Buffer post must keep madeForKids=false.
+Alternate light version (cookie-delivery misunderstanding) is kept at the bottom if you want a safer cut.
 
 ## Hook (first 2 s)
-"In this town, people whisper." + Rey slipping a small paper bag to a hooded stranger in an alley (smash cut to the street staring).
+Night alley, a hand slides a bag to Rey. Line one: "In this town, rent is due on the first."
 
-## Narration (~34 s, about 90 words)
-In this town, people whisper. Every day, Rey met someone in the alley. A quick handoff. A small paper bag. Money in. Nobody said a word.
-By noon, the whole street had a theory. Rey was the town's dealer. The barista stopped serving him. The cop followed him, two steps behind.
-Then the cop grabbed the bag. Opened it. And inside... warm cookies. Grandma's recipe. Rey was only the delivery boy. The cop took one bite, and paid double. Now the whole town whispers the same thing. Where's Rey? We need more.
+## Narration (~34 s, ~85 words)
+In this town, rent is due on the first. Rey was short. Again. A stranger offered easy money. Just carry a bag. Don't ask. Rey said no.
+Then he said yes. The first week, he felt rich. The second week, he felt watched. The third week, the bag got heavier,
+and so did everything else. Then he saw grandma at her window, waiting up, proud of him. Rey stopped. He dropped the bag in the river
+and walked home empty-handed. Because in this town... easy money always costs the most.
 
-## Shot plan (cut every <= 2 s, nothing off-frame)
-1. Alley wide: Rey passes a bag to a hooded civilian, money back (hook).
-2. Close-up: coins into Rey's hand.
-3. Street: civilians whisper, speech marks, side-eye.
-4. Barista turns the OPEN sign to CLOSED as Rey walks up (close).
-5. Cop follows two steps behind (low-angle tracking, wide).
-6. Rey notices, speeds up, cop speeds up (comedy beat).
-7. Cop grabs the bag: tight on the paper bag.
-8. Bag opens, warm glow, steam: cookies.
-9. Grandma waves from her window with a tray.
-10. Cop bites a cookie, eyes widen, hands over double money.
-11. Whole street queues at grandma's window; Rey shrugs.
-12. End card hold on Rey.
+## Shot plan (cut every <= 2 s, never lose the character)
+1. Night alley: stranger hands Rey a bag (hook).  2. Close: eviction notice on a door.  3. Rey's face, torn, earbuds in.
+4. Handoff montage x3 (hand, coin, hand) with a darker grade each time.  5. Rey in a new hoodie, a shop mirror: he looks tired, not rich.
+6. Cop car lights glide past, Rey freezes.  7. Grandma's lit window, her silhouette waiting.  8. Bridge: Rey drops the bag in the river (wide + splash).
+9. Walks home under streetlights.  10. Final close on Rey, a small relieved breath. End card.
 
 ## Reuse / build
-- Reuses the town street, cop, barista, grandma and civilians from Ep 1. New: alley prop dressing, paper bag with cookie props, steam particles.
-- Build from `art3d/story_ep4.js` as `story_ep5.js` (shot list timed to the voiceover words).
-- Environment kit (`env_detail.js`) already applies to the cafe interior if we cut inside.
+Town night theme, cop, grandma, civilians from Ep 1; new: alley/bridge/river dressing, paper bag, eviction notice, cop-car light bar.
+Build as `art3d/story_ep5.js` from `story_ep4.js`; env detail kit already applies.
 
-## Open items / cost
-- Voiceover: same voice as Ep 1 (ElevenLabs "Chase", eleven_v4), est. ~230 credits. NOT generated yet; needs a go.
-- Title for upload: "Rey Became the Town's Dealer (of Cookies)" or "Everyone Thought Rey Was a Dealer". Pick one at publish time.
+## Cost / open items
+Voiceover: ElevenLabs "Chase" (eleven_v4), ~230 credits, NOT generated; needs a go. Pick upload title: "Rey Became a Dealer" or "Easy Money Costs The Most".
+
+## Alternate light version
+Same hook, but the bags hold grandma's warm cookies; the cop bites one, pays double. (Ready if the drama version is too risky for monetisation.)
