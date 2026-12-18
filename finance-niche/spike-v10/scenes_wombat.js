@@ -6,20 +6,21 @@ const put = (g, o) => (g.add(o), o);
 let _s = 4242; const rnd = () => (_s = (_s * 16807) % 2147483647) / 2147483647;
 
 // ---------- wombat: stocky rounded body, blunt snout, small ears, stubby legs (cartoon, matches flat cast) ----------
-const wombat = (L, fur = '#7a6450', belly = '#8c7860', s = 1) => {
-  const { THREE, mk } = L, g = new THREE.Group(), fm = { roughness: .95 }, dark = '#2a1c14';
-  const body = mk(new THREE.SphereGeometry(1, 28, 20), fur, fm, 0, .95, 0); body.scale.set(.95, .8, 1.5); g.add(body);
-  const rump = mk(new THREE.SphereGeometry(1, 20, 16), fur, fm, 0, .9, -1.0); rump.scale.set(.88, .78, .9); g.add(rump);
-  const head = new THREE.Group(); head.position.set(0, 1.05, 1.25); g.add(head);
-  const sk = mk(new THREE.SphereGeometry(.62, 24, 18), fur, fm); sk.scale.set(1.05, .9, 1.0); head.add(sk);
-  const nose = mk(new THREE.SphereGeometry(.2, 16, 12), dark, { roughness: .5 }, 0, -.12, .58); nose.scale.set(1.3, .8, 1); head.add(nose);
+const wombat = (L, fur = '#6b5f55', belly = '#7a6e62', s = 1) => {
+  // real wombat proportions: long low barrel body, no neck, broad flat head, small side-set eyes, small ears, big leathery nose pad, very short legs
+  const { THREE, mk } = L, g = new THREE.Group(), fm = { roughness: 1 }, dark = '#2a2420', pad = '#3a2e2c';
+  const body = mk(new THREE.SphereGeometry(1, 28, 20), fur, fm, 0, .72, -.1); body.scale.set(1.0, .72, 1.7); g.add(body);
+  const rump = mk(new THREE.SphereGeometry(1, 20, 16), fur, fm, 0, .66, -1.3); rump.scale.set(.95, .68, .95); g.add(rump);
+  const head = new THREE.Group(); head.position.set(0, .78, 1.35); g.add(head);
+  const sk = mk(new THREE.SphereGeometry(.62, 24, 18), fur, fm); sk.scale.set(1.15, .78, 1.15); head.add(sk);
+  const nose = mk(new THREE.SphereGeometry(.3, 18, 12), pad, { roughness: .8 }, 0, -.06, .66); nose.scale.set(1.0, .55, .55); head.add(nose);
   for (const sx of [-1, 1]) {
-    head.add(mk(new THREE.SphereGeometry(.17, 12, 10), fur, fm, sx * .5, .46, -.12));
-    const ew = mk(new THREE.SphereGeometry(.13, 14, 12), '#ffffff', { roughness: .3 }, sx * .27, .14, .44); head.add(ew);
-    head.add(mk(new THREE.SphereGeometry(.07, 12, 10), dark, { roughness: .2 }, sx * .27, .14, .55));
+    const ear = mk(new THREE.SphereGeometry(.15, 12, 10), fur, fm, sx * .5, .36, -.2); ear.scale.set(.8, 1.1, .5); head.add(ear);
+    head.add(mk(new THREE.SphereGeometry(.085, 10, 8), dark, { roughness: .15 }, sx * .55, .1, .34));
+    head.add(mk(new THREE.SphereGeometry(.02, 6, 6), '#ffffff', { roughness: .1 }, sx * .565, .12, .385));
   }
-  g.add(mk(new THREE.SphereGeometry(.7, 20, 14), belly, fm, 0, .62, .7));
-  for (const [x, z] of [[-.45, .85], [.45, .85], [-.45, -1.2], [.45, -1.2]]) { g.add(mk(new THREE.CylinderGeometry(.2, .25, .6, 12), fur, fm, x, .3, z)); g.add(mk(new THREE.BoxGeometry(.4, .12, .46), dark, { roughness: .8 }, x, .06, z + .06)); }
+  const bel = mk(new THREE.SphereGeometry(.8, 20, 14), belly, fm, 0, .42, .3); bel.scale.set(.95, .55, 1.5); g.add(bel);
+  for (const [x, z] of [[-.55, .75], [.55, .75], [-.55, -1.15], [.55, -1.15]]) { g.add(mk(new THREE.CylinderGeometry(.24, .28, .42, 12), fur, fm, x, .21, z)); for (const dx of [-.12, 0, .12]) g.add(mk(new THREE.BoxGeometry(.08, .06, .22), '#cfc6b4', { roughness: .6 }, x + dx, .04, z + .22)); }
   g.userData.head = head; g.userData.body = body; g.scale.setScalar(s); return g;
 };
 const cube = (L, sz = .26, col = '#5a4524') => { const { THREE, mk } = L; const m = mk(new L.RB(sz, sz, sz), col, { roughness: .92 }); return m; };
@@ -45,9 +46,9 @@ export function bush(g, H) {
   // warm low sun key (long shadows) + cool fill
   { const sp = new THREE.SpotLight('#ffae6a', 230, 90, .8, .9, 2); sp.position.set(-18, 8, 12); sp.target.position.set(0, 1, -4); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0004; g.add(sp, sp.target); }
   g.add(H.S.dust(40, [[-10, 0, -8], [10, 6, 6]], '#ffc890'));
-  const w1 = wombat(L, '#5e4a3a', '#6c5844', 1.05); w1.position.set(.6, 0, -2.4); w1.rotation.y = -.35; g.add(w1);
-  const w2 = wombat(L, '#54463e', '#62544a', .8); w2.position.set(-6.5, 0, -4.2); w2.rotation.y = .5; g.add(w2);
-  { const drops = []; for (let i = 0; i < 8; i++) { const c = cube(L, .26, ['#5a4524', '#4e3c20', '#645030'][i % 3]); c.position.set(1.0 + (i % 4) * .34 - .5, .13, -3.7 - Math.floor(i / 4) * .4); c.rotation.y = (rnd() - .5) * .8; c.visible = false; g.add(c); drops.push(c); } g.userData.drops = drops; }
+  const w1 = wombat(L, '#6b5f55', '#7a6e62', 1.1); w1.position.set(.6, 0, -2.4); w1.rotation.y = .9; g.add(w1);
+  const w2 = wombat(L, '#5e544c', '#6a6058', .85); w2.position.set(-6.5, 0, -4.2); w2.rotation.y = .5; g.add(w2);
+  { const drops = []; for (let i = 0; i < 8; i++) { const c = cube(L, .34, ['#8a6a34', '#7a5c2c', '#98763c'][i % 3]); c.position.set(-1.3 - (i % 4) * .34, .13, -3.5 - Math.floor(i / 4) * .45); c.rotation.y = (rnd() - .5) * .8; c.visible = false; g.add(c); drops.push(c); } g.userData.drops = drops; }
   g.userData.cast = {}; g.userData.wom = w1; g.userData.wom2 = w2; g.userData.hide = [w1, w2].filter(() => false);
 }
 
@@ -91,7 +92,7 @@ export function gutRoom(g, H) {
   g.add(B(1.2, 1.7, 1.7, '#3a3e50', 7.8, 2.6, -6, { roughness: .4, metalness: .6 })); g.add(B(.3, 1.1, 1.1, '#0a0a10', 8.2, 2.6, -6));
   const cb = mk(new L.RB(.9, .9, .9), '#5a4524', { roughness: .9 }, 8.4, 2.6, -6); g.add(cb); g.userData.cube = cb;
   // labels with arrows
-  { const s1 = K.sign('STIFF', 1.5, .7, '#b0302a', '#fff', false, 100); s1.position.set(-5.3, 4.4, -6); g.add(s1); const s2 = K.sign('STRETCHY', 2.4, .7, '#e8a0b0', '#3a1018', false, 100); s2.position.set(-3.3, 5.2, -6); g.add(s2); g.add(rod([-5.3, 4.05, -6], [-5.25, 3.35, -6], .04, '#fff', { roughness: .5 })); g.add(rod([-3.6, 4.85, -6], [-3.75, 3.5, -6], .04, '#fff', { roughness: .5 })); }
+  { const s1 = K.sign('STIFF', 1.5, .7, '#b0302a', '#fff', false, 100); s1.position.set(-5.3, 4.6, -6); g.add(s1); const s2 = K.sign('STRETCHY', 2.4, .7, '#e8a0b0', '#3a1018', false, 100); s2.position.set(-3.0, 4.6, -6); g.add(s2); g.add(rod([-5.3, 4.25, -6], [-5.25, 3.35, -6], .04, '#fff', { roughness: .5 })); g.add(rod([-3.4, 4.25, -6], [-3.75, 3.5, -6], .04, '#fff', { roughness: .5 })); }
   // spotlights
   { const sp = new THREE.SpotLight('#ffe9c0', 360, 40, .7, .8, 2); sp.position.set(0, 12, 6); sp.target.position.set(0, 2.5, -6); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0004; g.add(sp, sp.target); }
   { const pl = new THREE.PointLight('#8aa8ff', 10, 22, 2); pl.position.set(-6, 5, -2); g.add(pl); const p2 = new THREE.PointLight('#ffd8a0', 22, 14, 2); p2.position.set(10, 4.6, -3); g.add(p2); }
@@ -119,7 +120,7 @@ export function ridge(g, H) {
   { const sp = new THREE.SpotLight('#cdd8ff', 380, 70, .7, .9, 2); sp.position.set(10, 16, 8); sp.target.position.set(0, 1, -6); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0004; g.add(sp, sp.target); }
   { const pl = new THREE.PointLight('#ffb070', 20, 18, 2); pl.position.set(-4, 4, 1); g.add(pl); }
   g.add(H.S.dust(30, [[-9, 0, -8], [9, 6, 5]], '#aac0ff'));
-  const w = wombat(L, '#6a5a52', '#7a6a62', .95); w.position.set(-5.6, 0, -2.2); w.rotation.y = .9; g.add(w);
+  const w = wombat(L, '#6b5f55', '#7a6e62', 1.0); w.position.set(-5.6, 0, -2.2); w.rotation.y = .9; g.add(w);
   g.userData.cast = {}; g.userData.wom = w;
 }
 

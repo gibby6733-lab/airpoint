@@ -1764,7 +1764,7 @@ const c01 = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x);
       { p: [3.6, 3.2, -.4], l: [.6, 2.05, -4.8], fov: 30 },
       { p: [-3.2, 3.2, 3.8], l: [-3.4, 2.5, -6], fov: 44, hand: 0 },
       { p: [11.5, 3.2, -2.5], l: [8.8, 2.6, -6], fov: 36 },
-      { p: [-2.5, 1.7, 5.4], l: [.9, .7, -3.2], fov: 40 },
+      { p: [-.6, 1.9, 7.8], l: [-.6, .7, -3.0], fov: 40 },
       { p: [0, 4.0, 5.5], l: [0, 2.2, -7], fov: 48, hand: 0 },
       { p: [4.5, 2.6, 1.2], l: [-.4, 1.2, -3.2], fov: 44 },
       { p: [-1.5, 3.0, -3.0], l: [0, 2.3, -5.4], fov: 34 },
@@ -1778,6 +1778,7 @@ const c01 = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x);
       4: { winner: [[25.2, 'shock', 'stop', 'take', { yaw: -.2 }], [27.0, 'proud', 'cheer', null, {}]], host: [[25.2, 'smug', 'present', null, { yaw: .3 }], [27.0, 'deadpan', 'cross', null, {}]] } };
     const c01_ = (x) => Math.max(0, Math.min(1, x));
     const nAct = (k) => (s2, lt, T) => { const U = SNt[k].g.userData, cast = U.cast || {}, tl = NTL[k] || {}; let i = 0; for (const key in cast) actOne(cast[key], tl[key] || IDLE3, i++, T);
+      if (k === 0 && U.wom) U.wom.rotation.y = (T > 16.4 && T < 19.5) ? 1.2 : (T > 28.7 ? 0 : .25);
       for (const w of [U.wom, U.wom2]) if (w) { const hd = w.userData.head, ph = w === U.wom ? 0 : 1.3; hd.rotation.x = Math.sin(T * 1.6 + ph) * .06; hd.rotation.y = Math.sin(T * .8 + ph) * .12; w.userData.body.scale.y = .8 + Math.sin(T * 2.2 + ph) * .012; if (k === 0 && w === U.wom && T > 28.8) { const u = c01_((T - 28.8) / .6); hd.rotation.x = -.35 * u; hd.position.y = 1.05 + .18 * u; w.scale.setScalar(1.05 * (1 + .06 * Math.sin(Math.PI * u))); } }
       if (k === 0 && U.drops) U.drops.forEach((c, j) => { const t0 = 16.9 + j * .32, u = T - t0; c.visible = T > 15.5 && (u >= 0 || T > 28.7); const uu = T > 28.7 ? 5 : Math.max(0, u); c.position.y = Math.max(.13, 1.0 - 4.9 * uu * uu); });
       if (k === 1) { if (U.bal) { const q = c01_((T - 5.5) / 4.3); U.bal.scale.setScalar(.5 + .5 * q); } if (U.needle) U.needle.rotation.z = -.2 - 1.9 * c01_((T - 5.5) / 4.3) + Math.sin(T * 9) * .02; }
