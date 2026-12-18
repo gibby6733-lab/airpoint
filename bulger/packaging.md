@@ -14,18 +14,19 @@ You are James "Whitey" Bulger. It is December 1994, the FBI is about to indict y
 
 This video tells the story of the Bulger manhunt: his flight in 1994, the years of false leads across Italy, Cuba and Mexico, the sightings in Fountain Valley, Orange County and a San Diego cinema, the quiet life in a Santa Monica apartment with Catherine Greig, the cash and guns found in the walls, and the 30-second TV ad aimed at Greig that led to his arrest in June 2011. It also covers what happened afterwards: his 2013 conviction, Greig's sentence, and his death in prison in 2018.
 
-CHAPTERS
-0:00 The night you run
-0:29 Why this chase is strange
-1:27 The informant twist
-2:22 How do you hunt a man like that?
-3:32 Sixteen years in Santa Monica
-4:19 Fake name, cash in the walls
-4:58 What would you do? (A, B or C)
-6:41 The 30-second ad
-7:09 The call, the arrest, the court
-8:01 What happened to them
-8:43 The honest ending
+CHAPTERS (timed for the version with the 3-second thumbnail card at the start)
+0:00 Thumbnail card
+0:03 The night you run
+0:32 Why this chase is strange
+1:30 The informant twist
+2:25 How do you hunt a man like that?
+3:35 Sixteen years in Santa Monica
+4:22 Fake name, cash in the walls
+5:01 What would you do? (A, B or C)
+6:44 The 30-second ad
+7:12 The call, the arrest, the court
+8:04 What happened to them
+8:46 The honest ending
 
 QUESTION FOR THE COMMENTS
 You are on the run in 1995. A) leave the country, B) stay in plain sight, or C) go completely alone. Which do you pick, and would it have lasted?
