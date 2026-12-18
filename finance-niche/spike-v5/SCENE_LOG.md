@@ -15,3 +15,6 @@ New sets: 3AM bedroom, alarm-center control room, talent-show stage 2012, memory
 
 ## Video 07 - Victorian safety coffins (dark comedy, v9 engine)
 Sets (all NEW): undertaker parlour, inventor workshop, graveyard cutaway, patent office, modern doorstep.
+
+## Video 08 - Wombat cubes (dark comedy #2, v9 engine)
+Sets (all NEW): outback at dusk (burrow, gum trees, cube stack), university lab (steel bench, balloon-in-intestine rig, gauge, whiteboard), gut-model classroom (stiff/stretchy segments, cube squeezed from nozzle), moonlit ridge (ramp: round balls roll, cubes stay), awards stage (curtains, podium, gold cube trophy). Code: spike-v10/scenes_wombat.js, main_v10_wombat.js (?story=wombat).

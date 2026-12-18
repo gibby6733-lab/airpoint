@@ -24,3 +24,6 @@ New sets: 3AM bedroom, alarm-center control room, talent-show stage 2012, memory
 
 ## Video 07 - Victorian safety coffins
 Undertaker (black suit, bowler, mustache), rich client (purple pinstripe, bowler), inventor (cream lab coat, glasses, grey hair), patent clerk (green suit, glasses), modern neighbour (pink pajama-style suit).
+
+## Video 08 - Wombat cubes
+Scientist A (white coat, teal shirt, orange tie, glasses, brown hair bun), Professor B (cream coat, grey hair, teal tie), awards host (black suit, red tie, white hair, mustache), wombat (brown, cartoon, new model), rival wombat. Teacher in gut room = Professor B.
