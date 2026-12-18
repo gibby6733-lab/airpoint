@@ -1,5 +1,7 @@
 // STYLE B dark comedy - NEW sets for "Why did rich Victorians pay extra to be buried with a doorbell?" (undertaker parlour, inventor workshop, graveyard cutaway, patent office, modern doorstep)
-import { kit } from './scenes_ram.js';
+import { kit as kit0 } from './scenes_ram.js';
+import { RBox } from './look.js';
+const kit = (H) => { const K = kit0(H); const B0 = K.B; K.B = (w, h, d, ...r) => { const m = B0(w, h, d, ...r); if (Math.min(w, h, d) > .06) { m.geometry.dispose(); m.geometry = new RBox(w, h, d); } return m; }; return K; };
 const put = (g, o) => (g.add(o), o);
 let _s = 777; const rnd = () => (_s = (_s * 16807) % 2147483647) / 2147483647;
 const phone = (K, w, h, txt, bg, fg, glowCol) => { const { THREE, B } = K, p = new THREE.Group(); p.add(B(w, h, .12 * w / 1.2, '#16181d', 0, 0, 0, { roughness: .3, metalness: .5 })); const sc = K.sign(txt, w * .88, h * .9, bg, fg, false, 100); sc.position.set(0, 0, .07 * w / 1.2); p.add(sc); p.add(B(w * .3, .05, .02, '#050505', 0, h * .43, .075 * w / 1.2)); return p; };
