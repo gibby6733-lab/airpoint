@@ -8,6 +8,7 @@ import { GTAOPass } from '/node_modules/three/examples/jsm/postprocessing/GTAOPa
 import { ShaderPass } from '/node_modules/three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from '/node_modules/three/examples/jsm/postprocessing/OutputPass.js';
 import { Reflector } from '/node_modules/three/examples/jsm/objects/Reflector.js'; window.__Reflector = Reflector;
+import { LightProbeGenerator } from '/node_modules/three/examples/jsm/lights/LightProbeGenerator.js';
 import { RoomEnvironment } from '/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
 import { makeChar, std, box } from './rig.js';
 import * as S from './sets.js';
@@ -359,17 +360,27 @@ function camPose(s, T) {
 window.camPose = (shots, T) => { const s = shots.find(x => T >= x.t0 && T < x.t1) || shots[shots.length - 1], c = camPose(s, T); return { p: c.P.toArray(), l: c.Lk.toArray(), fov: c.fov, shot: shots.indexOf(s) }; };
 
 // ---- baked indirect light: capture the lit room from its centre (cube), PMREM it, feed it back as environment (2 bounces) ----
-const GIQ = QP.get('gi'); const GI_I = +(QP.get('gi') || 1), GI_HEMI = QP.has('gihemi') ? +QP.get('gihemi') : .45; const giCache = new Map();
-function giApply(s) {
-  let env = giCache.get(s);
-  if (!env) {
-    const pos = s.giPos ? new THREE.Vector3(...s.giPos) : new THREE.Vector3(0, 3.0, 1.5), rtc = new THREE.WebGLCubeRenderTarget(+(QP.get('gires') || 128), { type: THREE.HalfFloatType }), cc = new THREE.CubeCamera(.1, 300, rtc); cc.position.copy(pos);
-    const keepEnv = scene.environment, keepBloomOff = composer; let prev = null;
-    for (let pass = 0; pass < 2; pass++) { scene.environment = prev; scene.environmentIntensity = pass ? GI_I : 0; cc.update(renderer, scene); const e = pm.fromCubemap(rtc.texture).texture; if (prev && prev !== keepEnv) prev.dispose(); prev = e; }
-    env = prev; giCache.set(s, env); rtc.dispose(); scene.environment = keepEnv;
-  }
-  scene.environment = env; scene.environmentIntensity = GI_I; hemi.intensity *= GI_HEMI;
+const GIQ = QP.get('gi'); const GI_I = +(QP.get('gi') || 1), GI_HEMI = QP.has('gihemi') ? +QP.get('gihemi') : .6, GI_SAT = QP.has('gisat') ? +QP.get('gisat') : .55, GI_CON = QP.has('gicon') ? +QP.get('gicon') : 1.2, GI_WIN = QP.has('win') ? +QP.get('win') : 1, GI_COOL = (QP.get('gicool') || '.94,.99,1.08').split(',').map(Number); const giCache = new Map(), giFront = { PARLOUR: 12.3, WORKSHOP: 14.3, 'PATENT OFFICE': 14.3 };
+const giGradeMat = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { t: { value: null }, sat: { value: GI_SAT }, con: { value: GI_CON }, tint: { value: new THREE.Vector3(...GI_COOL) }, flipx: { value: +(QP.get('giflip') || 1) } }, vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }', fragmentShader: 'uniform samplerCube t; uniform float sat, con, flipx; uniform vec3 tint; varying vec3 d; void main(){ vec3 c = textureCube(t, vec3(flipx*d.x, d.y, d.z)).rgb; float l = dot(c, vec3(.2126,.7152,.0722)); c = mix(vec3(l), c, sat) * tint; c = pow(max(c, 0.), vec3(con)); gl_FragColor = vec4(c, 1.); }' });
+const giBox = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), giGradeMat), giScene = new THREE.Scene(); giScene.add(giBox);
+function giGrade(rtc, size) { const o = new THREE.WebGLCubeRenderTarget(size, { type: THREE.HalfFloatType }), c2 = new THREE.CubeCamera(.1, 10, o); giGradeMat.uniforms.t.value = rtc.texture; c2.update(renderer, giScene); return o; }
+const GI_SPEC = QP.has('gispec') ? +QP.get('gispec') : 1;
+async function giBake(s) {
+  if (giCache.has(s.g)) return;
+  const pos = s.giPos ? new THREE.Vector3(...s.giPos) : new THREE.Vector3(0, 3.0, 1.5), size = +(QP.get('gires') || 128), rtc = new THREE.WebGLCubeRenderTarget(size, { type: THREE.HalfFloatType }), cc = new THREE.CubeCamera(.1, 300, rtc); cc.position.copy(pos);
+  const keepEnv = scene.environment, fz = QP.get('gifront') === '0' ? null : giFront[s.label];
+  s.g.traverse(o => { if (o.isSpotLight && o.userData.win) o.intensity *= GI_WIN; });
+  let wall = null; if (fz) { wall = new THREE.Mesh(new THREE.PlaneGeometry(90, 40), new THREE.MeshStandardMaterial({ color: '#6a5650', roughness: 1 })); wall.rotation.y = Math.PI; wall.position.set(0, 12, fz); s.g.add(wall); }
+  const hv = hemi.intensity; hemi.intensity = hv * GI_HEMI; let prev = null, probe = null;
+  for (let pass = 0; pass < 2; pass++) { scene.environment = prev; scene.environmentIntensity = pass ? GI_I : 0; cc.update(renderer, scene); const g = giGrade(rtc, size), e = pm.fromCubemap(g.texture).texture; if (pass) probe = await LightProbeGenerator.fromCubeRenderTarget(renderer, g); g.dispose(); if (prev) prev.dispose(); prev = e; }
+  hemi.intensity = hv; if (wall) { s.g.remove(wall); wall.geometry.dispose(); } probe.intensity = 0; scene.add(probe);
+  giCache.set(s.g, { env: prev, probe }); rtc.dispose(); scene.environment = keepEnv;
 }
+function giApply(s) {
+  const c = giCache.get(s.g); if (!c) { console.log('GI not baked for', s.label); return; }
+  giCache.forEach(v => v.probe.intensity = 0); c.probe.intensity = GI_I; scene.environment = c.env; scene.environmentIntensity = GI_SPEC; hemi.intensity *= GI_HEMI;
+}
+window.giBake = giBake; window.giCache = giCache;
 function drawComet(s, T) {
   built.forEach(b => b.g.visible = false); CS.forEach(x => x.g.visible = false); CM.forEach(x => x.g.visible = x === s); s.g.visible = true; clipRoom.visible = false;
   const { P, Lk, fov, focus, lt, roll } = camPose(s, T);
@@ -1729,6 +1740,7 @@ const c01 = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x);
     window.darkReport = () => ({ shots: NPlan.report, transitions: NTr, cuts: NV.map(s => [s.t0, s.t1, s.label, s.move, s.tr]) }); window.darkShots = NV;
     const NCAP = [['WHY DID RICH', 0, .84], ['VICTORIANS PAY', .84, 1.88], ['EXTRA TO BE BURIED', 1.88, 2.94], ['WITH A DOORBELL?', 2.94, 3.9], ['BECAUSE THEY WERE', 3.9, 4.62], ['TERRIFIED OF', 4.62, 5.34], ['WAKING UP', 5.34, 6.0], ['UNDERGROUND', 6.0, 7.1], ['SO INVENTORS', 7.1, 8.2], ['WENT TO WORK', 8.2, 9.3], ['IN THE 1800s', 9.3, 10.5], ['GERMANY ALONE', 10.5, 11.5], ['PATENTED OVER 30', 11.5, 12.7], ['DESIGNS', 12.7, 13.8], ['MOST HAD A STRING', 13.8, 14.9], ['TIED TO THE BODY', 14.9, 15.7], ['BELL ABOVE GROUND', 15.7, 17.25], ['FRANZ VESTER, 1868', 17.25, 19.2], ['COFFIN + LADDER', 19.2, 21.0], ['VERY REASSURING', 21.0, 22.7], ['ONE LATER DESIGN', 22.7, 23.9], ['HAD A FLAW', 23.9, 24.8], ['CRITICS WARNED', 24.8, 25.6], ['A SWELLING BODY', 25.6, 26.5], ['COULD SET IT OFF', 26.5, 27.4], ['FALSE ALARM.', 27.4, 29.4], ['NO DOCUMENTED', 29.4, 30.9], ['CASE OF ANYONE', 30.9, 31.9], ['EVER SAVED', 31.9, 32.9], ['THE REAL REASON:', 32.9, 34.0], ['FEAR SELLS', 34.0, 35.2], ['HEAR A BELL?', 35.2, 36.4], ["DON'T ANSWER", 36.4, 38.0]];
     window.renderDark = (T) => mkRender(NV, 38.0, NCAP)(T);
+    window.giPrebakeAll = async () => { if (!GIQ) return; for (const s of SNt) { SCN.forEach(x => x.g.visible = x === s.g || false); SCN.forEach(x => x.g.visible = x === s); applyLook(s.look, new THREE.Vector3(0, 2, -3), s.light); scene.background = sk[s.bg]; await giBake(s); } return true; };
     window.bgViews = (k, v) => { const pl = MO.planShots([{ id: 0, anchor: { p: v.p, l: v.l, fov: v.fov }, dur: 1 }]).shots[0]; const sh = { ...SNt[k], ...pl, t0: 0, t1: 1, tr: null, act: () => { } }; mkRender([sh], 1, [])(.5); return true; }; }
 
 }

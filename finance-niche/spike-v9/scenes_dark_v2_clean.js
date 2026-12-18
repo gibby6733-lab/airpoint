@@ -66,7 +66,7 @@ const lib = (H) => {
     const mn = new THREE.Mesh(new THREE.CircleGeometry(3, 48), K.glow('#f4f0d8', 1.1)); mn.position.set(sx * 60, 30, zc - 20); mn.lookAt(0, 6, zc); out.add(mn);
     for (let i = 0; i < 40; i++) { const st = new THREE.Mesh(new THREE.CircleGeometry(.12, 6), K.glow('#ffffff', 2)); st.position.set(sx * 62, 22 + rnd() * 22, zc - 40 + rnd() * 80); st.lookAt(0, 8, zc); out.add(st); }
     g.add(out);
-    const sp = new THREE.SpotLight('#9fb8ff', 700, 90, .62, .9, 2); sp.position.set(sx * 30, 16, zc + 5); sp.target.position.set(-sx * 3, 0, zc - 1); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0004; g.add(sp, sp.target); };
+    const sp = new THREE.SpotLight('#9fb8ff', 700, 90, .62, .9, 2); sp.userData.win = 1; sp.position.set(sx * 30, 16, zc + 5); sp.target.position.set(-sx * 3, 0, zc - 1); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0004; g.add(sp, sp.target); };
   return { K, X, THREE, mk, brass, iron, lathe, rod, bell, coffin, headstone, chair, sconce, frame, vase, barrel, windowWall, B, C, Sp, std };
 };
 const gold = '#c9a23a';

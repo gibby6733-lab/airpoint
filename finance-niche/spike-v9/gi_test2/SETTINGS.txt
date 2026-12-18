@@ -1,0 +1,1 @@
+FINAL (parlour test): &real=1&bg=1&bump=.05&grime=.02&gi=14&gihemi=.85&gisat=.6&gicool=.88,.98,1.15&win=5&gicon=1.25 ; render with GI=1 node renderViews.js so sets are pre-baked
