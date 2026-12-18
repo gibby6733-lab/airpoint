@@ -1762,7 +1762,7 @@ const c01 = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x);
       { p: [-.5, 2.6, 8], l: [-.7, 2.2, -3], fov: 42, hand: 0 },
       { p: [-1.6, 3.6, -1.2], l: [-4.6, 2.5, -5.3], fov: 34 },
       { p: [1.5, 3.2, 9], l: [-1, 2.6, -4], fov: 44 },
-      { p: [3.6, 5.6, 6], l: [3.6, 1.0, -5], fov: 48 },
+      { p: [3.6, 4.2, 5.5], l: [3.6, 1.3, -5], fov: 44 },
       { p: [0, 3.4, 7], l: [0, 3, -5], fov: 46, hand: 0 },
       { p: [-1, 3.4, -1], l: [-.5, 4.6, -9.7], fov: 34 },
       { p: [-3, 2.8, 4], l: [-1.4, 2.7, -2.2], fov: 34 },
@@ -1783,7 +1783,7 @@ const c01 = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x);
       if (k === 1 && U.arm) U.arm.rotation.y = T * .9;
       if (k === 0 && U.palMummy) U.palMummy.visible = T > 29.6;
       if (k === 3 && U.tb) U.tb.position.y = 1.4 + .02 * Math.sin(T * 2); };
-    const NPlan = MO.planShots(NAN.map((a, n) => ({ id: n, anchor: { p: a.p, l: a.l, fov: a.fov }, dur: NB[n + 1] - NB[n], hand: a.hand }))), NTr = MO.planTransitions(NAN.length - 1, 33);
+    const NPlan = MO.planShots(NAN.map((a, n) => ({ id: n, anchor: { p: a.p, l: a.l, fov: a.fov }, dur: NB[n + 1] - NB[n], hand: a.hand }))), NTr = MO.planTransitions(NAN.length - 1, 33).map(t => t === 'flash' ? 'dissolve' : t);
     const NV = NPlan.shots.map((sh, n) => ({ ...SNt[NSC[n]], ...sh, t0: NB[n], t1: NB[n + 1], tr: n ? NTr[n - 1] : null, trDir: n % 2 ? 1 : -1, act: nAct(NSC[n]) }));
     window.darkReport = () => ({ shots: NPlan.report, transitions: NTr, cuts: NV.map(s => [s.t0, s.t1, s.label, s.move, s.tr]) }); window.darkShots = NV;
     const NCAP = [["WHY DID VICTORIAN",0,1.12],["PAINTERS PAINT",1.12,2.0],["WITH MUMMIES?",2.0,3.28],["A POPULAR BROWN",3.28,4.32],["PAINT CALLED",4.32,5.04],["MUMMY BROWN",5.04,5.84],["WAS MADE FROM",5.84,6.56],["REAL EGYPTIAN MUMMIES,",6.56,8.24],["GROUND UP AND",8.24,8.88],["MIXED WITH PITCH",8.88,9.68],["AND MYRRH.",9.68,10.8],["ARTISTS LOVED",10.8,11.72],["THE RICH COLOUR,",11.72,12.76],["AND THE",12.76,12.96],["PRE-RAPHAELITES",12.96,13.84],["MADE IT A FAVOURITE.",13.84,15.28],["THEN THE PAINTER",15.28,16.08],["EDWARD BURNE-JONES",16.08,17.28],["LEARNED WHAT WAS",17.28,17.88],["IN HIS TUBE.",17.88,18.96],["HE REPORTEDLY",18.96,19.76],["BURIED IT IN",19.76,20.24],["HIS GARDEN.",20.24,21.32],["THE PAINT KEPT",21.32,21.92],["SELLING ANYWAY.",21.92,23.04],["ONE ART SUPPLIER",23.04,23.88],["WAS STILL LISTING IT",23.88,24.8],["IN 1933.",24.8,26.72],["MUMMIES WAITED",26.72,27.6],["THOUSANDS OF YEARS",27.6,28.64],["FOR ETERNITY.",28.64,29.84],["THEN SOMEBODY",29.84,30.8],["PUT THEM ON",30.8,31.16],["A PALETTE.",31.16,32]];

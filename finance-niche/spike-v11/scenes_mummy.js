@@ -16,20 +16,34 @@ const tube = (L, len = 1.3, r = .2, label = 'MUMMY\nBROWN', bg = '#3a1e10', fg =
 };
 const mummy = (L, s = 1, face = '#d4af37') => {
   const { THREE, mk } = L, g = new THREE.Group(), lin = { roughness: .95 };
-  const body = mk(new THREE.CapsuleGeometry(.5, 2.0, 6, 16), '#a8987a', lin, 0, 0, 0); body.scale.set(1, 1, .8); g.add(body);
-  for (let i = 0; i < 9; i++) { const y = -1.0 + i * .26; const r = .52 * (1 - Math.pow((y + .1) / 1.6, 2) * .4); const t = mk(new THREE.TorusGeometry(Math.max(.34, r), .035, 6, 22), i % 2 ? '#8a7c5e' : '#b0a285', lin, 0, y, 0); t.rotation.x = Math.PI / 2; t.scale.set(1, .8, 1); t.rotation.z = (rnd() - .5) * .35; g.add(t); }
-  const hd = mk(new THREE.SphereGeometry(.5, 20, 16), '#a8987a', lin, 0, 1.45, 0); hd.scale.set(.9, 1.0, .85); g.add(hd);
-  const mask = mk(new THREE.SphereGeometry(.42, 18, 12, -1.2, 2.4, .35, 2.1), face, { roughness: .25, metalness: .9 }, 0, 1.45, .1); mask.scale.set(.9, 1.1, .8); g.add(mask);
-  for (const sx of [-1, 1]) g.add(mk(new THREE.SphereGeometry(.06, 8, 8), '#1a1008', { roughness: .4 }, sx * .16, 1.52, .43));
-  g.add(mk(new THREE.BoxGeometry(.5, .08, .04), '#1a3a5a', { roughness: .5 }, 0, 1.3, .45));
+  const body = mk(new THREE.CapsuleGeometry(.5, 2.0, 8, 20), '#a8987a', lin, 0, 0, 0); body.scale.set(1, 1, .8); g.add(body);
+  // irregular criss-cross bandages: tilted flat rings of two tones, slightly proud of the body
+  for (let i = 0; i < 16; i++) { const y = -1.15 + i * .15; const r = .5 * (1 - Math.pow(y / 1.9, 2) * .32) + .035; const t = mk(new THREE.TorusGeometry(r, .05, 6, 26), i % 3 === 0 ? '#6e6046' : (i % 2 ? '#8a7c5e' : '#bcae8e'), lin, 0, y, 0); t.rotation.x = Math.PI / 2 + (rnd() - .5) * .5; t.rotation.y = (rnd() - .5) * .4; t.scale.set(1, .8, 1); g.add(t); }
+  // loose trailing cloth strips
+  for (let i = 0; i < 4; i++) { const st = mk(new THREE.BoxGeometry(.09, .55 + rnd() * .3, .02), '#bcae8e', lin, (rnd() - .5) * .7, -.2 - rnd() * .5, .42); st.rotation.z = (rnd() - .5) * .5; st.rotation.x = -.15; g.add(st); }
+  // head: bandaged skull, gold mask, kohl eyes, striped headdress flaps, beard
+  const hd = mk(new THREE.SphereGeometry(.5, 22, 16), '#a8987a', lin, 0, 1.45, 0); hd.scale.set(.92, 1.05, .88); g.add(hd);
+  const mask = mk(new THREE.SphereGeometry(.42, 20, 14, -1.2, 2.4, .3, 2.2), face, { roughness: .22, metalness: .92 }, 0, 1.45, .1); mask.scale.set(.9, 1.15, .8); g.add(mask);
+  for (const sx of [-1, 1]) { g.add(mk(new THREE.SphereGeometry(.07, 10, 8), '#f4f0e0', { roughness: .3 }, sx * .16, 1.55, .4)); g.add(mk(new THREE.SphereGeometry(.035, 8, 8), '#101010', { roughness: .3 }, sx * .16, 1.55, .455)); const ko = mk(new THREE.BoxGeometry(.2, .035, .03), '#1a1a30', { roughness: .5 }, sx * .2, 1.55, .43); ko.rotation.z = sx * -.2; g.add(ko); const fl = mk(new THREE.BoxGeometry(.2, .75, .18), '#1a4a8a', { roughness: .5, metalness: .3 }, sx * .43, 1.1, .1); fl.rotation.z = sx * -.08; g.add(fl); for (let k = 0; k < 5; k++) g.add(mk(new THREE.BoxGeometry(.205, .05, .185), '#d4af37', { roughness: .3, metalness: .9 }, sx * .43 - sx * .008 * k, .85 + k * .13, .1)).rotation.z = sx * -.08; }
+  g.add(mk(new THREE.BoxGeometry(.07, .3, .06), '#1a4a8a', { roughness: .4 }, 0, 1.0, .42)); g.add(mk(new THREE.BoxGeometry(.18, .05, .05), '#8a1f1f', { roughness: .5 }, 0, 1.3, .45));
+  const nose = mk(new THREE.BoxGeometry(.06, .2, .08), face, { roughness: .25, metalness: .9 }, 0, 1.42, .45); g.add(nose);
   g.scale.setScalar(s); return g;
 };
 const paintingTex = (K, tone, robe, hair) => K.ctex(256, 320, (c, w, h) => {
   const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, tone[0]); g2.addColorStop(1, tone[1]); c.fillStyle = g2; c.fillRect(0, 0, w, h);
   for (let i = 0; i < 9; i++) { c.fillStyle = `rgba(30,60,30,${.2 + rnd() * .25})`; c.beginPath(); c.ellipse(rnd() * w, h * (.1 + rnd() * .5), 26 + rnd() * 30, 14 + rnd() * 18, rnd(), 0, 7); c.fill(); }
-  c.fillStyle = robe; c.beginPath(); c.ellipse(w / 2, h * .93, w * .36, h * .36, 0, 0, 7); c.fill();
-  c.fillStyle = hair; c.beginPath(); c.ellipse(w / 2, h * .38, w * .2, h * .2, 0, 0, 7); c.fill(); c.fillRect(w * .3, h * .38, w * .4, h * .3);
-  c.fillStyle = '#ecd2b4'; c.beginPath(); c.ellipse(w / 2, h * .4, w * .12, h * .15, 0, 0, 7); c.fill(); c.fillStyle = '#2a1608'; for (const sx of [-1, 1]) { c.beginPath(); c.ellipse(w / 2 + sx * w * .045, h * .39, 4, 3, 0, 0, 7); c.fill(); } c.strokeStyle = '#8a3a2a'; c.lineWidth = 3; c.beginPath(); c.moveTo(w * .46, h * .46); c.quadraticCurveTo(w * .5, h * .475, w * .54, h * .46); c.stroke();
+  // flowing hair behind, robe with collar, then a modelled face
+  c.fillStyle = hair; c.beginPath(); c.ellipse(w / 2, h * .4, w * .24, h * .27, 0, 0, 7); c.fill(); c.fillRect(w * .26, h * .4, w * .48, h * .42);
+  c.fillStyle = robe; c.beginPath(); c.ellipse(w / 2, h * 1.0, w * .4, h * .32, 0, 0, 7); c.fill();
+  c.fillStyle = '#e6c8a4'; c.fillRect(w * .44, h * .55, w * .12, h * .09);
+  c.fillStyle = '#d8b48a'; c.beginPath(); c.moveTo(w * .36, h * .74); c.quadraticCurveTo(w / 2, h * .62, w * .64, h * .74); c.lineTo(w * .64, h * .8); c.lineTo(w * .36, h * .8); c.fill();
+  c.fillStyle = '#f0d6b4'; c.beginPath(); c.ellipse(w / 2, h * .42, w * .13, h * .17, 0, 0, 7); c.fill();
+  c.fillStyle = hair; c.beginPath(); c.ellipse(w / 2, h * .29, w * .14, h * .07, 0, Math.PI, 0); c.fill();
+  c.fillStyle = 'rgba(200,110,90,.35)'; for (const sx of [-1, 1]) { c.beginPath(); c.ellipse(w / 2 + sx * w * .07, h * .46, w * .035, h * .025, 0, 0, 7); c.fill(); }
+  for (const sx of [-1, 1]) { const ex = w / 2 + sx * w * .055, ey = h * .4; c.fillStyle = '#fff'; c.beginPath(); c.ellipse(ex, ey, 6, 3.6, 0, 0, 7); c.fill(); c.fillStyle = '#3a5a3a'; c.beginPath(); c.arc(ex, ey, 2.6, 0, 7); c.fill(); c.fillStyle = '#000'; c.beginPath(); c.arc(ex, ey, 1.2, 0, 7); c.fill(); c.strokeStyle = '#4a2a14'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(ex - 8, ey - 7); c.quadraticCurveTo(ex, ey - 10, ex + 8, ey - 6); c.stroke(); }
+  c.strokeStyle = '#b0846a'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(w / 2, h * .41); c.lineTo(w / 2 - 2, h * .465); c.lineTo(w / 2 + 3, h * .47); c.stroke();
+  c.fillStyle = '#b8483a'; c.beginPath(); c.ellipse(w / 2, h * .505, w * .035, h * .011, 0, 0, 7); c.fill();
+  c.fillStyle = '#e8d098'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(w * (.3 + i * .08), h * .27 + Math.sin(i) * 6, 5, 0, 7); c.fill(); }
 });
 
 // ---------- 1: PAINTER'S STUDIO ----------
@@ -68,7 +82,7 @@ export function mill(g, H) {
   { g.add(B(5.6, .3, 1.8, '#4a3420', -4.8, 1.55, -6.2, { roughness: .8 })); for (const x of [-7, -2.6]) g.add(B(.3, 1.6, 1.6, '#4a3420', x, .8, -6.2)); const sc = mummy(L, 1.15); sc.rotation.z = Math.PI / 2; sc.rotation.y = .2; sc.position.set(-4.8, 2.4, -6.2); g.add(sc); g.userData.sarc = sc; }
   for (let i = 0; i < 3; i++) { const m = mummy(L, 1.2, ['#d4af37', '#c9a23a', '#b8923a'][i]); m.position.set(-9.4 + i * 1.3, 2.6, -9.3); m.rotation.z = .12 + i * .04; g.add(m); }
   // grinding mill: round trough + upright stone wheel on an arm (turns)
-  { const tr = mk(new THREE.CylinderGeometry(2.4, 2.6, .8, 36), '#6a6256', { roughness: .85 }, 3.6, .4, -5.0); g.add(tr); const fill = mk(new THREE.CylinderGeometry(2.1, 2.1, .5, 36), '#5a3a22', { roughness: 1 }, 3.6, .7, -5.0); g.add(fill); g.add(C(.2, .2, 3.6, '#2a2018', 3.6, 2.0, -5.0, 10, { roughness: .6, metalness: .6 })); const arm = new THREE.Group(); arm.position.set(3.6, 1.2, -5.0); const wh = mk(new THREE.CylinderGeometry(1.1, 1.1, .6, 32), '#6a645a', { roughness: .8 }); wh.rotation.x = Math.PI / 2; wh.position.set(1.5, .2, 0); arm.add(wh); arm.add(rod([0, .2, 0], [1.5, .2, 0], .09, '#2a2018', { roughness: .6, metalness: .6 })); g.add(arm); g.userData.arm = arm; }
+  { const tr = mk(new THREE.CylinderGeometry(2.4, 2.6, .8, 36), '#6a6256', { roughness: .85 }, 3.6, .4, -5.0); g.add(tr); const fill = mk(new THREE.CylinderGeometry(2.1, 2.1, .5, 36), '#5a3a22', { roughness: 1 }, 3.6, .7, -5.0); g.add(fill); g.add(C(.2, .2, 3.6, '#2a2018', 3.6, 2.0, -5.0, 10, { roughness: .6, metalness: .6 })); const arm = new THREE.Group(); arm.position.set(3.6, 1.2, -5.0); const wh = mk(new THREE.CylinderGeometry(1.25, 1.25, .75, 36), '#8a8478', { roughness: .8 }); wh.rotation.z = Math.PI / 2; wh.position.set(1.5, .05, 0); arm.add(wh); arm.add(rod([0, .2, 0], [1.5, .2, 0], .09, '#2a2018', { roughness: .6, metalness: .6 })); g.add(arm); g.userData.arm = arm; }
   // pitch pot over embers, myrrh jars, powder piles, sacks
   { const pot = lathe([[0, 0], [.7, 0], [.9, .5], [.85, 1.0], [.7, 1.05], [.75, 1.0]], '#16100c', { roughness: .5, metalness: .6 }, 8.0, 1.0, -3.0); g.add(pot); g.add(mk(new THREE.CylinderGeometry(.78, .78, .06, 20), '#0a0806', { roughness: .15 }, 8.0, 1.95, -3.0)); for (let i = 0; i < 5; i++) g.add(mk(new THREE.DodecahedronGeometry(.18, 0), K.glow('#ff7a2a', 1.6), null, 7.5 + i * .25, .95, -3.0 + (i % 2) * .2)); g.add(B(2.2, .4, 1.6, '#3a3028', 8.0, .5, -3.0)); const pl = new THREE.PointLight('#ff8a40', 14, 12, 2); pl.position.set(7.6, 1.8, -2.4); g.add(pl); }
   for (let i = 0; i < 4; i++) { const j = vase(['#b87a2a', '#c48a38', '#a86a22', '#c48a38'][i], .6); j.position.set(-9.2 + i * .9, .0, -3.6 - (i % 2) * .5); g.add(j); }
