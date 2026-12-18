@@ -30,7 +30,8 @@ for i in range(1, len(F) - 1):
             s = (slice(ty * th, (ty + 1) * th), slice(tx * tw, (tx + 1) * tw))
             a, b, c = F[i - 1][s], F[i][s], F[i + 1][s]
             ab, bc, ac = np.abs(a - b).mean(), np.abs(b - c).mean(), np.abs(a - c).mean()
-            if ab > 9 and bc > 9 and ac < ab * .35: find.append(('flicker/pop in region', i, (ty, tx), round(float(ab), 1)))
+            gm = max(1.0, (np.abs(F[i] - F[i - 1]).mean() + np.abs(F[i + 1] - F[i]).mean()) / 2)  # camera-motion baseline
+            if ab > max(9, 4 * gm) and bc > max(9, 4 * gm) and ac < ab * .35 and (b.mean() - a.mean()) * (b.mean() - c.mean()) > 4: find.append(('flicker/pop in region', i, (ty, tx), round(float(ab), 1)))
 print('frames', len(fs), 'findings', len(find))
 for x in find[:80]: print(' ', x)
 json.dump([list(map(str, x)) for x in find], open(sys.argv[3] if len(sys.argv) > 3 else '/tmp/qc_findings.json', 'w'))
