@@ -12,3 +12,6 @@ Same cast and 5 sets as battery v2, re-rendered on the v8 engine (arm gestures, 
 
 ## 3 AM video (2026-12-12)
 New sets: 3AM bedroom, alarm-center control room, talent-show stage 2012, memory archive, dawn desk. New cast: teal-pyjama insomniac, red-haired operator, blue-suit speaker, grey fedora archivist, mustard-overalls writer.
+
+## Video 07 - Victorian safety coffins (dark comedy, v9 engine)
+Sets (all NEW): undertaker parlour, inventor workshop, graveyard cutaway, patent office, modern doorstep.

@@ -21,3 +21,6 @@
 
 ## 3 AM video (2026-12-12)
 New sets: 3AM bedroom, alarm-center control room, talent-show stage 2012, memory archive, dawn desk. New cast: teal-pyjama insomniac, red-haired operator, blue-suit speaker, grey fedora archivist, mustard-overalls writer.
+
+## Video 07 - Victorian safety coffins
+Undertaker (black suit, bowler, mustache), rich client (purple pinstripe, bowler), inventor (cream lab coat, glasses, grey hair), patent clerk (green suit, glasses), modern neighbour (pink pajama-style suit).
