@@ -27,3 +27,6 @@ Undertaker (black suit, bowler, mustache), rich client (purple pinstripe, bowler
 
 ## Video 08 - Wombat cubes
 Scientist A (white coat, teal shirt, orange tie, glasses, brown hair bun), Professor B (cream coat, grey hair, teal tie), awards host (black suit, red tie, white hair, mustache), wombat (brown, cartoon, new model), rival wombat. Teacher in gut room = Professor B.
+
+## Video 09 - Mummy Brown (all NEW cast)
+Rossetti-style painter (long dark hair, moustache, olive smock, rust tie); Burne-Jones-style painter (ginger-brown hair, round glasses, plum velvet jacket, gold tie); pigment-mill worker (flat cap, grey-green overalls, grit face); gallery lady (long auburn hair, teal dress); gallery critic (white-grey hair, moustache, glasses, rust striped suit); colourman shopkeeper (white hair, glasses, olive suit).

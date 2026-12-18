@@ -18,3 +18,6 @@ Sets (all NEW): undertaker parlour, inventor workshop, graveyard cutaway, patent
 
 ## Video 08 - Wombat cubes (dark comedy #2, v9 engine)
 Sets (all NEW): outback at dusk (burrow, gum trees, cube stack), university lab (steel bench, balloon-in-intestine rig, gauge, whiteboard), gut-model classroom (stiff/stretchy segments, cube squeezed from nozzle), moonlit ridge (ramp: round balls roll, cubes stay), awards stage (curtains, podium, gold cube trophy). Code: spike-v10/scenes_wombat.js, main_v10_wombat.js (?story=wombat).
+
+## Video 09 - Mummy Brown (dark comedy #3, v9 engine)
+Sets (all NEW): Victorian painter's studio (north window, easel, palette, Mummy Brown tube), pigment mill in a crypt (sarcophagus on trestle, wrapped mummies, grinding stone, pitch pot, myrrh jars), Pre-Raphaelite gallery (framed paintings, benches), dusk garden (brick wall, dug mound, tube as headstone), artists' colourman shop (tube wall, counter, blackboard, 1933 calendar). Code: spike-v11/scenes_mummy.js, main_v11_mummy.js (?story=mummy).
