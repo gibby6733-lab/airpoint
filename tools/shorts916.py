@@ -57,7 +57,7 @@ for n, (sc, i, j) in enumerate(sorted(picked, key=lambda p: p[1]), 1):
            "Style: C,Inter Black,80,&HFFFFFF&,&HFFFFFF&,&H000000&,&H80000000&,0,0,0,0,100,100,0,0,1,7,2,2,40,40,300,1\n\n[Events]\n"
            "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n" + "\n".join(ev) + "\n")
     open(f"{out}/c{n}.ass", "w").write(ass)
-    head = os.path.abspath(f"{out}/head.txt"); open(head, "w").write("WORLD'S MOST WANTED")
+    head = os.path.abspath(f"{out}/head.txt"); open(head, "w").write(os.environ.get("HEAD", "WORLD'S MOST WANTED"))
     flt = (f"[0:v]crop=608:1080:656:0,scale=1080:1920:flags=lanczos,"
            f"drawbox=x=0:y=150:w=1080:h=110:color=black@0.55:t=fill,drawtext=textfile={head}:fontfile=/usr/share/fonts/opentype/inter/Inter-Black.otf:fontsize=50:fontcolor=#ffc857:x=(w-text_w)/2:y=185,"
            f"ass={out}/c{n}.ass:fontsdir=/usr/share/fonts/opentype/inter[v]")
