@@ -45,5 +45,6 @@ Brief gave Scenes 1-3 only; Scenes 4-10 were designed from the brief's own cues:
 - `src/post.js`: custom SSAO (16-tap hemisphere, depth-aware blur) and physical thin-lens DoF (48-tap gather, 7 px max CoC), then tone mapping. Custom because stock GTAO/Bokeh passes ignore the cutaway clipping planes.
 - f-stops per scene in `timeline.js` `fStopAt` (hero ~f/6.3, macro f/5.6, exploded f/9); focus distance = camera orbit distance.
 - Floor shadow catcher no longer writes depth (otherwise AO darkened it and left a visible edge).
+- Framing: Scenes 1 and 10 retuned (frac 1.04), engine ~86% of frame width; only frames 0-270 and 1440-1799 re-rendered.
 - Known: backdrop is ~4% darker than build 1 (now tone-mapped). Previous cut kept as `out/V8_build1_no_post.mp4`.
 - Re-rendered 1800 frames (~29 min on 4 workers); ffprobe: H.264 yuv420p 1080x1920 30 fps, 1800 frames, 60.000 s, AAC 48 kHz stereo.

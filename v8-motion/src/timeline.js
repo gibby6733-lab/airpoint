@@ -32,7 +32,7 @@ export function stateAt(t) {
 // tg/dist in engine mm. `frac` keys are converted to dist at init by projecting engine bounds.
 export const KEYS = [
   { t: 0,    az: -38, el: 12, lens: 65, tg: [0, 150, 30],  frac: 0.74 },
-  { t: 5,    az: -27, el: 18, lens: 60, tg: [0, 150, 30],  frac: 0.97 },
+  { t: 5,    az: -27, el: 18, lens: 60, tg: [0, 150, 30],  frac: 1.04 },
   { t: 7.5,  az: 14,  el: 22, lens: 55, tg: [0, 200, 20],  frac: 0.96 },
   { t: 9.0,  az: 40,  el: 26, lens: 55, tg: [0, 200, 20],  frac: 0.95 },
   { t: 10,   az: 48,  el: 27, lens: 58, tg: [0, 230, 10],  frac: 0.95 },
@@ -50,9 +50,9 @@ export const KEYS = [
   { t: 44.5, az: -10, el: 26, lens: 50, tg: [0, 330, -100],  dist: 3700 },
   { t: 48,   az: -50, el: 24, lens: 50, tg: [0, 330, -100],  dist: 3800 },
   { t: 51,   az: -32, el: 20, lens: 55, tg: [0, 170, 30],    dist: 2900 },
-  { t: 54,   az: -8,  el: 16, lens: 62, tg: [0, 150, 30],    frac: 0.97 },
-  { t: 57,   az: 22,  el: 20, lens: 65, tg: [0, 150, 30],    frac: 0.97 },
-  { t: 60,   az: 34,  el: 22, lens: 65, tg: [0, 150, 30],    frac: 0.93 },
+  { t: 54,   az: -8,  el: 16, lens: 62, tg: [0, 150, 30],    frac: 1.04 },
+  { t: 57,   az: 22,  el: 20, lens: 65, tg: [0, 150, 30],    frac: 1.04 },
+  { t: 60,   az: 34,  el: 22, lens: 65, tg: [0, 150, 30],    frac: 1.0 },
 ];
 let K = null;
 export function prepareKeys(fitDist) { K = KEYS.map((k) => ({ t: k.t, v: [k.az, k.el, k.lens, ...k.tg, k.dist ?? fitDist(k)] })); }
