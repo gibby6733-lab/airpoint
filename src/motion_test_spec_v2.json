@@ -1,0 +1,90 @@
+{
+  "frames_dir": "renders/motion-test/frames_v2",
+  "fps": 24,
+  "width": 720,
+  "height": 1280,
+  "duration": 8.0,
+  "out": "renders/motion-test-v2.mp4",
+  "tmp_dir": "renders/motion-test/captions_v2",
+  "music": "assets/audio/music_test_8s.wav",
+  "music_gain_db": -13.5,
+  "voice_gain_db": 18,
+  "voice": [
+    {
+      "src": "assets/audio/voiceover_v1.mp3",
+      "start_in": 0.0,
+      "end_in": 3.05,
+      "at": 0.35
+    },
+    {
+      "src": "assets/audio/voiceover_v1.mp3",
+      "start_in": 21.65,
+      "end_in": 23.65,
+      "at": 4.35
+    }
+  ],
+  "title": "Nervous system: motion test v2 (not final)",
+  "comment": "Educational illustration, not medical advice; sizes, speeds and timing are simplified. Anatomy: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0, adapted. Voice: AI-generated (ElevenLabs). Music: synthesized in code.",
+  "captions": [
+    {
+      "t0": 0.5,
+      "t1": 3.8,
+      "tag": null,
+      "lines": [
+        [
+          [
+            "Your body runs on",
+            "w"
+          ]
+        ],
+        [
+          [
+            "messages.",
+            "o"
+          ]
+        ]
+      ]
+    },
+    {
+      "t0": 4.3,
+      "t1": 6.4,
+      "tag": "SLOW MOTION",
+      "lines": [
+        [
+          [
+            "Myelin",
+            "o"
+          ],
+          [
+            " insulates the axon.",
+            "w"
+          ]
+        ]
+      ]
+    },
+    {
+      "t0": 6.4,
+      "t1": 7.9,
+      "tag": "SLOW MOTION",
+      "lines": [
+        [
+          [
+            "Action potentials form at",
+            "w"
+          ]
+        ],
+        [
+          [
+            "gaps called ",
+            "w"
+          ],
+          [
+            "nodes.",
+            "o"
+          ]
+        ]
+      ]
+    }
+  ],
+  "footer": "Simplified illustration"
+}

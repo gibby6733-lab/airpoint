@@ -39,6 +39,13 @@ def text_w(s, f):
 def render_caption(cap, idx):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    if cap.get("footer"):  # small persistent label, e.g. "Simplified illustration"
+        ff = ImageFont.truetype(FONT_TAG, round(W * 0.026))
+        label = cap["footer"]
+        d.text(((W - text_w(label, ff)) / 2, int(H * 0.835)), label, font=ff, fill=(255, 255, 255, 170))
+        p = os.path.join(tmp, f"cap_{idx:02d}.png")
+        img.save(p)
+        return p
     line_h = int(size * 1.28)
     n = len(cap["lines"])
     y_bottom = int(H * BASELINE_BOTTOM)
@@ -88,6 +95,8 @@ def make_scrim():
     return p
 
 
+if spec.get("footer"):
+    spec["captions"] = spec["captions"] + [{"t0": 0.0, "t1": spec["duration"], "tag": None, "footer": spec["footer"], "lines": []}]
 caps = spec["captions"]
 paths = [render_caption(c, i) for i, c in enumerate(caps)]
 scrim = make_scrim() if spec.get("scrim", True) else None
@@ -139,7 +148,7 @@ for a in audio_inputs:
                   f"aformat=channel_layouts=stereo,adelay={delay}|{delay}[av{a[1]}]")
         alabels.append(f"[av{a[1]}]")
 if alabels:
-    fc.append("".join(alabels) + f"amix=inputs={len(alabels)}:normalize=0,alimiter=limit=0.9[aout]")
+    fc.append("".join(alabels) + f"amix=inputs={len(alabels)}:normalize=0,alimiter=limit=0.85[aout]")
 
 cmd += ["-filter_complex", ";".join(fc), "-map", "[vout]"]
 if alabels:

@@ -126,6 +126,31 @@ def translucent_mat(name, color, opacity):
     return m
 
 
+def additive_glass_mat(name, color, base, rim):
+    """Transparent + emission added together; brighter at grazing angles. Noise-free."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs[0].default_value = 0.35
+    ma = nt.nodes.new("ShaderNodeMath")
+    ma.operation = "MULTIPLY_ADD"
+    ma.inputs[1].default_value = rim
+    ma.inputs[2].default_value = base
+    nt.links.new(lw.outputs["Fresnel"], ma.inputs[0])
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs[0].default_value = color
+    nt.links.new(ma.outputs[0], em.inputs[1])
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    add = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(tr.outputs[0], add.inputs[0])
+    nt.links.new(em.outputs[0], add.inputs[1])
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(add.outputs[0], out.inputs[0])
+    return m
+
+
 def catmull(pts, per_seg=12):
     """Uniform Catmull-Rom through pts -> dense polyline (list of Vector)."""
     P = [pts[0]] + list(pts) + [pts[-1]]
@@ -270,7 +295,7 @@ def keyframe_pulse(name, path, f0, f1, size, strength, color=(1.0, 0.78, 0.45, 1
 
 
 main_route = route("R", "arm")
-A_PULSE0, A_PULSE1 = 6, 66
+A_PULSE0, A_PULSE1 = 1, 62
 pulse_main = keyframe_pulse("pulse_main", main_route, A_PULSE0, A_PULSE1, 0.017, 60)
 keyframe_pulse("pulse_leg_R", route("R", "leg"), 22, 78, 0.014, 45)
 keyframe_pulse("pulse_leg_L", route("L", "leg"), 30, 86, 0.014, 45)
@@ -292,10 +317,10 @@ def W(x, y=0.0, z=0.0):
     return OFF + Vector((y, z, x))
 
 
-soma_mat = diffuse_mat("soma", (0.55, 0.45, 0.7, 1), 0.5)
+soma_mat = additive_glass_mat("soma", (0.6, 0.5, 0.95, 1), 0.3, 1.8)
 dend_mat = emission_mat("dendrite", (0.5, 0.45, 0.9, 1), 0.9)
 axon_mat = emission_mat("axon", (0.2, 0.8, 0.95, 1), 1.6)
-myelin_mat = translucent_mat("myelin", (0.95, 0.8, 0.5, 1), 0.40)
+myelin_mat = additive_glass_mat("myelin", (0.95, 0.78, 0.48, 1), 0.28, 1.6)
 sphere("soma", W(-0.95), 0.13, soma_mat, seg=32)
 for i, (dy, dz) in enumerate(((0.28, 0.2), (0.3, -0.15), (-0.25, 0.25), (-0.28, -0.2), (0.0, 0.34))):
     base = W(-1.0)
@@ -381,8 +406,8 @@ for cam, tgt in ((camA, tgtA), (camB, tgtB)):
     c = cam.constraints.new("TRACK_TO")
     c.target, c.track_axis, c.up_axis = tgt, "TRACK_NEGATIVE_Z", "UP_Y"
 
-body_centre = Vector((0, -0.10, 0.95))
-far_cam = Vector((1.16, -2.55, 1.05))
+body_centre = Vector((0, -0.10, 0.46))  # look low so the figure sits in the upper ~65 % of the frame
+far_cam = Vector((1.69, -3.72, 0.61))
 for f in range(F_A0, F_A1 + 1):
     t = (f - F_A0) / (F_A1 - F_A0)
     ppos = pulse_main.matrix_world.translation.copy() if False else main_route.at(
@@ -395,12 +420,17 @@ for f in range(F_A0, F_A1 + 1):
     camA.keyframe_insert("location", frame=f)
     tgtA.keyframe_insert("location", frame=f)
 
+def px_smooth(f, k=14):
+    vals = [pulse_x(max(F_B0, min(F_B1, f + d))) for d in range(-k, k + 1)]
+    return sum(vals) / len(vals)
+
+
 for f in range(F_B0, F_B1 + 1):
     t = (f - F_B0) / (F_B1 - F_B0)
-    px = pulse_x(min(F_B1, f + 10))  # look slightly ahead of the pulse
-    fx = lerp(-0.25, 1.55, smoothstep(t)) * 0.7 + 0.3 * px
-    camB.location = W(fx - 0.05, 0.16, -1.25 + 0.15 * t)
-    tgtB.location = W(fx + 0.05, 0.0, 0.0)
+    # aim ~0.11 m below the pulse so it rides about 38 % from the top, clear of the caption band
+    fx = px_smooth(f, k=10) - 0.11
+    camB.location = W(fx - 0.03, 0.16, -1.25 + 0.15 * t)
+    tgtB.location = W(fx + 0.02, 0.0, 0.0)
     camB.keyframe_insert("location", frame=f)
     tgtB.keyframe_insert("location", frame=f)
 camB.data.dof.use_dof = True
