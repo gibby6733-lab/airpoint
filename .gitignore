@@ -17,3 +17,4 @@ renders/*.mp4
 *.blend1
 __pycache__/
 renders/film/*.png
+renders/qa/
