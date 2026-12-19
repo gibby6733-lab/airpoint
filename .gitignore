@@ -1,6 +1,6 @@
 # Kept local on purpose (see analysis/PHASE4_NOTES.md and CREDITS.md):
-assets/            # BodyParts3D download (274 MB) and the ElevenLabs voice (terms unchecked)
-references/        # user's style-reference clip
+assets/
+references/
 analysis/ref_frames/
 analysis/ref_contact_sheet.png
 renders/film/frames/
@@ -15,3 +15,4 @@ renders/*.mp4
 !renders/film/chunks/
 *.blend
 *.blend1
+__pycache__/
