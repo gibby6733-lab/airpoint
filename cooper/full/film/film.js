@@ -50,13 +50,17 @@
       x.fillStyle = '#000'; for (const [fx, s2] of [[-24, -sw], [26, sw]]) { x.beginPath(); x.ellipse(cx + fx + sh + dir * yaw * 14 + s2 * dir, 710, 24, 11, 0, 0, TAU); x.fill(); }
       const up = P.arm || 0, wave = P.wave ? Math.sin(tt * 9) * 12 : 0, as = P.walk != null ? Math.sin(P.walk + Math.PI) * 30 : 0;
       const hand = (hx, hy) => { x.fillStyle = '#fff'; x.lineWidth = 8; x.beginPath(); x.arc(hx, hy, 15, 0, TAU); x.fill(); x.stroke(); };
-      const farX = cx - dir * (30 * yaw + as * 0.4) - (1 - yaw) * 70, farY = 470;
+      let farX = cx - dir * (30 * yaw + as * 0.4) - (1 - yaw) * 70, farY = 470;
+      let sv = null; if (P.hold === 'shovel') { const d = P.dig || 0, T = [cx + dir * (170 - 60 * d), 700 - 150 * d], Hh = [cx - dir * 60, 380 + 20 * d], L = (u) => [Hh[0] + (T[0] - Hh[0]) * u, Hh[1] + (T[1] - Hh[1]) * u]; sv = { T, Hh, L, d };
+        x.strokeStyle = '#8a5a2a'; x.lineWidth = 12; x.beginPath(); x.moveTo(Hh[0], Hh[1]); x.lineTo(T[0], T[1]); x.stroke();
+        x.save(); x.translate(T[0], T[1]); x.rotate(Math.atan2(T[1] - Hh[1], T[0] - Hh[0])); x.fillStyle = '#9aa3ab'; x.strokeStyle = '#000'; x.lineWidth = 6; x.beginPath(); x.moveTo(0, -22); x.lineTo(60, -28); x.quadraticCurveTo(96, 0, 60, 28); x.lineTo(0, 22); x.closePath(); x.fill(); x.stroke();
+        if (d > 0.45) { x.fillStyle = '#6b4a2a'; x.beginPath(); x.ellipse(52, -2, 36, 22, 0, 0, TAU); x.fill(); x.stroke(); } x.restore(); x.strokeStyle = '#000';
+        [farX, farY] = L(0.55); }
       noodle(cx - 38, 316, farX, farY, -14); hand(farX, farY);
-      const nx = cx + dir * ((24 + 80 * up) * yaw + as * 0.4) + (1 - yaw) * 70, ny = 478 - 150 * up + wave;
+      let nx = cx + dir * ((24 + 80 * up) * yaw + as * 0.4) + (1 - yaw) * 70, ny = 478 - 150 * up + wave; if (sv) [nx, ny] = sv.L(0.25);
       noodle(cx + 38, 316, nx, ny, 14);
       const hold = P.hold;
       if (hold === 'case') { x.fillStyle = '#7a4a22'; x.lineWidth = 7; x.beginPath(); x.roundRect(nx - 44, ny + 12, 88, 64, 8); x.fill(); x.stroke(); }
-      if (hold === 'shovel') { x.lineWidth = 9; x.strokeStyle = '#6b4a2a'; x.beginPath(); x.moveTo(nx + dir * 4, ny - 120); x.lineTo(nx - dir * 20, ny + 150); x.stroke(); x.strokeStyle = '#000'; x.fillStyle = '#8a929a'; x.lineWidth = 6; x.beginPath(); x.roundRect(nx - dir * 20 - 22, ny + 150, 44, 50, 6); x.fill(); x.stroke(); }
       if (hold === 'folder') { x.fillStyle = '#e7dcc0'; x.lineWidth = 6; x.beginPath(); x.roundRect(nx - 40, ny - 18, 80, 100, 6); x.fill(); x.stroke(); }
       if (hold === 'flash') { x.fillStyle = '#444'; x.lineWidth = 6; x.beginPath(); x.roundRect(nx - 8, ny - 50, 22, 70, 6); x.fill(); x.stroke(); }
       hand(nx, ny);
@@ -86,21 +90,25 @@
   // ---------- reusable models
   function makePlane(parent) {
     const g = new THREE.Group(); parent.add(g);
-    const body = std(0xe4ecef, 0.35, 0.3), red = std(0xc2232b, 0.4, 0.2), dark = std(0x23303a, 0.5, 0.3);
+    const body = std(0xe8eef0, 0.35, 0.25), red = std(0xc2232b, 0.4, 0.2), dark = std(0x1c262e, 0.5, 0.3), wm = std(0xd2dde3, 0.4, 0.3);
     const f = cyl(2.2, 2.2, 36, body, 28); f.rotation.z = Math.PI / 2; f.position.set(-2, 4.2, 0); g.add(f);
-    const nose = cyl(2.2, 0.5, 7, body, 28); nose.rotation.z = -Math.PI / 2; nose.position.set(19.5, 4.2, 0); g.add(nose);
-    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), dark); tip.position.set(23, 4.2, 0); g.add(tip);
-    const tail = cyl(2.2, 1.1, 10, body, 28); tail.rotation.z = Math.PI / 2; tail.position.set(-25, 4.7, 0); g.add(tail);
-    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(2.24, 2.24, 36, 32, 1, true), red); stripe.rotation.z = Math.PI / 2; stripe.position.set(-2, 3.2, 0); g.add(stripe);
-    box(g, 8, 9, 0.35, red, -28, 9.5, 0); box(g, 5, 0.3, 14, body, -31.5, 14, 0);
-    for (const s of [-1, 1]) {
-      const wing = box(g, 8, 0.45, 13, std(0xd2dde3, 0.4, 0.3), -5, 2.2, s * 7.5); wing.rotation.y = -s * 0.5;
-      const eng = cyl(1.3, 1.1, 6, dark); eng.rotation.z = Math.PI / 2; eng.position.set(-26, 6.3, s * 3.6); g.add(eng);
-      const wh = cyl(0.55, 0.55, 0.4, std(0x080808, 0.9), 12); wh.rotation.x = Math.PI / 2; wh.position.set(3, 0.55, s * 1.5); g.add(wh);
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 16), body); nose.scale.set(2.6, 1, 1); nose.position.set(16, 4.2, 0); g.add(nose);
+    const tail = cyl(1.0, 2.2, 12, body, 28); tail.rotation.z = Math.PI / 2; tail.position.set(-26, 4.9, 0); g.add(tail);
+    const wsh = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.7, 3.2), dark); wsh.position.set(19.2, 5.2, 0); g.add(wsh);
+    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(2.24, 2.24, 36, 32, 1, true), red); stripe.rotation.z = Math.PI / 2; stripe.position.set(-2, 3.4, 0); g.add(stripe);
+    const fin = box(g, 8, 10, 0.4, red, -29, 10.5, 0); fin.geometry.translate(0, 0, 0); fin.rotation.z = 0; box(g, 6, 0.35, 15, wm, -33, 15.6, 0);
+    for (const sg of [-1, 1]) {
+      const sh = new THREE.Shape(); sh.moveTo(2, 0); sh.lineTo(-6, 0); sh.lineTo(-14, -17); sh.lineTo(-9, -17); sh.closePath();
+      const gm = new THREE.ExtrudeGeometry(sh, { depth: 0.5, bevelEnabled: false }); gm.rotateX(-Math.PI / 2); const wing = new THREE.Mesh(gm, wm); wing.scale.z = sg; wing.position.set(4, 2.4, sg * 1.8); g.add(wing);
+      const eng = cyl(1.25, 1.1, 6, dark); eng.rotation.z = Math.PI / 2; eng.position.set(-25, 5.6, sg * 3.6); g.add(eng);
+      const lip = cyl(1.3, 1.3, 0.5, std(0xaab4ba, 0.3, 0.8)); lip.rotation.z = Math.PI / 2; lip.position.set(-21.9, 5.6, sg * 3.6); g.add(lip);
+      box(g, 4, 0.3, 0.3, wm, -22, 5.2, sg * 2.5);
+      const wh = cyl(0.6, 0.6, 0.5, std(0x080808, 0.9), 12); wh.rotation.x = Math.PI / 2; wh.position.set(3, 0.6, sg * 2.4); g.add(wh); box(g, 0.2, 2.2, 0.2, dark, 3, 1.6, sg * 2.3);
     }
-    const e3 = cyl(1.2, 1.0, 5, dark); e3.rotation.z = Math.PI / 2; e3.position.set(-28.5, 10, 0); g.add(e3);
-    for (let i = 0; i < 28; i++) for (const s of [-1, 1]) box(g, 0.55, 0.65, 0.1, emi(0xffd98a, 1.4), 14 - i * 1.15, 5, s * 2.22);
-    box(g, 0.2, 0.2, 0.2, emi(0xff2a2a, 3), -35, 14.3, 7); box(g, 0.2, 0.2, 0.2, emi(0x2aff6a, 3), -35, 14.3, -7);
+    const e3 = cyl(1.25, 1.1, 6, dark); e3.rotation.z = Math.PI / 2; e3.position.set(-30, 10, 0); g.add(e3);
+    const nw = cyl(0.5, 0.5, 0.4, std(0x080808, 0.9), 12); nw.rotation.x = Math.PI / 2; nw.position.set(15, 0.5, 0); g.add(nw); box(g, 0.2, 2.6, 0.2, dark, 15, 1.9, 0);
+    for (let i = 0; i < 26; i++) for (const sg of [-1, 1]) box(g, 0.55, 0.65, 0.1, emi(0xffd98a, 1.4), 12 - i * 1.15, 5.2, sg * 2.22);
+    box(g, 0.2, 0.2, 0.2, emi(0xff2a2a, 3), -34, 15.6, 7.5); box(g, 0.2, 0.2, 0.2, emi(0x2aff6a, 3), -34, 15.6, -7.5);
     return g;
   }
   function makeJet(parent) { const g = new THREE.Group(); parent.add(g); const m = std(0x59636b, 0.5, 0.4); const f = cyl(0.6, 0.6, 9, m, 12); f.rotation.z = Math.PI / 2; g.add(f); const n = cyl(0.6, 0.1, 3, m, 12); n.rotation.z = -Math.PI / 2; n.position.x = 6; g.add(n); box(g, 3, 0.1, 7, m, -0.5, 0, 0).rotation.y = 0.4; box(g, 2, 1.8, 0.1, m, -4.2, 1, 0); box(g, 0.2, 0.2, 0.2, emi(0xff3030, 3), -4.6, 0.3, 3); return g; }
@@ -243,7 +251,7 @@
     const jf = Figure(S, { suit: '#232832', tie: '#111', glasses: true, s: 1.0, dir: 1 });
     const can = new THREE.Mesh(new THREE.SphereGeometry(2.4, 18, 10, 0, TAU, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe8e2cc, roughness: 0.8, side: THREE.DoubleSide, emissive: 0x302c20, emissiveIntensity: 0.6 })); S.add(can);
     const rip = box(can, 0.5, 0.05, 2.4, std(0x050505), 0, 2.2, 0); rip.visible = false;
-    const cords = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xcccccc })); S.add(cords);
+    const cords = new THREE.Group(); S.add(cords); const cs = []; for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 5), new THREE.MeshBasicMaterial({ color: 0xeeeeee, fog: false })); cords.add(m); cs.push(m); }
     const rain = rainSys(S, 800, 60, 40);
     const pos = u => V(mix(-10, 4, u), mix(70, 5, Math.pow(u, 0.9)), mix(-20, -42, u));
     return { S, jumpPos: pos, cams: [
@@ -254,7 +262,7 @@
     upd(c) {
       const id = c.b.id, u = clamp(c.tb / c.bd), p = pos(id === 'b13' ? 0.78 + u * 0.1 : (id === 'b12' ? u * 0.85 : 1));
       const show = id === 'b12' || id === 'b13'; jf.hide(); can.visible = false; cords.visible = false;
-      if (show) { jf.draw(Math.floor(c.T * 12) / 12, { yaw: 0.2, dir: 1, arm: 1, pack: true, brow: 1, mouth: 0.8 }); jf.place(p.x, p.y, p.z, c.cam, Math.sin(c.T * 1.3) * 0.08); can.visible = true; can.position.set(p.x, p.y + 4.6, p.z); can.rotation.z = Math.sin(c.T) * 0.06; cords.visible = true; const a = []; for (let i = 0; i < 6; i++) { const ang = i / 6 * TAU; a.push(p.x + Math.cos(ang) * 2.2, p.y + 4.7, p.z + Math.sin(ang) * 1.0, p.x, p.y + 2.5, p.z); } cords.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(a), 3)); rip.visible = id === 'b13'; }
+      if (show) { jf.draw(Math.floor(c.T * 12) / 12, { yaw: 0.2, dir: 1, arm: 1, pack: true, brow: 1, mouth: 0.8 }); jf.place(p.x, p.y, p.z, c.cam, Math.sin(c.T * 1.3) * 0.08); can.visible = true; can.position.set(p.x, p.y + 4.0, p.z); can.rotation.z = Math.sin(c.T) * 0.06; cords.visible = true; for (let i = 0; i < 10; i++) { const ang = i / 10 * TAU, A = V(p.x + Math.cos(ang) * 2.2, p.y + 3.95, p.z + Math.sin(ang) * 1.0), B = V(p.x + (i < 5 ? -0.15 : 0.15), p.y + 2.0, p.z); const m = cs[i]; m.position.copy(A).add(B).multiplyScalar(0.5); m.scale.set(1, A.distanceTo(B), 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), B.clone().sub(A).normalize()); } rip.visible = id === 'b13'; }
       rain.upd(c.T, c.cam.position.x, c.cam.position.z - 20);
     },
     curPos(c) { const id = c.b.id, u = clamp(c.tb / c.bd); return pos(id === 'b13' ? 0.78 + u * 0.1 : (id === 'b12' ? u * 0.85 : 1)); } };
@@ -326,7 +334,8 @@
     for (let i = 0; i < 6; i++) { const h = new THREE.Mesh(new THREE.ConeGeometry(30 + rn(i) * 30, 24 + rn(i + 3) * 14, 6), std(0x3f6a4a, 1)); h.position.set(-120 + i * 50, 10, -130); S.add(h); }
     for (let i = 0; i < 7; i++) { const l = cyl(0.3, 0.3, 4 + rn(i) * 3, std(0x6a5a44, 0.9), 8); l.rotation.z = Math.PI / 2; l.rotation.y = rn(i + 2); l.position.set(-10 + i * 3.2, 0.3, 3 + rn(i + 7) * 5); S.add(l); }
     trees(S, 60, 40, 8, 24, 0x3f6a3a, 1.3, 5);
-    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.5, 16), std(0x6b5a3a, 1)); hole.rotation.x = -Math.PI / 2; hole.position.set(-0.2, 0.02, 1.4); S.add(hole);
+    const mound = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 8), std(0x7a6040, 1)); mound.scale.set(0.9, 0.3, 0.7); mound.position.set(-1.6, 0, 1.1); S.add(mound);
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.38, 16), std(0x2a2014, 1)); hole.rotation.x = -Math.PI / 2; hole.position.set(-0.2, 0.02, 1.4); S.add(hole);
     const bun = []; for (let i = 0; i < 3; i++) { const g = new THREE.Group(); box(g, 0.55, 0.14, 0.28, std(0x6c8f5c, 0.9), 0, 0, 0); box(g, 0.1, 0.15, 0.3, std(0xd8cfa0, 0.9), 0, 0, 0); g.position.set(-1.0 + i * 0.6, 0.1, 1.7 + (i % 2) * 0.3); g.rotation.y = i * 0.5; S.add(g); bun.push(g); }
     const boy = Figure(S, { suit: '#c2503f', hair: '#6b4426', s: 0.62, dir: -1 });
     return { S, rv: rt, cams: [
@@ -338,8 +347,8 @@
       const t = Math.floor(c.T * 12) / 12, id = c.b.id; rt.offset.x = c.T * 0.02; rt.offset.y = c.T * 0.01;
       const fT = kwT(c.b, id === 'b17' ? 'finds' : 'rest'); const k = id === 'b17' ? out((c.T - fT) / 0.8) : 1;
       bun.forEach((g, i) => { g.visible = k > 0.01; g.scale.setScalar(Math.max(0.01, k)); g.position.y = 0.1 + (1 - k) * 0.8; });
-      const dig = id === 'b17' && c.T < fT ? 0.5 + 0.5 * Math.sin(t * 5) : 0.2;
-      boy.draw(t, { yaw: 1, dir: -1, arm: dig, hold: 'shovel', mouth: 0.3 }); boy.place(0.9, 0, 1.6, c.cam);
+      const dig = id === 'b17' && c.T < fT ? 0.5 + 0.5 * Math.sin(t * 5) : 0.15;
+      boy.draw(t, { yaw: 1, dir: -1, dig: Math.round(dig * 6) / 6, hold: 'shovel', mouth: 0.3 }); boy.place(0.35, 0, 1.6, c.cam);
     } };
   })();
 
