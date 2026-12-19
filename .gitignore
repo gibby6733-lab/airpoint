@@ -1,6 +1,17 @@
-node_modules/
-.next/
-.env
-.env.local
-.env.*.local
-npm-debug.log*
+# Kept local on purpose (see analysis/PHASE4_NOTES.md and CREDITS.md):
+assets/            # BodyParts3D download (274 MB) and the ElevenLabs voice (terms unchecked)
+references/        # user's style-reference clip
+analysis/ref_frames/
+analysis/ref_contact_sheet.png
+renders/film/frames/
+renders/film/captions/
+renders/film/t1080/
+renders/film/prev*/
+renders/film/*.blend
+renders/film/render.log
+renders/motion-test/
+renders/phase2/
+renders/*.mp4
+!renders/film/chunks/
+*.blend
+*.blend1
