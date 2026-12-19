@@ -1,7 +1,8 @@
 import { THREE } from './lib.js';
 import { buildEngine } from './engine.js';
 import { createStudio } from './studio.js';
-import { stateAt, cameraAt, prepareKeys } from './timeline.js';
+import { stateAt, cameraAt, prepareKeys, fStopAt } from './timeline.js';
+import { createPost } from './post.js';
 let ctx;
 window.init = (W = 1080, H = 1920) => {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -28,16 +29,17 @@ window.init = (W = 1080, H = 1920) => {
       let mn = 9, mx = -9; for (const c of corners) { const p = c.clone().project(cam); mn = Math.min(mn, p.x); mx = Math.max(mx, p.x); }
       ((mx - mn) / 2 > k.frac) ? (lo = m) : (hi = m); }
     return (lo + hi) / 2; };
-  ctx = { renderer, eng, world, studio, cam, place, W, H };
+  const post = createPost(renderer, W, H);
+  ctx = { renderer, eng, world, studio, cam, place, W, H, post };
   prepareKeys(fitDist);
   return { D, bounds: [bounds.min.x, bounds.min.y, bounds.min.z, bounds.max.x, bounds.max.y, bounds.max.z].map((v) => +v.toFixed(2)) };
 };
-window.renderFrame = (n, override) => {
-  const { renderer, eng, studio, cam, place, world } = ctx;
+window.renderFrame = (n, override, opts = {}) => {
+  const { renderer, eng, studio, cam, place, world, post } = ctx;
   const t = n / 30, st = stateAt(t);
   eng.update(st); eng.root.position.y = st.engineY; world.updateMatrixWorld(true);
   studio.setLight(st.brightness, st.sweep);
-  place(override ?? cameraAt(t), { y: st.engineY * 0.01 });
-  renderer.render(studio.scene, cam);
+  const c = override ?? cameraAt(t); place(c, { y: st.engineY * 0.01 });
+  post.render(studio.scene, cam, { fNumber: fStopAt(t), focusMM: c.dist, lensMM: c.lens, ao: opts.ao ?? true, dof: opts.dof ?? true, aoRadius: 0.28 });
   return { frame: n, t, rpm: +st.rpm.toFixed(1), calls: renderer.info.render.calls, tris: renderer.info.render.triangles };
 };

@@ -40,3 +40,10 @@ Brief gave Scenes 1-3 only; Scenes 4-10 were designed from the brief's own cues:
 - Firing order A1-B4-A4-B1-B3-A3-B2-A2 (brief's order failed validation).
 - Scene 1/10 engine fills ~70% of frame width, below the 82-88% target.
 - Audio is synthesised (NumPy), not yet reviewed by ear.
+
+## Build 2 — depth of field + ambient occlusion
+- `src/post.js`: custom SSAO (16-tap hemisphere, depth-aware blur) and physical thin-lens DoF (48-tap gather, 7 px max CoC), then tone mapping. Custom because stock GTAO/Bokeh passes ignore the cutaway clipping planes.
+- f-stops per scene in `timeline.js` `fStopAt` (hero ~f/6.3, macro f/5.6, exploded f/9); focus distance = camera orbit distance.
+- Floor shadow catcher no longer writes depth (otherwise AO darkened it and left a visible edge).
+- Known: backdrop is ~4% darker than build 1 (now tone-mapped). Previous cut kept as `out/V8_build1_no_post.mp4`.
+- Re-rendered 1800 frames (~29 min on 4 workers); ffprobe: H.264 yuv420p 1080x1920 30 fps, 1800 frames, 60.000 s, AAC 48 kHz stereo.

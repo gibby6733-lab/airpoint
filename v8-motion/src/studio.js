@@ -29,7 +29,7 @@ export function createStudio(renderer, D) {
   const bg = new THREE.CanvasTexture(gc); bg.colorSpace = THREE.SRGBColorSpace; scene.background = bg;
     const floorY = -1.96;
   // matte studio floor: shadow-catching surface over the cyclorama gradient (no horizon line), plus soft contact occlusion
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(90, 64), new THREE.ShadowMaterial({ color: '#2b3138', opacity: 0.20 }));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(90, 64), new THREE.ShadowMaterial({ color: '#2b3138', opacity: 0.20, depthWrite: false }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = floorY; floor.receiveShadow = true; scene.add(floor);
   const cc = document.createElement('canvas'); cc.width = cc.height = 256; const cg = cc.getContext('2d');
   const rg = cg.createRadialGradient(128, 128, 8, 128, 128, 126); rg.addColorStop(0, 'rgba(30,36,44,0.55)'); rg.addColorStop(0.5, 'rgba(30,36,44,0.22)'); rg.addColorStop(1, 'rgba(30,36,44,0)');

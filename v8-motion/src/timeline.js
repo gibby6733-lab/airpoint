@@ -65,3 +65,7 @@ export function cameraAt(t) {
   }
   return { az: out[0], el: out[1], lens: out[2], tg: [out[3], out[4], out[5]], dist: out[6] };
 }
+
+// Depth of field: equivalent aperture per scene (hero f/5.6-8, macro f/5.6, exploded f/8-11), smoothly blended.
+const FST = [[0, 6.3], [10, 6.3], [12, 5.6], [35, 5.6], [41, 5.6], [43, 9], [48, 9], [51, 6.3], [60, 6.3]];
+export const fStopAt = (t) => { let i = 0; while (i < FST.length - 2 && t > FST[i + 1][0]) i++; const [a, fa] = FST[i], [b, fb] = FST[i + 1], u = sm((t - a) / (b - a)); return Math.exp(Math.log(fa) + (Math.log(fb) - Math.log(fa)) * Math.min(1, Math.max(0, u))); };
