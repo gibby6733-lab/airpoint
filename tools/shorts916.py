@@ -27,6 +27,10 @@ for a in starts:
         t0 = W[i]["s"]; t1 = W[j]["e"]
         if 22 <= t1 - t0 <= 40 and not any(t0 < b and t1 > c_ for c_, b in [(x[0], x[1]) for x in excl]):
             cands.append((score(i, j)[0] - abs((t1 - t0) - 30) * 0.1, i, j))
+if os.environ.get('FORCE'):
+    f0, f1 = map(float, os.environ['FORCE'].split('-'))
+    i = widx_start(f0); j = max(k for k, w in enumerate(W) if w['e'] <= f1 + 0.05)
+    cands = [(9, i, j)]
 cands.sort(reverse=True); picked = []
 for sc, i, j in cands:
     if all(W[j]["e"] <= W[p[1]]["s"] or W[i]["s"] >= W[p[2]]["e"] for p in picked): picked.append((sc, i, j))
