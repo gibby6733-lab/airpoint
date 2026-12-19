@@ -1,6 +1,6 @@
 // One continuous 15 s vertical shot: flat 2D stick figures in a restrained 3D airport interior. No text anywhere.
 (() => {
-  const W = 1080, H = 1920, FPS = 30, END = 15, TAU = Math.PI * 2;
+  const W = innerWidth, H = innerHeight, WIDE = W > H, FPS = 30, END = 15, TAU = Math.PI * 2;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
   const mix = (a, b, v) => a + (b - a) * v;
@@ -16,15 +16,16 @@
   for (const [x, z] of [[0, 1], [0, -5]]) { const l = new THREE.PointLight(0xffe2b0, 60, 28, 1.4); l.position.set(x, 4.2, z); S.add(l); }
 
   // ---- room (all static)
+  const HW = 9, SY = WIDE ? 3.9 : 5.0;
   const floorT = ctex(512, 512, (x, w, h) => { x.fillStyle = '#d8cfba'; x.fillRect(0, 0, w, h); x.strokeStyle = '#bdb298'; x.lineWidth = 3; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 128, 0); x.lineTo(i * 128, h); x.moveTo(0, i * 128); x.lineTo(w, i * 128); x.stroke(); } });
-  floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(6, 28);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 70), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.35, metalness: 0.05 })); floor.rotation.x = -Math.PI / 2; floor.position.z = -4; S.add(floor);
+  floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(HW / 2, 28);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(2 * HW, 70), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.35, metalness: 0.05 })); floor.rotation.x = -Math.PI / 2; floor.position.z = -4; S.add(floor);
   const teal = std(0x5f9a97, 0.85), tealD = std(0x3f7673, 0.85), cream = std(0xefe6d0, 0.6);
-  box(0.3, 9, 30, teal, -4.2, 4.5, -10); box(0.3, 9, 30, teal, 4.2, 4.5, -10);
-  box(8.4, 0.3, 30, cream, 0, 7.4, -10); // ceiling
+  box(0.3, 9, 30, teal, -HW, 4.5, -10); box(0.3, 9, 30, teal, HW, 4.5, -10);
+  box(2 * HW + 0.4, 0.3, 30, cream, 0, 7.4, -10); // ceiling
   box(8.4, 1.2, 0.2, tealD, 0, 0.6, 3.4).visible = false;
   // back wall with corridor opening
-  box(2.9, 9, 0.4, teal, -2.65, 4.5, -11); box(2.9, 9, 0.4, teal, 2.65, 4.5, -11); box(2.4, 5.0, 0.4, teal, 0, 6.5, -11);
+  box(HW - 1.2, 9, 0.4, teal, -(1.2 + (HW - 1.2) / 2), 4.5, -11); box(HW - 1.2, 9, 0.4, teal, 1.2 + (HW - 1.2) / 2, 4.5, -11); box(2.4, 5.0, 0.4, teal, 0, 6.5, -11);
   // corridor behind
   box(0.3, 4, 16, tealD, -1.4, 2, -19); box(0.3, 4, 16, tealD, 1.4, 2, -19); box(3, 0.3, 16, cream, 0, 4.1, -19); box(3, 0.1, 16, std(0xcfc6ae, 0.4), 0, 0.02, -19);
   box(2.8, 3.6, 0.2, emi(0xfff0d0, 1.6), 0, 2, -27);
@@ -35,8 +36,8 @@
   box(0.18, 0.012, 22, std(0xd9a441, 0.6), 2.6, 0.012, -4);
   // hanging flight-information sign (blank graphics only)
   const signT = ctex(1024, 320, (x, w, h) => { x.fillStyle = '#12302f'; x.fillRect(0, 0, w, h); for (let r = 0; r < 4; r++) { for (const [px, pw, col] of [[40, 90, '#efe6d0'], [160, 380, '#8fb8b2'], [580, 140, '#8fb8b2'], [750, 110, '#e0a94a'], [890, 90, '#efe6d0']]) { x.fillStyle = col; x.beginPath(); x.roundRect(px, 34 + r * 66, pw, 34, 17); x.fill(); } } });
-  box(3.7, 1.15, 0.18, new THREE.MeshStandardMaterial({ map: signT, emissiveMap: signT, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.5 }), 0, 5.0, -4.6);
-  box(0.06, 1.7, 0.06, std(0x30403f, 0.5, 0.5), -1.5, 6.2, -4.6); box(0.06, 1.7, 0.06, std(0x30403f, 0.5, 0.5), 1.5, 6.2, -4.6);
+  box(3.7, 1.15, 0.18, new THREE.MeshStandardMaterial({ map: signT, emissiveMap: signT, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.5 }), 0, SY, -4.6);
+  for (const px of [-1.5, 1.5]) box(0.06, 7.3 - SY, 0.06, std(0x30403f, 0.5, 0.5), px, SY + (7.3 - SY) / 2, -4.6);
 
   // ---- counter: a solid barrier along z, between the two sides
   const wood = std(0xb08a58, 0.5), top = std(0xf0e8d6, 0.35);
@@ -91,16 +92,16 @@
     };
     return { mesh, draw };
   }
-  const agent = Figure([-0.98, 0, -0.4], 1, { suit: '#3f8f8c', trim: '#efe6d0', hair: '#6b4426' });
-  const trav = Figure([0.98, 0, -0.4], -1, { suit: '#2d3744', trim: '#efe6d0', glasses: true, hat: '#40352a' });
+  const agent = Figure([WIDE ? -1.35 : -0.98, 0, -0.4], 1, { suit: '#3f8f8c', trim: '#efe6d0', hair: '#6b4426' });
+  const trav = Figure([WIDE ? 1.35 : 0.98, 0, -0.4], -1, { suit: '#2d3744', trim: '#efe6d0', glasses: true, hat: '#40352a' });
 
-  const cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 100);
+  const cam = new THREE.PerspectiveCamera(WIDE ? 36 : 34, W / H, 0.1, 100);
   window.FILM = { fps: FPS, duration: END };
   window.SCENES = [{ id: 'counter', from: 0, to: END }]; window.DURATION = END; window.FPS = FPS; window.SIZE = { w: W, h: H };
   const q = v => Math.round(v * 15) / 15; // stepped poses
   window.seek = T => {
     const u = ease(T / END);
-    cam.position.set(0, 1.5, mix(10.2, 9.2, u)); cam.lookAt(0, 1.55, -1); cam.updateProjectionMatrix();
+    cam.position.set(0, 1.45, WIDE ? mix(7.4, 6.6, u) : mix(10.2, 9.2, u)); cam.lookAt(0, WIDE ? 1.35 : 1.55, -1); cam.updateProjectionMatrix();
     const tt = Math.floor(T * 12) / 12;
     // traveler: one small hand gesture 4.5 to 7.0 s; agent: one nod 5.4 to 6.2 s
     const g = T < 4.5 ? 0 : T < 5.4 ? ease((T - 4.5) / 0.9) : T < 6.2 ? 1 : ease(1 - (T - 6.2) / 0.9);
