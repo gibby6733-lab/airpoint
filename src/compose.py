@@ -46,7 +46,13 @@ def render_caption(cap, idx):
         p = os.path.join(tmp, f"cap_{idx:02d}.png")
         img.save(p)
         return p
-    line_h = int(size * 1.28)
+    sc = cap.get("size_scale", 1.0)
+    font = ImageFont.truetype(FONT, round(size * sc))
+    # shrink to fit: no line may be wider than 88 % of the frame
+    widest = max(text_w("".join(seg[0] for seg in ln), font) for ln in cap["lines"])
+    if widest > 0.88 * W:
+        font = ImageFont.truetype(FONT, int(round(size * sc) * 0.88 * W / widest))
+    line_h = int(font.size * 1.28)
     n = len(cap["lines"])
     y_bottom = int(H * BASELINE_BOTTOM)
     y0 = y_bottom - n * line_h
@@ -148,7 +154,7 @@ for a in audio_inputs:
                   f"aformat=channel_layouts=stereo,adelay={delay}|{delay}[av{a[1]}]")
         alabels.append(f"[av{a[1]}]")
 if alabels:
-    fc.append("".join(alabels) + f"amix=inputs={len(alabels)}:normalize=0,alimiter=limit=0.85[aout]")
+    fc.append("".join(alabels) + f"amix=inputs={len(alabels)}:normalize=0,alimiter=limit=0.8[aout]")
 
 cmd += ["-filter_complex", ";".join(fc), "-map", "[vout]"]
 if alabels:

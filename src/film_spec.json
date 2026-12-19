@@ -1,0 +1,375 @@
+{
+ "frames_dir": "renders/film/frames",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "duration": 69.0,
+ "out": "renders/nervous-system-v1.mp4",
+ "tmp_dir": "renders/film/captions",
+ "music": "assets/audio/music_film_70s.wav",
+ "music_gain_db": -13.5,
+ "voice_gain_db": 0,
+ "voice": [
+  {
+   "src": "assets/audio/voiceover_v1_norm.wav",
+   "start_in": 0.0,
+   "end_in": 66.6,
+   "at": 0.4
+  }
+ ],
+ "footer": "Simplified illustration",
+ "title": "The Nervous System",
+ "comment": "Educational illustration, not medical advice; sizes, speeds and timing are simplified. Anatomy: BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International, adapted. Voice: AI-generated (ElevenLabs). Music: synthesized in code.",
+ "captions": [
+  {
+   "t0": 0.4,
+   "t1": 3.4,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Your body runs on",
+      "w"
+     ]
+    ],
+    [
+     [
+      "messages.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 4.0,
+   "t1": 7.5,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Brain + spinal cord =",
+      "w"
+     ]
+    ],
+    [
+     [
+      "central nervous system",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 8.1,
+   "t1": 12.4,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Nerves branching out =",
+      "w"
+     ]
+    ],
+    [
+     [
+      "peripheral nervous system",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 13.0,
+   "t1": 17.9,
+   "tag": "MAGNIFIED VIEW",
+   "lines": [
+    [
+     [
+      "About 86 billion neurons",
+      "w"
+     ]
+    ],
+    [
+     [
+      "in the brain \u00b7 one estimate",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 18.3,
+   "t1": 21.6,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "A neuron's electrical signal",
+      "w"
+     ]
+    ],
+    [
+     [
+      "travels along its axon.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 22.1,
+   "t1": 24.8,
+   "tag": "SLOW MOTION",
+   "lines": [
+    [
+     [
+      "Myelin insulates the axon.",
+      "w"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 24.8,
+   "t1": 26.8,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Action potentials form at",
+      "w"
+     ]
+    ],
+    [
+     [
+      "gaps called nodes.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 26.8,
+   "t1": 28.6,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Signals travel faster.",
+      "w"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 28.8,
+   "t1": 32.4,
+   "tag": "MAGNIFIED VIEW \u00b7 GAP ENLARGED",
+   "lines": [
+    [
+     [
+      "At a synapse,",
+      "w"
+     ]
+    ],
+    [
+     [
+      "the signal turns chemical.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 32.9,
+   "t1": 37.2,
+   "tag": "MAGNIFIED VIEW \u00b7 GAP ENLARGED",
+   "lines": [
+    [
+     [
+      "Messenger molecules cross",
+      "w"
+     ]
+    ],
+    [
+     [
+      "the gap and bind receptors.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 37.7,
+   "t1": 41.7,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Sensory neurons: signals",
+      "w"
+     ]
+    ],
+    [
+     [
+      "toward brain and spinal cord.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 42.2,
+   "t1": 45.9,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Motor neurons: commands",
+      "w"
+     ]
+    ],
+    [
+     [
+      "out to muscles and glands.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 46.3,
+   "t1": 51.0,
+   "tag": "SLOW MOTION",
+   "lines": [
+    [
+     [
+      "Some reflexes loop",
+      "w"
+     ]
+    ],
+    [
+     [
+      "through the spinal cord.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 51.4,
+   "t1": 53.9,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Autonomic nerves handle",
+      "w"
+     ]
+    ],
+    [
+     [
+      "involuntary functions.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 53.9,
+   "t1": 56.3,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Like heart rate",
+      "w"
+     ]
+    ],
+    [
+     [
+      "and digestion.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 56.8,
+   "t1": 60.0,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Sympathetic: often called",
+      "w"
+     ]
+    ],
+    [
+     [
+      "fight or flight.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 60.0,
+   "t1": 63.5,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Parasympathetic:",
+      "w"
+     ]
+    ],
+    [
+     [
+      "rest and digest.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 64.1,
+   "t1": 66.9,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Billions of cells.",
+      "w"
+     ]
+    ],
+    [
+     [
+      "One network.",
+      "o"
+     ]
+    ]
+   ]
+  },
+  {
+   "t0": 66.9,
+   "t1": 69.0,
+   "tag": null,
+   "lines": [
+    [
+     [
+      "Educational illustration, not medical advice;",
+      "w"
+     ]
+    ],
+    [
+     [
+      "sizes, speeds and timing are simplified.",
+      "w"
+     ]
+    ]
+   ],
+   "size_scale": 0.5
+  }
+ ]
+}
