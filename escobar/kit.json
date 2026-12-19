@@ -1,12 +1,48 @@
-{"case":2,
-"titles":["You're Pablo Escobar. One Phone Call Ends It.","How the World's Most Wanted Man Was Found","He Beat Hundreds of Raids. Then He Made One Phone Call."],
-"hook":"It is July 1992. You are Pablo Escobar, and you have just walked out of the strangest prison in the world. This is the hunt for you, told in second person: the Search Bloc, Centra Spike, Los Pepes, a family refused asylum, and the phone call that gave you away.",
-"disclaimer":"Some parts of this story are still disputed (how you escaped, and who fired the fatal shot). The video says so where it matters.",
-"question":"Which of the three would you have chosen: A, B or C? Tell me in the comments.",
-"pinned":"You get three choices in this video. Which one do you pick, and why? (A, B or C)",
-"tags":["pablo escobar","medellin cartel","how pablo escobar died","pablo escobar documentary","la catedral prison","los pepes","search bloc","centra spike","most wanted","true crime","colombia","history documentary","fugitive","manhunt","1993"],
-"hashtags":["#PabloEscobar","#TrueCrime","#WorldsMostWanted"],
-"sources":["A&E: https://www.aetv.com/articles/pablo-escobar","A&E: https://www.aetv.com/articles/pablo-escobar-death-murder-or-suicide","CNN Educator Guide: https://www.cnn.com/2003/fyi/lesson.plans/05/22/cnnpce.pablo.summaries/","CNN transcript: https://www.cnn.com/TRANSCRIPTS/0011/12/cgs.00.html","CNN, 2001: https://www.cnn.com/2001/SHOWBIZ/books/05/31/killing.pablo/"],
-"credits":"Narration: ElevenLabs (Odysseus voice). All visuals drawn by code. Stylised figures, no likenesses.",
-"notes":["Disputed and labelled in the script: escape route, who fired the fatal shot, 1990 vs 1991 for the La Catedral deal, Los Pepes counts and police collusion.","Estimates labelled as estimates: $30B net worth, ~80% of the cocaine trade, ~4,000 deaths, 20,000+ at the funeral."],
-"next":"Case File #03"}
+{
+ "case": 2,
+ "titles": [
+  "You're Pablo Escobar. One Phone Call Ends It.",
+  "How the World's Most Wanted Man Was Found",
+  "He Beat Hundreds of Raids. Then He Made One Phone Call."
+ ],
+ "hook": "It is July 1992. You are Pablo Escobar, and you have just walked out of the strangest prison in the world. This is the hunt for you, told in second person: the Search Bloc, Centra Spike, Los Pepes, a family refused asylum, and the phone call that gave you away.",
+ "disclaimer": "Some parts of this story are still disputed (how you escaped, and who fired the fatal shot). The video says so where it matters.",
+ "question": "Which of the three would you have chosen: A, B or C? Tell me in the comments.",
+ "pinned": "You get three choices in this video. Which one do you pick, and why? (A, B or C)",
+ "tags": [
+  "pablo escobar",
+  "medellin cartel",
+  "how pablo escobar died",
+  "pablo escobar documentary",
+  "la catedral prison",
+  "los pepes",
+  "search bloc",
+  "centra spike",
+  "most wanted",
+  "true crime",
+  "colombia",
+  "history documentary",
+  "fugitive",
+  "manhunt",
+  "1993"
+ ],
+ "hashtags": [
+  "#PabloEscobar",
+  "#TrueCrime",
+  "#WorldsMostWanted"
+ ],
+ "sources": [
+  "A&E: https://www.aetv.com/articles/pablo-escobar",
+  "A&E: https://www.aetv.com/articles/pablo-escobar-death-murder-or-suicide",
+  "CNN Educator Guide: https://www.cnn.com/2003/fyi/lesson.plans/05/22/cnnpce.pablo.summaries/",
+  "CNN transcript: https://www.cnn.com/TRANSCRIPTS/0011/12/cgs.00.html",
+  "CNN, 2001: https://www.cnn.com/2001/SHOWBIZ/books/05/31/killing.pablo/"
+ ],
+ "credits": "Narration: ElevenLabs (Odysseus voice). All visuals drawn by code. Stylised figures, no likenesses.",
+ "notes": [
+  "Disputed and labelled in the script: escape route, who fired the fatal shot, 1990 vs 1991 for the La Catedral deal, Los Pepes counts and police collusion.",
+  "Estimates labelled as estimates: $30B net worth, ~80% of the cocaine trade, ~4,000 deaths, 20,000+ at the funeral."
+ ],
+ "next": "Case File #03",
+ "subject": "Pablo Escobar"
+}

@@ -5,7 +5,7 @@ chapters.txt = the stdout of chapters.py"""
 import json, sys
 k = json.load(open(sys.argv[1])); ch = open(sys.argv[2]).read().strip()
 tags = ", ".join(k["tags"]); n = len(", ".join(k["tags"]))
-md = f"""# POST KIT: CASE FILE #{k['case']:02d}
+md = f"""# POST KIT: {k['subject'].upper()} (CASE FILE #{k['case']:02d})
 
 ## 1. TITLE (pick one; first is recommended)
 """ + "\n".join(f"{i+1}. {t}" for i, t in enumerate(k["titles"])) + f"""
@@ -40,6 +40,9 @@ Sources:
 - Add end-screen elements in the last 10 seconds: left slot = latest video, right slot = subscribe ({k['next']} is next).
 - Playlist: World's Most Wanted.
 
-## 6. NOTES FOR ME
+## 6. FILES
+- Video: {k['subject'].lower().replace(' ','-')}-final.mp4
+
+## 7. NOTES FOR ME
 """ + "\n".join("- " + x for x in k["notes"]) + "\n"
 open(sys.argv[3], "w").write(md); print(md[:300])

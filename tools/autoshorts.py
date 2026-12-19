@@ -6,7 +6,7 @@ Exports 1080x1920 (blurred fill, sharp video centred) with a headline bar. Capti
 import json, re, subprocess, sys, os
 d, vid, out = sys.argv[1:4]; count = int(sys.argv[4]) if len(sys.argv) > 4 else 3
 lead = float(sys.argv[5]) if len(sys.argv) > 5 else 0; head = sys.argv[6] if len(sys.argv) > 6 else "WORLD'S MOST WANTED"
-W = json.loads(re.sub(r'^window\.WORDS=', '', open(f"{d}/words.js").read().strip().rstrip(';')))
+W = json.loads(re.sub(r'^window\.WORDS\s*=\s*', '', open(f"{d}/words.js").read().strip().rstrip(';')))
 starts = [float(l.split()[0]) for l in open(f"{d}/scenes.txt") if l.strip()]
 ends = [w["e"] for w in W if re.search(r'[.?!]["”]?$', w["w"])]
 KEY = re.compile(r"\b(million|billion|thousand|dead|killed|kill|phone|call|shot|escape|prison|never|secret|trapped|cornered|betray|hundred|choose|choice|last|only)\b", re.I)
@@ -17,7 +17,7 @@ def score(a, b):
     return s, txt
 cands = []
 for a in starts:
-    if a < 12: continue
+    if a < float(os.environ.get('MIN_START', 12)): continue
     for e in ends:
         if 22 <= e - a <= 40: cands.append((score(a, e)[0] - abs((e - a) - 30) * 0.1, a, e))
 cands.sort(reverse=True); picked = []

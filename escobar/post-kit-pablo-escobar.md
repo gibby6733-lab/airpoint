@@ -1,4 +1,4 @@
-# POST KIT: CASE FILE #02
+# POST KIT: PABLO ESCOBAR (CASE FILE #02)
 
 ## 1. TITLE (pick one; first is recommended)
 1. You're Pablo Escobar. One Phone Call Ends It.
@@ -49,6 +49,9 @@ You get three choices in this video. Which one do you pick, and why? (A, B or C)
 - Add end-screen elements in the last 10 seconds: left slot = latest video, right slot = subscribe (Case File #03 is next).
 - Playlist: World's Most Wanted.
 
-## 6. NOTES FOR ME
+## 6. FILES
+- Video: pablo-escobar-final.mp4
+
+## 7. NOTES FOR ME
 - Disputed and labelled in the script: escape route, who fired the fatal shot, 1990 vs 1991 for the La Catedral deal, Los Pepes counts and police collusion.
 - Estimates labelled as estimates: $30B net worth, ~80% of the cocaine trade, ~4,000 deaths, 20,000+ at the funeral.
