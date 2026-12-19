@@ -157,7 +157,7 @@ const COP = (k, cx, cy, sc, T, o = {}) => { CAST.person(k, cx, cy, sc, T, Object
 let NOISE = null, SMALL = null;
 const lookup = () => { if (!NOISE) { NOISE = document.createElement('canvas'); NOISE.width = NOISE.height = 256; const c = NOISE.getContext('2d'), d = c.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const v = 90 + Math.floor(Math.random() * 120); d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; } c.putImageData(d, 0, 0); SMALL = document.createElement('canvas'); SMALL.width = 480; SMALL.height = 270; } };
 const polish = (k, s) => { lookup(); const x = k.x, cv = x.canvas; const sc = SMALL.getContext('2d'); sc.drawImage(cv, 0, 0, 480, 270); sc.globalCompositeOperation = 'copy'; sc.filter = 'blur(2px)'; sc.drawImage(SMALL, 0, 0); sc.filter = 'none'; sc.globalCompositeOperation = 'source-over'; x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = 0.28; x.imageSmoothingEnabled = true; x.drawImage(SMALL, 0, 0, 1920, 1080); x.restore(); x.save(); x.globalCompositeOperation = 'soft-light'; x.globalAlpha = 0.5; const ox = (Math.floor(s.T * 24) * 71) % 256, oy = (Math.floor(s.T * 24) * 37) % 256; const pat = x.createPattern(NOISE, 'repeat'); x.translate(-ox, -oy); x.fillStyle = pat; x.fillRect(ox, oy, 1920, 1080); x.restore(); x.save(); x.globalCompositeOperation = 'soft-light'; const g = x.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, 'rgba(70,120,160,.38)'); g.addColorStop(0.55, 'rgba(120,110,120,.1)'); g.addColorStop(1, 'rgba(255,150,70,.30)'); x.fillStyle = g; x.fillRect(0, 0, 1920, 1080); x.restore(); };
-const fx = (k, s) => { const x = k.x, g = x.createRadialGradient(960, 540, 420, 960, 540, 1150); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = g; x.fillRect(0, 0, 1920, 1080); const f = Math.floor(s.T * 24); x.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 160; i++) x.fillRect(k.rnd(i + f * 13) * 1920, k.rnd(i + f * 29 + 7) * 1080, 2, 2); k.text("WORLD'S MOST WANTED", 1740, 1040, 22, { color: k.P.ink, a: 0.35, track: 5 }); const fl = Math.max(0, 1 - s.t / 0.14); if (fl > 0) { x.fillStyle = `rgba(255,244,220,${0.32 * fl})`; x.fillRect(0, 0, 1920, 1080); for (let i = 0; i < 5; i++) { x.fillStyle = `rgba(255,255,255,${0.12 * fl})`; x.fillRect(0, k.rnd(i + Math.floor(s.T * 30)) * 1080, 1920, 3 + i * 2); } } caps(k, s); };
+const fx = (k, s) => { const x = k.x, g = x.createRadialGradient(960, 540, 420, 960, 540, 1150); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = g; x.fillRect(0, 0, 1920, 1080); const f = Math.floor(s.T * 24); x.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 160; i++) x.fillRect(k.rnd(i + f * 13) * 1920, k.rnd(i + f * 29 + 7) * 1080, 2, 2); k.text("WORLD'S MOST WANTED", 1740, 1040, 22, { color: k.P.ink, a: 0.35, track: 5 }); const fl = Math.max(0, 1 - s.t / 0.14); if (fl > 0) { x.fillStyle = `rgba(255,244,220,${0.32 * fl})`; x.fillRect(0, 0, 1920, 1080); for (let i = 0; i < 5; i++) { x.fillStyle = `rgba(255,255,255,${0.12 * fl})`; x.fillRect(0, k.rnd(i + Math.floor(s.T * 30)) * 1080, 1920, 3 + i * 2); } } lowerThird(k, s); caps(k, s); };
 let CAPG = null;
 const caps = (k, s) => { const W = window.WORDS; if (!W) return; if (!CAPG) { CAPG = []; let cur = []; W.forEach((w, i) => { cur.push(w); const end = /[.?!,]$/.test(w.w) || cur.length >= 4; if (end) { CAPG.push(cur); cur = []; } }); if (cur.length) CAPG.push(cur); } const T = s.T; const g = CAPG.find(a => T >= a[0].s - 0.05 && T <= a[a.length - 1].e + 0.35); if (!g) return; const x = k.x; x.save(); x.font = '900 72px "Inter","Segoe UI",Arial,sans-serif'; x.textBaseline = 'middle'; x.lineJoin = 'round'; const words = g.map(w => w.w.replace(/[,.]$/g, '').toUpperCase()), gap = 34, ws = words.map(t => x.measureText(t).width), tot = ws.reduce((a, b) => a + b, 0) + gap * (words.length - 1); let px = 960 - tot / 2; const pop = k.ease(k.clamp((T - g[0].s + 0.05) / 0.15)); x.globalAlpha = pop; words.forEach((t, i) => { const w = g[i], on = T >= w.s && T < w.e + 0.05, cx = px + ws[i] / 2; x.save(); x.translate(cx, 975 + (1 - pop) * 14); const sc = on ? 1.06 : 1; x.scale(sc, sc); x.lineWidth = 14; x.strokeStyle = 'rgba(0,0,0,.92)'; x.textAlign = 'center'; x.strokeText(t, 0, 0); x.fillStyle = on ? '#ffc857' : '#ffffff'; x.fillText(t, 0, 0); x.restore(); px += ws[i] + gap; }); x.restore(); };
 // ---- noir documentary look: silhouettes with rim light, cast shadows, light beams, rain, fog, wet reflections, map/radar graphics
@@ -182,6 +182,43 @@ const NOIR = {
   'ive got him': (k, s) => { k.bg('#0b1220', '#06090f', '#010203'); const x = k.x; NR.blinds(k, 0, 0, 1920, 1080, 0.22, s.T); const fl = Math.sin(s.T * 9) > 0; k.glow(960, 540, 900, fl ? 'rgba(229,72,60,.30)' : 'rgba(229,72,60,.08)'); push(k, s, 1, 1.12, 960, 700, () => { NR.sil(k, 720, 1100, 4.4, s.T, { lit: '#ff7a68', sd: -1, cap: true }); CAST.headset(k, 720, 204, 1.45); }); k.text('"I\'VE GOT HIM."', 1300, 470, 150, { a: k.ease(s.t / 0.25) }); },
   'race': (k, s) => { nBg(k, s.T); NR.map(k, s.T, 960, 500, 1.0); NR.sweep(k, s.T, 960, 500, 520); const p = [1160, 420]; k.alpha(k.ease(s.t / 0.6), () => { CAST.pin(k, p[0], p[1] + 30, 1, k.P.hot, 16); k.rings(p[0], p[1], s.T, { n: 3, r: 120, color: '#ff5a48', lw: 4 }); }); CAST.clock(k, 1640, 190, 100, 1, k.mix(0, 59, s.p * 3)); k.text('A RACE', 460, 110, 110, { a: k.ease(s.t / 0.4) }); },
   'five minutes': (k, s) => { nBg(k, s.T); NR.map(k, s.T, 960, 500, 1.0); NR.sweep(k, s.T, 960, 500, 520); const v = k.ease(s.on('five minutes', 3.0)), r = k.mix(480, 120, v), x = k.x; x.strokeStyle = k.P.hot; x.lineWidth = 6; x.setLineDash([22, 14]); x.beginPath(); x.arc(1160, 420, r, 0, k.TAU); x.stroke(); x.setLineDash([]); CAST.pin(k, 1160, 450, 1, k.P.hot, 16); k.count(5, 'MINUTES', 460, 150, s.on('five minutes', 1.2), { size: 150 }); },
+};
+// Name / date lower-thirds. Resolved once from window.WORDS by phrase (letters only), in order.
+const LT_ITEMS = [
+  ['You are Pablo Escobar', 'PABLO ESCOBAR', 'MEDELLÍN CARTEL · JULY 1992'],
+  ['the Moncada brothers', 'THE MONCADA BROTHERS', 'CARTEL ASSOCIATES'],
+  ['César Gaviria', 'CÉSAR GAVIRIA', 'PRESIDENTIAL CANDIDATE'],
+  ['called the Search Bloc', 'THE SEARCH BLOC', 'COLOMBIAN POLICE TASK FORCE'],
+  ['called Centra Spike', 'CENTRA SPIKE', 'U.S. ARMY SIGNALS UNIT'],
+  ['call themselves Los Pepes', 'LOS PEPES', 'PERSECUTED BY PABLO ESCOBAR · 1993'],
+  ['the second of December', 'DECEMBER 2, 1993', 'MEDELLÍN, COLOMBIA'],
+  ['nicknamed El Limón', 'EL LIMÓN', 'YOUR BODYGUARD'],
+];
+let LTR = null;
+const ltNorm = s => s.toLowerCase().replace(/[^a-zà-ÿ]/g, '');
+const ltResolve = () => {
+  LTR = []; const W = window.WORDS || []; let from = 0;
+  for (const [ph, name, sub] of LT_ITEMS) {
+    const pw = ph.split(/\s+/).map(ltNorm);
+    for (let i = from; i < W.length; i++) {
+      if (pw.every((p, j) => W[i + j] && ltNorm(W[i + j].w) === p)) { LTR.push({ t: W[i + pw.length - 1].s, name, sub }); from = i + pw.length; break; }
+    }
+  }
+};
+const lowerThird = (k, s) => {
+  if (!LTR) ltResolve();
+  const L = LTR.find(a => s.T >= a.t - 0.1 && s.T < a.t + 3.6); if (!L) return;
+  const t = s.T - (L.t - 0.1), dur = 3.7, x = k.x;
+  const inn = k.ease(k.clamp(t / 0.45)), out = k.ease(k.clamp((dur - t) / 0.4)), v = Math.min(inn, out);
+  const bx = 90, by = 790, w = 640, h = 118, off = (1 - v) * -(w + 120);
+  x.save(); x.translate(off, 0);
+  x.fillStyle = 'rgba(6,10,16,.82)'; x.fillRect(bx, by, w, h);
+  x.fillStyle = '#e5483c'; x.fillRect(bx, by, 8, h);
+  x.fillStyle = 'rgba(255,200,87,.9)'; x.fillRect(bx + 8, by + h - 3, w * k.ease(k.clamp(t / 0.9)), 3);
+  x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  x.font = '900 46px "Inter","Segoe UI",Arial,sans-serif'; x.fillStyle = '#efe8d8'; x.fillText(L.name, bx + 30, by + 56);
+  x.font = '700 24px "Inter","Segoe UI",Arial,sans-serif'; x.fillStyle = '#ffc857'; x.fillText(L.sub, bx + 30, by + 94);
+  x.restore();
 };
 const SC1 = [
   Q('hook july 1992', 0, (k, s) => { push(k, s, 1, 1.08, 960, 600, () => { CAST.compound(k, s.T); }); k.text('JULY 1992', 960, 170, 130, { a: k.ease(s.t / 0.8) }); }),

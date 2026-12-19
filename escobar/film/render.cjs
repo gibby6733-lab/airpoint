@@ -12,7 +12,7 @@ const os = require('node:os');
 
 const args = process.argv.slice(2);
 const opt = n => { const i = args.indexOf('--' + n); return i < 0 ? null : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
-const outDir = path.join(__dirname, 'out');
+const outDir = process.env.OUT ? path.resolve(process.env.OUT) : path.join(__dirname, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 
 (async () => {
@@ -21,7 +21,7 @@ fs.mkdirSync(outDir, { recursive: true });
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(pathToFileURL(path.join(__dirname, 'index.html')).href + '?render=1');
+    await page.goto(pathToFileURL(path.join(__dirname, process.env.PAGE || 'index.html')).href + '?render=1' + (process.env.QS || ''));
     await page.evaluate(() => window.READY).catch(e => errors.push(e.message));
     if (errors.length) throw new Error(errors.join('\n'));
     return page;
