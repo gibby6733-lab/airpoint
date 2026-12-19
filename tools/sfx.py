@@ -5,7 +5,7 @@ sc = []
 for l in open(sys.argv[1]):
     m = re.match(r'\s*([\d.]+)\s+([\d.]+) s\s+(.*)', l)
     if m: sc.append((float(m[1]), float(m[2]), m[3].strip()))
-dur = float(sys.argv[3]); n = int(dur * sr); t = np.arange(n) / sr
+t0 = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0; sc = [(a - t0, d, nm) for a, d, nm in sc if a + d > t0]; dur = float(sys.argv[3]) - t0; n = int(dur * sr); t = np.arange(n) / sr
 rng = np.random.default_rng(7)
 def lp(x, a):  # one-pole lowpass
     y = np.empty_like(x); s = 0.0
@@ -47,6 +47,7 @@ def ring(at, count=3):
         if i >= n: continue
         L = min(L, n - i); k = np.arange(L) / sr; fx[i:i + L] += 0.25 * (np.sin(2 * np.pi * 1400 * k) + np.sin(2 * np.pi * 1700 * k)) * np.exp(-k / 0.5) * (np.sin(2 * np.pi * 18 * k) > 0)
 for a, d, name in sc:
+    a = max(a, 0.0)
     if a > dur: break
     if re.search(r'hunt begins|who you are|now the hunt|honest part|honest ending|so let me ask|december 2|escobar is dead|what we do know', name): whoosh(max(0, a - 0.2), 0.5, 0.35)
     if re.search(r'hunt begins|honest|ive got him|escobar is dead|fugitive|experiment|never|stamp|too late|gone|shootout|burst', name): impact(a, 0.9)
