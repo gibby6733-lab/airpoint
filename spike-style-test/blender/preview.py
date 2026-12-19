@@ -1,5 +1,5 @@
 import sys, time, bpy
-sys.path.insert(0, ''+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'')
+sys.path.insert(0, '/tmp/claude-0/s/102028347533/scratchpad/blender')
 import cityset as cs
 s = cs.reset(); s.cycles.samples = 20
 cam, tgt = cs.camera((0,-8,2), (0,40,3))

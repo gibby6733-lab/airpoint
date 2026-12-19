@@ -1,7 +1,6 @@
 import bpy, bmesh, math, random, os
 from mathutils import Vector
-import os
-D = os.path.dirname(os.path.abspath(__file__)) + '/'
+D = '/tmp/claude-0/s/102028347533/scratchpad/blender/'
 random.seed(7)
 YEL=(1.0,0.62,0.02); TEAL=(0.05,0.35,0.28); BRICK=(0.45,0.08,0.04)
 
