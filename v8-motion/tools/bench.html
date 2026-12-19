@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><body style="margin:0">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const W=1080,H=1920;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
+const gl=r.getContext();const dbg=gl.getExtension('WEBGL_debug_renderer_info');
+const s=new THREE.Scene();s.background=new THREE.Color('#f3f4f3');
+const pm=new THREE.PMREMGenerator(r);s.environment=pm.fromScene(new THREE.Scene(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,100);cam.position.set(0,3,10);cam.lookAt(0,0,0);
+const l=new THREE.DirectionalLight(0xffffff,3);l.position.set(-4,8,6);l.castShadow=true;l.shadow.mapSize.set(2048,2048);s.add(l);
+const m=new THREE.MeshPhysicalMaterial({color:'#b8bdc2',metalness:.88,roughness:.5});
+const N=+new URLSearchParams(location.search).get('n')||200;
+for(let i=0;i<N;i++){const g=new THREE.TorusKnotGeometry(.3,.1,128,24);const o=new THREE.Mesh(g,m);o.position.set((i%10-4.5)*.6,(Math.floor(i/10)%10-4.5)*.6,-Math.floor(i/100));o.castShadow=o.receiveShadow=true;s.add(o);}
+r.render(s,cam);
+const t=[];for(let i=0;i<3;i++){const a=performance.now();r.render(s,cam);const px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);t.push(performance.now()-a);}
+window.RESULT={renderer:dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'?',webgl2:r.capabilities.isWebGL2,tris:r.info.render.triangles,ms:t};
+</script>

@@ -1,0 +1,11 @@
+{
+  "name": "v8-the-art-of-motion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "gpu-check": "node tools/gpu-check.mjs"
+  },
+  "dependencies": { "three": "^0.170.0" }
+}
