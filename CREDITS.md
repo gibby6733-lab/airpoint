@@ -1,18 +1,17 @@
-# Credits (DRAFT)
+# Credits and limitations — "The Nervous System" (nervous-system-v1.mp4)
 
 ## Anatomy
-Human anatomy meshes (brain, skin, heart, stomach) from BodyParts3D: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International" (https://creativecommons.org/licenses/by/4.0/). Source: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/ . Changes: rescaled, re-oriented, recoloured and re-lit; rendered with Blender.
+- Skin, brain, heart and stomach meshes: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International. Changes: reduced meshes, re-materialed, a shader mask hides the pelvic region of the skin (stylisation), faded skin for brain shots.
+- Spinal cord, nerves, neurons, myelin, synapse, reflex arc, hand: built in code. SIMPLIFIED illustrations, not anatomical models.
 
-Neurons, synapses, myelin, nerve trunks, spinal cord and all motion are original, created in code for this video and simplified for illustration.
+## Audio
+- Voiceover: AI-generated speech (ElevenLabs, "Professor Helen - Warm Educator"). Disclose as AI voice. ElevenLabs commercial/licence terms have NOT been checked — please verify before monetised use.
+- Music: synthesized ambient pad generated in code (no third-party material).
 
-## Voiceover
-Narration is an AI-generated voice (ElevenLabs, voice "Professor Helen - Warm Educator"), reading a script written for this video.
+## Other
+- Font: Inter (SIL OFL).
+- Video is rendered by code (Blender Cycles); no AI video generation, no stock footage.
+- Medical claims were NOT reviewed by a clinician; web verification was limited (all claims marked "verify" in analysis/). Footer text: "Educational illustration, not medical advice; sizes, speeds and timing are simplified."
 
-## Music
-Original ambient music synthesized in code for this video. (Not yet made.)
-
-## Medical sources (all still to be verified against the full pages; see analysis/MEDICAL_BRIEF.md)
-NICHD; MSD Manual; Azevedo et al. 2009 (PubMed 19226510); NCBI Bookshelf NBK526047, NBK27911, NBK10921; StatPearls (NBK539845, withdrawal reflex).
-
-## Disclaimer
-Educational illustration, not medical advice; sizes, speeds and timing are simplified. Not reviewed by a clinician.
+## Suggested post credit
+Anatomy: BodyParts3D, © DBCLS, CC BY 4.0. AI voiceover. Educational illustration, not medical advice.
