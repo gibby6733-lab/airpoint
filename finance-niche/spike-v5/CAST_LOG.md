@@ -30,3 +30,6 @@ Scientist A (white coat, teal shirt, orange tie, glasses, brown hair bun), Profe
 
 ## Video 09 - Mummy Brown (all NEW cast)
 Rossetti-style painter (long dark hair, moustache, olive smock, rust tie); Burne-Jones-style painter (ginger-brown hair, round glasses, plum velvet jacket, gold tie); pigment-mill worker (flat cap, grey-green overalls, grit face); gallery lady (long auburn hair, teal dress); gallery critic (white-grey hair, moustache, glasses, rust striped suit); colourman shopkeeper (white hair, glasses, olive suit).
+
+## Video 10 - Radithor (all NEW cast)
+Doctor Bailey (orange striped suit, flat cap, moustache); shop customer (maroon coat, pill hat, bun); works worker (blue overalls); Eben Byers (tan golf suit, green cap; white pyjamas in the ward); caddy; ward doctor (lab coat, round glasses, grey hair); lab technician.
