@@ -121,7 +121,7 @@ def taxi(loc, body=YEL, roof=True, driver=None, cam=None):
     if driver and roof: figure('drv', driver, (ox-.45, oy+.05, -.38), 2.4, cam)
 
 def rotor(x, y):
-    steel = mat('steel', (.22,.23,.26), .45, .7); dark = mat('dk', (.04,.04,.05), .5)
+    steel = mat('steel', (.5,.52,.58), .35, .6); dark = mat('dk', (.04,.04,.05), .5)
     cyl('rotor', (x+.1, y, .38), .27, .03, steel, (0,math.pi/2,0), 48)
     for i in range(14):
         a = i/14*6.283; cyl('hole', (x+.085, y+math.cos(a)*.17, .38+math.sin(a)*.17), .03, .045, mat('hole',(0,0,0),1), (0,math.pi/2,0), 12)
@@ -211,9 +211,12 @@ def city():
         t = i/27
         for (yy,zz) in [(55-3.3+6.6*t, 8.0), (55-3.3+6.6*t, 3.05)]:
             bpy.ops.mesh.primitive_uv_sphere_add(location=(-8.38,yy,zz), radius=.07, segments=8, ring_count=6); bpy.context.object.data.materials.append(bulb)
-    text3d('sgt', 'DAYS SINCE LAST CRASH', (-8.42,55,7.2), .48, mat('wtxt',(1,1,1),.4,emit=(1,1,1),es=2))
+    wt = mat('wtxt',(1,1,1),.4,emit=(1,1,1),es=2)
+    text3d('sgt1', 'DAYS SINCE', (-8.42,55,7.75), .62, wt)
+    text3d('sgt2', 'LAST CRASH', (-8.42,55,7.05), .62, wt)
     box('dgb', (-8.42,55,5.1), (.1,3.4,2.5), mat('blk',(.02,.02,.02),.6))
     text3d('dig', '2', (-8.36,55,5.1), 2.0, mat('wtxt',(1,1,1),.4,emit=(1,1,1),es=3))
+    text3d('dig0', '0', (-8.36,55,5.1), 2.0, mat('wtxt',(1,1,1),.4,emit=(1,1,1),es=3))
 
 def lights():
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(68), 0, math.radians(35)))
