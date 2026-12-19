@@ -1,0 +1,119 @@
+{
+ "results": [
+  {
+   "check": "cam speed = crank/2",
+   "ok": true,
+   "detail": "cam_angle(phi)=phi/2 for all sampled angles"
+  },
+  {
+   "check": "one valve event per 720 deg",
+   "ok": true,
+   "detail": "each of 16 lobes opens at most once per cycle"
+  },
+  {
+   "check": "piston position = crank-slider",
+   "ok": true,
+   "detail": "max error vs circle/line construction 1.42e-13 mm"
+  },
+  {
+   "check": "stroke from geometry",
+   "ok": true,
+   "detail": "TDC 198.000 BDC 106.000 stroke 92.000 mm"
+  },
+  {
+   "check": "rod length constant",
+   "ok": true,
+   "detail": "max |length-152| = 1.42e-13 mm"
+  },
+  {
+   "check": "bank-frame pin position",
+   "ok": true,
+   "detail": "max error 1.28e-13 mm"
+  },
+  {
+   "check": "firing order 1-8-4-3-6-5-7-2",
+   "ok": true,
+   "detail": "derived order [1, 8, 4, 3, 6, 5, 7, 2]"
+  },
+  {
+   "check": "even 90 deg firing interval",
+   "ok": true,
+   "detail": "intervals [90.0, 90.0, 90.0, 90.0, 90.0, 90.0, 90.0, 90.0]"
+  },
+  {
+   "check": "four-stroke sequence (all 8 cylinders)",
+   "ok": true,
+   "detail": "power down/closed, exhaust up/E open, intake down/I open, compression up/closed []"
+  },
+  {
+   "check": "valve events and peak lift",
+   "ok": true,
+   "detail": "degrees after firing TDC: intake opens 357.50 closes 582.75 peak 11.000 mm; exhaust opens 137.50 closes 362.75 peak 10.500 mm (0.1 mm threshold)"
+  },
+  {
+   "check": "lobe polygon support = design follower motion",
+   "ok": true,
+   "detail": "max |polygon follower - design| = 0.0000 mm over 16 lobes"
+  },
+  {
+   "check": "valve lift from polygon = design lift",
+   "ok": true,
+   "detail": "max valve-lift error 0.0000 mm"
+  },
+  {
+   "check": "lobe is convex (flat follower valid)",
+   "ok": true,
+   "detail": "min radius of curvature h+h'' = 5.14 mm"
+  },
+  {
+   "check": "follower contact stays on the lifter face",
+   "ok": true,
+   "detail": "max contact offset 11.16 mm, lifter face radius 13.0 mm"
+  },
+  {
+   "check": "pushrod length constant",
+   "ok": true,
+   "detail": "max error 5.68e-14 mm"
+  },
+  {
+   "check": "rocker pad stays on valve tip",
+   "ok": true,
+   "detail": "max lateral pad travel 1.36 mm (tip radius 4 mm)"
+  },
+  {
+   "check": "valve to piston clearance",
+   "ok": true,
+   "detail": "minimum 3.77 mm (cyl 1 I valve at crank 407.5)"
+  },
+  {
+   "check": "spring never coil-binds",
+   "ok": true,
+   "detail": "installed 39.0 mm, at max lift 28.0 mm, solid height 23.8 mm"
+  }
+ ],
+ "valve_events": [
+  [
+   "I",
+   357.5,
+   582.75,
+   11.0
+  ],
+  [
+   "E",
+   137.5,
+   362.75,
+   10.5
+  ]
+ ],
+ "pushrod_length": 148.95238087161624,
+ "firing_derived": {
+  "1": 45.0,
+  "2": 675.0,
+  "3": 315.0,
+  "4": 225.0,
+  "5": 495.0,
+  "6": 405.0,
+  "7": 585.0,
+  "8": 135.0
+ }
+}

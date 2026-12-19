@@ -1,0 +1,250 @@
+{
+ "frames": [
+  0,
+  1799
+ ],
+ "pairs_tested_exactly": 683051,
+ "intersecting_pairs": {},
+ "camera_closest_to_any_part": {
+  "mm": 119.44,
+  "part": "crank",
+  "frame": 826
+ },
+ "camera_lowest_above_floor": {
+  "mm": 158.6,
+  "frame": 863
+ },
+ "min_distance_mm": {
+  "piston skirt/rings vs bore wall (block)": {
+   "mm": 0.1,
+   "at": [
+    "piston_2",
+    "block",
+    39,
+    651.5
+   ]
+  },
+  "piston vs own connecting rod": {
+   "mm": 1.1,
+   "at": [
+    "piston_6",
+    "rod_6",
+    0,
+    0.0
+   ]
+  },
+  "piston vs crankshaft counterweights": {
+   "mm": 8.113,
+   "at": [
+    "piston_1",
+    "crank",
+    1254,
+    4187.2
+   ]
+  },
+  "rod vs crankshaft (webs, pins)": {
+   "mm": 1.0,
+   "at": [
+    "rod_4",
+    "crank",
+    0,
+    0.0
+   ]
+  },
+  "rod vs block (sleeve bottoms)": {
+   "mm": 10.88,
+   "at": [
+    "rod_4",
+    "block",
+    420,
+    1485.0
+   ]
+  },
+  "rod vs bedplate": {
+   "mm": 18.0,
+   "at": [
+    "rod_1",
+    "bedplate",
+    0,
+    0.0
+   ]
+  },
+  "rod cap vs crankshaft (pin, webs)": {
+   "mm": 1.0,
+   "at": [
+    "rodcap_4",
+    "crank",
+    0,
+    0.0
+   ]
+  },
+  "rod cap vs bedplate / bearings": {
+   "mm": 6.084,
+   "at": [
+    "rodcap_7",
+    "bedplate",
+    402,
+    1485.0
+   ]
+  },
+  "rod cap vs rod (split joint)": {
+   "mm": 1.523,
+   "at": [
+    "rodcap_4",
+    "rod_4",
+    90,
+    1209.6
+   ]
+  },
+  "rod vs neighbouring rod on same pin": {
+   "mm": 2.124,
+   "at": [
+    "rod_5",
+    "rod_6",
+    3,
+    57.0
+   ]
+  },
+  "crankshaft vs bedplate / bearings": {
+   "mm": 1.5,
+   "at": [
+    "crank",
+    "mainbearings",
+    51,
+    812.7
+   ]
+  },
+  "crankshaft vs block": {
+   "mm": 4.5,
+   "at": [
+    "crank",
+    "block",
+    42,
+    693.5
+   ]
+  },
+  "valve vs piston crown": {
+   "mm": 3.767,
+   "at": [
+    "valve_1I",
+    "piston_1",
+    1704,
+    6168.0
+   ]
+  },
+  "valve vs head (guide, pocket)": {
+   "mm": 0.353,
+   "at": [
+    "valve_8I",
+    "head_B",
+    30,
+    518.4
+   ]
+  },
+  "valve spring vs head / retainer": {
+   "mm": 0.461,
+   "at": [
+    "spring_2I",
+    "valve_2I",
+    24,
+    423.9
+   ]
+  },
+  "rocker vs valve / spring": {
+   "mm": 1.768,
+   "at": [
+    "rocker_6I",
+    "valve_6I",
+    0,
+    0.0
+   ]
+  },
+  "rocker vs shaft / pedestals": {
+   "mm": 0.1,
+   "at": [
+    "rocker_2I",
+    "rockershaft_B",
+    210,
+    1440.0
+   ]
+  },
+  "pushrod vs rocker": {
+   "mm": 0.14,
+   "at": [
+    "pushrod_3I",
+    "rocker_3I",
+    12,
+    221.2
+   ]
+  },
+  "pushrod vs lifter": {
+   "mm": 0.137,
+   "at": [
+    "pushrod_4I",
+    "lifter_4I",
+    132,
+    1419.3
+   ]
+  },
+  "pushrod vs head / block": {
+   "mm": 3.187,
+   "at": [
+    "pushrod_8E",
+    "head_B",
+    327,
+    1440.0
+   ]
+  },
+  "lifter vs block (guide tube, valley plate)": {
+   "mm": 0.122,
+   "at": [
+    "lifter_7E",
+    "block",
+    369,
+    1440.0
+   ]
+  },
+  "lifter face vs cam lobe (lash)": {
+   "mm": 0.03,
+   "at": [
+    "lifter_2I",
+    "camshaft",
+    3,
+    57.0
+   ]
+  },
+  "camshaft vs block (bearing rings, plates)": {
+   "mm": 1.29,
+   "at": [
+    "camshaft",
+    "block",
+    444,
+    1575.0
+   ]
+  },
+  "camshaft vs crankshaft": {
+   "mm": 18.858,
+   "at": [
+    "camshaft",
+    "crank",
+    1542,
+    4596.5
+   ]
+  },
+  "wrist pin vs piston bosses / rod": {
+   "mm": 0.05,
+   "at": [
+    "pin_4",
+    "piston_4",
+    423,
+    1485.0
+   ]
+  }
+ },
+ "chunk_seconds": [
+  396.6,
+  295.6,
+  321.6,
+  406.9
+ ]
+}

@@ -1,0 +1,2361 @@
+{
+"sample_rate": 48000,
+"duration_s": 60.0,
+"event_counts": {
+"tick": 75,
+"thump": 37,
+"tock": 74,
+"unseat_rocker": 2,
+"unseat_pushrod": 16,
+"unseat_head": 2,
+"unseat_lifter": 16,
+"unseat_cap": 8,
+"unseat_piston": 8,
+"unseat_bed": 1,
+"seat_bed": 1,
+"seat_piston": 8,
+"seat_cap": 8,
+"seat_lifter": 16,
+"seat_head": 2,
+"seat_pushrod": 16,
+"seat_rocker": 2
+},
+"events": [
+{
+"t": 0.00044121517304238414,
+"kind": "tick",
+"who": "valve7E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 0.01
+},
+{
+"t": 0.07018556996291668,
+"kind": "tick",
+"who": "valve6I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 2.11
+},
+{
+"t": 0.07874517374517397,
+"kind": "thump",
+"who": "cyl1",
+"amp": 1.0,
+"pan": 0.36,
+"frame": 2.36
+},
+{
+"t": 0.08713873745252666,
+"kind": "tock",
+"who": "valve6E",
+"amp": 0.8,
+"pan": 0.64,
+"frame": 2.61
+},
+{
+"t": 0.15853863311829336,
+"kind": "tock",
+"who": "valve4I",
+"amp": 0.8,
+"pan": 0.64,
+"frame": 4.76
+},
+{
+"t": 0.15921329744403587,
+"kind": "tick",
+"who": "valve2E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 4.78
+},
+{
+"t": 0.23126215049990273,
+"kind": "tick",
+"who": "valve5I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 6.94
+},
+{
+"t": 0.2401418365202771,
+"kind": "thump",
+"who": "cyl8",
+"amp": 1.0,
+"pan": 0.64,
+"frame": 7.2
+},
+{
+"t": 0.24881717722724325,
+"kind": "tock",
+"who": "valve5E",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 7.46
+},
+{
+"t": 0.3226896910887195,
+"kind": "tock",
+"who": "valve3I",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 9.68
+},
+{
+"t": 0.3233959172166768,
+"kind": "tick",
+"who": "valve1E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 9.7
+},
+{
+"t": 0.39804973983498654,
+"kind": "tick",
+"who": "valve7I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 11.94
+},
+{
+"t": 0.4072068364903113,
+"kind": "thump",
+"who": "cyl4",
+"amp": 1.0,
+"pan": 0.64,
+"frame": 12.22
+},
+{
+"t": 0.4161615873466089,
+"kind": "tock",
+"who": "valve7E",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 12.48
+},
+{
+"t": 0.4928133991087303,
+"kind": "tock",
+"who": "valve6I",
+"amp": 0.8,
+"pan": 0.64,
+"frame": 14.78
+},
+{
+"t": 0.4935578272010443,
+"kind": "tick",
+"who": "valve8E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 14.81
+},
+{
+"t": 0.5710231092453565,
+"kind": "tick",
+"who": "valve2I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 17.13
+},
+{
+"t": 0.580582711020593,
+"kind": "thump",
+"who": "cyl3",
+"amp": 1.0,
+"pan": 0.36,
+"frame": 17.42
+},
+{
+"t": 0.5898834131932797,
+"kind": "tock",
+"who": "valve2E",
+"amp": 0.8,
+"pan": 0.64,
+"frame": 17.7
+},
+{
+"t": 0.6695968104708957,
+"kind": "tock",
+"who": "valve5I",
+"amp": 0.7995232000000179,
+"pan": 0.36,
+"frame": 20.09
+},
+{
+"t": 0.670394222695618,
+"kind": "tick",
+"who": "valve4E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 20.11
+},
+{
+"t": 0.751082865496882,
+"kind": "tick",
+"who": "valve1I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 22.53
+},
+{
+"t": 0.7610438782731777,
+"kind": "thump",
+"who": "cyl6",
+"amp": 0.9896032000000168,
+"pan": 0.64,
+"frame": 22.83
+},
+{
+"t": 0.7707755789660657,
+"kind": "tock",
+"who": "valve1E",
+"amp": 0.7936480000000083,
+"pan": 0.36,
+"frame": 23.12
+},
+{
+"t": 0.8539069303792438,
+"kind": "tock",
+"who": "valve7I",
+"amp": 0.7889248000000298,
+"pan": 0.36,
+"frame": 25.62
+},
+{
+"t": 0.8547516078271322,
+"kind": "tick",
+"who": "valve3E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 25.64
+},
+{
+"t": 0.9391188533177006,
+"kind": "tick",
+"who": "valve8I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 28.17
+},
+{
+"t": 0.949537151320662,
+"kind": "thump",
+"who": "cyl5",
+"amp": 0.9701113599999589,
+"pan": 0.36,
+"frame": 28.49
+},
+{
+"t": 0.959699447044181,
+"kind": "tock",
+"who": "valve8E",
+"amp": 0.7828191999999836,
+"pan": 0.64,
+"frame": 28.79
+},
+{
+"t": 1.0468591842994577,
+"kind": "tock",
+"who": "valve2I",
+"amp": 0.7777504000000045,
+"pan": 0.64,
+"frame": 31.41
+},
+{
+"t": 1.0477363112699136,
+"kind": "tick",
+"who": "valve6E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 31.43
+},
+{
+"t": 1.1363157806919058,
+"kind": "tick",
+"who": "valve4I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 34.09
+},
+{
+"t": 1.1472413703607578,
+"kind": "thump",
+"who": "cyl7",
+"amp": 0.9495827199999913,
+"pan": 0.36,
+"frame": 34.42
+},
+{
+"t": 1.1579080838379348,
+"kind": "tock",
+"who": "valve4E",
+"amp": 0.7714144000000234,
+"pan": 0.64,
+"frame": 34.74
+},
+{
+"t": 1.2496663920379818,
+"kind": "tock",
+"who": "valve1I",
+"amp": 0.7661152000000148,
+"pan": 0.36,
+"frame": 37.49
+},
+{
+"t": 1.2506035091460177,
+"kind": "tick",
+"who": "valve5E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 37.52
+},
+{
+"t": 1.3441190437903712,
+"kind": "tick",
+"who": "valve3I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 40.32
+},
+{
+"t": 1.3556551440329219,
+"kind": "thump",
+"who": "cyl2",
+"amp": 0.9280172800000088,
+"pan": 0.64,
+"frame": 40.67
+},
+{
+"t": 1.36696759647087,
+"kind": "tock",
+"who": "valve3E",
+"amp": 0.7593184000000037,
+"pan": 0.36,
+"frame": 41.01
+},
+{
+"t": 1.4640970188021012,
+"kind": "tock",
+"who": "valve8I",
+"amp": 0.7536735999999802,
+"pan": 0.64,
+"frame": 43.92
+},
+{
+"t": 1.4651025178996433,
+"kind": "tick",
+"who": "valve7E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 43.95
+},
+{
+"t": 1.5644412113200907,
+"kind": "tick",
+"who": "valve6I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 46.93
+},
+{
+"t": 1.576734151329243,
+"kind": "thump",
+"who": "cyl1",
+"amp": 0.9050003200000503,
+"pan": 0.36,
+"frame": 47.3
+},
+{
+"t": 1.588771800334632,
+"kind": "tock",
+"who": "valve6E",
+"amp": 0.7465312000000122,
+"pan": 0.64,
+"frame": 47.66
+},
+{
+"t": 1.692433412926058,
+"kind": "tock",
+"who": "valve4I",
+"amp": 0.7405408000000026,
+"pan": 0.64,
+"frame": 50.77
+},
+{
+"t": 1.6935060351269446,
+"kind": "tick",
+"who": "valve2E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 50.81
+},
+{
+"t": 1.7999335015010032,
+"kind": "tick",
+"who": "valve5I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 54.0
+},
+{
+"t": 1.813112958895513,
+"kind": "thump",
+"who": "cyl8",
+"amp": 0.8805318399999582,
+"pan": 0.64,
+"frame": 54.39
+},
+{
+"t": 1.8260087653885793,
+"kind": "tock",
+"who": "valve5E",
+"amp": 0.7328224000000046,
+"pan": 0.36,
+"frame": 54.78
+},
+{
+"t": 1.9377189327943356,
+"kind": "tock",
+"who": "valve3I",
+"amp": 0.7264863999999944,
+"pan": 0.36,
+"frame": 58.13
+},
+{
+"t": 1.9388843044197377,
+"kind": "tick",
+"who": "valve1E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 58.17
+},
+{
+"t": 2.054163039886182,
+"kind": "tick",
+"who": "valve7I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 61.62
+},
+{
+"t": 2.0684902763561928,
+"kind": "thump",
+"who": "cyl4",
+"amp": 0.8539897600000201,
+"pan": 0.64,
+"frame": 62.05
+},
+{
+"t": 2.0825399568569165,
+"kind": "tock",
+"who": "valve7E",
+"amp": 0.7180767999999953,
+"pan": 0.36,
+"frame": 62.48
+},
+{
+"t": 2.2044608195571977,
+"kind": "tock",
+"who": "valve6I",
+"amp": 0.711049600000013,
+"pan": 0.64,
+"frame": 66.13
+},
+{
+"t": 2.205754869656239,
+"kind": "tick",
+"who": "valve8E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 66.17
+},
+{
+"t": 2.332509899833243,
+"kind": "tick",
+"who": "valve2I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 69.98
+},
+{
+"t": 2.3483496793662773,
+"kind": "thump",
+"who": "cyl3",
+"amp": 0.8249593599999732,
+"pan": 0.36,
+"frame": 70.45
+},
+{
+"t": 2.36386842777502,
+"kind": "tock",
+"who": "valve2E",
+"amp": 0.7019488000000275,
+"pan": 0.64,
+"frame": 70.92
+},
+{
+"t": 2.4994863929867184,
+"kind": "tock",
+"who": "valve5I",
+"amp": 0.6941152000000294,
+"pan": 0.36,
+"frame": 74.98
+},
+{
+"t": 2.5009293879974273,
+"kind": "tick",
+"who": "valve4E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 75.03
+},
+{
+"t": 2.643525370746266,
+"kind": "tick",
+"who": "valve1I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 79.31
+},
+{
+"t": 2.6614643009833263,
+"kind": "thump",
+"who": "cyl6",
+"amp": 0.7926111999999732,
+"pan": 0.64,
+"frame": 79.84
+},
+{
+"t": 2.679094191904177,
+"kind": "tock",
+"who": "valve1E",
+"amp": 0.6837471999999835,
+"pan": 0.36,
+"frame": 80.37
+},
+{
+"t": 2.8343323866011816,
+"kind": "tock",
+"who": "valve7I",
+"amp": 0.6747616000000272,
+"pan": 0.36,
+"frame": 85.03
+},
+{
+"t": 2.8360398258549804,
+"kind": "tick",
+"who": "valve3E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 85.08
+},
+{
+"t": 3.002389755413572,
+"kind": "tick",
+"who": "valve8I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 90.07
+},
+{
+"t": 3.0235766312594836,
+"kind": "thump",
+"who": "cyl5",
+"amp": 0.7550790400000698,
+"pan": 0.36,
+"frame": 90.71
+},
+{
+"t": 3.0444564384061237,
+"kind": "tock",
+"who": "valve8E",
+"amp": 0.6626655999999784,
+"pan": 0.64,
+"frame": 91.33
+},
+{
+"t": 3.231494514946237,
+"kind": "tock",
+"who": "valve2I",
+"amp": 0.6519519999999903,
+"pan": 0.64,
+"frame": 96.94
+},
+{
+"t": 3.233569060254734,
+"kind": "tick",
+"who": "valve6E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 97.01
+},
+{
+"t": 3.4418240745096673,
+"kind": "tick",
+"who": "valve4I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 103.25
+},
+{
+"t": 3.469069235793599,
+"kind": "thump",
+"who": "cyl7",
+"amp": 0.7088377600000473,
+"pan": 0.36,
+"frame": 104.07
+},
+{
+"t": 3.4961016161846845,
+"kind": "tock",
+"who": "valve4E",
+"amp": 0.6366303999999655,
+"pan": 0.64,
+"frame": 104.88
+},
+{
+"t": 3.748945225623882,
+"kind": "tock",
+"who": "valve1I",
+"amp": 0.6221152000000585,
+"pan": 0.36,
+"frame": 112.47
+},
+{
+"t": 3.7519102093817693,
+"kind": "tick",
+"who": "valve5E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 112.56
+},
+{
+"t": 4.069729714449104,
+"kind": "tick",
+"who": "valve3I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 122.09
+},
+{
+"t": 4.1161166477916185,
+"kind": "thump",
+"who": "cyl2",
+"amp": 0.6416531199999911,
+"pan": 0.64,
+"frame": 123.48
+},
+{
+"t": 4.163803372247689,
+"kind": "tock",
+"who": "valve3E",
+"amp": 0.5982688000000199,
+"pan": 0.36,
+"frame": 124.91
+},
+{
+"t": 4.9484704868800415,
+"kind": "tock",
+"who": "valve8I",
+"amp": 0.5529951999999758,
+"pan": 0.64,
+"frame": 148.45
+},
+{
+"t": 5.098,
+"kind": "unseat_rocker",
+"who": "rocker_A",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 152.94
+},
+{
+"t": 5.798,
+"kind": "unseat_rocker",
+"who": "rocker_B",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 173.94
+},
+{
+"t": 7.054,
+"kind": "unseat_pushrod",
+"who": "pushrod1I",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 211.62
+},
+{
+"t": 7.126,
+"kind": "unseat_pushrod",
+"who": "pushrod2I",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 213.78
+},
+{
+"t": 7.198,
+"kind": "unseat_pushrod",
+"who": "pushrod1E",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 215.94
+},
+{
+"t": 7.2700000000000005,
+"kind": "unseat_pushrod",
+"who": "pushrod2E",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 218.1
+},
+{
+"t": 7.3420000000000005,
+"kind": "unseat_pushrod",
+"who": "pushrod3I",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 220.26
+},
+{
+"t": 7.414000000000001,
+"kind": "unseat_pushrod",
+"who": "pushrod4I",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 222.42
+},
+{
+"t": 7.486,
+"kind": "unseat_pushrod",
+"who": "pushrod3E",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 224.58
+},
+{
+"t": 7.558,
+"kind": "unseat_pushrod",
+"who": "pushrod4E",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 226.74
+},
+{
+"t": 7.63,
+"kind": "unseat_pushrod",
+"who": "pushrod5I",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 228.9
+},
+{
+"t": 7.702,
+"kind": "unseat_pushrod",
+"who": "pushrod6I",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 231.06
+},
+{
+"t": 7.774,
+"kind": "unseat_pushrod",
+"who": "pushrod5E",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 233.22
+},
+{
+"t": 7.846,
+"kind": "unseat_pushrod",
+"who": "pushrod6E",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 235.38
+},
+{
+"t": 7.918,
+"kind": "unseat_pushrod",
+"who": "pushrod7I",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 237.54
+},
+{
+"t": 7.99,
+"kind": "unseat_pushrod",
+"who": "pushrod8I",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 239.7
+},
+{
+"t": 8.062,
+"kind": "unseat_pushrod",
+"who": "pushrod7E",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 241.86
+},
+{
+"t": 8.134,
+"kind": "unseat_pushrod",
+"who": "pushrod8E",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 244.02
+},
+{
+"t": 8.934000000000001,
+"kind": "unseat_head",
+"who": "head_A",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 268.02
+},
+{
+"t": 9.684000000000001,
+"kind": "unseat_head",
+"who": "head_B",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 290.52
+},
+{
+"t": 11.344,
+"kind": "unseat_lifter",
+"who": "lifter1I",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 340.32
+},
+{
+"t": 11.404,
+"kind": "unseat_lifter",
+"who": "lifter2I",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 342.12
+},
+{
+"t": 11.464,
+"kind": "unseat_lifter",
+"who": "lifter1E",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 343.92
+},
+{
+"t": 11.524000000000001,
+"kind": "unseat_lifter",
+"who": "lifter2E",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 345.72
+},
+{
+"t": 11.584,
+"kind": "unseat_lifter",
+"who": "lifter3I",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 347.52
+},
+{
+"t": 11.644,
+"kind": "unseat_lifter",
+"who": "lifter4I",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 349.32
+},
+{
+"t": 11.704,
+"kind": "unseat_lifter",
+"who": "lifter3E",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 351.12
+},
+{
+"t": 11.764000000000001,
+"kind": "unseat_lifter",
+"who": "lifter4E",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 352.92
+},
+{
+"t": 11.824,
+"kind": "unseat_lifter",
+"who": "lifter5I",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 354.72
+},
+{
+"t": 11.884,
+"kind": "unseat_lifter",
+"who": "lifter6I",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 356.52
+},
+{
+"t": 11.944,
+"kind": "unseat_lifter",
+"who": "lifter5E",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 358.32
+},
+{
+"t": 12.004,
+"kind": "unseat_lifter",
+"who": "lifter6E",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 360.12
+},
+{
+"t": 12.064,
+"kind": "unseat_lifter",
+"who": "lifter7I",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 361.92
+},
+{
+"t": 12.124,
+"kind": "unseat_lifter",
+"who": "lifter8I",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 363.72
+},
+{
+"t": 12.184000000000001,
+"kind": "unseat_lifter",
+"who": "lifter7E",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 365.52
+},
+{
+"t": 12.244,
+"kind": "unseat_lifter",
+"who": "lifter8E",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 367.32
+},
+{
+"t": 13.226,
+"kind": "unseat_cap",
+"who": "rodcap4",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 396.78
+},
+{
+"t": 13.226,
+"kind": "unseat_cap",
+"who": "rodcap7",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 396.78
+},
+{
+"t": 13.568,
+"kind": "unseat_piston",
+"who": "piston4",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 407.04
+},
+{
+"t": 13.568,
+"kind": "unseat_piston",
+"who": "piston7",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 407.04
+},
+{
+"t": 14.826,
+"kind": "unseat_cap",
+"who": "rodcap2",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 444.78
+},
+{
+"t": 14.826,
+"kind": "unseat_cap",
+"who": "rodcap3",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 444.78
+},
+{
+"t": 15.168000000000001,
+"kind": "unseat_piston",
+"who": "piston2",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 455.04
+},
+{
+"t": 15.168000000000001,
+"kind": "unseat_piston",
+"who": "piston3",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 455.04
+},
+{
+"t": 16.426000000000002,
+"kind": "unseat_cap",
+"who": "rodcap1",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 492.78
+},
+{
+"t": 16.426000000000002,
+"kind": "unseat_cap",
+"who": "rodcap6",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 492.78
+},
+{
+"t": 16.768,
+"kind": "unseat_piston",
+"who": "piston1",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 503.04
+},
+{
+"t": 16.768,
+"kind": "unseat_piston",
+"who": "piston6",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 503.04
+},
+{
+"t": 18.026,
+"kind": "unseat_cap",
+"who": "rodcap5",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 540.78
+},
+{
+"t": 18.026,
+"kind": "unseat_cap",
+"who": "rodcap8",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 540.78
+},
+{
+"t": 18.368000000000002,
+"kind": "unseat_piston",
+"who": "piston5",
+"amp": 0.35,
+"pan": 0.36,
+"frame": 551.04
+},
+{
+"t": 18.368000000000002,
+"kind": "unseat_piston",
+"who": "piston8",
+"amp": 0.35,
+"pan": 0.64,
+"frame": 551.04
+},
+{
+"t": 19.468,
+"kind": "unseat_bed",
+"who": "crankunit",
+"amp": 0.35,
+"pan": 0.5,
+"frame": 584.04
+},
+{
+"t": 35.43,
+"kind": "seat_bed",
+"who": "crankunit",
+"amp": 0.75,
+"pan": 0.5,
+"frame": 1062.9
+},
+{
+"t": 36.53,
+"kind": "seat_piston",
+"who": "piston5",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1095.9
+},
+{
+"t": 36.53,
+"kind": "seat_piston",
+"who": "piston8",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1095.9
+},
+{
+"t": 36.872,
+"kind": "seat_cap",
+"who": "rodcap5",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1106.16
+},
+{
+"t": 36.872,
+"kind": "seat_cap",
+"who": "rodcap8",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1106.16
+},
+{
+"t": 38.13,
+"kind": "seat_piston",
+"who": "piston4",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1143.9
+},
+{
+"t": 38.13,
+"kind": "seat_piston",
+"who": "piston7",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1143.9
+},
+{
+"t": 38.472,
+"kind": "seat_cap",
+"who": "rodcap4",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1154.16
+},
+{
+"t": 38.472,
+"kind": "seat_cap",
+"who": "rodcap7",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1154.16
+},
+{
+"t": 39.730000000000004,
+"kind": "seat_piston",
+"who": "piston2",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1191.9
+},
+{
+"t": 39.730000000000004,
+"kind": "seat_piston",
+"who": "piston3",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1191.9
+},
+{
+"t": 40.072,
+"kind": "seat_cap",
+"who": "rodcap2",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1202.16
+},
+{
+"t": 40.072,
+"kind": "seat_cap",
+"who": "rodcap3",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1202.16
+},
+{
+"t": 41.33,
+"kind": "seat_piston",
+"who": "piston1",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1239.9
+},
+{
+"t": 41.33,
+"kind": "seat_piston",
+"who": "piston6",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1239.9
+},
+{
+"t": 41.672000000000004,
+"kind": "seat_cap",
+"who": "rodcap1",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1250.16
+},
+{
+"t": 41.672000000000004,
+"kind": "seat_cap",
+"who": "rodcap6",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1250.16
+},
+{
+"t": 43.126,
+"kind": "seat_lifter",
+"who": "lifter8E",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1293.78
+},
+{
+"t": 43.194,
+"kind": "seat_lifter",
+"who": "lifter7E",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1295.82
+},
+{
+"t": 43.262,
+"kind": "seat_lifter",
+"who": "lifter8I",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1297.86
+},
+{
+"t": 43.33,
+"kind": "seat_lifter",
+"who": "lifter7I",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1299.9
+},
+{
+"t": 43.398,
+"kind": "seat_lifter",
+"who": "lifter6E",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1301.94
+},
+{
+"t": 43.466,
+"kind": "seat_lifter",
+"who": "lifter5E",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1303.98
+},
+{
+"t": 43.534,
+"kind": "seat_lifter",
+"who": "lifter6I",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1306.02
+},
+{
+"t": 43.602000000000004,
+"kind": "seat_lifter",
+"who": "lifter5I",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1308.06
+},
+{
+"t": 43.67,
+"kind": "seat_lifter",
+"who": "lifter4E",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1310.1
+},
+{
+"t": 43.738,
+"kind": "seat_lifter",
+"who": "lifter3E",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1312.14
+},
+{
+"t": 43.806,
+"kind": "seat_lifter",
+"who": "lifter4I",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1314.18
+},
+{
+"t": 43.874,
+"kind": "seat_lifter",
+"who": "lifter3I",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1316.22
+},
+{
+"t": 43.942,
+"kind": "seat_lifter",
+"who": "lifter2E",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1318.26
+},
+{
+"t": 44.01,
+"kind": "seat_lifter",
+"who": "lifter1E",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1320.3
+},
+{
+"t": 44.078,
+"kind": "seat_lifter",
+"who": "lifter2I",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1322.34
+},
+{
+"t": 44.146,
+"kind": "seat_lifter",
+"who": "lifter1I",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1324.38
+},
+{
+"t": 45.814,
+"kind": "seat_head",
+"who": "head_B",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1374.42
+},
+{
+"t": 46.564,
+"kind": "seat_head",
+"who": "head_A",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1396.92
+},
+{
+"t": 47.364000000000004,
+"kind": "seat_pushrod",
+"who": "pushrod8E",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1420.92
+},
+{
+"t": 47.436,
+"kind": "seat_pushrod",
+"who": "pushrod7E",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1423.08
+},
+{
+"t": 47.508,
+"kind": "seat_pushrod",
+"who": "pushrod8I",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1425.24
+},
+{
+"t": 47.58,
+"kind": "seat_pushrod",
+"who": "pushrod7I",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1427.4
+},
+{
+"t": 47.652,
+"kind": "seat_pushrod",
+"who": "pushrod6E",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1429.56
+},
+{
+"t": 47.724000000000004,
+"kind": "seat_pushrod",
+"who": "pushrod5E",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1431.72
+},
+{
+"t": 47.796,
+"kind": "seat_pushrod",
+"who": "pushrod6I",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1433.88
+},
+{
+"t": 47.868,
+"kind": "seat_pushrod",
+"who": "pushrod5I",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1436.04
+},
+{
+"t": 47.94,
+"kind": "seat_pushrod",
+"who": "pushrod4E",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1438.2
+},
+{
+"t": 48.012,
+"kind": "seat_pushrod",
+"who": "pushrod3E",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1440.36
+},
+{
+"t": 48.084,
+"kind": "seat_pushrod",
+"who": "pushrod4I",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1442.52
+},
+{
+"t": 48.156,
+"kind": "seat_pushrod",
+"who": "pushrod3I",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1444.68
+},
+{
+"t": 48.228,
+"kind": "seat_pushrod",
+"who": "pushrod2E",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1446.84
+},
+{
+"t": 48.300000000000004,
+"kind": "seat_pushrod",
+"who": "pushrod1E",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1449.0
+},
+{
+"t": 48.372,
+"kind": "seat_pushrod",
+"who": "pushrod2I",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1451.16
+},
+{
+"t": 48.444,
+"kind": "seat_pushrod",
+"who": "pushrod1I",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1453.32
+},
+{
+"t": 49.7,
+"kind": "seat_rocker",
+"who": "rocker_B",
+"amp": 0.75,
+"pan": 0.64,
+"frame": 1491.0
+},
+{
+"t": 50.4,
+"kind": "seat_rocker",
+"who": "rocker_A",
+"amp": 0.75,
+"pan": 0.36,
+"frame": 1512.0
+},
+{
+"t": 50.609902011739614,
+"kind": "tick",
+"who": "valve7E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1518.3
+},
+{
+"t": 50.93835102712378,
+"kind": "tick",
+"who": "valve6I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1528.15
+},
+{
+"t": 50.954347459689636,
+"kind": "thump",
+"who": "cyl1",
+"amp": 0.8312220546246041,
+"pan": 0.36,
+"frame": 1528.63
+},
+{
+"t": 50.969025801745794,
+"kind": "tock",
+"who": "valve6E",
+"amp": 0.7152380561209284,
+"pan": 0.64,
+"frame": 1529.07
+},
+{
+"t": 51.07082746748853,
+"kind": "tock",
+"who": "valve4I",
+"amp": 0.7763555359658786,
+"pan": 0.64,
+"frame": 1532.12
+},
+{
+"t": 51.07170385014204,
+"kind": "tick",
+"who": "valve2E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1532.15
+},
+{
+"t": 51.15223991993658,
+"kind": "tick",
+"who": "valve5I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1534.57
+},
+{
+"t": 51.161307378806775,
+"kind": "thump",
+"who": "cyl8",
+"amp": 1.0,
+"pan": 0.64,
+"frame": 1534.84
+},
+{
+"t": 51.17001810391437,
+"kind": "tock",
+"who": "valve5E",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 1535.1
+},
+{
+"t": 51.240595117200826,
+"kind": "tock",
+"who": "valve3I",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 1537.22
+},
+{
+"t": 51.24122375034414,
+"kind": "tick",
+"who": "valve1E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1537.24
+},
+{
+"t": 51.30771199208229,
+"kind": "tick",
+"who": "valve7I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1539.23
+},
+{
+"t": 51.31569802713897,
+"kind": "thump",
+"who": "cyl4",
+"amp": 1.0,
+"pan": 0.64,
+"frame": 1539.47
+},
+{
+"t": 51.32348627879633,
+"kind": "tock",
+"who": "valve7E",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 1539.7
+},
+{
+"t": 51.389083692812605,
+"kind": "tock",
+"who": "valve6I",
+"amp": 0.8,
+"pan": 0.64,
+"frame": 1541.67
+},
+{
+"t": 51.38969695753769,
+"kind": "tick",
+"who": "valve8E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1541.69
+},
+{
+"t": 51.455410075925705,
+"kind": "tick",
+"who": "valve2I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1543.66
+},
+{
+"t": 51.463517685837694,
+"kind": "thump",
+"who": "cyl3",
+"amp": 1.0,
+"pan": 0.36,
+"frame": 1543.91
+},
+{
+"t": 51.47143872410532,
+"kind": "tock",
+"who": "valve2E",
+"amp": 0.8,
+"pan": 0.64,
+"frame": 1544.14
+},
+{
+"t": 51.538965160285514,
+"kind": "tock",
+"who": "valve5I",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 1546.17
+},
+{
+"t": 51.5396011472262,
+"kind": "tick",
+"who": "valve4E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1546.19
+},
+{
+"t": 51.607945891584826,
+"kind": "tick",
+"who": "valve1I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1548.24
+},
+{
+"t": 51.616338347334356,
+"kind": "thump",
+"who": "cyl6",
+"amp": 1.0,
+"pan": 0.64,
+"frame": 1548.49
+},
+{
+"t": 51.62457798560828,
+"kind": "tock",
+"who": "valve1E",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 1548.74
+},
+{
+"t": 51.69488588076693,
+"kind": "tock",
+"who": "valve7I",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 1550.85
+},
+{
+"t": 51.695553425608566,
+"kind": "tick",
+"who": "valve3E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1550.87
+},
+{
+"t": 51.766749091374244,
+"kind": "tick",
+"who": "valve8I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1553.0
+},
+{
+"t": 51.77554661736934,
+"kind": "thump",
+"who": "cyl5",
+"amp": 1.0,
+"pan": 0.36,
+"frame": 1553.27
+},
+{
+"t": 51.784105009957386,
+"kind": "tock",
+"who": "valve8E",
+"amp": 0.8,
+"pan": 0.64,
+"frame": 1553.52
+},
+{
+"t": 51.85751459096072,
+"kind": "tock",
+"who": "valve2I",
+"amp": 0.8,
+"pan": 0.64,
+"frame": 1555.73
+},
+{
+"t": 51.85824407438021,
+"kind": "tick",
+"who": "valve6E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1555.75
+},
+{
+"t": 51.93264614608397,
+"kind": "tick",
+"who": "valve4I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1557.98
+},
+{
+"t": 51.941839533784524,
+"kind": "thump",
+"who": "cyl7",
+"amp": 1.0,
+"pan": 0.36,
+"frame": 1558.26
+},
+{
+"t": 51.950829697240756,
+"kind": "tock",
+"who": "valve4E",
+"amp": 0.8,
+"pan": 0.64,
+"frame": 1558.52
+},
+{
+"t": 52.0276287415718,
+"kind": "tock",
+"who": "valve1I",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 1560.83
+},
+{
+"t": 52.02839649583102,
+"kind": "tick",
+"who": "valve5E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1560.85
+},
+{
+"t": 52.1064143606969,
+"kind": "tick",
+"who": "valve3I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1563.19
+},
+{
+"t": 52.11604519893636,
+"kind": "thump",
+"who": "cyl2",
+"amp": 1.0,
+"pan": 0.64,
+"frame": 1563.48
+},
+{
+"t": 52.12546362143124,
+"kind": "tock",
+"who": "valve3E",
+"amp": 0.8,
+"pan": 0.36,
+"frame": 1563.76
+},
+{
+"t": 52.20611630982749,
+"kind": "tock",
+"who": "valve8I",
+"amp": 0.7958370909281075,
+"pan": 0.64,
+"frame": 1566.18
+},
+{
+"t": 52.20693209243939,
+"kind": "tick",
+"who": "valve7E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1566.21
+},
+{
+"t": 52.28900387442303,
+"kind": "tick",
+"who": "valve6I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1568.67
+},
+{
+"t": 52.29915765634516,
+"kind": "thump",
+"who": "cyl1",
+"amp": 0.9811292239798234,
+"pan": 0.36,
+"frame": 1568.97
+},
+{
+"t": 52.30908345932324,
+"kind": "tock",
+"who": "valve6E",
+"amp": 0.7888465075063287,
+"pan": 0.64,
+"frame": 1569.27
+},
+{
+"t": 52.39410070412577,
+"kind": "tock",
+"who": "valve4I",
+"amp": 0.7830049259240042,
+"pan": 0.64,
+"frame": 1571.82
+},
+{
+"t": 52.394968297003146,
+"kind": "tick",
+"who": "valve2E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1571.85
+},
+{
+"t": 52.48167500312265,
+"kind": "tick",
+"who": "valve5I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1574.45
+},
+{
+"t": 52.4923852200622,
+"kind": "thump",
+"who": "cyl8",
+"amp": 0.9575452768712538,
+"pan": 0.64,
+"frame": 1574.77
+},
+{
+"t": 52.50287746462742,
+"kind": "tock",
+"who": "valve5E",
+"amp": 0.7757645521939267,
+"pan": 0.36,
+"frame": 1575.09
+},
+{
+"t": 52.592938338338286,
+"kind": "tock",
+"who": "valve3I",
+"amp": 0.7698292605699972,
+"pan": 0.36,
+"frame": 1577.79
+},
+{
+"t": 52.59385845578175,
+"kind": "tick",
+"who": "valve1E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1577.82
+},
+{
+"t": 52.68585362641009,
+"kind": "tick",
+"who": "valve7I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1580.58
+},
+{
+"t": 52.697219939446185,
+"kind": "thump",
+"who": "cyl4",
+"amp": 0.9335845865251963,
+"pan": 0.64,
+"frame": 1580.92
+},
+{
+"t": 52.708351729831016,
+"kind": "tock",
+"who": "valve7E",
+"amp": 0.7623600678783842,
+"pan": 0.36,
+"frame": 1581.25
+},
+{
+"t": 52.80419863070523,
+"kind": "tock",
+"who": "valve6I",
+"amp": 0.7562462711104891,
+"pan": 0.64,
+"frame": 1584.13
+},
+{
+"t": 52.805187009675755,
+"kind": "tick",
+"who": "valve8E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1584.16
+},
+{
+"t": 52.90336716937816,
+"kind": "tick",
+"who": "valve2I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1587.1
+},
+{
+"t": 52.91553929444995,
+"kind": "thump",
+"who": "cyl3",
+"amp": 0.9088570860494394,
+"pan": 0.36,
+"frame": 1587.47
+},
+{
+"t": 52.92744622587286,
+"kind": "tock",
+"who": "valve2E",
+"amp": 0.7486490746192868,
+"pan": 0.64,
+"frame": 1587.82
+},
+{
+"t": 53.030090895667755,
+"kind": "tock",
+"who": "valve5I",
+"amp": 0.7422865189509467,
+"pan": 0.36,
+"frame": 1590.9
+},
+{
+"t": 53.031161984092364,
+"kind": "tick",
+"who": "valve4E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1590.93
+},
+{
+"t": 53.13665643710027,
+"kind": "tick",
+"who": "valve1I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1594.1
+},
+{
+"t": 53.149755457056145,
+"kind": "thump",
+"who": "cyl6",
+"amp": 0.8833074247899233,
+"pan": 0.64,
+"frame": 1594.49
+},
+{
+"t": 53.162574465879956,
+"kind": "tock",
+"who": "valve1E",
+"amp": 0.7343246201474686,
+"pan": 0.36,
+"frame": 1594.88
+},
+{
+"t": 53.273379618119414,
+"kind": "tock",
+"who": "valve7I",
+"amp": 0.7279074566425989,
+"pan": 0.36,
+"frame": 1598.2
+},
+{
+"t": 53.274527479109146,
+"kind": "tick",
+"who": "valve3E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1598.24
+},
+{
+"t": 53.38882781471104,
+"kind": "tick",
+"who": "valve8I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1601.66
+},
+{
+"t": 53.40305229437137,
+"kind": "thump",
+"who": "cyl5",
+"amp": 0.8567454927521991,
+"pan": 0.36,
+"frame": 1602.09
+},
+{
+"t": 53.41698613084806,
+"kind": "tock",
+"who": "valve8E",
+"amp": 0.7196223293681396,
+"pan": 0.64,
+"frame": 1602.51
+},
+{
+"t": 53.537695470226545,
+"kind": "tock",
+"who": "valve2I",
+"amp": 0.7128823355049827,
+"pan": 0.64,
+"frame": 1606.13
+},
+{
+"t": 53.53896372907109,
+"kind": "tick",
+"who": "valve6E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1606.17
+},
+{
+"t": 53.66416576556968,
+"kind": "tick",
+"who": "valve4I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1609.92
+},
+{
+"t": 53.67976573329676,
+"kind": "thump",
+"who": "cyl7",
+"amp": 0.8292139597003814,
+"pan": 0.36,
+"frame": 1610.39
+},
+{
+"t": 53.6950744576445,
+"kind": "tock",
+"who": "valve4E",
+"amp": 0.7042388054126641,
+"pan": 0.64,
+"frame": 1610.85
+},
+{
+"t": 53.82821715301787,
+"kind": "tock",
+"who": "valve1I",
+"amp": 0.69715654461144,
+"pan": 0.36,
+"frame": 1614.85
+},
+{
+"t": 53.82964489239264,
+"kind": "tick",
+"who": "valve5E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1614.89
+},
+{
+"t": 53.9686470098511,
+"kind": "tick",
+"who": "valve3I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1619.06
+},
+{
+"t": 53.98605033882964,
+"kind": "thump",
+"who": "cyl2",
+"amp": 0.8001720397739671,
+"pan": 0.64,
+"frame": 1619.58
+},
+{
+"t": 54.00312878641732,
+"kind": "tock",
+"who": "valve3E",
+"amp": 0.6881556623881916,
+"pan": 0.36,
+"frame": 1620.09
+},
+{
+"t": 54.15241506122833,
+"kind": "tock",
+"who": "valve8I",
+"amp": 0.6806865871296032,
+"pan": 0.64,
+"frame": 1624.57
+},
+{
+"t": 54.15404173364796,
+"kind": "tick",
+"who": "valve7E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1624.62
+},
+{
+"t": 54.31132375471179,
+"kind": "tick",
+"who": "valve6I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1629.34
+},
+{
+"t": 54.33112707996764,
+"kind": "thump",
+"who": "cyl1",
+"amp": 0.7697352083386155,
+"pan": 0.36,
+"frame": 1629.93
+},
+{
+"t": 54.3505798676465,
+"kind": "tock",
+"who": "valve6E",
+"amp": 0.6711489039766603,
+"pan": 0.64,
+"frame": 1630.52
+},
+{
+"t": 54.52184235578013,
+"kind": "tock",
+"who": "valve4I",
+"amp": 0.6632556848964887,
+"pan": 0.64,
+"frame": 1635.66
+},
+{
+"t": 54.52371456183549,
+"kind": "tick",
+"who": "valve2E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1635.71
+},
+{
+"t": 54.70664222603311,
+"kind": "tick",
+"who": "valve5I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1641.2
+},
+{
+"t": 54.72985887367947,
+"kind": "thump",
+"who": "cyl8",
+"amp": 0.7372376960307826,
+"pan": 0.64,
+"frame": 1641.9
+},
+{
+"t": 54.752713586751746,
+"kind": "tock",
+"who": "valve5E",
+"amp": 0.6529799552715849,
+"pan": 0.36,
+"frame": 1642.58
+},
+{
+"t": 54.9560855536448,
+"kind": "tock",
+"who": "valve3I",
+"amp": 0.6443798589778599,
+"pan": 0.36,
+"frame": 1648.68
+},
+{
+"t": 54.958342321492886,
+"kind": "tick",
+"who": "valve1E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1648.75
+},
+{
+"t": 55.180381828304036,
+"kind": "tick",
+"who": "valve7I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1655.41
+},
+{
+"t": 55.208958207948186,
+"kind": "thump",
+"who": "cyl4",
+"amp": 0.7017656106870855,
+"pan": 0.64,
+"frame": 1656.27
+},
+{
+"t": 55.237187533018314,
+"kind": "tock",
+"who": "valve7E",
+"amp": 0.633237763515208,
+"pan": 0.36,
+"frame": 1657.12
+},
+{
+"t": 55.493118588320655,
+"kind": "tock",
+"who": "valve6I",
+"amp": 0.6237168063323479,
+"pan": 0.64,
+"frame": 1664.79
+},
+{
+"t": 55.4960177497614,
+"kind": "tick",
+"who": "valve8E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1664.88
+},
+{
+"t": 55.787207973471396,
+"kind": "tick",
+"who": "valve2I",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1673.62
+},
+{
+"t": 55.82575447720058,
+"kind": "thump",
+"who": "cyl3",
+"amp": 0.6621423793981783,
+"pan": 0.36,
+"frame": 1674.77
+},
+{
+"t": 55.864099816280145,
+"kind": "tock",
+"who": "valve2E",
+"amp": 0.6109838714725339,
+"pan": 0.64,
+"frame": 1675.92
+},
+{
+"t": 56.22679698871446,
+"kind": "tock",
+"who": "valve5I",
+"amp": 0.5998568018611987,
+"pan": 0.36,
+"frame": 1686.8
+},
+{
+"t": 56.231082112508325,
+"kind": "tick",
+"who": "valve4E",
+"amp": 0.3,
+"pan": 0.64,
+"frame": 1686.93
+},
+{
+"t": 56.6908940812628,
+"kind": "tick",
+"who": "valve1I",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1700.73
+},
+{
+"t": 56.75725262661803,
+"kind": "thump",
+"who": "cyl6",
+"amp": 0.6143322637717705,
+"pan": 0.64,
+"frame": 1702.72
+},
+{
+"t": 56.824960511909026,
+"kind": "tock",
+"who": "valve1E",
+"amp": 0.5841059719761834,
+"pan": 0.36,
+"frame": 1704.75
+},
+{
+"t": 57.60269049592076,
+"kind": "tock",
+"who": "valve7I",
+"amp": 0.568382512601791,
+"pan": 0.36,
+"frame": 1728.08
+},
+{
+"t": 57.61441053340227,
+"kind": "tick",
+"who": "valve3E",
+"amp": 0.3,
+"pan": 0.36,
+"frame": 1728.43
+}
+]
+}

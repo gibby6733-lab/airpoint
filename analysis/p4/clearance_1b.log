@@ -1,0 +1,55 @@
+Blender 4.0.2
+Read blend: "/home/user/airpoint/renders/engine_phase4.blend"
+frame 460/899  5s
+frame 480/899  14s
+frame 500/899  22s
+frame 520/899  30s
+frame 540/899  38s
+frame 560/899  45s
+frame 580/899  53s
+frame 600/899  61s
+frame 620/899  69s
+frame 640/899  77s
+frame 660/899  85s
+frame 680/899  92s
+frame 700/899  100s
+frame 720/899  108s
+frame 740/899  115s
+frame 760/899  123s
+frame 780/899  130s
+frame 800/899  137s
+frame 820/899  145s
+frame 840/899  153s
+frame 860/899  160s
+frame 880/899  168s
+
+PAIRS TESTED: 98838  INTERSECTING PAIRS: 0  time 175s
+  CAMERA lowest height above floor: 163.0 mm (frame 891)
+  CAMERA closest approach to any part: 255.2 mm (rodcap_1, frame 768)
+  piston skirt/rings vs bore wall (block)             0.100 mm  ('piston_8', 'block', 510, 1665.0)
+  piston vs own connecting rod                        1.100 mm  ('piston_2', 'rod_2', 450, 1575.0)
+  piston vs crankshaft counterweights                 8.155 mm  ('piston_3', 'crank', 450, 1575.0)
+  rod vs crankshaft (webs, pins)                      1.000 mm  ('rod_1', 'crank', 450, 1575.0)
+  rod vs block (sleeve bottoms)                      30.238 mm  ('rod_8', 'block', 510, 1665.0)
+  rod vs bedplate                                    18.000 mm  ('rod_1', 'bedplate', 450, 1575.0)
+  rod cap vs crankshaft (pin, webs)                   1.000 mm  ('rodcap_1', 'crank', 450, 1575.0)
+  rod cap vs bedplate / bearings                      6.084 mm  ('rodcap_3', 'bedplate', 450, 1575.0)
+  rod cap vs rod (split joint)                        1.523 mm  ('rodcap_8', 'rod_8', 540, 1755.0)
+  rod vs neighbouring rod on same pin                 2.124 mm  ('rod_1', 'rod_2', 450, 1575.0)
+  crankshaft vs bedplate / bearings                   1.500 mm  ('crank', 'mainbearings', 870, 3450.4)
+  crankshaft vs block                                 4.687 mm  ('crank', 'block', 540, 1755.0)
+  valve vs piston crown                              39.137 mm  ('valve_4I', 'piston_4', 450, 1575.0)
+  valve vs head (guide, pocket)                       0.353 mm  ('valve_8I', 'head_B', 450, 1575.0)
+  valve spring vs head / retainer                     0.480 mm  ('spring_4I', 'valve_4I', 450, 1575.0)
+  rocker vs valve / spring                           60.132 mm  ('rocker_1I', 'valve_1I', 450, 1575.0)
+  rocker vs shaft / pedestals                         0.100 mm  ('rocker_2I', 'rockershaft_B', 450, 1575.0)
+  pushrod vs rocker                                 148.274 mm  ('pushrod_4I', 'rocker_4I', 450, 1575.0)
+  pushrod vs lifter                                  89.761 mm  ('pushrod_1I', 'lifter_1I', 450, 1575.0)
+  pushrod vs head / block                             4.627 mm  ('pushrod_3I', 'head_A', 450, 1575.0)
+  lifter vs block (guide tube, valley plate)         21.113 mm  ('lifter_2I', 'block', 450, 1575.0)
+  lifter face vs cam lobe (lash)                    103.150 mm  ('lifter_6I', 'camshaft', 450, 1575.0)
+  camshaft vs block (bearing rings, plates)           1.290 mm  ('camshaft', 'block', 450, 1575.0)
+  camshaft vs crankshaft                             25.630 mm  ('camshaft', 'crank', 450, 1575.0)
+  wrist pin vs piston bosses / rod                    0.050 mm  ('pin_4', 'piston_4', 450, 1575.0)
+
+Blender quit
