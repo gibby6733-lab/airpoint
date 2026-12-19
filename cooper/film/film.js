@@ -267,8 +267,8 @@ const ticket = (k, s) => {
   x.textAlign = 'left'; x.textBaseline = 'middle';
   x.font = '900 34px "Inter",Arial,sans-serif'; x.fillStyle = '#f4ecd8'; x.fillText('NORTHWEST ORIENT AIRLINES', -440, -179);
   const line = (t0, txt, y, sz, col) => { const v = k.clamp((s.t - t0) / 0.35); x.globalAlpha = a * v; x.font = `800 ${sz}px "Inter",Arial,sans-serif`; x.fillStyle = col || '#1d1913'; x.fillText(txt, -440, y); };
-  line(1.4, 'PORTLAND  →  SEATTLE', -80, 54);
-  line(3.0, 'ONE WAY  ·  $20.00', 10, 44);
+  line(1.5, 'PORTLAND  →  SEATTLE', -80, 54);
+  line(2.7, 'ONE WAY  ·  $20.00', 10, 44);
   line(4.7, 'PASSENGER: DAN COOPER', 110, 50, '#7a1d16');
   x.restore();
 };
@@ -280,15 +280,19 @@ const cabin = (k, s) => {
   x.fillStyle = '#0a0e15'; x.beginPath(); x.roundRect(380, 640, 420, 440, 40); x.fill(); x.fillStyle = 'rgba(143,184,255,.25)'; x.fillRect(388, 640, 404, 4);
   NR.sil(k, 1420, 1060, 2.9, T, { lit: '#ffd38f', sd: -1, arm: 'down' });
   // the note slides across
-  const v = k.ease(k.clamp((s.t - 1.0) / 0.6)), nx = k.mix(760, 1010, v), ny = 700 + Math.sin(T * 2) * 4;
+  const v = k.ease(k.clamp((s.t - 0.7) / 0.6)), nx = k.mix(760, 1010, v), ny = 700 + Math.sin(T * 2) * 4;
   x.save(); x.translate(nx, ny); x.rotate(-0.07); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 30; x.fillStyle = '#efe6cd'; x.fillRect(-250, -90, 500, 180); x.shadowBlur = 0;
   x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800 27px "Inter",Arial,sans-serif'; x.fillStyle = '#1d1913';
   ['"MISS, I HAVE A BOMB', 'AND WOULD LIKE YOU', 'TO SIT BY ME"'].forEach((l, i) => x.fillText(l, 0, -46 + i * 46)); x.restore();
   NR.fog(k, T, 900, 200, 0.12);
 };
-const SCN = [
+const LBL = (k, txt, x, y, col = 'rgba(239,232,216,.75)') => { const c = k.x; c.save(); c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '700 22px "Inter",Arial,sans-serif'; c.letterSpacing = '4px'; c.fillStyle = col; c.fillText(txt, x, y); const w = c.measureText(txt).width; c.letterSpacing = '0px'; c.fillStyle = 'rgba(229,72,60,.9)'; c.fillRect(x, y + 20, 64, 3); c.fillStyle = 'rgba(239,232,216,.25)'; c.fillRect(x + 72, y + 21, w - 72, 1); c.restore(); };
+const SCAN = k => { const c = k.x; c.save(); c.fillStyle = 'rgba(0,0,0,.16)'; for (let y = 0; y < 1080; y += 4) c.fillRect(0, y, 1920, 1); c.restore(); };
+const SCN0 = [
   { id: 'airport', at: 0, draw: airport },
-  { id: 'ticket', at: 3.6, draw: ticket },
-  { id: 'cabin', at: 9.45, draw: cabin },
+  { id: 'ticket', at: 3.95, draw: ticket },
+  { id: 'cabin', at: 10.0, draw: cabin },
 ];
-window.FILM = { fps: 30, w: 1920, h: 1080, audio: 'voice.mp3', duration: 12, palette: { bgTop: '#1c2a3a', bg: '#0d1520', deep: '#030508', ink: '#efe8d8', dim: '#8c98a3', hot: '#e5483c', num: '#ffc857' }, images: {}, scenes: SCN.map(sc => ({ id: sc.id, at: sc.at, draw: (k, s) => { const punch = 0.09 * (1 - k.ease(k.clamp(s.t / 0.3))), z = 1 + 0.05 * s.p + punch; k.camera(z, 960 + Math.sin(s.T * 0.7) * 7, 540 + Math.cos(s.T * 0.5) * 5, () => sc.draw(k, s)); fx(k, s); } })) };
+const LBLS = { airport: ['NORTHWEST ORIENT · FLIGHT 305', 'ILLUSTRATIVE RECONSTRUCTION'], ticket: ['THE TICKET', 'ILLUSTRATIVE RECONSTRUCTION'], cabin: ['THE NOTE', 'ILLUSTRATIVE RECONSTRUCTION'] };
+const SCN = SCN0.map(sc => Object.assign({}, sc, { draw: (k, s) => { sc.draw(k, s); const L = LBLS[sc.id], a = k.ease(k.clamp(s.t / 0.5)); k.alpha(a, () => { LBL(k, L[0], 90, 90); LBL(k, L[1], 1290, 90, 'rgba(255,200,87,.8)'); }); } }));
+window.FILM = { fps: 30, w: 1920, h: 1080, audio: 'voice.mp3', duration: 12.5, palette: { bgTop: '#1c2a3a', bg: '#0d1520', deep: '#030508', ink: '#efe8d8', dim: '#8c98a3', hot: '#e5483c', num: '#ffc857' }, images: {}, scenes: SCN.map(sc => ({ id: sc.id, at: sc.at, draw: (k, s) => { const punch = 0.09 * (1 - k.ease(k.clamp(s.t / 0.3))), z = 1 + 0.05 * s.p + punch; k.camera(z, 960 + Math.sin(s.T * 0.7) * 7, 540 + Math.cos(s.T * 0.5) * 5, () => sc.draw(k, s)); fx(k, s); SCAN(k); } })) };
