@@ -12,16 +12,16 @@ It is July 1992. You are Pablo Escobar, and you have just walked out of the stra
 Some parts of this story are still disputed (how you escaped, and who fired the fatal shot). The video says so where it matters.
 
 0:00 July 1992: the strangest prison in the world
-0:31 The offer, and the Moncada killings   [snapped +0.5s]
-1:18 The escape (accounts differ)   [snapped -0.0s]
-1:38 Who you are   [snapped +0.2s]
-2:41 The hunt begins   [snapped +0.3s]
+0:31 The offer, and the Moncada killings
+1:18 The escape (accounts differ)
+1:38 Who you are
+2:41 The hunt begins
 3:50 Your choice: A, B or C
-4:41 Los Pepes   [snapped +0.5s]
-5:38 Germany, the hotel, the taxi calls   [snapped +0.8s]
-6:28 December 2, 1993   [snapped -0.0s]
-8:00 The honest part: how it ended   [snapped +0.6s]
-9:40 The honest ending   [snapped +0.7s]
+4:41 Los Pepes
+5:38 Germany, the hotel, the taxi calls
+6:28 December 2, 1993
+8:00 The honest part: how it ended
+9:40 The honest ending
 
 Which of the three would you have chosen: A, B or C? Tell me in the comments.
 

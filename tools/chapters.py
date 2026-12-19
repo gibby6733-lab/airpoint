@@ -24,7 +24,7 @@ for a, b in zip(out, out[1:]):
     if b[0] - a[0] < 10: errs.append(f"chapter too short: {a[1]} ({b[0]-a[0]:.0f}s)")
 if dur and out[-1][0] > dur - 10: errs.append("last chapter starts too close to the end")
 for t, title, d in out:
-    print(f"{fmt(t)} {title}" + (f"   [snapped {d:+.1f}s]" if abs(d) > 0.01 and t else ""))
+    print(f"{fmt(t)} {title}")
 if dur: print(f"# video length {fmt(dur)} ({dur:.1f}s)", file=sys.stderr)
 print("# CHECK:", "OK" if not errs else "; ".join(errs), file=sys.stderr)
 sys.exit(1 if errs else 0)
