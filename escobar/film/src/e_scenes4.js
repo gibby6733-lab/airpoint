@@ -36,4 +36,4 @@ const SC3 = [
   Q('would it have lasted', 'And would it have lasted', (k, s) => { dark(k, s.T); k.text('WOULD IT HAVE LASTED?', 960, 480, 130, { a: k.ease(s.t / 0.8) }); k.text('TELL ME IN THE COMMENTS', 960, 700, 64, { color: k.P.dim, a: k.ease(s.t / 1.5 - 0.5) }); }),
 ];
 
-window.FILM = { fps: 30, w: 1920, h: 1080, audio: 'voice.mp3', palette: { bgTop: '#1c2a3a', bg: '#0d1520', deep: '#030508', ink: '#efe8d8', dim: '#8c98a3', hot: '#e5483c', num: '#ffc857' }, images: {}, scenes: [...SC1, ...SC2, ...SC3].map(sc => ({ id: sc.id, at: sc.at, draw: (k, s) => { sc.draw(k, s); fx(k, s); } })) };
+window.FILM = { fps: 30, w: 1920, h: 1080, audio: 'voice.mp3', palette: { bgTop: '#1c2a3a', bg: '#0d1520', deep: '#030508', ink: '#efe8d8', dim: '#8c98a3', hot: '#e5483c', num: '#ffc857' }, images: {}, scenes: [...SC1, ...SC2, ...SC3].map(sc => ({ id: sc.id, at: sc.at, draw: (k, s) => { const punch = 0.09 * (1 - k.ease(k.clamp(s.t / 0.3))), z = 1 + 0.05 * s.p + punch; k.camera(z, 960 + Math.sin(s.T * 0.7) * 7, 540 + Math.cos(s.T * 0.5) * 5, () => sc.draw(k, s)); fx(k, s); } })) };
