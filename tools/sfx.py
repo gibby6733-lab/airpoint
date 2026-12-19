@@ -48,7 +48,7 @@ def ring(at, count=3):
         L = min(L, n - i); k = np.arange(L) / sr; fx[i:i + L] += 0.25 * (np.sin(2 * np.pi * 1400 * k) + np.sin(2 * np.pi * 1700 * k)) * np.exp(-k / 0.5) * (np.sin(2 * np.pi * 18 * k) > 0)
 for a, d, name in sc:
     if a > dur: break
-    whoosh(max(0, a - 0.18), 0.4, 0.35)
+    if re.search(r'hunt begins|who you are|now the hunt|honest part|honest ending|so let me ask|december 2|escobar is dead|what we do know', name): whoosh(max(0, a - 0.2), 0.5, 0.35)
     if re.search(r'hunt begins|honest|ive got him|escobar is dead|fugitive|experiment|never|stamp|too late|gone|shootout|burst', name): impact(a, 0.9)
     if 'waterfall' in name: water(a, a + d)
     if re.search(r'you do call|call family|ive got|still talking', name): ring(a + 0.1, 2)

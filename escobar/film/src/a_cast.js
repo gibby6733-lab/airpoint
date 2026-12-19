@@ -1,5 +1,6 @@
 // Escobar film. Every frame drawn by code. Stylised flat figures, no likenesses.
 const OL = '#090b0f';
+const shade = (c, p) => { const m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return c; const n = parseInt(m[1], 16); const f = v => Math.max(0, Math.min(255, Math.round(v + p * 2.55))); return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(f).map(v => v.toString(16).padStart(2, '0')).join(''); };
 const MAPPTS = [[60,100],[70,150],[80,220],[120,300],[150,330],[220,380],[300,420],[380,450],[470,440],[520,470],[560,525],[620,440],[700,430],[780,420],[840,470],[880,530],[890,470],[870,400],[900,330],[870,280],[900,220],[890,170],[920,130],[940,80],[960,25],[900,60],[820,52],[770,72],[700,42],[500,38],[330,40],[210,30],[100,52]];
 const CITY = { boston: [935, 98], la: [136, 312], sd: [152, 340], fv: [150, 322], vegas: [215, 250], gdl: [340, 520], cuba: [840, 585], italy: [1120, 140], orange: [158, 326] };
 
@@ -8,9 +9,9 @@ const CAST = {
   person(k, cx, cy, sc = 1, T = 0, o = {}) {
     const x = k.x, f = o.face || 1, sw = o.walk ? Math.sin(T * o.walk) : 0, bob = o.still ? 0 : Math.sin(T * 1.3 + (o.ph || 0)) * 3;
     const skin = o.skin || '#d6a688', coat = o.coat || '#4a5260', pants = o.pants || '#20242c', hair = o.hair || '#222';
-    x.save(); x.translate(cx, cy + bob); x.scale(sc * f, sc); x.rotate(o.tilt || 0); x.lineJoin = x.lineCap = 'round';
+    x.save(); x.translate(cx, cy + bob); x.scale(sc * f, sc); x.rotate(o.tilt || 0); x.lineJoin = x.lineCap = 'round'; x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(0, 4, 62, 11, 0, 0, k.TAU); x.fill();
     const limb = (p, w, c) => { x.beginPath(); p.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.lineWidth = w + 7; x.strokeStyle = OL; x.stroke(); x.lineWidth = w; x.strokeStyle = c; x.stroke(); };
-    const shape = (fn, c) => { x.beginPath(); fn(); x.fillStyle = c; x.fill(); x.lineWidth = 5; x.strokeStyle = OL; x.stroke(); };
+    const shape = (fn, c) => { x.beginPath(); fn(); const gr = x.createLinearGradient(-40, 0, 40, 0); gr.addColorStop(0, shade(c, 16)); gr.addColorStop(0.5, c); gr.addColorStop(1, shade(c, -26)); x.fillStyle = gr; x.fill(); x.lineWidth = 5; x.strokeStyle = OL; x.stroke(); };
     if (o.dress) { shape(() => { x.moveTo(-32, -96); x.lineTo(32, -96); x.lineTo(46, -28); x.lineTo(-46, -28); x.closePath(); }, coat); limb([[-14, -28], [-15 + sw * 10, -2]], 14, skin); limb([[14, -28], [15 - sw * 10, -2]], 14, skin); }
     else { limb([[-12, -80], [-15 + sw * 18, -4]], 23, pants); limb([[12, -80], [15 - sw * 18, -4]], 23, pants); x.fillStyle = OL; x.beginPath(); x.ellipse(-16 + sw * 18, 0, 17, 7, 0, 0, k.TAU); x.ellipse(16 - sw * 18, 0, 17, 7, 0, 0, k.TAU); x.fill(); }
     shape(() => x.roundRect(-34, -178, 68, o.dress ? 86 : 108, 20), coat);
@@ -23,11 +24,12 @@ const CAST = {
     if (arm === 'up') { limb([[-30, -164], [-52, -190], [-56, -236]], 18, coat); limb([[30, -164], [52, -190], [56, -236]], 18, coat); }
     if (arm === 'bag') { limb([[-30, -164], [-46, -118], [-40, -76]], 18, coat); limb([[30, -164], [46, -118], [46, -84]], 18, coat); x.fillStyle = '#c9a66b'; x.strokeStyle = OL; x.lineWidth = 4; x.beginPath(); x.roundRect(30, -86, 44, 56, 6); x.fill(); x.stroke(); }
     x.fillStyle = skin; x.fillRect(-9, -196, 18, 22);
-    x.beginPath(); x.arc(0, -206, 27, 0, k.TAU); x.fillStyle = skin; x.fill(); x.lineWidth = 5; x.strokeStyle = OL; x.stroke();
+    x.beginPath(); x.arc(0, -206, 27, 0, k.TAU); { const hg = x.createRadialGradient(-8, -214, 3, 0, -206, 32); hg.addColorStop(0, shade(skin, 14)); hg.addColorStop(0.7, skin); hg.addColorStop(1, shade(skin, -24)); x.fillStyle = hg; } x.fill(); x.lineWidth = 5; x.strokeStyle = OL; x.stroke();
     const hs = o.hairStyle || 'short';
     if (hs === 'short') { x.beginPath(); x.arc(0, -210, 28, Math.PI * 1.02, Math.PI * 1.98); x.lineTo(24, -214); x.quadraticCurveTo(0, -228, -24, -214); x.closePath(); x.fillStyle = hair; x.fill(); x.stroke(); }
     if (hs === 'bob') { x.beginPath(); x.roundRect(-31, -238, 62, 56, 24); x.fillStyle = hair; x.fill(); x.stroke(); x.beginPath(); x.arc(4, -204, 24, 0, k.TAU); x.fillStyle = skin; x.fill(); }
     if (hs === 'beard') { x.beginPath(); x.arc(0, -210, 28, Math.PI * 1.02, Math.PI * 1.98); x.closePath(); x.fillStyle = hair; x.fill(); x.stroke(); x.beginPath(); x.arc(4, -194, 22, 0.1, Math.PI - 0.1); x.fillStyle = hair; x.fill(); }
+    x.fillStyle = '#f4efe6'; x.beginPath(); x.ellipse(5, -208, 6, 4.5, 0, 0, k.TAU); x.ellipse(18, -208, 6, 4.5, 0, 0, k.TAU); x.fill(); x.fillStyle = '#1a1410'; x.beginPath(); x.arc(7, -208, 2.6, 0, k.TAU); x.arc(20, -208, 2.6, 0, k.TAU); x.fill(); x.strokeStyle = shade(hair, -10); x.lineWidth = 2.6; x.beginPath(); x.moveTo(-1, -215); x.lineTo(10, -216); x.moveTo(13, -216); x.lineTo(24, -214); x.stroke(); x.strokeStyle = shade(skin, -34); x.lineWidth = 2.2; x.beginPath(); x.moveTo(14, -206); x.lineTo(19, -199); x.lineTo(14, -198); x.stroke(); x.beginPath(); x.moveTo(8, -192); x.quadraticCurveTo(15, -189, 21, -192); x.stroke(); x.fillStyle = shade(skin, -10); x.beginPath(); x.ellipse(-24, -204, 4, 7, 0, 0, k.TAU); x.fill();
     if (o.glasses) { x.strokeStyle = '#111'; x.lineWidth = 3; x.beginPath(); x.arc(10, -207, 8, 0, k.TAU); x.arc(-4, -207, 8, 0, k.TAU); x.moveTo(2, -207); x.lineTo(2, -207); x.stroke(); }
     if (o.cap) { x.beginPath(); x.arc(0, -214, 29, Math.PI, 0); x.fillStyle = o.cap; x.fill(); x.stroke(); x.fillRect(0, -216, 36, 7); }
     x.restore();
