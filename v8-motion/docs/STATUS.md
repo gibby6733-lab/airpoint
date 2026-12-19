@@ -23,3 +23,20 @@ Plan: parallel Playwright workers (4), budget <= ~2M triangles visible per frame
 ## Not done yet
 Geometry generators, materials, studio/lighting, camera system, 10-scene timeline, audio, render + encode.
 Brief was received only through the start of Scene 03; Scenes 03 (remainder)-10 and the sound spec are needed.
+
+## Delivered (build 1)
+`out/V8_The_Art_of_Motion.mp4` (git-ignored, 87 MB): H.264 High, yuv420p, 1080x1920, 30 fps CFR, 1800 frames, 60.000 s,
+AAC stereo 48 kHz ~256 kbps, Rec.709 tagged. Rebuild: `node tools/render.mjs 4 && python3 audio/synth.py && tools/encode.sh`
+(first `node tools/export-schedule.mjs`). Full render took ~17 min on 4 cores / SwiftShader.
+
+Brief gave Scenes 1-3 only; Scenes 4-10 were designed from the brief's own cues:
+4 cam/valve macro, 5 piston/crank cutaway, 6 timing drive, 7 combustion, 8 exploded, 9 reassembly, 10 final run.
+
+### Known gaps vs. the brief
+- No depth of field and no screen-space ambient occlusion (contact occlusion is a baked radial blob + shadow map).
+- Intake/exhaust ports are not modelled inside the head; manifold/header flanges mate to the head faces only.
+- Valve-to-piston clearance solved with a 7 mm pent-roof chamber recess (documented deviation), min clearance 2.28 mm.
+- Cam lobe timing is calibrated at 0.5 mm lift to the specified valve events; flat followers.
+- Firing order A1-B4-A4-B1-B3-A3-B2-A2 (brief's order failed validation).
+- Scene 1/10 engine fills ~70% of frame width, below the 82-88% target.
+- Audio is synthesised (NumPy), not yet reviewed by ear.

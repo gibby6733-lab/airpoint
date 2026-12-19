@@ -53,5 +53,30 @@ check('Valid even-fire order found', order.length === 8 && new Set(order).size =
 console.log('Firing slot schedule (720-deg cycle, slot 0 = ' + order[0] + ' firing TDC):');
 t.forEach((s) => console.log(`  ${String(s.fireAt).padStart(3)}  ${s.id}`));
 
-console.log(fail ? `\n${fail} check(s) FAILED` : '\nAll checks passed');
-process.exit(fail ? 1 : 0);
+
+// 5. Valve timing, mechanical consistency, piston clearance
+import('../src/sim/kinematics.js').then(async (K) => {
+  const { valveLift, CAM, psi, FIRING_ORDER, crankAngle } = K;
+  const maxI = Math.max(...Array.from({ length: 720 }, (_, a) => valveLift('intake', a / 2)));
+  const maxE = Math.max(...Array.from({ length: 720 }, (_, a) => valveLift('exhaust', a / 2)));
+  console.log(`Max lift intake ${maxI.toFixed(3)} mm, exhaust ${maxE.toFixed(3)} mm`);
+  // Opening/closing crank angles (first lift > 0.05 mm), relative to psi peak
+  for (const [type, ref] of [['intake', 465], ['exhaust', 252.5]]) {
+    let open = null, close = null;
+    for (let d = -200; d <= 200; d += 0.25) { const l = valveLift(type, d / 2 * 1); if (l > 0.05 && open === null) open = d; if (l > 0.05) close = d; }
+    console.log(`${type}: lift>0.05mm from psi ${ref + open} to ${ref + close} (crank deg)`);
+  }
+  // Piston/valve clearance: roof plane u=234. Valve head lowest point = 234 - lift. Piston crown = wristAlong+32.
+  let minClr = 1e9, where = '';
+  for (const c of CYLINDERS) for (let p = 0; p < 720; p += 0.25) {
+    const ps = psi(c.id, p);
+    const li = valveLift('intake', (ps - 465) / 2), le = valveLift('exhaust', (ps - 252.5) / 2);
+    const crown = cylinderState(c, p).wristAlong + 32;
+    for (const l of [li, le]) { const clr = (240 - l) - crown; if (clr < minClr) { minClr = clr; where = c.id + '@' + p; } }
+  }
+  console.log(`Min valve-to-piston axial clearance ${minClr.toFixed(2)} mm (${where})`);
+  check('Valve/piston clearance > 0.8 mm', minClr > 0.8);
+  check('Max lifts match spec', Math.abs(maxI - 11) < 0.05 && Math.abs(maxE - 10) < 0.05);
+  console.log(fail ? `\n${fail} check(s) FAILED` : '\nAll checks passed');
+  process.exit(fail ? 1 : 0);
+});

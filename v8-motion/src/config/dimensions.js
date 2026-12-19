@@ -45,3 +45,14 @@ export const VALVE_TIMING = {
 
 export const displacementLitres = () =>
   (Math.PI / 4) * ENGINE.bore ** 2 * ENGINE.stroke * ENGINE.cylinders / 1e6;
+
+// Axial layout along each bank axis (mm from crank axis). Chamber is a 7 mm pent-roof recess
+// above the 233 mm deck so valves clear the piston at overlap (documented deviation).
+export const U = {
+  deck: 233, gasketTop: 234, roof: 240, headRoofTop: 282,
+  springBase: 288, retainer: 324, bucketTop: 345, camAxis: 358, stemTop: 338,
+  coverBase: 400, coverTop: 428,
+};
+export const VALVE_LAYOUT = { // bank-local (p across, z along), per cylinder
+  intake: [[20, 19], [20, -19]], exhaust: [[-20, 16], [-20, -16]],
+};
