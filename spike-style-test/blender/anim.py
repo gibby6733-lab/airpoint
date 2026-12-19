@@ -3,7 +3,7 @@ sys.path.insert(0, ''+__import__('os').path.dirname(__import__('os').path.abspat
 import cityset as cs
 OUT = cs.D + 'frames/'; os.makedirs(OUT, exist_ok=True)
 FPS = 30; N = 150
-s = cs.reset(); s.cycles.samples = 14
+s = cs.reset(); s.cycles.samples = 24
 s.render.resolution_x = 540; s.render.resolution_y = 960
 cam, tgt = cs.camera((0,-8,2), (0,40,3))
 cs.build_all(cam)
@@ -24,7 +24,7 @@ lerp = lambda a,b,t: a + (b-a)*t
 def lerp3(a,b,t): return tuple(lerp(a[i],b[i],t) for i in range(3))
 def pop(f):   # squash/pop-in scale
     if f > 9: return 1.0
-    t = f/9; return 0.8 + 0.2*t + 0.14*math.sin(t*math.pi)
+    t = f/9; return 0.96 + 0.04*t + 0.07*math.sin(t*math.pi)
 start = int(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else 0
 end = int(sys.argv[sys.argv.index('--')+2]) if '--' in sys.argv else N
 for f in range(start, end):
@@ -32,8 +32,8 @@ for f in range(start, end):
     dx, dy = math.sin(t*2.3)*.02, math.cos(t*1.9)*.02
     officer.scale = (1,1,1); driver.scale = (1,1,1)
     if f < 45:       # A: driver close-up push-in
-        u = ease(f/44); L = (2.5,20.55,1.5); l2 = (2.5,19.95,1.52)
-        cam.location = tuple(a+b for a,b in zip(lerp3(L,l2,u),(dx,dy*.3,dy))); tgt.location = (2.5,19.2,1.55); cam.data.lens = 24
+        u = ease(f/44); L = (2.5,20.9,1.5); l2 = (2.5,20.3,1.52)
+        cam.location = tuple(a+b for a,b in zip(lerp3(L,l2,u),(dx,dy*.3,dy))); tgt.location = (2.5,19.2,1.55); cam.data.lens = 22
         k = pop(f); driver.scale = (k,k,k); driver.location.z = -.38 + math.sin(t*9)*.015
         mover.location.y = -30
     elif f < 90:     # B: aerial push-down, car driving
