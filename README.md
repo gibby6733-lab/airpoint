@@ -2,7 +2,10 @@
 
 A minimal Next.js dew point calculator.
 
-## Run
+## PostFlow (separate app in `postflow/`)
+This repo also contains PostFlow, a private social media manager. It is a standalone Next.js app with its own `package.json`, tests and deployment, and is unrelated to the AirPoint site above. AirPoint's build, tests and deploy are unaffected by it. See [`postflow/README.md`](postflow/README.md). Deploy it as a separate Vercel project with Root Directory set to `postflow`.
+
+## Run (AirPoint)
 npm install
 npm run dev
 
