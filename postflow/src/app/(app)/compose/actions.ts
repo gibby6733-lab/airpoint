@@ -32,7 +32,7 @@ export async function createPost(_: ComposeState, form: FormData): Promise<Compo
 
   await sb.from("post_destinations").insert(plan.jobs.map((j) => ({ post_id: post.id, account_id: j.accountId, variation: { text: parsed.data.text } })));
   const { error: je } = await sb.from("publishing_jobs").insert(plan.jobs.map((j) => ({ workspace_id: ws.id, post_id: post.id, post_version: j.postVersion, account_id: j.accountId, idempotency_key: j.idempotencyKey, run_at: j.runAt.toISOString() })));
-  if (je) return { error: "Could not queue publishing jobs." };
+  if (je) { await sb.from("posts").update({ status: "draft" }).eq("id", post.id); return { error: "Could not queue publishing jobs. Saved as draft." }; }
   revalidatePath("/queue");
   return { ok: parsed.data.when ? "Scheduled." : "Queued. It publishes within a minute.", rejected };
 }

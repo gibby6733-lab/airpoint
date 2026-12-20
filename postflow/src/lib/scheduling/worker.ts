@@ -38,6 +38,8 @@ const deps: RunnerDeps = {
     return { postVersion: p?.version ?? -1, postDeleted: !p || !!p.deleted_at, postCanceled: p?.status === "canceled", alreadyPublishedKeys: new Set((done ?? []).map((r) => r.idempotency_key)), emergencyStop: !!ws?.emergency_stop };
   },
   async publish(job) {
+    // Only X has a wired publish path. Never send another platform's job through X credentials.
+    if (job.platform !== "x") return { status: "failed", retryable: false, code: "unsupported_platform", message: `Publishing to ${job.platform ?? "this platform"} is not available yet.` };
     const text = await textFor(job);
     if (!text) return { status: "failed", retryable: false, code: "empty", message: "Post has no text." };
     let r = await createTweet(fetch, await xToken(job), text);
@@ -46,6 +48,7 @@ const deps: RunnerDeps = {
     return r;
   },
   async reconcile(job) {
+    if (job.platform !== "x") throw new Error("Reconcile not available for this platform"); // stay in needs_reconcile, never publish
     const sb = supabaseAdmin();
     const { data: acct } = await sb.from("social_accounts").select("remote_id").eq("id", job.account_id).single();
     const { data: row } = await sb.from("publishing_jobs").select("created_at").eq("id", job.id).single();
@@ -69,8 +72,11 @@ export async function runDueJobs(limit = 10) {
   const { data: jobs, error } = await supabaseAdmin().rpc("claim_due_jobs", { worker, lim: limit });
   if (error) throw new Error("claim failed");
   const results: Record<string, number> = {};
-  for (const j of (jobs ?? []) as JobRow[]) {
-    const s = await runJob({ ...j, platform: "x" }, deps).catch(async () => { await deps.save(j, { status: "needs_reconcile", error: "worker error", runAt: new Date(Date.now() + 60_000), attempt: { outcome: "worker_error" } }); return "needs_reconcile" as const; });
+  const claimed = (jobs ?? []) as JobRow[];
+  const { data: accts } = claimed.length ? await supabaseAdmin().from("social_accounts").select("id,platform").in("id", claimed.map((j) => j.account_id)) : { data: [] };
+  const platformOf = new Map((accts ?? []).map((a) => [a.id as string, a.platform as string]));
+  for (const j of claimed) {
+    const s = await runJob({ ...j, platform: platformOf.get(j.account_id) }, deps).catch(async () => { await deps.save(j, { status: "needs_reconcile", error: "worker error", runAt: new Date(Date.now() + 60_000), attempt: { outcome: "worker_error" } }); return "needs_reconcile" as const; });
     results[s] = (results[s] ?? 0) + 1;
   }
   return results;
