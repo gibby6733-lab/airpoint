@@ -24,3 +24,6 @@ Sets (all NEW): Victorian painter's studio (north window, easel, palette, Mummy 
 
 ## Video 10 - Radithor (dark comedy #4, v9 engine)
 Sets (all NEW): 1920s Radithor tonic shop (glowing bottle shelves, certified sign, counter pyramid), bottling works (brick wall, conveyor, vat, crates, "400,000 bottles sold" sign), golf course (hills, clubhouse, flag, bag, bottle pyramid), 1932 hospital ward (iron bed, X-ray light box with glowing skeleton, calendar), night radium lab (glowing skeleton on pedestal, Geiger counter, bottle table). Code: spike-v11/scenes_radi.js, main_v11_radi.js (?story=radi).
+
+## Video 11 — Pig trials (Falaise 1386 / Savigny 1457)
+Sets: street, court, gallows, pen, tavern (scenes_pigs.js).

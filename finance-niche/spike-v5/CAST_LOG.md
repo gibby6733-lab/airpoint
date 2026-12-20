@@ -33,3 +33,6 @@ Rossetti-style painter (long dark hair, moustache, olive smock, rust tie); Burne
 
 ## Video 10 - Radithor (all NEW cast)
 Doctor Bailey (orange striped suit, flat cap, moustache); shop customer (maroon coat, pill hat, bun); works worker (blue overalls); Eben Byers (tan golf suit, green cap; white pyjamas in the ward); caddy; ward doctor (lab coat, round glasses, grey hair); lab technician.
+
+## Video 11 — Pig trials
+Cast: vil, baker; judge, clerk; exec, monk; lawyer, farmer; cook, diner.
