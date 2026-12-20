@@ -42,3 +42,6 @@ See cfg_molasses (cast per shot via mkcfg.py).
 
 ## Video 13 - Beer flood
 Cast: barmaid/drinker, brewer/owner, woman/man, coroner/juror, clerk/brewerO.
+
+## Video 14 - Arsenic wallpaper
+Cast: lady/lord, scheele/assistant, shopkeeper/customer, doctor/patient.
