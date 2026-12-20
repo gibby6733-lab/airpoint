@@ -463,7 +463,7 @@
       if (b.id === 'b27') RECAP.forEach(([kw, big, small], i) => { const t0 = kwT(b, kw), a = clamp((T - t0 + 0.1) / 0.3); if (a <= 0) return; o.save(); o.globalAlpha = a; o.translate(mix(60, 0, out(a)), 0); const y = 130 + i * 112, x = W - 660; o.fillStyle = 'rgba(5,10,16,.88)'; o.fillRect(x, y, 580, 96); o.fillStyle = '#c2232b'; o.fillRect(x, y, 8, 96); o.fillStyle = GOLD; o.font = '900 46px "Arial Black",Arial'; o.textAlign = 'left'; o.textBaseline = 'middle'; o.fillText(big, x + 28, y + 36); o.fillStyle = '#fff'; o.font = '700 24px Arial'; o.fillText(small, x + 28, y + 72); o.restore(); });
       caption(T, b);
     }
-    const f = Math.min(1, T / 0.5, (END - T) / 0.7); if (f < 1) { o.fillStyle = `rgba(0,0,0,${1 - clamp(f)})`; o.fillRect(0, 0, W, H); }
+    const f = Math.min(1, (END - T) / 0.7); if (f < 1) { o.fillStyle = `rgba(0,0,0,${1 - clamp(f)})`; o.fillRect(0, 0, W, H); }
   };
   window.READY = document.fonts.ready;
 })();
