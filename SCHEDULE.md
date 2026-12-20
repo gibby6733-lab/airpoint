@@ -1,5 +1,5 @@
 # Underground Theory: upload schedule (WORLD'S MOST WANTED)
-Last updated: Sat Dec 19, 2026. Times are US Eastern.
+Last updated: Sat Dec 19, 2026 (evening, Buffer clock). Times are US Eastern.
 
 ## Rules
 - Long-form: scheduled by the user in YouTube Studio. Never schedule long videos in Buffer.
@@ -18,14 +18,17 @@ Sat Long #1 + Short A | Sun Short B | Mon Short C | Tue Long #2 + Short A | Wed 
 | Mon Dec 21 | - | 1C, 5:00 PM (scheduled) |
 | Tue Dec 22 | Pablo Escobar (scheduled by user) | 2A, 5:00 PM (scheduled) |
 | Wed Dec 23 | - | 2B, 12:00 PM (scheduled) |
-| Thu Dec 24 | Long-Form #3 (NOT MADE, topic not chosen) | 2C, 5:00 PM (scheduled, moved from Wed) |
-| Fri Dec 25 | - | 3B, 3C (NOT MADE; one per day via Buffer) |
+| Thu Dec 24 | Long-Form #3: D.B. Cooper (made; user schedules in Studio) | 2C, 5:00 PM (scheduled, moved from Wed) |
+| Fri Dec 25 | - | 3A (Cooper), 5:00 PM (scheduled) |
+| Sat Dec 26 | - | 3B (Cooper), 5:00 PM (scheduled) |
+| Sun Dec 27 | - | 3C (Cooper), 5:00 PM (scheduled) |
 
-Unscheduled: spare Bulger Short (bulger/shorts/whitey-bulger-short-3.mp4); Short 3A (needs a slot other than Thu 5 PM or a manual post).
+Unscheduled: spare Bulger Short (bulger/shorts/whitey-bulger-short-3.mp4).
+Cooper Shorts are shifted a day or more from the weekly template because Buffer allows one YouTube post per day and Thu Dec 24 is taken by 2C.
 
 ## Open items
-1. Pick Long-Form #3 topic (D.B. Cooper, Carlos the Jackal, Eric Rudolph, Ronnie Biggs, FBI Ten Most Wanted). Due Thu.
-2. Make Shorts 3A-3C after the long video.
+1. Long-Form #3 D.B. Cooper is finished (cooper/DB-Cooper-Case-File-03-longform.mp4, git-ignored). User schedules it in Studio. Pick the topic for Long-Form #4.
+2. Cooper Shorts 3A-3C made (cooper/shorts/) and scheduled in Buffer.
 3. Free narration for future videos (Kokoro TTS + free alignment) is not installed or tested.
 4. Escobar end screen elements must be added in YouTube Studio (last 10 s).
 

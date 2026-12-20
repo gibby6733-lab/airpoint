@@ -1,6 +1,7 @@
 // Case File #03: D.B. Cooper. Flat 2D stick figures inside a modelled 3D world (three.js), narrated, word-synced.
 (() => {
-  const W = 1920, H = 1080, FPS = 24, OFF = 3.0, TAU = Math.PI * 2;
+  const SHQ = new URLSearchParams(location.search).get('short'), SHORT = !!SHQ, SA = SHORT ? +SHQ.split('-')[0] : 0, SB = SHORT ? +SHQ.split('-')[1] : 0;
+  const W = SHORT ? innerWidth : 1920, H = SHORT ? innerHeight : 1080, FPS = 24, OFF = 3.0, TAU = Math.PI * 2, TOPY = SHORT ? 250 : 110;
   const TM = window.TIMING, NEND = TM[TM.length - 1].t1, END = OFF + NEND + 8;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
@@ -418,15 +419,15 @@
   const RECAP = [['Two', '$200,000', 'DEMANDED'], ['Four', '4', 'PARACHUTES'], ['Thirty-six', '36', 'PASSENGERS RELEASED'], ['Ten', '10,000 FT', 'MAX ALTITUDE'], ['More', '1,000+', 'LEADS'], ['Nearly', '~45 YEARS', 'ACTIVE INVESTIGATION'], ['And', '~$5,800', 'FOUND']];
   const GOLD = '#ffd24a';
   const roundR = (x, y, w, h, r) => { o.beginPath(); o.roundRect(x, y, w, h, r); };
-  function lower(a, line1, line2) { o.save(); o.globalAlpha = a; o.translate(mix(-70, 0, out(a)), 0); o.fillStyle = 'rgba(5,10,16,.88)'; o.fillRect(80, 110, 760, 100); o.fillStyle = '#c2232b'; o.fillRect(80, 110, 8, 100); o.fillStyle = '#fff'; o.font = '900 40px "Arial Black",Arial'; o.textAlign = 'left'; o.textBaseline = 'middle'; o.fillText(line1, 108, 142); o.fillStyle = GOLD; o.font = '700 22px Arial'; o.fillText(line2, 108, 184); o.restore(); }
-  function card(a, big, sub) { o.save(); o.globalAlpha = a; const w = 760, x = W - w - 80, y = 110; o.translate(mix(60, 0, out(a)), 0); o.fillStyle = 'rgba(239,230,208,.96)'; roundR(x, y, w, 150, 16); o.fill(); o.fillStyle = '#c2232b'; roundR(x, y, w, 14, 7); o.fill(); o.fillStyle = '#12302f'; o.font = '900 52px "Arial Black",Arial'; o.textAlign = 'left'; o.textBaseline = 'middle'; let s = 52; while (o.measureText(big).width > w - 60 && s > 26) { s -= 2; o.font = `900 ${s}px "Arial Black",Arial`; } o.fillText(big, x + 30, y + 72); o.fillStyle = '#34706d'; o.font = '800 24px Arial'; o.fillText(sub, x + 30, y + 118); o.restore(); }
+  function lower(a, line1, line2) { o.save(); o.globalAlpha = a; o.translate(mix(-70, 0, out(a)), 0); o.fillStyle = 'rgba(5,10,16,.88)'; o.fillRect(60, TOPY, 760, 100); o.fillStyle = '#c2232b'; o.fillRect(60, TOPY, 8, 100); o.fillStyle = '#fff'; o.font = '900 40px "Arial Black",Arial'; o.textAlign = 'left'; o.textBaseline = 'middle'; o.fillText(line1, 88, TOPY + 32); o.fillStyle = GOLD; o.font = '700 22px Arial'; o.fillText(line2, 88, TOPY + 74); o.restore(); }
+  function card(a, big, sub) { o.save(); o.globalAlpha = a; const w = Math.min(760, W - 100), x = W - w - (SHORT ? 50 : 80), y = TOPY; o.translate(mix(60, 0, out(a)), 0); o.fillStyle = 'rgba(239,230,208,.96)'; roundR(x, y, w, 150, 16); o.fill(); o.fillStyle = '#c2232b'; roundR(x, y, w, 14, 7); o.fill(); o.fillStyle = '#12302f'; o.font = '900 52px "Arial Black",Arial'; o.textAlign = 'left'; o.textBaseline = 'middle'; let s = 52; while (o.measureText(big).width > w - 60 && s > 26) { s -= 2; o.font = `900 ${s}px "Arial Black",Arial`; } o.fillText(big, x + 30, y + 72); o.fillStyle = '#34706d'; o.font = '800 24px Arial'; o.fillText(sub, x + 30, y + 118); o.restore(); }
   function caption(T, b) {
     const ws = b.words; let i = ws.findIndex(w => T >= w.s - 0.05 && T < w.e + 0.05); if (i < 0) { let p = -1; ws.forEach((w, k) => { if (w.s <= T) p = k; }); if (p < 0 || T - ws[p].e > 0.4) return; i = p; }
     const g0 = i - (i % 3), grp = ws.slice(g0, g0 + 3), pop = 1 + 0.1 * Math.max(0, 1 - (T - ws[i].s) / 0.1);
     o.font = '900 74px "Arial Black",Arial'; o.textBaseline = 'middle'; o.lineJoin = 'round'; o.textAlign = 'left';
-    const txt = grp.map(w => w.w.toUpperCase().replace(/[,.:;]/g, '')), wd = txt.map(s => o.measureText(s + ' ').width), tot = wd.reduce((a, c) => a + c, 0); let x0 = W / 2 - tot / 2;
-    o.save(); o.translate(W / 2, 960); o.scale(pop, pop); o.translate(-W / 2, -960);
-    txt.forEach((s, j) => { o.lineWidth = 15; o.strokeStyle = '#000'; o.strokeText(s, x0, 960); o.fillStyle = g0 + j === i ? GOLD : '#fff'; o.fillText(s, x0, 960); x0 += wd[j]; }); o.restore();
+    const txt = grp.map(w => w.w.toUpperCase().replace(/[,.:;]/g, '')); let wd = txt.map(s => o.measureText(s + ' ').width), tot = wd.reduce((a, c) => a + c, 0); const fs = Math.min(74, 74 * (W - 90) / tot); o.font = `900 ${fs}px "Arial Black",Arial`; wd = txt.map(s => o.measureText(s + ' ').width); tot = wd.reduce((a, c) => a + c, 0); let x0 = W / 2 - tot / 2; const CY = SHORT ? Math.round(H * 0.7) : 960;
+    o.save(); o.translate(W / 2, CY); o.scale(pop, pop); o.translate(-W / 2, -CY);
+    txt.forEach((s, j) => { o.lineWidth = 15; o.strokeStyle = '#000'; o.strokeText(s, x0, CY); o.fillStyle = g0 + j === i ? GOLD : '#fff'; o.fillText(s, x0, CY); x0 += wd[j]; }); o.restore();
   }
 
   // ---------- main
@@ -436,14 +437,15 @@
     const e = ease(u), p0 = tpl.p0, p1 = tpl.p1, l0 = tpl.l0, l1 = tpl.l1;
     const P = [mix(p0[0], p1[0], e), mix(p0[1], p1[1], e), mix(p0[2], p1[2], e)], L = [mix(l0[0], l1[0], e), mix(l0[1], l1[1], e), mix(l0[2], l1[2], e)];
     const ox = rel ? base.x : 0, oy = rel ? base.y : 0, oz = rel ? base.z : 0;
-    cam.position.set(ox + P[0] + Math.sin(T * 0.6) * 0.03, oy + P[1] + Math.sin(T * 0.9) * 0.02, oz + P[2]); look.set(ox + L[0], oy + L[1], oz + L[2]); cam.lookAt(look); cam.fov = tpl.fov; cam.updateProjectionMatrix();
+    cam.position.set(ox + P[0] + Math.sin(T * 0.6) * 0.03, oy + P[1] + Math.sin(T * 0.9) * 0.02, oz + P[2]); look.set(ox + L[0], oy + L[1], oz + L[2]); cam.lookAt(look); cam.fov = SHORT ? Math.min(70, tpl.fov * 1.45) : tpl.fov; cam.updateProjectionMatrix();
   }
   window.SCENES = BEATS.map(b => ({ id: b.id, from: b.t0, to: b.t1 })); window.FILM = { fps: FPS, duration: END };
-  window.DURATION = END; window.FPS = FPS; window.SIZE = { w: W, h: H };
-  window.seek = T => {
+  window.DURATION = SHORT ? SB - SA : END; window.FPS = FPS; window.SIZE = { w: W, h: H };
+  window.seek = T0 => {
+    const T = SHORT ? SA + T0 : T0;
     let b, set, tpl, u, mode = 'beat', tb, bd;
-    if (T < OFF) { mode = 'title'; b = BEATS[0]; set = SETS.apron; tpl = { p0: [38, 3, 26], l0: [8, 5, -12], p1: [30, 3.4, 24], l1: [6, 5, -12], fov: 38 }; u = T / OFF; tb = 0; bd = OFF; }
-    else if (T > OFF + NEND + 0.3) { mode = 'end'; b = BEATS[BEATS.length - 1]; set = SETS.apron; tpl = { p0: [-30, 3, 56], l0: [0, 5, -12], p1: [-18, 3.6, 50], l1: [2, 5.2, -10], fov: 36 }; u = (T - OFF - NEND) / 8; tb = 0; bd = 8; }
+    if (!SHORT && T < OFF) { mode = 'title'; b = BEATS[0]; set = SETS.apron; tpl = { p0: [38, 3, 26], l0: [8, 5, -12], p1: [30, 3.4, 24], l1: [6, 5, -12], fov: 38 }; u = T / OFF; tb = 0; bd = OFF; }
+    else if (!SHORT && T > OFF + NEND + 0.3) { mode = 'end'; b = BEATS[BEATS.length - 1]; set = SETS.apron; tpl = { p0: [-30, 3, 56], l0: [0, 5, -12], p1: [-18, 3.6, 50], l1: [2, 5.2, -10], fov: 36 }; u = (T - OFF - NEND) / 8; tb = 0; bd = 8; }
     else { b = beatAt(T); set = SETS[b.setk]; const sh = b.shots.find(s => T >= s.a && T < s.z) || b.shots[b.shots.length - 1]; tpl = set.cams[sh.tpl]; u = clamp((T - sh.a) / (sh.z - sh.a)); tb = T - b.t0; bd = b.bd; }
     let base = null; if (tpl.rel) { base = set === SETS.jump ? set.curPos({ b, tb, bd }) : V(0, 0, 0); }
     setCam(set, tpl, u, T, tpl.rel, base);
@@ -458,12 +460,13 @@
     } else if (mode === 'end') {
       const a = ease((T - OFF - NEND - 0.5) / 1.2); o.fillStyle = `rgba(4,10,16,${0.55 * a})`; o.fillRect(0, 0, W, H); o.globalAlpha = a; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff'; o.font = '900 86px "Arial Black",Arial'; o.fillText('UNDERGROUND THEORY', W / 2, 440); o.fillStyle = GOLD; o.font = '800 44px Arial'; o.fillText("WORLD'S MOST WANTED  ·  CASE FILE #03: D.B. COOPER", W / 2, 540); o.fillStyle = '#c2232b'; roundR(W / 2 - 190, 620, 380, 90, 14); o.fill(); o.fillStyle = '#fff'; o.font = '900 46px "Arial Black",Arial'; o.fillText('SUBSCRIBE', W / 2, 667); o.globalAlpha = 1;
     } else {
-      o.font = '700 20px Arial'; o.textBaseline = 'top'; o.textAlign = 'right'; o.fillStyle = 'rgba(255,255,255,.75)'; o.fillRect(W - 360, 38, 3, 24); o.fillText('ILLUSTRATIVE RECONSTRUCTION', W - 56, 42); o.textAlign = 'left'; o.fillStyle = 'rgba(255,255,255,.6)'; o.fillText("D.B. COOPER · CASE FILE #03", 70, 42);
+      if (SHORT) { o.fillStyle = 'rgba(5,10,16,.85)'; o.fillRect(0, 70, W, 100); o.fillStyle = '#c2232b'; o.fillRect(0, 70, 12, 100); o.fillStyle = GOLD; o.font = '900 52px "Arial Black",Arial'; o.textAlign = 'left'; o.textBaseline = 'middle'; o.fillText('D.B. COOPER', 44, 108); o.fillStyle = '#fff'; o.font = '700 24px Arial'; o.fillText("CASE FILE #03  ·  WORLD'S MOST WANTED", 44, 148); o.textAlign = 'right'; o.font = '700 18px Arial'; o.fillStyle = 'rgba(255,255,255,.7)'; o.fillText('ILLUSTRATIVE RECONSTRUCTION', W - 30, 150); }
+      o.font = '700 20px Arial'; o.textBaseline = 'top'; o.textAlign = 'right'; o.fillStyle = 'rgba(255,255,255,.75)'; if (!SHORT) { o.fillRect(W - 360, 38, 3, 24); o.fillText('ILLUSTRATIVE RECONSTRUCTION', W - 56, 42); o.textAlign = 'left'; o.fillStyle = 'rgba(255,255,255,.6)'; o.fillText("D.B. COOPER · CASE FILE #03", 70, 42); }
       const sp = CALL[b.id]; if (sp) sp.forEach(([kw, kind, a1, a2, len]) => { const t0 = kwT(b, kw), a = clamp((T - t0 + 0.1) / 0.35) * clamp((t0 + len - T) / 0.35); if (a > 0) (kind === 'lower' ? lower : card)(a, a1, a2); });
       if (b.id === 'b27') RECAP.forEach(([kw, big, small], i) => { const t0 = kwT(b, kw), a = clamp((T - t0 + 0.1) / 0.3); if (a <= 0) return; o.save(); o.globalAlpha = a; o.translate(mix(60, 0, out(a)), 0); const y = 130 + i * 112, x = W - 660; o.fillStyle = 'rgba(5,10,16,.88)'; o.fillRect(x, y, 580, 96); o.fillStyle = '#c2232b'; o.fillRect(x, y, 8, 96); o.fillStyle = GOLD; o.font = '900 46px "Arial Black",Arial'; o.textAlign = 'left'; o.textBaseline = 'middle'; o.fillText(big, x + 28, y + 36); o.fillStyle = '#fff'; o.font = '700 24px Arial'; o.fillText(small, x + 28, y + 72); o.restore(); });
       caption(T, b);
     }
-    const f = Math.min(1, (END - T) / 0.7); if (f < 1) { o.fillStyle = `rgba(0,0,0,${1 - clamp(f)})`; o.fillRect(0, 0, W, H); }
+    const f = SHORT ? 1 : Math.min(1, (END - T) / 0.7); if (f < 1) { o.fillStyle = `rgba(0,0,0,${1 - clamp(f)})`; o.fillRect(0, 0, W, H); }
   };
   window.READY = document.fonts.ready;
 })();
