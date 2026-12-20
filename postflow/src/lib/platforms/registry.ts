@@ -12,11 +12,12 @@ const err = (field: string, message: string): ValidationIssue => ({ field, sever
 export const adapters: Record<Platform, PlatformAdapter> = {
   x: {
     platform: "x",
-    getCapabilities: () => caps(["publish_image","publish_video","threads","analytics","comments_read","comments_reply"], { native_schedule: "X API has no native scheduling; PostFlow schedules server-side." }),
+    getCapabilities: () => caps(["analytics","comments_read","comments_reply"], { publish_image: "Media upload to X is not enabled in PostFlow yet.", publish_video: "Media upload to X is not enabled in PostFlow yet.", threads: "Threads are not built yet.", native_schedule: "X API has no native scheduling; PostFlow schedules server-side." }),
     validatePost(d) {
       const i: ValidationIssue[] = [];
       if (count(d) > 280) i.push(err("caption", `Over 280 characters (${count(d)}).`));
-      if (!d.caption.trim() && d.media.length === 0) i.push(err("caption", "Post needs text or media."));
+      if (!d.caption.trim()) i.push(err("caption", "Post needs text."));
+      if (d.media.length > 0) i.push(err("media", "Media posting to X is not enabled yet."));
       if (d.media.filter((m) => m.kind === "image").length > 4) i.push(err("media", "Max 4 images per post."));
       return i;
     },
@@ -58,7 +59,6 @@ export const adapters: Record<Platform, PlatformAdapter> = {
   },
 };
 
-export function canPublishAutomatically(p: Platform): boolean {
-  const a = adapters[p];
-  return typeof a.publishPost === "function";
-}
+// Platforms with a real, wired publish path (see lib/scheduling/worker.ts). Text-only for X for now.
+const AUTO_PUBLISH: ReadonlySet<Platform> = new Set<Platform>(["x"]);
+export function canPublishAutomatically(p: Platform): boolean { return AUTO_PUBLISH.has(p); }

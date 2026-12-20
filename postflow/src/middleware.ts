@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isOwner } from "@/lib/auth";
 
-const PUBLIC = ["/login", "/manifest.webmanifest", "/sw.js", "/icons"];
+const PUBLIC = ["/login", "/api/jobs/run", "/manifest.webmanifest", "/sw.js", "/icons"];
 
 export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
