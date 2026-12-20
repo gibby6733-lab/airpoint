@@ -48,3 +48,6 @@ Cast: lady/lord, scheele/assistant, shopkeeper/customer, doctor/patient.
 
 ## Video 15 - Prohibition poison
 Cast: flapper/guy, chemist/workerP, boss/runnerB, official/agent, norris/assistantM.
+
+## Video 10 v2 - Radithor
+Cast: bailey/cust, bailey/wr, byers/caddy, byers/doctor; study has no cast (glowing skeleton).

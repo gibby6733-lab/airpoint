@@ -33,6 +33,7 @@ blk[k2]="      "+cfg.get('extraAct','')
 nan2=json.load(open(cfg['nan2'])) if cfg.get('nan2') else []
 i=blk.index(next(l for l in blk if l.strip().startswith('const NAN2')))
 blk[i]="    const NAN2 = window.__NAN2 || %s; if (NAN2) NPlan.shots.forEach((sh, n) => { if (NAN2[n]) { sh.a = NAN2[n].a; sh.b = NAN2[n].b; sh.ease = MO.E.inOutSine; sh.path = null; sh.rack = null; } });"%js(nan2)
+if cfg.get('shake'): blk[i]+=" const SHK = %s; NPlan.shots.forEach((sh, n) => { if (SHK[n]) sh.shake = true; });"%js(cfg['shake'])
 i=blk.index(next(l for l in blk if l.strip().startswith('const NCAP')))
 blk[i]="    const NCAP = %s;"%js(json.load(open(cfg['caps'])))
 i=blk.index(next(l for l in blk if l.strip().startswith('window.renderDark')))

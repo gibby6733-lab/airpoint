@@ -39,3 +39,6 @@ Sets: parlour(GRNRM), slab, goods, surgery (scenes_arsenic.js).
 
 ## Video 15 - Prohibition poison
 Sets: speak, plant, ware, office, morgue (scenes_prohib.js).
+
+## Video 10 v2 - Radithor (upgrade pack)
+Sets: drug, fact, club, sick, study (scenes_radi2.js). 13 shots; low/high/Dutch/macro/locked-off angles.
