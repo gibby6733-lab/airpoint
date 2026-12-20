@@ -15,6 +15,13 @@ Private, owner-only social media manager (Instagram, TikTok, YouTube, X). Lives 
 4. Accounts > Connect X, then Create Post.
 5. **Verify `src/lib/platforms/x/config.ts` endpoints and your X API access tier/pricing against current official docs.** They were written from memory; I could not reach X docs from the build sandbox.
 
+## YouTube connect (sign in with Google)
+Flow: Connect YouTube > Google account/brand-account picker + consent > Select Channels > connected. Tokens wait in a short-lived encrypted cookie until you confirm the channels.
+1. Google Cloud: enable YouTube Data API v3 and YouTube Analytics API; create an OAuth client (type Web) with redirect URI `$APP_URL/api/connect/youtube/callback`; set `GOOGLE_CLIENT_ID/SECRET`.
+2. **Testing-mode apps get refresh tokens that expire after 7 days.** Publish the consent screen (In production) to avoid weekly reconnects; sensitive scopes may need Google verification.
+3. **Videos uploaded through an unaudited API project are locked private by YouTube.** Uploading publicly needs YouTube's API compliance audit. Verify current policy in Google's docs.
+4. Connect only: YouTube publishing and analytics sync are not built yet.
+
 ## Status (honest)
 X text posts: connect (OAuth2 PKCE, state check, encrypted tokens, rotating refresh), publish via scheduled worker, reconcile of ambiguous failures. NOT yet exercised against the live X API. X media/threads are disabled.
 
