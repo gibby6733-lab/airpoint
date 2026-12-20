@@ -15,6 +15,12 @@ Private, owner-only social media manager (Instagram, TikTok, YouTube, X). Lives 
 4. Accounts > Connect X, then Create Post.
 5. **Verify `src/lib/platforms/x/config.ts` endpoints and your X API access tier/pricing against current official docs.** They were written from memory; I could not reach X docs from the build sandbox.
 
+## Connecting accounts (all platforms)
+One shared flow for YouTube, Instagram, TikTok and X: Connect > provider sign-in/consent > confirm which account(s) > connected. Routes: `/api/connect/[platform]/start|callback`, picker at `/accounts/connect/[platform]`. Each provider is defined in `src/lib/connect/providers.ts`.
+- Instagram: Meta app with *Instagram API with Instagram Login*; Business/Creator accounts only. Needs `META_APP_ID/SECRET`. Long-lived tokens (~60 days) refresh themselves; no refresh token is stored.
+- TikTok: `TIKTOK_CLIENT_KEY/SECRET`. Unaudited TikTok apps can typically only post privately. Verify in TikTok docs.
+- Instagram/TikTok endpoints are written from memory and untested against the live APIs. Verify them. Connect only: Instagram/TikTok publishing is not built.
+
 ## YouTube connect (sign in with Google)
 Flow: Connect YouTube > Google account/brand-account picker + consent > Select Channels > connected. Tokens wait in a short-lived encrypted cookie until you confirm the channels.
 1. Google Cloud: enable YouTube Data API v3 and YouTube Analytics API; create an OAuth client (type Web) with redirect URI `$APP_URL/api/connect/youtube/callback`; set `GOOGLE_CLIENT_ID/SECRET`.
