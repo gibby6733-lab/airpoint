@@ -1,0 +1,61 @@
+{
+  "id": "lucy",
+  "name": "Lucy",
+  "species": "cream domestic cat",
+  "body_plan": "kitten",
+  "coat": "cream",
+  "personality": [
+    "polished",
+    "distracted"
+  ],
+  "scale": 1.8,
+  "proportions": {
+    "head_r": 0.125,
+    "head_squash": [
+      1.02,
+      1.0,
+      0.95
+    ],
+    "body_h": 0.19,
+    "body_w": 0.095,
+    "leg_len": 0.115,
+    "arm_len": 0.11,
+    "ear": "pointed",
+    "ear_size": 0.052,
+    "tail": "fluffy_curve",
+    "tail_len": 0.24,
+    "muzzle": 0.05,
+    "eye_r": 0.028,
+    "eye_gap": 0.058,
+    "pupil_scale": 1.0
+  },
+  "palette": {
+    "main": "#F1DDB7",
+    "light": "#FBEBCB",
+    "stripe": "#D9BE8E",
+    "cream": "#FFF6E0",
+    "iris": "#6BA9D9",
+    "nose": "#E8A0A4",
+    "inner_ear": "#F0B7B7",
+    "dress": "#7B4FB3",
+    "collar": "#E5C15B",
+    "bag": "#E7D7B5",
+    "pad": "#E8A0A4"
+  },
+  "markings": {
+    "cream_muzzle": true
+  },
+  "outfits": {
+    "default": {
+      "desc": "Purple dress, decorative collar, shopping bag",
+      "accessories": [
+        "dress",
+        "collar",
+        "shopping_bag"
+      ]
+    }
+  },
+  "default_outfit": "default",
+  "owns_props": [],
+  "reference_images": []
+}

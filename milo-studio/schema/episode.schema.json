@@ -1,0 +1,614 @@
+{
+ "$defs": {
+  "Action": {
+   "additionalProperties": false,
+   "properties": {
+    "at": {
+     "default": 0.0,
+     "title": "At",
+     "type": "number"
+    },
+    "dur": {
+     "default": 0.1,
+     "title": "Dur",
+     "type": "number"
+    },
+    "sync": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Sync"
+    },
+    "character": {
+     "title": "Character",
+     "type": "string"
+    },
+    "action": {
+     "title": "Action",
+     "type": "string"
+    },
+    "params": {
+     "additionalProperties": true,
+     "default": {},
+     "title": "Params",
+     "type": "object"
+    }
+   },
+   "required": [
+    "character",
+    "action"
+   ],
+   "title": "Action",
+   "type": "object"
+  },
+  "CameraKey": {
+   "additionalProperties": false,
+   "properties": {
+    "shot": {
+     "title": "Shot",
+     "type": "string"
+    },
+    "at": {
+     "default": 0.0,
+     "title": "At",
+     "type": "number"
+    },
+    "target": {
+     "title": "Target",
+     "type": "string"
+    },
+    "move": {
+     "default": "static",
+     "title": "Move",
+     "type": "string"
+    },
+    "azimuth": {
+     "default": 20.0,
+     "title": "Azimuth",
+     "type": "number"
+    },
+    "elevation": {
+     "default": 4.0,
+     "title": "Elevation",
+     "type": "number"
+    },
+    "focal": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Focal"
+    },
+    "amount": {
+     "default": 1.0,
+     "title": "Amount",
+     "type": "number"
+    }
+   },
+   "required": [
+    "shot",
+    "target"
+   ],
+   "title": "CameraKey",
+   "type": "object"
+  },
+  "Cast": {
+   "additionalProperties": false,
+   "properties": {
+    "character": {
+     "title": "Character",
+     "type": "string"
+    },
+    "outfit": {
+     "default": "default",
+     "title": "Outfit",
+     "type": "string"
+    },
+    "anchor": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Anchor"
+    },
+    "offset": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "items": {
+      "type": "number"
+     },
+     "title": "Offset",
+     "type": "array"
+    },
+    "yaw": {
+     "default": 0,
+     "title": "Yaw",
+     "type": "number"
+    },
+    "wet": {
+     "default": 0.0,
+     "title": "Wet",
+     "type": "number"
+    }
+   },
+   "required": [
+    "character"
+   ],
+   "title": "Cast",
+   "type": "object"
+  },
+  "Expression": {
+   "additionalProperties": false,
+   "properties": {
+    "at": {
+     "default": 0.0,
+     "title": "At",
+     "type": "number"
+    },
+    "dur": {
+     "default": 0.1,
+     "title": "Dur",
+     "type": "number"
+    },
+    "sync": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Sync"
+    },
+    "character": {
+     "title": "Character",
+     "type": "string"
+    },
+    "expression": {
+     "title": "Expression",
+     "type": "string"
+    },
+    "intensity": {
+     "default": 0.8,
+     "title": "Intensity",
+     "type": "number"
+    }
+   },
+   "required": [
+    "character",
+    "expression"
+   ],
+   "title": "Expression",
+   "type": "object"
+  },
+  "OutputCfg": {
+   "additionalProperties": false,
+   "properties": {
+    "width": {
+     "default": 1080,
+     "title": "Width",
+     "type": "integer"
+    },
+    "height": {
+     "default": 1920,
+     "title": "Height",
+     "type": "integer"
+    },
+    "fps": {
+     "default": 30,
+     "title": "Fps",
+     "type": "integer"
+    },
+    "target_seconds": {
+     "default": 70,
+     "title": "Target Seconds",
+     "type": "number"
+    },
+    "min_seconds": {
+     "default": 65,
+     "title": "Min Seconds",
+     "type": "number"
+    },
+    "max_seconds": {
+     "default": 75,
+     "title": "Max Seconds",
+     "type": "number"
+    }
+   },
+   "title": "OutputCfg",
+   "type": "object"
+  },
+  "Overlay": {
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "at": {
+     "title": "At",
+     "type": "number"
+    },
+    "dur": {
+     "title": "Dur",
+     "type": "number"
+    },
+    "style": {
+     "default": "hook",
+     "title": "Style",
+     "type": "string"
+    }
+   },
+   "required": [
+    "text",
+    "at",
+    "dur"
+   ],
+   "title": "Overlay",
+   "type": "object"
+  },
+  "Prop": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "type": {
+     "title": "Type",
+     "type": "string"
+    },
+    "owner": {
+     "default": "world:center",
+     "title": "Owner",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "type"
+   ],
+   "title": "Prop",
+   "type": "object"
+  },
+  "Scene": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "environment": {
+     "title": "Environment",
+     "type": "string"
+    },
+    "lighting": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Lighting",
+     "type": "array"
+    },
+    "lighting_params": {
+     "additionalProperties": true,
+     "default": {},
+     "title": "Lighting Params",
+     "type": "object"
+    },
+    "lighting_blend": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Lighting Blend"
+    },
+    "weather": {
+     "$ref": "#/$defs/Weather",
+     "default": {
+      "rain": 0.0,
+      "wind": 0.0,
+      "mist": 0.0
+     }
+    },
+    "duration_hint": {
+     "default": 7.0,
+     "title": "Duration Hint",
+     "type": "number"
+    },
+    "music": {
+     "default": "sad_piano",
+     "title": "Music",
+     "type": "string"
+    },
+    "continuity": {
+     "default": "continue",
+     "enum": [
+      "continue",
+      "reset",
+      "time_jump"
+     ],
+     "title": "Continuity",
+     "type": "string"
+    },
+    "transition_out": {
+     "default": "cut",
+     "title": "Transition Out",
+     "type": "string"
+    },
+    "echo": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Echo"
+    },
+    "cast": {
+     "items": {
+      "$ref": "#/$defs/Cast"
+     },
+     "title": "Cast",
+     "type": "array"
+    },
+    "props": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/Prop"
+     },
+     "title": "Props",
+     "type": "array"
+    },
+    "state_changes": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/StateChange"
+     },
+     "title": "State Changes",
+     "type": "array"
+    },
+    "expressions": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/Expression"
+     },
+     "title": "Expressions",
+     "type": "array"
+    },
+    "actions": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/Action"
+     },
+     "title": "Actions",
+     "type": "array"
+    },
+    "camera": {
+     "items": {
+      "$ref": "#/$defs/CameraKey"
+     },
+     "title": "Camera",
+     "type": "array"
+    },
+    "sfx": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/Sfx"
+     },
+     "title": "Sfx",
+     "type": "array"
+    },
+    "overlays": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/Overlay"
+     },
+     "title": "Overlays",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "environment",
+    "lighting",
+    "cast",
+    "camera"
+   ],
+   "title": "Scene",
+   "type": "object"
+  },
+  "Sfx": {
+   "additionalProperties": false,
+   "properties": {
+    "at": {
+     "title": "At",
+     "type": "number"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "gain": {
+     "default": 1.0,
+     "title": "Gain",
+     "type": "number"
+    }
+   },
+   "required": [
+    "at",
+    "name"
+   ],
+   "title": "Sfx",
+   "type": "object"
+  },
+  "StateChange": {
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "default": "transfer",
+     "enum": [
+      "transfer",
+      "consume"
+     ],
+     "title": "Type",
+     "type": "string"
+    },
+    "object": {
+     "title": "Object",
+     "type": "string"
+    },
+    "at": {
+     "default": 0.0,
+     "title": "At",
+     "type": "number"
+    },
+    "sync": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Sync"
+    },
+    "from": {
+     "title": "From",
+     "type": "string"
+    },
+    "to": {
+     "default": "",
+     "title": "To",
+     "type": "string"
+    }
+   },
+   "required": [
+    "object",
+    "from"
+   ],
+   "title": "StateChange",
+   "type": "object"
+  },
+  "Weather": {
+   "additionalProperties": false,
+   "properties": {
+    "rain": {
+     "default": 0.0,
+     "title": "Rain",
+     "type": "number"
+    },
+    "wind": {
+     "default": 0.0,
+     "title": "Wind",
+     "type": "number"
+    },
+    "mist": {
+     "default": 0.0,
+     "title": "Mist",
+     "type": "number"
+    }
+   },
+   "title": "Weather",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "title": "Id",
+   "type": "string"
+  },
+  "series": {
+   "title": "Series",
+   "type": "string"
+  },
+  "title": {
+   "title": "Title",
+   "type": "string"
+  },
+  "logline": {
+   "default": "",
+   "title": "Logline",
+   "type": "string"
+  },
+  "themes": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Themes",
+   "type": "array"
+  },
+  "output": {
+   "$ref": "#/$defs/OutputCfg",
+   "default": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "target_seconds": 70.0,
+    "min_seconds": 65.0,
+    "max_seconds": 75.0
+   }
+  },
+  "narration_file": {
+   "title": "Narration File",
+   "type": "string"
+  },
+  "scenes": {
+   "items": {
+    "$ref": "#/$defs/Scene"
+   },
+   "title": "Scenes",
+   "type": "array"
+  }
+ },
+ "required": [
+  "id",
+  "series",
+  "title",
+  "narration_file",
+  "scenes"
+ ],
+ "title": "Episode",
+ "type": "object"
+}

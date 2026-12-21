@@ -1,0 +1,62 @@
+{
+  "id": "bruno",
+  "name": "Mr. Bruno",
+  "species": "brown bear",
+  "body_plan": "bear",
+  "coat": "brown",
+  "personality": [
+    "wise",
+    "patient",
+    "generous",
+    "compassionate",
+    "protective"
+  ],
+  "scale": 2.3,
+  "proportions": {
+    "head_r": 0.115,
+    "head_squash": [
+      1.1,
+      1.0,
+      0.95
+    ],
+    "body_h": 0.26,
+    "body_w": 0.2,
+    "leg_len": 0.1,
+    "arm_len": 0.15,
+    "ear": "round",
+    "ear_size": 0.04,
+    "tail": "stub",
+    "tail_len": 0.05,
+    "muzzle": 0.07,
+    "eye_r": 0.018,
+    "eye_gap": 0.068,
+    "pupil_scale": 1.0
+  },
+  "palette": {
+    "main": "#8A5A3B",
+    "light": "#A9754F",
+    "stripe": "#6B4128",
+    "cream": "#F3DFC1",
+    "iris": "#2B1B12",
+    "nose": "#2A1A14",
+    "inner_ear": "#C99C78",
+    "apron": "#F4E8CF",
+    "glasses": "#2A2A2E",
+    "pad": "#4A2E20"
+  },
+  "markings": {
+    "cream_muzzle": true
+  },
+  "outfits": {
+    "default": {
+      "desc": "Cream bakery apron, round glasses",
+      "accessories": [
+        "apron",
+        "glasses"
+      ]
+    }
+  },
+  "default_outfit": "default",
+  "owns_props": [],
+  "reference_images": []
+}

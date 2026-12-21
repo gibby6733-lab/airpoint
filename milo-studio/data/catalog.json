@@ -1,0 +1,46 @@
+{
+  "_comment": "Single source of truth for names usable in episode definitions. Blender-side implementations must exist for every entry (enforced by tests/test_catalog.py).",
+  "animations": {
+    "body": ["idle","breathe","walk","run","sit","stand","kneel","crouch","jump","turn","stretch","sleep","wake_up","shiver","stumble"],
+    "emotional": ["cry","smile","laugh","look_down","look_up","head_tilt","look_away","look_surprised","droop_ears","raise_ears","wag_tail","hold_stomach","wipe_tears"],
+    "interaction": ["reach","pick_up","hold","carry","give","receive","eat","drink","hug","wave","point","open_door","place_object","wrap_scarf","serve_food","arrange_bread"],
+    "camera_dependent": ["look_at_camera","follow_target","react_to_sound","look_at_character","look_at_object"]
+  },
+  "expressions": ["neutral","happy","excited","sad","crying","frightened","surprised","confused","hungry","sleepy","hopeful","disappointed","embarrassed","relieved","determined","grateful","loving"],
+  "camera_shots": {
+    "extreme_close_up": {"focal": 85, "desc": "Eyes / paws fill the frame"},
+    "close_up": {"focal": 75, "desc": "Head and shoulders"},
+    "medium": {"focal": 50, "desc": "Waist up"},
+    "full_body": {"focal": 40, "desc": "Whole character with ground"},
+    "wide": {"focal": 28, "desc": "Establishing wide"},
+    "over_the_shoulder": {"focal": 55, "desc": "Behind one character, facing another"},
+    "low_angle": {"focal": 35, "desc": "Camera below eye line, heroic"},
+    "high_angle": {"focal": 40, "desc": "Camera above, vulnerable"},
+    "tracking": {"focal": 45, "desc": "Moves alongside subject"},
+    "reveal": {"focal": 40, "desc": "Starts hidden, pans/dollies to reveal"},
+    "reaction": {"focal": 80, "desc": "Emotional reaction close-up"}
+  },
+  "camera_moves": ["static","dolly_in","dolly_out","orbit","pan","tilt","track","rack_focus","push_to_face","pull_back","reveal_pan"],
+  "environments": {
+    "rainy_street": "Rainy European-inspired town street",
+    "cardboard_shelter": "Milo's cardboard shelter",
+    "bakery_exterior": "Bakery exterior",
+    "crate_alley": "Wooden crate alley",
+    "bakery_interior": "Bakery interior",
+    "sunny_bakery_street": "Sunny bakery street"
+  },
+  "lighting": {
+    "cold_rainy_night": "Deep blue ambient, purple shadows, warm window contrast",
+    "emotional_close_up": "Soft key, subtle fill, gentle rim, reduced background",
+    "warm_bakery": "Golden practicals, amber highlights, cozy",
+    "hopeful_morning": "Golden sunlight, bright soft ambient"
+  },
+  "characters": ["milo","bella","bruno","oliver","lucy","bg_brown_kitten","bg_black_kitten","bg_gray_rabbit","bg_puppy","bg_adult_cat","bg_customer"],
+  "markers": ["paw.L","paw.R","mouth","chest","head","body","neck"],
+  "props": ["bread","scarf","blanket","milk_bowl","empty_bowl","shopping_bag","door","bread_loaf","bakery_apron_prop","backpack"],
+  "sfx": ["rain_loop","stomach_growl","door_bell","door_creak","cloth_rustle","soft_step","whoosh","warm_chime","birds","oven_hum","bread_tear","sniffle","milk_pour"],
+  "music_moods": ["sad_piano","tension_soft","hopeful_rise","warm_home","bright_morning","echo_reprise"],
+  "overlay_styles": ["hook","title","card","closing"],
+  "transitions": ["cut","fade","flashback","window_push","dissolve"],
+  "outfits": ["homeless","happy","bakery","school","wet","dry","default"]
+}

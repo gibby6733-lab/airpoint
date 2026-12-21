@@ -1,0 +1,3 @@
+{"_comment": "external bone name -> Milo contract bone. Applied by importer.apply_bone_map (names are matched after stripping the 'mixamorig:' prefix).",
+ "prefix": "mixamorig:", "map": {"Hips": "pelvis", "Spine": "spine", "Spine1": "chest", "Neck": "neck", "Head": "head", "LeftArm": "upper_arm.L", "LeftForeArm": "forearm.L", "LeftHand": "paw.L",
+ "RightArm": "upper_arm.R", "RightForeArm": "forearm.R", "RightHand": "paw.R", "LeftUpLeg": "thigh.L", "LeftLeg": "shin.L", "LeftFoot": "foot.L", "RightUpLeg": "thigh.R", "RightLeg": "shin.R", "RightFoot": "foot.R"}}

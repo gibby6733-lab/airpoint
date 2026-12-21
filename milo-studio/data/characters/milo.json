@@ -1,0 +1,94 @@
+{
+  "id": "milo",
+  "name": "Milo",
+  "species": "kitten",
+  "body_plan": "kitten",
+  "coat": "orange_tabby",
+  "personality": [
+    "kindhearted",
+    "gentle",
+    "innocent",
+    "brave",
+    "curious",
+    "compassionate",
+    "determined"
+  ],
+  "scale": 1.0,
+  "proportions": {
+    "head_r": 0.15,
+    "head_squash": [
+      1.08,
+      0.98,
+      0.92
+    ],
+    "body_h": 0.15,
+    "body_w": 0.095,
+    "leg_len": 0.085,
+    "arm_len": 0.115,
+    "ear": "pointed",
+    "ear_size": 0.052,
+    "tail": "fluffy_curve",
+    "tail_len": 0.2,
+    "muzzle": 0.06,
+    "eye_r": 0.042,
+    "eye_gap": 0.066,
+    "pupil_scale": 1.15
+  },
+  "palette": {
+    "main": "#E98A35",
+    "light": "#FFB45C",
+    "stripe": "#A84D1F",
+    "cream": "#FFF0D4",
+    "iris": "#43B883",
+    "nose": "#EE9298",
+    "inner_ear": "#F2A1A6",
+    "scarf": "#4F9FD9",
+    "pad": "#EE9298"
+  },
+  "markings": {
+    "forehead_stripes": 3,
+    "cheek_stripes": 2,
+    "tail_rings": 5,
+    "cream_muzzle": true,
+    "cream_belly": true
+  },
+  "outfits": {
+    "homeless": {
+      "desc": "Faded scarf, messy fur, subtle dirt",
+      "fur_messy": 0.6,
+      "dirt": 0.45,
+      "scarf_faded": true,
+      "accessories": []
+    },
+    "happy": {
+      "desc": "Clean fluffy fur, clean scarf",
+      "fur_messy": 0.0,
+      "dirt": 0.0,
+      "scarf_faded": false,
+      "accessories": []
+    },
+    "bakery": {
+      "desc": "Blue scarf and small cream apron",
+      "fur_messy": 0.0,
+      "dirt": 0.0,
+      "scarf_faded": false,
+      "accessories": [
+        "apron"
+      ]
+    },
+    "school": {
+      "desc": "Small backpack, blue scarf",
+      "fur_messy": 0.0,
+      "dirt": 0.0,
+      "scarf_faded": false,
+      "accessories": [
+        "backpack"
+      ]
+    }
+  },
+  "default_outfit": "homeless",
+  "owns_props": [
+    "scarf"
+  ],
+  "reference_images": []
+}

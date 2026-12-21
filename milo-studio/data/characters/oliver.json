@@ -1,0 +1,59 @@
+{
+  "id": "oliver",
+  "name": "Oliver",
+  "species": "gray domestic cat",
+  "body_plan": "kitten",
+  "coat": "gray",
+  "personality": [
+    "confident",
+    "aloof"
+  ],
+  "scale": 1.9,
+  "proportions": {
+    "head_r": 0.125,
+    "head_squash": [
+      1.0,
+      1.0,
+      0.95
+    ],
+    "body_h": 0.2,
+    "body_w": 0.095,
+    "leg_len": 0.12,
+    "arm_len": 0.11,
+    "ear": "pointed",
+    "ear_size": 0.055,
+    "tail": "long",
+    "tail_len": 0.28,
+    "muzzle": 0.05,
+    "eye_r": 0.026,
+    "eye_gap": 0.058,
+    "pupil_scale": 1.0
+  },
+  "palette": {
+    "main": "#8E949C",
+    "light": "#B4BAC2",
+    "stripe": "#6C727A",
+    "cream": "#D9DDE2",
+    "iris": "#D9B13F",
+    "nose": "#D49AA3",
+    "inner_ear": "#D8A8B0",
+    "jacket": "#B3262E",
+    "bag": "#E7D7B5",
+    "pad": "#C98B96"
+  },
+  "markings": {
+    "cream_muzzle": true
+  },
+  "outfits": {
+    "default": {
+      "desc": "Expensive red jacket, shopping bag",
+      "accessories": [
+        "jacket",
+        "shopping_bag"
+      ]
+    }
+  },
+  "default_outfit": "default",
+  "owns_props": [],
+  "reference_images": []
+}

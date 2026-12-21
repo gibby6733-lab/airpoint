@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "episode": "episode-001",
+  "language": "en",
+  "note": "n01-n17 are the supplied script (n17 completed from the cut-off 'And a place to call' -> 'home.'). n18-n20 are DRAFT lines written to finish scenes 09-10; edit freely.",
+  "draft_completion": [
+    "n17",
+    "n18",
+    "n19",
+    "n20"
+  ],
+  "voice": {
+    "voice_id": null,
+    "model_id": "eleven_multilingual_v2",
+    "stability": 0.55,
+    "similarity_boost": 0.75,
+    "style": 0.35,
+    "speed": 1.05,
+    "direction": "Warm, gentle storyteller; soft and emotional, never theatrical."
+  },
+  "lines": [
+    {
+      "id": "n01",
+      "scene": "s01",
+      "text": "Milo had only one piece of bread.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n02",
+      "scene": "s01",
+      "text": "And he gave it away.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n03",
+      "scene": "s02",
+      "text": "Every morning, this little kitten woke up in a cardboard box, wondering if he would find something to eat.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n04",
+      "scene": "s03",
+      "text": "Most animals walked right past him.",
+      "pause_after": 0.24
+    },
+    {
+      "id": "n05",
+      "scene": "s03",
+      "text": "Some wouldn't even look at him.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n06",
+      "scene": "s04",
+      "text": "But one rainy evening, an old baker noticed the hungry kitten and gave him a piece of bread.",
+      "pause_after": 0.28
+    },
+    {
+      "id": "n07",
+      "scene": "s04",
+      "text": "Milo couldn't believe his luck.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n08",
+      "scene": "s05",
+      "text": "Then... he heard someone crying.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n09",
+      "scene": "s05",
+      "text": "Behind a wooden crate was a tiny kitten, cold, frightened, and even hungrier than he was.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n10",
+      "scene": "s06",
+      "text": "Milo looked at his bread.",
+      "pause_after": 0.24
+    },
+    {
+      "id": "n11",
+      "scene": "s06",
+      "text": "Then he looked at her.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n12",
+      "scene": "s06",
+      "text": "And without taking a single bite...",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n13",
+      "scene": "s06",
+      "text": "He gave her everything.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n14",
+      "scene": "s07",
+      "text": "But someone was watching.",
+      "pause_after": 0.24
+    },
+    {
+      "id": "n15",
+      "scene": "s07",
+      "text": "The old baker had seen it all.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n16",
+      "scene": "s08",
+      "text": "That night, both kittens finally had a warm meal...",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n17",
+      "scene": "s08",
+      "text": "And a place to call home.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n18",
+      "scene": "s09",
+      "text": "Months later, Milo was never hungry again. But he never forgot.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n19",
+      "scene": "s10",
+      "text": "So when a hungry kitten appeared at the door... Milo knew what to do.",
+      "pause_after": 0.32
+    },
+    {
+      "id": "n20",
+      "scene": "s10",
+      "text": "Kindness always finds its way back.",
+      "pause_after": 0.32
+    }
+  ]
+}

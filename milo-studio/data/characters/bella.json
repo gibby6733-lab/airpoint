@@ -1,0 +1,68 @@
+{
+  "id": "bella",
+  "name": "Bella",
+  "species": "kitten",
+  "body_plan": "kitten",
+  "coat": "white",
+  "personality": [
+    "shy",
+    "gentle",
+    "grateful",
+    "playful"
+  ],
+  "scale": 0.88,
+  "proportions": {
+    "head_r": 0.145,
+    "head_squash": [
+      1.05,
+      0.98,
+      0.94
+    ],
+    "body_h": 0.14,
+    "body_w": 0.088,
+    "leg_len": 0.078,
+    "arm_len": 0.105,
+    "ear": "round",
+    "ear_size": 0.05,
+    "tail": "small_puff",
+    "tail_len": 0.14,
+    "muzzle": 0.05,
+    "eye_r": 0.043,
+    "eye_gap": 0.064,
+    "pupil_scale": 1.1
+  },
+  "palette": {
+    "main": "#F7F4F0",
+    "light": "#FFFFFF",
+    "stripe": "#E4DED8",
+    "cream": "#FFFFFF",
+    "iris": "#58B6F0",
+    "nose": "#F4A9B8",
+    "inner_ear": "#F7B9C6",
+    "bow": "#B79AE0",
+    "pad": "#F29BB0"
+  },
+  "markings": {},
+  "outfits": {
+    "dry": {
+      "desc": "Soft white fur, lavender bow",
+      "fur_messy": 0.0,
+      "dirt": 0.0,
+      "accessories": [
+        "bow"
+      ]
+    },
+    "wet": {
+      "desc": "Wet clumped fur, drooping bow",
+      "fur_messy": 0.5,
+      "dirt": 0.1,
+      "wet": true,
+      "accessories": [
+        "bow"
+      ]
+    }
+  },
+  "default_outfit": "dry",
+  "owns_props": [],
+  "reference_images": []
+}

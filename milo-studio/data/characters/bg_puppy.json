@@ -1,0 +1,52 @@
+{
+  "id": "bg_puppy",
+  "name": "Small puppy",
+  "species": "puppy",
+  "body_plan": "puppy",
+  "coat": "variation",
+  "background": true,
+  "scale": 0.9,
+  "personality": [
+    "background"
+  ],
+  "proportions": {
+    "head_r": 0.13,
+    "head_squash": [
+      1.0,
+      1.0,
+      0.95
+    ],
+    "body_h": 0.16,
+    "body_w": 0.09,
+    "leg_len": 0.09,
+    "arm_len": 0.11,
+    "ear": "floppy",
+    "ear_size": 0.05,
+    "tail": "stub",
+    "tail_len": 0.18,
+    "muzzle": 0.05,
+    "eye_r": 0.028,
+    "eye_gap": 0.058,
+    "pupil_scale": 1.0
+  },
+  "palette": {
+    "main": "#D9A66B",
+    "light": "#F3DDB6",
+    "stripe": "#D9A66B",
+    "cream": "#F3DDB6",
+    "iris": "#3A2A1A",
+    "nose": "#D98E94",
+    "inner_ear": "#E3A9AE",
+    "pad": "#D98E94"
+  },
+  "markings": {},
+  "outfits": {
+    "default": {
+      "desc": "default",
+      "accessories": []
+    }
+  },
+  "default_outfit": "default",
+  "owns_props": [],
+  "reference_images": []
+}

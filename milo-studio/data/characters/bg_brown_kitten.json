@@ -1,0 +1,52 @@
+{
+  "id": "bg_brown_kitten",
+  "name": "Brown kitten",
+  "species": "kitten",
+  "body_plan": "kitten",
+  "coat": "variation",
+  "background": true,
+  "scale": 0.8,
+  "personality": [
+    "background"
+  ],
+  "proportions": {
+    "head_r": 0.13,
+    "head_squash": [
+      1.0,
+      1.0,
+      0.95
+    ],
+    "body_h": 0.16,
+    "body_w": 0.09,
+    "leg_len": 0.09,
+    "arm_len": 0.11,
+    "ear": "pointed",
+    "ear_size": 0.05,
+    "tail": "fluffy_curve",
+    "tail_len": 0.18,
+    "muzzle": 0.05,
+    "eye_r": 0.028,
+    "eye_gap": 0.058,
+    "pupil_scale": 1.0
+  },
+  "palette": {
+    "main": "#8B5E3C",
+    "light": "#C9A37A",
+    "stripe": "#8B5E3C",
+    "cream": "#C9A37A",
+    "iris": "#3A2A1A",
+    "nose": "#D98E94",
+    "inner_ear": "#E3A9AE",
+    "pad": "#D98E94"
+  },
+  "markings": {},
+  "outfits": {
+    "default": {
+      "desc": "default",
+      "accessories": []
+    }
+  },
+  "default_outfit": "default",
+  "owns_props": [],
+  "reference_images": []
+}

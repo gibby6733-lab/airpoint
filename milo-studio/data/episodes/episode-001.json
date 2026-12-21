@@ -1,0 +1,2015 @@
+{
+ "id": "episode-001",
+ "series": "Milo's Little World",
+ "title": "The Poor Kitten Nobody Wanted",
+ "logline": "A homeless kitten with one piece of bread gives it to someone who needs it more, and kindness finds its way back.",
+ "themes": [
+  "kindness",
+  "friendship",
+  "hope",
+  "gratitude"
+ ],
+ "output": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "target_seconds": 70,
+  "min_seconds": 65,
+  "max_seconds": 75
+ },
+ "narration_file": "episode-001.narration.json",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "The Emotional Hook (flash-forward)",
+   "environment": "rainy_street",
+   "lighting": [
+    "cold_rainy_night",
+    "emotional_close_up"
+   ],
+   "weather": {
+    "rain": 0.9,
+    "wind": 0.3,
+    "mist": 0.4
+   },
+   "duration_hint": 4,
+   "music": "sad_piano",
+   "transition_out": "flashback",
+   "continuity": "reset",
+   "cast": [
+    {
+     "character": "milo",
+     "outfit": "homeless",
+     "anchor": "door",
+     "offset": [
+      -1.5,
+      -0.8,
+      0
+     ],
+     "yaw": 70,
+     "wet": 1.0
+    },
+    {
+     "character": "bella",
+     "outfit": "wet",
+     "anchor": "door",
+     "offset": [
+      -1.05,
+      -0.8,
+      0
+     ],
+     "yaw": -90,
+     "wet": 1.0
+    }
+   ],
+   "props": [
+    {
+     "id": "bread",
+     "type": "bread",
+     "owner": "milo:paw.R"
+    },
+    {
+     "id": "scarf",
+     "type": "scarf",
+     "owner": "milo:neck"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "milo",
+     "expression": "sad",
+     "at": 0,
+     "dur": 0.1,
+     "intensity": 0.85
+    },
+    {
+     "character": "milo",
+     "expression": "crying",
+     "at": 0.3,
+     "dur": 0.2,
+     "intensity": 0.7
+    },
+    {
+     "character": "bella",
+     "expression": "hungry",
+     "at": 0,
+     "dur": 0.1,
+     "intensity": 0.6
+    }
+   ],
+   "actions": [
+    {
+     "character": "milo",
+     "action": "shiver",
+     "at": 0,
+     "dur": 1.0,
+     "params": {
+      "amp": 0.5
+     }
+    },
+    {
+     "character": "milo",
+     "action": "hold_stomach",
+     "at": 0.2,
+     "dur": 0.2
+    },
+    {
+     "character": "milo",
+     "action": "look_at_character",
+     "at": 0.4,
+     "dur": 0.15,
+     "params": {
+      "target": "bella"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "give",
+     "at": 0.55,
+     "dur": 0.4,
+     "params": {
+      "to": "bella",
+      "partial": true
+     }
+    },
+    {
+     "character": "bella",
+     "action": "look_at_object",
+     "at": 0.5,
+     "dur": 0.2,
+     "params": {
+      "target": "bread"
+     }
+    }
+   ],
+   "camera": [
+    {
+     "shot": "extreme_close_up",
+     "at": 0,
+     "target": "milo.head",
+     "move": "push_to_face",
+     "azimuth": 15
+    },
+    {
+     "shot": "close_up",
+     "at": 0.55,
+     "target": "milo.paw.R",
+     "move": "dolly_in",
+     "azimuth": -70
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.25,
+     "name": "stomach_growl"
+    }
+   ],
+   "overlays": [
+    {
+     "text": "HE HAD ONE PIECE OF BREAD...",
+     "at": 0.02,
+     "dur": 0.46,
+     "style": "hook"
+    },
+    {
+     "text": "AND GAVE IT AWAY.",
+     "at": 0.52,
+     "dur": 0.46,
+     "style": "hook"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Life on the Street",
+   "environment": "cardboard_shelter",
+   "lighting": [
+    "cold_rainy_night"
+   ],
+   "lighting_params": {
+    "time": "morning"
+   },
+   "weather": {
+    "rain": 0.35,
+    "wind": 0.2,
+    "mist": 0.3
+   },
+   "duration_hint": 7,
+   "music": "sad_piano",
+   "continuity": "reset",
+   "cast": [
+    {
+     "character": "milo",
+     "outfit": "homeless",
+     "anchor": "box_inside",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "character": "bg_gray_rabbit",
+     "outfit": "default",
+     "anchor": "walk_b",
+     "offset": [
+      1.6,
+      1.2,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "character": "bg_brown_kitten",
+     "outfit": "default",
+     "anchor": "walk_a",
+     "offset": [
+      -1.5,
+      1.4,
+      0
+     ],
+     "yaw": 90
+    }
+   ],
+   "props": [
+    {
+     "id": "empty_bowl",
+     "type": "empty_bowl",
+     "owner": "world:bowl"
+    },
+    {
+     "id": "scarf",
+     "type": "scarf",
+     "owner": "milo:neck"
+    },
+    {
+     "id": "bread_loaf_a",
+     "type": "bread_loaf",
+     "owner": "bg_gray_rabbit:paw.R"
+    },
+    {
+     "id": "bread_loaf_b",
+     "type": "bread_loaf",
+     "owner": "bg_brown_kitten:paw.R"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "milo",
+     "expression": "sleepy",
+     "at": 0,
+     "dur": 0.05,
+     "intensity": 0.9
+    },
+    {
+     "character": "milo",
+     "expression": "hungry",
+     "at": 0.3,
+     "dur": 0.15,
+     "intensity": 0.8
+    },
+    {
+     "character": "milo",
+     "expression": "sad",
+     "at": 0.6,
+     "dur": 0.2,
+     "intensity": 0.8
+    }
+   ],
+   "actions": [
+    {
+     "character": "milo",
+     "action": "wake_up",
+     "at": 0.0,
+     "dur": 0.18
+    },
+    {
+     "character": "milo",
+     "action": "stretch",
+     "at": 0.18,
+     "dur": 0.12
+    },
+    {
+     "character": "milo",
+     "action": "droop_ears",
+     "at": 0.3,
+     "dur": 0.1
+    },
+    {
+     "character": "milo",
+     "action": "look_at_object",
+     "at": 0.32,
+     "dur": 0.15,
+     "params": {
+      "target": "empty_bowl"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "hold_stomach",
+     "at": 0.42,
+     "dur": 0.15
+    },
+    {
+     "character": "milo",
+     "action": "walk",
+     "at": 0.55,
+     "dur": 0.4,
+     "params": {
+      "to": "walk_b"
+     }
+    },
+    {
+     "character": "bg_gray_rabbit",
+     "action": "walk",
+     "at": 0.4,
+     "dur": 0.5,
+     "params": {
+      "to": "walk_a"
+     }
+    },
+    {
+     "character": "bg_brown_kitten",
+     "action": "walk",
+     "at": 0.45,
+     "dur": 0.5,
+     "params": {
+      "to": "walk_b"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "look_at_character",
+     "at": 0.7,
+     "dur": 0.2,
+     "params": {
+      "target": "bg_gray_rabbit"
+     }
+    }
+   ],
+   "camera": [
+    {
+     "shot": "medium",
+     "at": 0,
+     "target": "milo.head",
+     "move": "dolly_in",
+     "azimuth": 20
+    },
+    {
+     "shot": "tracking",
+     "at": 0.5,
+     "target": "milo.body",
+     "move": "track",
+     "azimuth": -70
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "stomach_growl"
+    },
+    {
+     "at": 0.6,
+     "name": "soft_step"
+    }
+   ],
+   "overlays": []
+  },
+  {
+   "id": "s03",
+   "title": "Rejection",
+   "environment": "rainy_street",
+   "lighting": [
+    "cold_rainy_night"
+   ],
+   "weather": {
+    "rain": 0.7,
+    "wind": 0.3,
+    "mist": 0.4
+   },
+   "duration_hint": 7,
+   "music": "sad_piano",
+   "cast": [
+    {
+     "character": "milo",
+     "outfit": "homeless",
+     "anchor": "walk_a",
+     "offset": [
+      0.3,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "wet": 0.8
+    },
+    {
+     "character": "oliver",
+     "outfit": "default",
+     "anchor": "door",
+     "offset": [
+      -1.8,
+      -0.5,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "character": "lucy",
+     "outfit": "default",
+     "anchor": "door",
+     "offset": [
+      -2.4,
+      -0.5,
+      0
+     ],
+     "yaw": 90
+    }
+   ],
+   "props": [
+    {
+     "id": "scarf",
+     "type": "scarf",
+     "owner": "milo:neck"
+    },
+    {
+     "id": "bag_oliver",
+     "type": "shopping_bag",
+     "owner": "oliver:paw.R"
+    },
+    {
+     "id": "bag_lucy",
+     "type": "shopping_bag",
+     "owner": "lucy:paw.R"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "milo",
+     "expression": "hopeful",
+     "at": 0.15,
+     "dur": 0.1,
+     "intensity": 0.9
+    },
+    {
+     "character": "milo",
+     "expression": "disappointed",
+     "at": 0.55,
+     "dur": 0.1,
+     "intensity": 0.8
+    },
+    {
+     "character": "milo",
+     "expression": "crying",
+     "at": 0.75,
+     "dur": 0.15,
+     "intensity": 0.9
+    }
+   ],
+   "actions": [
+    {
+     "character": "milo",
+     "action": "walk",
+     "at": 0,
+     "dur": 0.25,
+     "params": {
+      "to": "oliver_a"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "wave",
+     "at": 0.28,
+     "dur": 0.15,
+     "params": {
+      "amp": 0.5
+     }
+    },
+    {
+     "character": "oliver",
+     "action": "walk",
+     "at": 0.3,
+     "dur": 0.45,
+     "params": {
+      "to": "exit_r"
+     }
+    },
+    {
+     "character": "lucy",
+     "action": "walk",
+     "at": 0.3,
+     "dur": 0.45,
+     "params": {
+      "to": "exit_r"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "turn",
+     "at": 0.5,
+     "dur": 0.1,
+     "params": {
+      "yaw": 90
+     }
+    },
+    {
+     "character": "milo",
+     "action": "look_away",
+     "at": 0.55,
+     "dur": 0.15
+    },
+    {
+     "character": "milo",
+     "action": "droop_ears",
+     "at": 0.6,
+     "dur": 0.1
+    },
+    {
+     "character": "milo",
+     "action": "look_down",
+     "at": 0.62,
+     "dur": 0.2
+    }
+   ],
+   "camera": [
+    {
+     "shot": "medium",
+     "at": 0,
+     "target": "milo.body",
+     "move": "track",
+     "azimuth": 15
+    },
+    {
+     "shot": "close_up",
+     "at": 0.5,
+     "target": "milo.head",
+     "move": "dolly_in",
+     "azimuth": 25
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.35,
+     "name": "soft_step"
+    },
+    {
+     "at": 0.8,
+     "name": "sniffle"
+    }
+   ],
+   "overlays": []
+  },
+  {
+   "id": "s04",
+   "title": "A Small Miracle",
+   "environment": "bakery_exterior",
+   "lighting": [
+    "cold_rainy_night",
+    "warm_bakery"
+   ],
+   "weather": {
+    "rain": 0.6,
+    "wind": 0.2,
+    "mist": 0.3
+   },
+   "duration_hint": 7,
+   "music": "hopeful_rise",
+   "cast": [
+    {
+     "character": "milo",
+     "outfit": "homeless",
+     "anchor": "milo_spot",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 20,
+     "wet": 0.8
+    },
+    {
+     "character": "bruno",
+     "outfit": "default",
+     "anchor": "door",
+     "offset": [
+      0,
+      0.3,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "props": [
+    {
+     "id": "scarf",
+     "type": "scarf",
+     "owner": "milo:neck"
+    },
+    {
+     "id": "bread",
+     "type": "bread",
+     "owner": "bruno:paw.R"
+    },
+    {
+     "id": "door",
+     "type": "door",
+     "owner": "world:door"
+    }
+   ],
+   "state_changes": [
+    {
+     "type": "transfer",
+     "object": "bread",
+     "at": 0.62,
+     "from": "bruno:paw.R",
+     "to": "milo:paw.R"
+    },
+    {
+     "type": "transfer",
+     "object": "bread",
+     "at": 0.82,
+     "from": "milo:paw.R",
+     "to": "milo:chest"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "milo",
+     "expression": "sad",
+     "at": 0,
+     "dur": 0.05,
+     "intensity": 0.7
+    },
+    {
+     "character": "milo",
+     "expression": "surprised",
+     "at": 0.5,
+     "dur": 0.08,
+     "intensity": 0.9
+    },
+    {
+     "character": "milo",
+     "expression": "hopeful",
+     "at": 0.6,
+     "dur": 0.1,
+     "intensity": 0.9
+    },
+    {
+     "character": "milo",
+     "expression": "happy",
+     "at": 0.82,
+     "dur": 0.12,
+     "intensity": 0.9
+    },
+    {
+     "character": "bruno",
+     "expression": "loving",
+     "at": 0.35,
+     "dur": 0.15,
+     "intensity": 0.8
+    }
+   ],
+   "actions": [
+    {
+     "character": "bruno",
+     "action": "open_door",
+     "at": 0.05,
+     "dur": 0.15
+    },
+    {
+     "character": "bruno",
+     "action": "walk",
+     "at": 0.2,
+     "dur": 0.15,
+     "params": {
+      "to": "step"
+     }
+    },
+    {
+     "character": "bruno",
+     "action": "look_at_character",
+     "at": 0.33,
+     "dur": 0.1,
+     "params": {
+      "target": "milo"
+     }
+    },
+    {
+     "character": "bruno",
+     "action": "kneel",
+     "at": 0.38,
+     "dur": 0.15
+    },
+    {
+     "character": "bruno",
+     "action": "give",
+     "at": 0.5,
+     "dur": 0.15,
+     "params": {
+      "to": "milo"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "receive",
+     "at": 0.58,
+     "dur": 0.15
+    },
+    {
+     "character": "milo",
+     "action": "raise_ears",
+     "at": 0.6,
+     "dur": 0.1
+    },
+    {
+     "character": "milo",
+     "action": "wag_tail",
+     "at": 0.65,
+     "dur": 0.3
+    },
+    {
+     "character": "milo",
+     "action": "hold",
+     "at": 0.8,
+     "dur": 0.2
+    }
+   ],
+   "camera": [
+    {
+     "shot": "wide",
+     "at": 0,
+     "target": "milo.body",
+     "move": "dolly_in",
+     "azimuth": 0
+    },
+    {
+     "shot": "medium",
+     "at": 0.35,
+     "target": "bruno.head",
+     "move": "static",
+     "azimuth": 25
+    },
+    {
+     "shot": "close_up",
+     "at": 0.6,
+     "target": "milo.head",
+     "move": "dolly_in",
+     "azimuth": -20
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "door_creak"
+    },
+    {
+     "at": 0.1,
+     "name": "door_bell"
+    },
+    {
+     "at": 0.85,
+     "name": "warm_chime"
+    }
+   ],
+   "overlays": []
+  },
+  {
+   "id": "s05",
+   "title": "The Discovery",
+   "environment": "crate_alley",
+   "lighting": [
+    "cold_rainy_night"
+   ],
+   "weather": {
+    "rain": 0.7,
+    "wind": 0.2,
+    "mist": 0.6
+   },
+   "duration_hint": 8,
+   "music": "tension_soft",
+   "cast": [
+    {
+     "character": "milo",
+     "outfit": "homeless",
+     "anchor": "milo_entry",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "wet": 0.8
+    },
+    {
+     "character": "bella",
+     "outfit": "wet",
+     "anchor": "bella_spot",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "wet": 1.0
+    }
+   ],
+   "props": [
+    {
+     "id": "scarf",
+     "type": "scarf",
+     "owner": "milo:neck"
+    },
+    {
+     "id": "crate",
+     "type": "crate",
+     "owner": "world:crate"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "milo",
+     "expression": "happy",
+     "at": 0,
+     "dur": 0.05,
+     "intensity": 0.6
+    },
+    {
+     "character": "milo",
+     "expression": "confused",
+     "at": 0.3,
+     "dur": 0.1,
+     "intensity": 0.8
+    },
+    {
+     "character": "milo",
+     "expression": "sad",
+     "at": 0.55,
+     "dur": 0.1,
+     "intensity": 0.7
+    },
+    {
+     "character": "bella",
+     "expression": "crying",
+     "at": 0,
+     "dur": 0.1,
+     "intensity": 0.8
+    },
+    {
+     "character": "bella",
+     "expression": "hungry",
+     "at": 0.6,
+     "dur": 0.1,
+     "intensity": 0.8
+    },
+    {
+     "character": "milo",
+     "expression": "hopeful",
+     "at": 0.82,
+     "dur": 0.1,
+     "intensity": 0.5
+    }
+   ],
+   "actions": [
+    {
+     "character": "milo",
+     "action": "walk",
+     "at": 0,
+     "dur": 0.3,
+     "params": {
+      "to": "center"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "hold",
+     "at": 0,
+     "dur": 1.0
+    },
+    {
+     "character": "milo",
+     "action": "react_to_sound",
+     "at": 0.3,
+     "dur": 0.12
+    },
+    {
+     "character": "milo",
+     "action": "look_at_object",
+     "at": 0.45,
+     "dur": 0.2,
+     "params": {
+      "target": "crate"
+     }
+    },
+    {
+     "character": "bella",
+     "action": "shiver",
+     "at": 0,
+     "dur": 1.0,
+     "params": {
+      "amp": 0.8
+     }
+    },
+    {
+     "character": "bella",
+     "action": "look_at_object",
+     "at": 0.65,
+     "dur": 0.15,
+     "params": {
+      "target": "bread"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "look_down",
+     "at": 0.8,
+     "dur": 0.15
+    }
+   ],
+   "camera": [
+    {
+     "shot": "medium",
+     "at": 0,
+     "target": "milo.body",
+     "move": "track",
+     "azimuth": -30
+    },
+    {
+     "shot": "reveal",
+     "at": 0.3,
+     "target": "bella.body",
+     "move": "reveal_pan",
+     "azimuth": 10
+    },
+    {
+     "shot": "reaction",
+     "at": 0.58,
+     "target": "bella.head",
+     "move": "static",
+     "azimuth": 15
+    },
+    {
+     "shot": "reaction",
+     "at": 0.78,
+     "target": "milo.head",
+     "move": "push_to_face",
+     "azimuth": -15
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.28,
+     "name": "sniffle"
+    }
+   ],
+   "overlays": []
+  },
+  {
+   "id": "s06",
+   "title": "The Sacrifice",
+   "environment": "crate_alley",
+   "lighting": [
+    "cold_rainy_night",
+    "emotional_close_up"
+   ],
+   "weather": {
+    "rain": 0.7,
+    "wind": 0.3,
+    "mist": 0.6
+   },
+   "duration_hint": 8,
+   "music": "sad_piano",
+   "cast": [
+    {
+     "character": "milo",
+     "outfit": "homeless",
+     "anchor": "center",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "wet": 0.8
+    },
+    {
+     "character": "bella",
+     "outfit": "wet",
+     "anchor": "bella_spot",
+     "offset": [
+      0.3,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "wet": 1.0
+    }
+   ],
+   "props": [
+    {
+     "id": "scarf",
+     "type": "scarf",
+     "owner": "milo:neck"
+    }
+   ],
+   "state_changes": [
+    {
+     "type": "transfer",
+     "object": "bread",
+     "at": 0.5,
+     "from": "milo:chest",
+     "to": "bella:paw.R"
+    },
+    {
+     "type": "transfer",
+     "object": "scarf",
+     "at": 0.7,
+     "from": "milo:neck",
+     "to": "milo:paw.L"
+    },
+    {
+     "type": "transfer",
+     "object": "scarf",
+     "at": 0.78,
+     "from": "milo:paw.L",
+     "to": "bella:neck"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "milo",
+     "expression": "hungry",
+     "at": 0.05,
+     "dur": 0.1,
+     "intensity": 0.7
+    },
+    {
+     "character": "milo",
+     "expression": "determined",
+     "at": 0.25,
+     "dur": 0.1,
+     "intensity": 0.8
+    },
+    {
+     "character": "bella",
+     "expression": "surprised",
+     "at": 0.45,
+     "dur": 0.08,
+     "intensity": 0.8
+    },
+    {
+     "character": "bella",
+     "expression": "grateful",
+     "at": 0.55,
+     "dur": 0.12,
+     "intensity": 0.9
+    },
+    {
+     "character": "bella",
+     "expression": "happy",
+     "at": 0.8,
+     "dur": 0.1,
+     "intensity": 0.8
+    },
+    {
+     "character": "milo",
+     "expression": "happy",
+     "at": 0.85,
+     "dur": 0.1,
+     "intensity": 0.7
+    }
+   ],
+   "actions": [
+    {
+     "character": "milo",
+     "action": "hold_stomach",
+     "at": 0.0,
+     "dur": 0.12
+    },
+    {
+     "character": "milo",
+     "action": "look_down",
+     "at": 0.12,
+     "dur": 0.12
+    },
+    {
+     "character": "milo",
+     "action": "breathe",
+     "at": 0.2,
+     "dur": 0.12,
+     "params": {
+      "amp": 2.0
+     }
+    },
+    {
+     "character": "milo",
+     "action": "kneel",
+     "at": 0.28,
+     "dur": 0.15
+    },
+    {
+     "character": "milo",
+     "action": "give",
+     "at": 0.42,
+     "dur": 0.14,
+     "params": {
+      "to": "bella"
+     }
+    },
+    {
+     "character": "bella",
+     "action": "receive",
+     "at": 0.46,
+     "dur": 0.12
+    },
+    {
+     "character": "bella",
+     "action": "eat",
+     "at": 0.56,
+     "dur": 0.2
+    },
+    {
+     "character": "milo",
+     "action": "wrap_scarf",
+     "at": 0.62,
+     "dur": 0.2,
+     "params": {
+      "to": "bella"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "sit",
+     "at": 0.82,
+     "dur": 0.15
+    }
+   ],
+   "camera": [
+    {
+     "shot": "close_up",
+     "at": 0,
+     "target": "milo.head",
+     "move": "static",
+     "azimuth": 20
+    },
+    {
+     "shot": "medium",
+     "at": 0.3,
+     "target": "milo.body",
+     "move": "dolly_in",
+     "azimuth": -35
+    },
+    {
+     "shot": "wide",
+     "at": 0.6,
+     "target": "milo.body",
+     "move": "pull_back",
+     "azimuth": -10
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "stomach_growl"
+    },
+    {
+     "at": 0.55,
+     "name": "bread_tear"
+    },
+    {
+     "at": 0.68,
+     "name": "cloth_rustle"
+    }
+   ],
+   "overlays": []
+  },
+  {
+   "id": "s07",
+   "title": "Someone Was Watching",
+   "environment": "bakery_exterior",
+   "lighting": [
+    "cold_rainy_night",
+    "warm_bakery"
+   ],
+   "weather": {
+    "rain": 0.6,
+    "wind": 0.2,
+    "mist": 0.4
+   },
+   "duration_hint": 7,
+   "music": "hopeful_rise",
+   "cast": [
+    {
+     "character": "bruno",
+     "outfit": "default",
+     "anchor": "inside_window",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "character": "milo",
+     "outfit": "homeless",
+     "anchor": "kitten_spot",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "wet": 0.8
+    },
+    {
+     "character": "bella",
+     "outfit": "wet",
+     "anchor": "kitten_spot",
+     "offset": [
+      0.3,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "wet": 1.0
+    }
+   ],
+   "props": [
+    {
+     "id": "blanket",
+     "type": "blanket",
+     "owner": "world:counter"
+    },
+    {
+     "id": "door",
+     "type": "door",
+     "owner": "world:door"
+    }
+   ],
+   "state_changes": [
+    {
+     "type": "transfer",
+     "object": "blanket",
+     "at": 0.5,
+     "from": "world:counter",
+     "to": "bruno:paw.L"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "bruno",
+     "expression": "loving",
+     "at": 0.2,
+     "dur": 0.15,
+     "intensity": 0.9
+    },
+    {
+     "character": "bruno",
+     "expression": "sad",
+     "at": 0.35,
+     "dur": 0.1,
+     "intensity": 0.7
+    },
+    {
+     "character": "milo",
+     "expression": "hopeful",
+     "at": 0.85,
+     "dur": 0.1,
+     "intensity": 0.7
+    },
+    {
+     "character": "bella",
+     "expression": "hopeful",
+     "at": 0.85,
+     "dur": 0.1,
+     "intensity": 0.7
+    }
+   ],
+   "actions": [
+    {
+     "character": "bruno",
+     "action": "look_at_character",
+     "at": 0.0,
+     "dur": 0.4,
+     "params": {
+      "target": "milo"
+     }
+    },
+    {
+     "character": "bruno",
+     "action": "wipe_tears",
+     "at": 0.35,
+     "dur": 0.15,
+     "params": {
+      "glasses": true
+     }
+    },
+    {
+     "character": "bruno",
+     "action": "pick_up",
+     "at": 0.5,
+     "dur": 0.12
+    },
+    {
+     "character": "bruno",
+     "action": "walk",
+     "at": 0.58,
+     "dur": 0.12,
+     "params": {
+      "to": "door"
+     }
+    },
+    {
+     "character": "bruno",
+     "action": "open_door",
+     "at": 0.65,
+     "dur": 0.12
+    },
+    {
+     "character": "milo",
+     "action": "look_up",
+     "at": 0.8,
+     "dur": 0.12
+    },
+    {
+     "character": "bella",
+     "action": "look_up",
+     "at": 0.8,
+     "dur": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "shot": "wide",
+     "at": 0,
+     "target": "bruno.head",
+     "move": "dolly_in",
+     "azimuth": 0
+    },
+    {
+     "shot": "reveal",
+     "at": 0.2,
+     "target": "bruno.head",
+     "move": "static",
+     "azimuth": 0
+    },
+    {
+     "shot": "medium",
+     "at": 0.7,
+     "target": "milo.body",
+     "move": "pan",
+     "azimuth": -25
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.65,
+     "name": "door_bell"
+    },
+    {
+     "at": 0.7,
+     "name": "door_creak"
+    }
+   ],
+   "overlays": []
+  },
+  {
+   "id": "s08",
+   "title": "A New Home",
+   "environment": "bakery_interior",
+   "lighting": [
+    "warm_bakery"
+   ],
+   "lighting_blend": {
+    "from": "cold_rainy_night",
+    "to": "warm_bakery",
+    "at": 0.0,
+    "dur": 0.55
+   },
+   "weather": {
+    "rain": 0.0,
+    "wind": 0.0,
+    "mist": 0.0
+   },
+   "duration_hint": 9,
+   "music": "warm_home",
+   "cast": [
+    {
+     "character": "bruno",
+     "outfit": "default",
+     "anchor": "behind_counter",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "character": "milo",
+     "outfit": "homeless",
+     "anchor": "table",
+     "offset": [
+      -0.3,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "wet": 0.5
+    },
+    {
+     "character": "bella",
+     "outfit": "wet",
+     "anchor": "table",
+     "offset": [
+      0.3,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "wet": 0.7
+    }
+   ],
+   "props": [
+    {
+     "id": "blanket_milo",
+     "type": "blanket",
+     "owner": "bruno:paw.L"
+    },
+    {
+     "id": "blanket_bella",
+     "type": "blanket",
+     "owner": "bruno:paw.R"
+    },
+    {
+     "id": "bread_2",
+     "type": "bread",
+     "owner": "world:counter"
+    },
+    {
+     "id": "bread_3",
+     "type": "bread",
+     "owner": "world:counter"
+    },
+    {
+     "id": "milk_a",
+     "type": "milk_bowl",
+     "owner": "world:counter"
+    },
+    {
+     "id": "milk_b",
+     "type": "milk_bowl",
+     "owner": "world:counter"
+    }
+   ],
+   "state_changes": [
+    {
+     "type": "transfer",
+     "object": "blanket_milo",
+     "at": 0.1,
+     "from": "bruno:paw.L",
+     "to": "milo:body"
+    },
+    {
+     "type": "transfer",
+     "object": "blanket_bella",
+     "at": 0.14,
+     "from": "bruno:paw.R",
+     "to": "bella:body"
+    },
+    {
+     "type": "transfer",
+     "object": "bread_2",
+     "at": 0.4,
+     "from": "world:counter",
+     "to": "milo:paw.R"
+    },
+    {
+     "type": "transfer",
+     "object": "bread_3",
+     "at": 0.42,
+     "from": "world:counter",
+     "to": "bella:paw.R"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "milo",
+     "expression": "surprised",
+     "at": 0.2,
+     "dur": 0.1,
+     "intensity": 0.6
+    },
+    {
+     "character": "bella",
+     "expression": "happy",
+     "at": 0.5,
+     "dur": 0.1,
+     "intensity": 0.9
+    },
+    {
+     "character": "milo",
+     "expression": "grateful",
+     "at": 0.55,
+     "dur": 0.1,
+     "intensity": 0.8
+    },
+    {
+     "character": "milo",
+     "expression": "loving",
+     "at": 0.82,
+     "dur": 0.1,
+     "intensity": 0.9
+    },
+    {
+     "character": "bruno",
+     "expression": "loving",
+     "at": 0.7,
+     "dur": 0.1,
+     "intensity": 0.9
+    },
+    {
+     "character": "milo",
+     "expression": "relieved",
+     "at": 0.92,
+     "dur": 0.08,
+     "intensity": 0.9
+    }
+   ],
+   "actions": [
+    {
+     "character": "bruno",
+     "action": "place_object",
+     "at": 0.08,
+     "dur": 0.12
+    },
+    {
+     "character": "bruno",
+     "action": "serve_food",
+     "at": 0.3,
+     "dur": 0.15
+    },
+    {
+     "character": "milo",
+     "action": "look_surprised",
+     "at": 0.2,
+     "dur": 0.12
+    },
+    {
+     "character": "bella",
+     "action": "eat",
+     "at": 0.5,
+     "dur": 0.2
+    },
+    {
+     "character": "milo",
+     "action": "eat",
+     "at": 0.58,
+     "dur": 0.2
+    },
+    {
+     "character": "bruno",
+     "action": "hug",
+     "at": 0.7,
+     "dur": 0.2,
+     "params": {
+      "to": [
+       "milo",
+       "bella"
+      ]
+     }
+    },
+    {
+     "character": "milo",
+     "action": "breathe",
+     "at": 0.85,
+     "dur": 0.12,
+     "params": {
+      "amp": 1.5
+     }
+    }
+   ],
+   "camera": [
+    {
+     "shot": "wide",
+     "at": 0,
+     "target": "table",
+     "move": "orbit",
+     "azimuth": -30
+    },
+    {
+     "shot": "medium",
+     "at": 0.5,
+     "target": "milo.body",
+     "move": "orbit",
+     "azimuth": -10
+    },
+    {
+     "shot": "close_up",
+     "at": 0.85,
+     "target": "milo.head",
+     "move": "dolly_in",
+     "azimuth": 20
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "milk_pour"
+    },
+    {
+     "at": 0.5,
+     "name": "oven_hum"
+    },
+    {
+     "at": 0.9,
+     "name": "warm_chime"
+    }
+   ],
+   "overlays": []
+  },
+  {
+   "id": "s09",
+   "title": "Months Later",
+   "environment": "bakery_interior",
+   "lighting": [
+    "hopeful_morning"
+   ],
+   "weather": {
+    "rain": 0,
+    "wind": 0.2,
+    "mist": 0
+   },
+   "duration_hint": 9,
+   "music": "bright_morning",
+   "continuity": "time_jump",
+   "cast": [
+    {
+     "character": "milo",
+     "outfit": "bakery",
+     "anchor": "counter",
+     "offset": [
+      -0.6,
+      -0.4,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "character": "bruno",
+     "outfit": "default",
+     "anchor": "behind_counter",
+     "offset": [
+      0.5,
+      0.6,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "character": "bella",
+     "outfit": "dry",
+     "anchor": "shelf",
+     "offset": [
+      0,
+      -0.5,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "character": "bg_customer",
+     "outfit": "default",
+     "anchor": "table",
+     "offset": [
+      0.3,
+      -0.4,
+      0
+     ],
+     "yaw": 180
+    },
+    {
+     "character": "bg_black_kitten",
+     "outfit": "default",
+     "anchor": "outside_door",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "yaw": -90
+    }
+   ],
+   "props": [
+    {
+     "id": "bread_loaf_2",
+     "type": "bread_loaf",
+     "owner": "world:counter"
+    },
+    {
+     "id": "bag_c",
+     "type": "shopping_bag",
+     "owner": "bg_customer:paw.R"
+    }
+   ],
+   "state_changes": [
+    {
+     "type": "transfer",
+     "object": "scarf",
+     "at": 0.0,
+     "from": "bella:neck",
+     "to": "milo:neck"
+    },
+    {
+     "type": "transfer",
+     "object": "bread_loaf_2",
+     "at": 0.82,
+     "from": "world:counter",
+     "to": "milo:paw.R"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "milo",
+     "expression": "happy",
+     "at": 0,
+     "dur": 0.1,
+     "intensity": 0.9
+    },
+    {
+     "character": "bella",
+     "expression": "happy",
+     "at": 0,
+     "dur": 0.1,
+     "intensity": 0.8
+    },
+    {
+     "character": "milo",
+     "expression": "hopeful",
+     "at": 0.5,
+     "dur": 0.1,
+     "intensity": 0.5
+    },
+    {
+     "character": "milo",
+     "expression": "sad",
+     "at": 0.6,
+     "dur": 0.1,
+     "intensity": 0.6
+    },
+    {
+     "character": "milo",
+     "expression": "determined",
+     "at": 0.8,
+     "dur": 0.1,
+     "intensity": 0.8
+    }
+   ],
+   "actions": [
+    {
+     "character": "bruno",
+     "action": "serve_food",
+     "at": 0.1,
+     "dur": 0.25
+    },
+    {
+     "character": "milo",
+     "action": "serve_food",
+     "at": 0.2,
+     "dur": 0.2
+    },
+    {
+     "character": "bella",
+     "action": "arrange_bread",
+     "at": 0.1,
+     "dur": 0.4
+    },
+    {
+     "character": "milo",
+     "action": "look_at_object",
+     "at": 0.5,
+     "dur": 0.15,
+     "params": {
+      "target": "bg_black_kitten"
+     }
+    },
+    {
+     "character": "milo",
+     "action": "look_down",
+     "at": 0.62,
+     "dur": 0.1
+    },
+    {
+     "character": "milo",
+     "action": "pick_up",
+     "at": 0.78,
+     "dur": 0.1
+    },
+    {
+     "character": "milo",
+     "action": "carry",
+     "at": 0.85,
+     "dur": 0.15
+    },
+    {
+     "character": "bg_black_kitten",
+     "action": "shiver",
+     "at": 0.4,
+     "dur": 0.5,
+     "params": {
+      "amp": 0.4
+     }
+    }
+   ],
+   "camera": [
+    {
+     "shot": "wide",
+     "at": 0,
+     "target": "counter",
+     "move": "dolly_in",
+     "azimuth": -15
+    },
+    {
+     "shot": "medium",
+     "at": 0.45,
+     "target": "milo.head",
+     "move": "static",
+     "azimuth": 25
+    },
+    {
+     "shot": "tracking",
+     "at": 0.78,
+     "target": "milo.body",
+     "move": "track",
+     "azimuth": -60
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "birds"
+    },
+    {
+     "at": 0.1,
+     "name": "oven_hum"
+    }
+   ],
+   "overlays": [
+    {
+     "text": "MONTHS LATER",
+     "at": 0.0,
+     "dur": 0.3,
+     "style": "card"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Kindness Returns",
+   "environment": "sunny_bakery_street",
+   "lighting": [
+    "hopeful_morning",
+    "emotional_close_up"
+   ],
+   "weather": {
+    "rain": 0,
+    "wind": 0.25,
+    "mist": 0
+   },
+   "duration_hint": 4,
+   "music": "echo_reprise",
+   "echo": "s01",
+   "cast": [
+    {
+     "character": "milo",
+     "outfit": "bakery",
+     "anchor": "door",
+     "offset": [
+      -1.5,
+      -0.8,
+      0
+     ],
+     "yaw": 70
+    },
+    {
+     "character": "bg_black_kitten",
+     "outfit": "default",
+     "anchor": "door",
+     "offset": [
+      -1.05,
+      -0.8,
+      0
+     ],
+     "yaw": -90
+    }
+   ],
+   "state_changes": [
+    {
+     "type": "transfer",
+     "object": "bread_loaf_2",
+     "at": 0.45,
+     "from": "milo:paw.R",
+     "to": "bg_black_kitten:paw.R"
+    }
+   ],
+   "expressions": [
+    {
+     "character": "milo",
+     "expression": "loving",
+     "at": 0.2,
+     "dur": 0.1,
+     "intensity": 0.9
+    },
+    {
+     "character": "bg_black_kitten",
+     "expression": "happy",
+     "at": 0.5,
+     "dur": 0.1,
+     "intensity": 0.9
+    },
+    {
+     "character": "milo",
+     "expression": "happy",
+     "at": 0.6,
+     "dur": 0.1,
+     "intensity": 0.9
+    }
+   ],
+   "actions": [
+    {
+     "character": "milo",
+     "action": "kneel",
+     "at": 0,
+     "dur": 0.2
+    },
+    {
+     "character": "milo",
+     "action": "give",
+     "at": 0.3,
+     "dur": 0.2,
+     "params": {
+      "to": "bg_black_kitten"
+     }
+    },
+    {
+     "character": "bg_black_kitten",
+     "action": "receive",
+     "at": 0.4,
+     "dur": 0.2
+    },
+    {
+     "character": "bg_black_kitten",
+     "action": "smile",
+     "at": 0.55,
+     "dur": 0.2
+    },
+    {
+     "character": "milo",
+     "action": "smile",
+     "at": 0.6,
+     "dur": 0.2
+    },
+    {
+     "character": "milo",
+     "action": "wag_tail",
+     "at": 0.6,
+     "dur": 0.4
+    }
+   ],
+   "camera": [
+    {
+     "shot": "medium",
+     "at": 0,
+     "target": "milo.body",
+     "move": "static",
+     "azimuth": -30
+    },
+    {
+     "shot": "extreme_close_up",
+     "at": 0.5,
+     "target": "milo.paw.R",
+     "move": "dolly_in",
+     "azimuth": -70
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "warm_chime"
+    },
+    {
+     "at": 0.0,
+     "name": "birds"
+    }
+   ],
+   "overlays": [
+    {
+     "text": "KINDNESS ALWAYS FINDS ITS WAY BACK.",
+     "at": 0.35,
+     "dur": 0.62,
+     "style": "closing"
+    }
+   ]
+  }
+ ]
+}

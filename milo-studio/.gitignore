@@ -1,0 +1,10 @@
+.venv/
+.env
+cache/
+output/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+*.blend1
+work/
