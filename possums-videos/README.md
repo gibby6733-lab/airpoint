@@ -48,6 +48,9 @@ Log both in `state.json` → `history`.
 - Football (Mudville Possums) still lives in `episodes/` (standalone, predates the core).
 - Soccer: Bramblewood Pigeons — `series/soccer/` (parking-lot pitch, shopping-cart goals)
 - Baseball: Crabapple Raccoons — `series/baseball/` (pizza-box bases, mattress backstop, cornfield outfield)
+- Hockey: Pondhurst Geese — `series/hockey/` (frozen pond, hay-bale boards, laundry-basket nets, Gerald the goose).
+  Extra arcade layer `series/hockey/hockey.js`: scrolling wide rink + camera, depth-sorted skaters with a skating cycle,
+  skates, two-handed sticks, goalies, puck, ice spray, shadows. Tunables (rink size, zoom, spacing) in `HK`.
 - Per-sport `state.json` and `profile.png` live in `series/<sport>/`.
 - Build: `./make_episode.sh series/soccer/day01` · Profile pic: `node series/profile.js series/soccer/day01 out.png`
 

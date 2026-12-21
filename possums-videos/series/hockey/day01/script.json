@@ -1,0 +1,260 @@
+{
+ "episode": 1,
+ "sport": "hockey",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day one. I just started the worst hockey team in America.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ]
+  },
+  {
+   "scene": "profile",
+   "text": "We're the Pondhurst Geese. Zero fans, zero wins, and six dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@six"
+    ]
+   ]
+  },
+  {
+   "scene": "likes",
+   "text": "Every like on this video adds one dollar to the fund.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@one"
+    ]
+   ]
+  },
+  {
+   "scene": "purchase",
+   "text": "Six bucks bought us one hockey stick. The whole team has to share it.",
+   "sfx": [
+    [
+     "spend",
+     0.3
+    ],
+    [
+     "slide",
+     "@share"
+    ]
+   ]
+  },
+  {
+   "scene": "stadium_tour",
+   "text": "Our rink is a frozen pond. Hay bales for boards, and the nets are laundry baskets.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "pop",
+     "@pond"
+    ],
+    [
+     "pop",
+     "@hay"
+    ],
+    [
+     "pop",
+     "@laundry"
+    ]
+   ]
+  },
+  {
+   "scene": "roster_moose",
+   "text": "Moose is our goalie. His pads are couch cushions.",
+   "sfx": [
+    [
+     "swipe",
+     0.0
+    ],
+    [
+     "bonk",
+     "@couch"
+    ]
+   ]
+  },
+  {
+   "scene": "roster_slick",
+   "text": "Slick is our fastest skater. He doesn't know how to stop.",
+   "sfx": [
+    [
+     "swipe",
+     0.0
+    ],
+    [
+     "whoosh",
+     "@stop"
+    ]
+   ]
+  },
+  {
+   "scene": "roster_gerald",
+   "text": "And Gerald is a real goose. Nobody signed him. He just showed up.",
+   "sfx": [
+    [
+     "swipe",
+     0.0
+    ],
+    [
+     "squawk",
+     "@goose"
+    ],
+    [
+     "squawk",
+     "@showed"
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game one, the Iron Lake Walruses.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ]
+  },
+  {
+   "scene": "play1",
+   "text": "Opening faceoff. Gerald waddles onto the ice and steals the puck.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ],
+    [
+     "squawk",
+     "@steals"
+    ]
+   ]
+  },
+  {
+   "scene": "play1_goals",
+   "text": "By the time we get it back, it's seven, nothing.",
+   "sfx": [
+    [
+     "sad",
+     0.5
+    ]
+   ]
+  },
+  {
+   "scene": "play2",
+   "text": "Third period. Slick grabs our one stick and takes off.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ],
+    [
+     "whoosh",
+     "@off"
+    ]
+   ]
+  },
+  {
+   "scene": "play2_b",
+   "text": "He can't stop, slams into their goalie, and the puck bounces in off his helmet. Goal!",
+   "sfx": [
+    [
+     "bonk",
+     "@slams"
+    ],
+    [
+     "boing",
+     "@bounces"
+    ],
+    [
+     "crowd",
+     "@goal"
+    ],
+    [
+     "horn",
+     "@goal"
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Final score, seven to one. Dead last.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ],
+    [
+     "sad",
+     0.6
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Tomorrow, the Glacier Bay Grizzlies. They've won eleven straight.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@won"
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "Every like on this video is a dollar. The most liked comment picks our upgrade. Sticks, real nets, boards, or a zamboni.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@sticks"
+    ],
+    [
+     "pop",
+     "@nets"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ]
+   ]
+  }
+ ]
+}

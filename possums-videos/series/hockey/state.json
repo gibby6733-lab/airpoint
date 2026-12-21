@@ -1,0 +1,19 @@
+{
+ "after_day": 1,
+ "fund_dollars": 0,
+ "record": {"wins": 0, "losses": 1},
+ "next_opponent": "Glacier Bay Grizzlies (won 11 straight)",
+ "upgrades_owned": ["1 hockey stick (the whole team shares it)"],
+ "stadium": {"ice": "frozen pond, THIN ICE sign, ice-fishing hole", "boards": "hay bales", "nets": "laundry baskets (bike light = goal light)", "markings": "spray paint", "zamboni": "a mop", "extras": "cabin, snowman in a team toque, 2 fans with hot chocolate"},
+ "upgrade_prices": {"sticks": 40, "nets": 80, "boards": 150, "zamboni": 250, "indoor_rink": 1000},
+ "roster": {
+  "Moose": "goalie, couch cushions for pads (#1)",
+  "Slick": "center, fastest skater, can't stop (#9)",
+  "Gerald": "a real Canada goose, never signed, just showed up; steals pucks",
+  "Linda": "defense, grey hair, angry (#44)",
+  "Tank": "wide forward (#17)",
+  "Coach": "narrator/owner, also the ref"
+ },
+ "engine": "series/core.js + series/hockey/hockey.js (camera, wide pond rink, skaters, goalies, puck, particles; tunables in HK)",
+ "history": [{"day": 1, "opponent": "Iron Lake Walruses", "score": "1-7 L", "likes": null, "winning_comment": null}]
+}
