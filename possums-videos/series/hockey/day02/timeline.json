@@ -1,0 +1,1249 @@
+{
+ "duration": 66.132,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day two of turning the worst hockey team in America into champions.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ],
+   "start": 0.35,
+   "end": 4.257,
+   "words": [
+    {
+     "w": "Day",
+     "s": 0.35
+    },
+    {
+     "w": "two",
+     "s": 0.588
+    },
+    {
+     "w": "of",
+     "s": 0.826
+    },
+    {
+     "w": "turning",
+     "s": 1.017
+    },
+    {
+     "w": "the",
+     "s": 1.446
+    },
+    {
+     "w": "worst",
+     "s": 1.684
+    },
+    {
+     "w": "hockey",
+     "s": 2.018
+    },
+    {
+     "w": "team",
+     "s": 2.399
+    },
+    {
+     "w": "in",
+     "s": 2.685
+    },
+    {
+     "w": "America",
+     "s": 2.875
+    },
+    {
+     "w": "into",
+     "s": 3.304
+    },
+    {
+     "w": "champions.",
+     "s": 3.59
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     0.35
+    ],
+    [
+     "stamp",
+     0.545
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "You guys left a hundred seventy-seven likes. That's a hundred seventy-seven dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ],
+   "start": 4.477,
+   "end": 9.505,
+   "words": [
+    {
+     "w": "You",
+     "s": 4.477
+    },
+    {
+     "w": "guys",
+     "s": 4.733
+    },
+    {
+     "w": "left",
+     "s": 5.041
+    },
+    {
+     "w": "a",
+     "s": 5.349
+    },
+    {
+     "w": "hundred",
+     "s": 5.503
+    },
+    {
+     "w": "seventy-seven",
+     "s": 5.965
+    },
+    {
+     "w": "likes.",
+     "s": 6.683
+    },
+    {
+     "w": "That's",
+     "s": 7.196
+    },
+    {
+     "w": "a",
+     "s": 7.555
+    },
+    {
+     "w": "hundred",
+     "s": 7.709
+    },
+    {
+     "w": "seventy-seven",
+     "s": 8.171
+    },
+    {
+     "w": "dollars.",
+     "s": 8.889
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     4.477
+    ],
+    [
+     "cash",
+     8.889
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "And the most liked comment said, buy sticks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@sticks"
+    ]
+   ],
+   "start": 9.725,
+   "end": 11.953,
+   "words": [
+    {
+     "w": "And",
+     "s": 9.725
+    },
+    {
+     "w": "the",
+     "s": 9.921
+    },
+    {
+     "w": "most",
+     "s": 10.116
+    },
+    {
+     "w": "liked",
+     "s": 10.35
+    },
+    {
+     "w": "comment",
+     "s": 10.624
+    },
+    {
+     "w": "said,",
+     "s": 10.976
+    },
+    {
+     "w": "buy",
+     "s": 11.328
+    },
+    {
+     "w": "sticks.",
+     "s": 11.523
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     9.725
+    ],
+    [
+     "ding",
+     11.523
+    ]
+   ]
+  },
+  {
+   "scene": "purchase",
+   "text": "Forty bucks got everybody their own stick. Even Gerald.",
+   "sfx": [
+    [
+     "spend",
+     0.2
+    ],
+    [
+     "squawk",
+     "@gerald"
+    ]
+   ],
+   "start": 12.173,
+   "end": 15.645,
+   "words": [
+    {
+     "w": "Forty",
+     "s": 12.173
+    },
+    {
+     "w": "bucks",
+     "s": 12.525
+    },
+    {
+     "w": "got",
+     "s": 12.877
+    },
+    {
+     "w": "everybody",
+     "s": 13.129
+    },
+    {
+     "w": "their",
+     "s": 13.682
+    },
+    {
+     "w": "own",
+     "s": 14.035
+    },
+    {
+     "w": "stick.",
+     "s": 14.286
+    },
+    {
+     "w": "Even",
+     "s": 14.789
+    },
+    {
+     "w": "Gerald.",
+     "s": 15.091
+    }
+   ],
+   "sfx_times": [
+    [
+     "spend",
+     12.867
+    ],
+    [
+     "squawk",
+     15.091
+    ]
+   ]
+  },
+  {
+   "scene": "practice",
+   "text": "For the first time ever, we can pass. Tank passes so hard, he knocks the head off our snowman.",
+   "sfx": [
+    [
+     "whoosh",
+     "@passes"
+    ],
+    [
+     "bonk",
+     "@knocks"
+    ],
+    [
+     "boing",
+     "@snowman"
+    ]
+   ],
+   "start": 15.865,
+   "end": 21.258,
+   "words": [
+    {
+     "w": "For",
+     "s": 15.865
+    },
+    {
+     "w": "the",
+     "s": 16.086
+    },
+    {
+     "w": "first",
+     "s": 16.307
+    },
+    {
+     "w": "time",
+     "s": 16.616
+    },
+    {
+     "w": "ever,",
+     "s": 16.881
+    },
+    {
+     "w": "we",
+     "s": 17.279
+    },
+    {
+     "w": "can",
+     "s": 17.456
+    },
+    {
+     "w": "pass.",
+     "s": 17.677
+    },
+    {
+     "w": "Tank",
+     "s": 18.075
+    },
+    {
+     "w": "passes",
+     "s": 18.34
+    },
+    {
+     "w": "so",
+     "s": 18.694
+    },
+    {
+     "w": "hard,",
+     "s": 18.871
+    },
+    {
+     "w": "he",
+     "s": 19.268
+    },
+    {
+     "w": "knocks",
+     "s": 19.445
+    },
+    {
+     "w": "the",
+     "s": 19.799
+    },
+    {
+     "w": "head",
+     "s": 20.02
+    },
+    {
+     "w": "off",
+     "s": 20.285
+    },
+    {
+     "w": "our",
+     "s": 20.506
+    },
+    {
+     "w": "snowman.",
+     "s": 20.727
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     18.34
+    ],
+    [
+     "bonk",
+     19.445
+    ],
+    [
+     "boing",
+     20.727
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game two, the Glacier Bay Grizzlies.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ],
+   "start": 21.478,
+   "end": 23.503,
+   "words": [
+    {
+     "w": "Game",
+     "s": 21.478
+    },
+    {
+     "w": "two,",
+     "s": 21.736
+    },
+    {
+     "w": "the",
+     "s": 22.081
+    },
+    {
+     "w": "Glacier",
+     "s": 22.296
+    },
+    {
+     "w": "Bay",
+     "s": 22.684
+    },
+    {
+     "w": "Grizzlies.",
+     "s": 22.9
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     21.478
+    ],
+    [
+     "crowd",
+     22.085
+    ]
+   ]
+  },
+  {
+   "scene": "grizzlies",
+   "text": "Their smallest player is bigger than our goalie.",
+   "sfx": [
+    [
+     "stamp",
+     "@bigger"
+    ]
+   ],
+   "start": 23.723,
+   "end": 25.969,
+   "words": [
+    {
+     "w": "Their",
+     "s": 23.723
+    },
+    {
+     "w": "smallest",
+     "s": 23.989
+    },
+    {
+     "w": "player",
+     "s": 24.37
+    },
+    {
+     "w": "is",
+     "s": 24.675
+    },
+    {
+     "w": "bigger",
+     "s": 24.827
+    },
+    {
+     "w": "than",
+     "s": 25.131
+    },
+    {
+     "w": "our",
+     "s": 25.36
+    },
+    {
+     "w": "goalie.",
+     "s": 25.55
+    }
+   ],
+   "sfx_times": [
+    [
+     "stamp",
+     24.827
+    ]
+   ]
+  },
+  {
+   "scene": "g_goal",
+   "text": "Nine seconds in, a slapshot goes straight through Moose's cushion.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ],
+    [
+     "kick",
+     "@slapshot"
+    ],
+    [
+     "bonk",
+     "@through"
+    ],
+    [
+     "horn",
+     "@cushion"
+    ]
+   ],
+   "start": 26.189,
+   "end": 29.735,
+   "words": [
+    {
+     "w": "Nine",
+     "s": 26.189
+    },
+    {
+     "w": "seconds",
+     "s": 26.455
+    },
+    {
+     "w": "in,",
+     "s": 26.854
+    },
+    {
+     "w": "a",
+     "s": 27.164
+    },
+    {
+     "w": "slapshot",
+     "s": 27.297
+    },
+    {
+     "w": "goes",
+     "s": 27.74
+    },
+    {
+     "w": "straight",
+     "s": 28.006
+    },
+    {
+     "w": "through",
+     "s": 28.45
+    },
+    {
+     "w": "Moose's",
+     "s": 28.849
+    },
+    {
+     "w": "cushion.",
+     "s": 29.203
+    }
+   ],
+   "sfx_times": [
+    [
+     "whistle",
+     26.189
+    ],
+    [
+     "kick",
+     27.297
+    ],
+    [
+     "bonk",
+     28.45
+    ],
+    [
+     "horn",
+     29.203
+    ]
+   ]
+  },
+  {
+   "scene": "montage",
+   "text": "By the end of the second, it's eight, nothing.",
+   "sfx": [
+    [
+     "sad",
+     0.4
+    ]
+   ],
+   "start": 29.955,
+   "end": 32.204,
+   "words": [
+    {
+     "w": "By",
+     "s": 29.955
+    },
+    {
+     "w": "the",
+     "s": 30.103
+    },
+    {
+     "w": "end",
+     "s": 30.287
+    },
+    {
+     "w": "of",
+     "s": 30.471
+    },
+    {
+     "w": "the",
+     "s": 30.619
+    },
+    {
+     "w": "second,",
+     "s": 30.803
+    },
+    {
+     "w": "it's",
+     "s": 31.209
+    },
+    {
+     "w": "eight,",
+     "s": 31.393
+    },
+    {
+     "w": "nothing.",
+     "s": 31.762
+    }
+   ],
+   "sfx_times": [
+    [
+     "sad",
+     30.855
+    ]
+   ]
+  },
+  {
+   "scene": "pass",
+   "text": "Then Linda makes our first real pass, and Slick takes off.",
+   "sfx": [
+    [
+     "whoosh",
+     "@pass"
+    ],
+    [
+     "whoosh",
+     "@takes"
+    ]
+   ],
+   "start": 32.424,
+   "end": 35.702,
+   "words": [
+    {
+     "w": "Then",
+     "s": 32.424
+    },
+    {
+     "w": "Linda",
+     "s": 32.69
+    },
+    {
+     "w": "makes",
+     "s": 33.0
+    },
+    {
+     "w": "our",
+     "s": 33.31
+    },
+    {
+     "w": "first",
+     "s": 33.531
+    },
+    {
+     "w": "real",
+     "s": 33.841
+    },
+    {
+     "w": "pass,",
+     "s": 34.107
+    },
+    {
+     "w": "and",
+     "s": 34.506
+    },
+    {
+     "w": "Slick",
+     "s": 34.727
+    },
+    {
+     "w": "takes",
+     "s": 35.037
+    },
+    {
+     "w": "off.",
+     "s": 35.347
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     34.107
+    ],
+    [
+     "whoosh",
+     35.037
+    ]
+   ]
+  },
+  {
+   "scene": "slick_goal",
+   "text": "He still can't stop, so he skates right into the net with the puck. Goal!",
+   "sfx": [
+    [
+     "bonk",
+     "@net"
+    ],
+    [
+     "crowd",
+     "@goal"
+    ],
+    [
+     "horn",
+     "@goal"
+    ]
+   ],
+   "start": 35.922,
+   "end": 39.838,
+   "words": [
+    {
+     "w": "He",
+     "s": 35.922
+    },
+    {
+     "w": "still",
+     "s": 36.088
+    },
+    {
+     "w": "can't",
+     "s": 36.38
+    },
+    {
+     "w": "stop,",
+     "s": 36.63
+    },
+    {
+     "w": "so",
+     "s": 37.005
+    },
+    {
+     "w": "he",
+     "s": 37.172
+    },
+    {
+     "w": "skates",
+     "s": 37.338
+    },
+    {
+     "w": "right",
+     "s": 37.672
+    },
+    {
+     "w": "into",
+     "s": 37.963
+    },
+    {
+     "w": "the",
+     "s": 38.213
+    },
+    {
+     "w": "net",
+     "s": 38.422
+    },
+    {
+     "w": "with",
+     "s": 38.63
+    },
+    {
+     "w": "the",
+     "s": 38.88
+    },
+    {
+     "w": "puck.",
+     "s": 39.088
+    },
+    {
+     "w": "Goal!",
+     "s": 39.463
+    }
+   ],
+   "sfx_times": [
+    [
+     "bonk",
+     38.422
+    ],
+    [
+     "crowd",
+     39.463
+    ],
+    [
+     "horn",
+     39.463
+    ]
+   ]
+  },
+  {
+   "scene": "gerald_goal",
+   "text": "Then Gerald steals the puck from their captain and waddles it in. Goal number two!",
+   "sfx": [
+    [
+     "squawk",
+     "@steals"
+    ],
+    [
+     "squawk",
+     "@waddles"
+    ],
+    [
+     "crowd",
+     "@goal"
+    ],
+    [
+     "horn",
+     "@two"
+    ]
+   ],
+   "start": 40.058,
+   "end": 44.428,
+   "words": [
+    {
+     "w": "Then",
+     "s": 40.058
+    },
+    {
+     "w": "Gerald",
+     "s": 40.315
+    },
+    {
+     "w": "steals",
+     "s": 40.658
+    },
+    {
+     "w": "the",
+     "s": 41.001
+    },
+    {
+     "w": "puck",
+     "s": 41.215
+    },
+    {
+     "w": "from",
+     "s": 41.472
+    },
+    {
+     "w": "their",
+     "s": 41.729
+    },
+    {
+     "w": "captain",
+     "s": 42.029
+    },
+    {
+     "w": "and",
+     "s": 42.414
+    },
+    {
+     "w": "waddles",
+     "s": 42.629
+    },
+    {
+     "w": "it",
+     "s": 43.014
+    },
+    {
+     "w": "in.",
+     "s": 43.186
+    },
+    {
+     "w": "Goal",
+     "s": 43.485
+    },
+    {
+     "w": "number",
+     "s": 43.742
+    },
+    {
+     "w": "two!",
+     "s": 44.085
+    }
+   ],
+   "sfx_times": [
+    [
+     "squawk",
+     40.658
+    ],
+    [
+     "squawk",
+     42.629
+    ],
+    [
+     "crowd",
+     43.485
+    ],
+    [
+     "horn",
+     44.085
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Final score, eight to two. Still dead last, but we scored twice.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ]
+   ],
+   "start": 44.648,
+   "end": 48.588,
+   "words": [
+    {
+     "w": "Final",
+     "s": 44.648
+    },
+    {
+     "w": "score,",
+     "s": 44.972
+    },
+    {
+     "w": "eight",
+     "s": 45.436
+    },
+    {
+     "w": "to",
+     "s": 45.76
+    },
+    {
+     "w": "two.",
+     "s": 45.946
+    },
+    {
+     "w": "Still",
+     "s": 46.317
+    },
+    {
+     "w": "dead",
+     "s": 46.641
+    },
+    {
+     "w": "last,",
+     "s": 46.919
+    },
+    {
+     "w": "but",
+     "s": 47.336
+    },
+    {
+     "w": "we",
+     "s": 47.568
+    },
+    {
+     "w": "scored",
+     "s": 47.754
+    },
+    {
+     "w": "twice.",
+     "s": 48.124
+    }
+   ],
+   "sfx_times": [
+    [
+     "whistle",
+     44.648
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Tomorrow, the Timber Creek Moose. Their goalie is also named Moose.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@also"
+    ]
+   ],
+   "start": 48.808,
+   "end": 52.683,
+   "words": [
+    {
+     "w": "Tomorrow,",
+     "s": 48.808
+    },
+    {
+     "w": "the",
+     "s": 49.401
+    },
+    {
+     "w": "Timber",
+     "s": 49.629
+    },
+    {
+     "w": "Creek",
+     "s": 49.993
+    },
+    {
+     "w": "Moose.",
+     "s": 50.312
+    },
+    {
+     "w": "Their",
+     "s": 50.768
+    },
+    {
+     "w": "goalie",
+     "s": 51.087
+    },
+    {
+     "w": "is",
+     "s": 51.452
+    },
+    {
+     "w": "also",
+     "s": 51.634
+    },
+    {
+     "w": "named",
+     "s": 51.908
+    },
+    {
+     "w": "Moose.",
+     "s": 52.227
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     48.808
+    ],
+    [
+     "stamp",
+     51.634
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "We have a hundred thirty-seven dollars. The most liked comment picks our upgrade. Real nets, boards, a zamboni, or stopping lessons for Slick.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@nets"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ],
+    [
+     "pop",
+     "@stopping"
+    ]
+   ],
+   "start": 52.903,
+   "end": 61.83,
+   "words": [
+    {
+     "w": "We",
+     "s": 52.903
+    },
+    {
+     "w": "have",
+     "s": 53.105
+    },
+    {
+     "w": "a",
+     "s": 53.407
+    },
+    {
+     "w": "hundred",
+     "s": 53.559
+    },
+    {
+     "w": "thirty-seven",
+     "s": 54.012
+    },
+    {
+     "w": "dollars.",
+     "s": 54.668
+    },
+    {
+     "w": "The",
+     "s": 55.273
+    },
+    {
+     "w": "most",
+     "s": 55.526
+    },
+    {
+     "w": "liked",
+     "s": 55.828
+    },
+    {
+     "w": "comment",
+     "s": 56.181
+    },
+    {
+     "w": "picks",
+     "s": 56.635
+    },
+    {
+     "w": "our",
+     "s": 56.988
+    },
+    {
+     "w": "upgrade.",
+     "s": 57.24
+    },
+    {
+     "w": "Real",
+     "s": 57.846
+    },
+    {
+     "w": "nets,",
+     "s": 58.148
+    },
+    {
+     "w": "boards,",
+     "s": 58.602
+    },
+    {
+     "w": "a",
+     "s": 59.157
+    },
+    {
+     "w": "zamboni,",
+     "s": 59.308
+    },
+    {
+     "w": "or",
+     "s": 59.914
+    },
+    {
+     "w": "stopping",
+     "s": 60.115
+    },
+    {
+     "w": "lessons",
+     "s": 60.62
+    },
+    {
+     "w": "for",
+     "s": 61.074
+    },
+    {
+     "w": "Slick.",
+     "s": 61.326
+    }
+   ],
+   "sfx_times": [
+    [
+     "cash",
+     53.796
+    ],
+    [
+     "pop",
+     58.148
+    ],
+    [
+     "pop",
+     58.602
+    ],
+    [
+     "pop",
+     59.308
+    ],
+    [
+     "pop",
+     60.115
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position, and you might join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ],
+   "start": 62.05,
+   "end": 64.632,
+   "words": [
+    {
+     "w": "Comment",
+     "s": 62.05
+    },
+    {
+     "w": "your",
+     "s": 62.408
+    },
+    {
+     "w": "position,",
+     "s": 62.646
+    },
+    {
+     "w": "and",
+     "s": 63.162
+    },
+    {
+     "w": "you",
+     "s": 63.361
+    },
+    {
+     "w": "might",
+     "s": 63.559
+    },
+    {
+     "w": "join",
+     "s": 63.837
+    },
+    {
+     "w": "the",
+     "s": 64.076
+    },
+    {
+     "w": "team.",
+     "s": 64.274
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     62.05
+    ]
+   ]
+  }
+ ]
+}

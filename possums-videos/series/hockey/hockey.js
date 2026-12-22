@@ -218,7 +218,7 @@ function goalie(o) {
   const jc = o.jersey || TEAM.c1, padC = o.padCol || '#f3f3f3';
   const bf = st === 'butterfly', crouch = bf ? 60 : st === 'ready' || st === 'shuffle' ? 26 : 10;
   const shuf = st === 'shuffle' ? Math.sin(t * 12) * 6 : 0;
-  const pad = (x, y, w, h, a) => { ctx.save(); ctx.translate(x, y); ctx.rotate(a); oline(); if (o.pads === 'cushion') { ctx.fillStyle = '#e9c46a'; rr(-w / 2, -h, w, h, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#e5989b'; for (const [fx, fy] of [[-8, -h * .75], [8, -h * .45], [-6, -h * .18]]) { ctx.beginPath(); ctx.arc(fx, fy, 8, 0, 7); ctx.fill(); } ctx.fillStyle = '#6d6875'; ctx.beginPath(); ctx.arc(0, -h / 2, 4, 0, 7); ctx.fill(); }
+  const pad = (x, y, w, h, a) => { ctx.save(); ctx.translate(x, y); ctx.rotate(a); oline(); if (o.pads === 'cushion') { ctx.fillStyle = '#e9c46a'; rr(-w / 2, -h, w, h, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#e5989b'; for (const [fx, fy] of [[-8, -h * .75], [8, -h * .45], [-6, -h * .18]]) { ctx.beginPath(); ctx.arc(fx, fy, 8, 0, 7); ctx.fill(); } ctx.fillStyle = '#6d6875'; ctx.beginPath(); ctx.arc(0, -h / 2, 4, 0, 7); ctx.fill(); if (o.torn) { ctx.fillStyle = PAL.ink; ctx.beginPath(); ctx.ellipse(4, -h * .55, 14, 18, .3, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; for (const [fx, fy, fr] of [[-6, -h * .62, 9], [10, -h * .5, 11], [2, -h * .7, 7]]) { ctx.beginPath(); ctx.arc(fx, fy, fr, 0, 7); ctx.fill(); } } }
     else { ctx.fillStyle = padC; rr(-w / 2, -h, w, h, 10); ctx.fill(); ctx.stroke(); ctx.strokeStyle = o.trim || TEAM.c2; ctx.lineWidth = 5; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-w / 2 + 6, -h * i / 4); ctx.lineTo(w / 2 - 6, -h * i / 4); ctx.stroke(); } } ctx.restore(); };
   // skates + pads
   if (bf) { skate(-80, 0, -.2, 1); skate(70, 0, .2, 1); pad(-48, 4, 52, 96, -1.25); pad(40, 4, 52, 96, 1.25); }
@@ -284,7 +284,7 @@ function hpine(x, y, s, col = PAL.pine) { ctx.save(); ctx.translate(x, y); ctx.s
   for (let i = 0; i < 3; i++) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-64 + i * 12, -14 - i * 54); ctx.lineTo(0, -100 - i * 54); ctx.lineTo(64 - i * 12, -14 - i * 54); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-26 + i * 6, -66 - i * 54); ctx.lineTo(0, -100 - i * 54); ctx.lineTo(26 - i * 6, -66 - i * 54); ctx.closePath(); ctx.fill(); } ctx.restore(); }
 function snowman(x, y, s, t, dmg = 0) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(.12); oline(4, PAL.ink2); ctx.fillStyle = '#fff';
-  ctx.beginPath(); ctx.arc(0, -40, 44, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(4, -110, 32, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -40, 44, 0, 7); ctx.fill(); ctx.stroke(); if (dmg >= 1) { ctx.translate(70, 90); ctx.rotate(1.9); } ctx.beginPath(); ctx.arc(4, -110, 32, 0, 7); ctx.fill(); ctx.stroke();
   ctx.fillStyle = PAL.ink; ctx.beginPath(); ctx.arc(-6, -116, 4, 0, 7); ctx.arc(12, -116, 4, 0, 7); ctx.fill();
   ctx.fillStyle = '#ff8c42'; ctx.beginPath(); ctx.moveTo(4, -108); ctx.lineTo(34, -104); ctx.lineTo(4, -100); ctx.fill();
   ctx.fillStyle = TEAM.c1; rr(-30, -150, 66, 14, 6); ctx.fill(); ctx.stroke(); // toque in team colours
@@ -312,7 +312,7 @@ function drawEnv(t, o = {}) {
   // homemade sign + THIN ICE
   ctx.save(); ctx.translate(-330, 690); ctx.rotate(-.05); ctx.fillStyle = PAL.wood; ctx.fillRect(-7, -20, 14, 60); ctx.fillStyle = '#efe3c8'; oline(5, PAL.ink2); rr(-170, -86, 340, 70, 10); ctx.fill(); ctx.stroke(); txt('POND ARENA', 0, -50, 40, '#7a4a2a'); ctx.restore();
   ctx.save(); ctx.translate(140, 700); ctx.rotate(.09); ctx.fillStyle = PAL.wood; ctx.fillRect(-6, -20, 12, 50); ctx.fillStyle = PAL.red; oline(4, PAL.ink2); rr(-100, -74, 200, 54, 8); ctx.fill(); ctx.stroke(); txt('THIN ICE', 0, -46, 34, '#fff'); ctx.restore();
-  snowman(-640, 720, .9, t, o.snowmanDmg || 0);
+  snowman(-640, 720, .9, t, o.snowmanDmg ?? (window.SNOWMAN_HIT !== undefined && t > SNOWMAN_HIT ? 1 : 0));
   // fans with hot chocolate
   const ex = o.excite || 0;
   [[-80, '#ff6b6b', '#ffdbac'], [10, '#4dabf7', '#8d5524']].forEach(([x, c, sk], i) => { const b = Math.sin(t * 9 + i) * 8 * ex; oline(4, PAL.ink2);

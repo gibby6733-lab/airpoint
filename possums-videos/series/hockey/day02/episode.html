@@ -1,0 +1,287 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../core.js"></script>
+<script src="../hockey.js"></script>
+<script src="../geese.js"></script>
+<script>
+// ======================= Pondhurst Geese (hockey) — Day 2 =======================
+// Day 1: 177 likes -> $177. Top comment: sticks ($40) -> $137 left. Lost 2-8 to the Grizzlies.
+function mooseLogo(x, y, r) {
+  ctx.save(); ctx.translate(x, y); const k = r / 100;
+  ctx.fillStyle = '#3a5a40'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.strokeStyle = '#dad7cd'; ctx.lineWidth = r * .1; ctx.stroke();
+  ctx.fillStyle = '#dad7cd'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 52 * k, -50 * k, 34 * k, 20 * k, s * .3, 0, 7); ctx.fill(); for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(s * (30 + i * 22) * k, -70 * k, 9 * k, 0, 7); ctx.fill(); } }
+  ctx.fillStyle = '#7f5539'; ctx.beginPath(); ctx.ellipse(0, 6 * k, 40 * k, 56 * k, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#9c6644'; ctx.beginPath(); ctx.ellipse(0, 44 * k, 30 * k, 22 * k, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(-18 * k, -6 * k, 6 * k, 0, 7); ctx.arc(18 * k, -6 * k, 6 * k, 0, 7); ctx.arc(-10 * k, 46 * k, 4 * k, 0, 7); ctx.arc(10 * k, 46 * k, 4 * k, 0, 7); ctx.fill();
+  ctx.restore();
+}
+const TEAM = {
+  day: 2, sport: 'hockey', town: 'Pondhurst', name: 'Geese', full: 'Pondhurst Geese', handle: '@pondhurst.geese', abbr: 'PHG',
+  c1: '#2f6f4f', c2: '#f4a261', cardGround: '#cfe8f5', logo: gooseLogo,
+  fund: { start: 177, profileScene: 'recap', spendScene: 'purchase', spendAt: .2 },
+  opp: { town: 'Glacier Bay', name: 'Grizzlies', abbr: 'GBG', c1: '#7f1d1d', c2: '#f1f1f1', logo: grizzlyLogo },
+  next: { town: 'Timber Creek', name: 'Moose', c1: '#3a5a40', c2: '#dad7cd', logo: mooseLogo, brag: 'THEIR GOALIE: ALSO MOOSE' },
+  record: '0 - 2',
+  table: [['Glacier Bay Grizzlies', '2-0'], ['Iron Lake Walruses', '2-0'], ['Timber Creek Moose', '2-0'], ['Snowcap Otters', '1-1'], ['Birchwood Badgers', '1-1'], ['Frostvale Foxes', '0-2'], ['Cold Spring Ducks', '0-2'], ['PONDHURST GEESE', '0-2']],
+  finalText: 'FINAL: GEESE 2, GRIZZLIES 8',
+  shop: [['NETS', 'laundry baskets', '$80', 'nets'], ['BOARDS', 'hay bales', '$150', 'boards'], ['ZAMBONI', "it's a mop", '$250', 'zamboni'], ['STOP LESSONS', 'for Slick', '$30', 'stopping'], ['INDOOR RINK', 'the pond melts', '$1000', null]],
+};
+const CAST = makeCast();
+// Grizzlies: huge, bearded, bear ears on the helmet
+const bearEars = (hx, hy, hr) => { ctx.fillStyle = '#7f1d1d'; oline(); for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(hx + s * hr * .72, hy - hr * .9, 15, 0, 7); ctx.fill(); ctx.stroke(); } };
+const GRZ = { jersey: '#7f1d1d', trim: '#f1f1f1', socks: '#7f1d1d', helmet: '#7f1d1d', cage: true, stickCol: '#3a1010', stickAccent: '#f1f1f1', wide: 1.5, tall: 1.28, mustache: '#5a3a22', extra: bearEars, face: 'angry' };
+Object.assign(CAST, {
+  g4: { ...GRZ, num: 4, skin: '#e0ac69' }, g8: { ...GRZ, num: 8, skin: '#c68642' }, g22: { ...GRZ, num: 22, skin: '#ffdbac' },
+  g99: { ...GRZ, num: 99, skin: '#f1c27d', extra: (hx, hy, hr) => { bearEars(hx, hy, hr); } },
+  gg: { jersey: '#7f1d1d', trim: '#f1f1f1', num: 31, skin: '#e0ac69', padCol: '#f1f1f1', maskCol: '#7f1d1d', s: 1.25 },
+});
+// fund: counts up to $177 on the recap, then -$40 for sticks
+function fundAt(t) {
+  const R = sceneLine('recap'), P = sceneLine('purchase'); if (t < R.start) return null;
+  const tc = R.start + wordP('recap', 'dollars') * (R.end - R.start);
+  let v = Math.round(177 * eOut(seg(t, R.start + .4, tc)));
+  const a = P.start + .2 * (P.end - P.start); if (t > a) v = 177 - Math.round(40 * seg(t, a, a + .6));
+  return v;
+}
+// recurring background gag: the snowman loses his head in practice and stays headless
+const _setTL = window.setTimeline;
+window.setTimeline = tl => { _setTL(tl); const L = sceneLine('practice'); window.SNOWMAN_HIT = L.start + wordP('practice', 'knocks') * (L.end - L.start); };
+function moneyFloat(label, x, y, k, col) { if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalAlpha = 1 - seg(k, .6, 1); txt(label, x, y - k * 160, 90, col, { stroke: 12 }); ctx.restore(); }
+function scene(t, camX, z) { camSet(camX, z); CAM.sx = CAM.sy = 0; }
+
+Object.assign(SCENES, {
+  recap(t, u, p) {
+    drawStadium(t); dim(.35);
+    const r = rng(9); for (let i = 0; i < 16; i++) { const x = 120 + r() * 840, sp = 170 + r() * 160, ph = r(); const y = 1500 - ((u * sp + ph * 900) % 900); ctx.save(); ctx.globalAlpha = .85; heart(x, y, 26 + r() * 22); ctx.restore(); }
+    const tc = wordP('recap', 'dollars');
+    withT(W / 2, 640, eBack(seg(u, 0, .35)) * (1 + Math.sin(t * 12) * .04), 0, () => thumb());
+    const n = Math.round(177 * eOut(seg(p, .05, .45)));
+    withT(W / 2, 1010, eBack(seg(p, .02, .15)), -.03, () => { shadowOn(16, 8); ctx.fillStyle = '#fff'; rr(-380, -90, 760, 180, 30); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke(); txt(n + ' LIKES', 0, 4, 100, C.red); });
+    const k2 = seg(p, .5, .62);
+    if (k2 > 0) withT(W / 2, 1240, eBack(k2), .03, () => { shadowOn(16, 8); ctx.fillStyle = C.green; rr(-330, -90, 660, 180, 30); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke(); txt('= $' + Math.round(177 * eOut(seg(p, .55, tc))), 0, 4, 110, '#fff', { stroke: 10 }); });
+  },
+  comment(t, u, p) {
+    drawStadium(t); dim(.4);
+    const k = seg(u, 0, .35);
+    withT(W / 2, 900, eBack(k), -.02, () => {
+      shadowOn(24, 12); ctx.fillStyle = '#fff'; rr(-450, -200, 900, 400, 40); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke();
+      ctx.fillStyle = '#d9dee5'; ctx.beginPath(); ctx.arc(-350, -90, 50, 0, 7); ctx.fill(); ctx.fillStyle = '#aab3bf'; ctx.beginPath(); ctx.arc(-350, -104, 20, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(-350, -62, 32, 18, 0, Math.PI, 0); ctx.fill();
+      txt('MOST-LIKED COMMENT', -270, -110, 40, '#888', { align: 'left', weight: 800 });
+      txt('sticks', -270, -30, 96, C.ink, { align: 'left', weight: 800 });
+      heart(360, -70, 46);
+      const sk = seg(p, wordP('comment', 'sticks') - .02, wordP('comment', 'sticks') + .1);
+      if (sk > 0) withT(0, 110, eBack(sk), .03, () => { ctx.fillStyle = C.green; rr(-300, -50, 600, 100, 24); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.stroke(); txt('STICKS: $40', 0, 3, 60, '#fff', { stroke: 8 }); });
+    });
+    stamp('YOU PICKED', W / 2, 560, 100, seg(u, .2, .5), C.yellow, -.05);
+  },
+  purchase(t, u, p) {
+    pondBackdrop(t, { z: .62 }); dim(.15);
+    const gk = wordP('purchase', 'gerald');
+    stamp('STICKS FOR EVERYBODY', W / 2, 470, 84, seg(p, .05, .18), '#fff', -.04);
+    moneyFloat('-$40', 850, 300, seg(p, .2, .55), C.red);
+    // bundle drops in, then everyone has one
+    const drop = seg(p, 0, .18);
+    if (p < .3) { for (let i = 0; i < 5; i++) bigStick(W / 2 - 80 + i * 40, lerp(200, 760, eOut(drop)) - i * 8, -.25 + i * .1, 1.2); }
+    const show = seg(p, .25, .5);
+    const lineup = [[150, 'slick'], [350, 'linda'], [570, 'moose'], [790, 'tank']];
+    lineup.forEach(([x, k], i) => { const kk = seg(show, i * .12, .5 + i * .12); if (kk <= 0) return; const yy = 1560 + (1 - eOut(kk)) * 400;
+      if (k === 'moose') goalie({ ...CAST.moose, x, y: yy, s: .78, t, dir: 1, state: 'celebrate', face: 'cheer' });
+      else skater({ ...CAST[k], x, y: yy, s: .8, t, dir: 1, state: 'celebrate', pose: 'up', stick: true, face: 'cheer' }); });
+    const gs = seg(p, gk - .05, gk + .1);
+    if (gs > 0) { goose(lerp(1250, 960, eOut(gs)), 1560, .95, t, { stick: true, honk: true, walk: gs < 1 }); stamp('EVEN GERALD', W / 2, 1100, 100, gs, C.yellow, .05); }
+  },
+  practice(t, u, p) {
+    const D = durOf('practice'), pa = sec('practice', 'pass'), tk = sec('practice', 'tank'), ps = sec('practice', 'passes'), kn = sec('practice', 'knocks');
+    scene(t, -720, HK.Z_GAME);
+    drawEnv(t); drawIce(t);
+    const SL = [-1020, 300], LI = [-640, 640], TA = [-380, 330];
+    // puck path: Slick -> Linda (pass 1), Linda -> Tank, then Tank's rocket
+    let puck = null, puckScreen = null;
+    const b1 = bladeAt(SL[0], SL[1], 1), b2 = bladeAt(LI[0], LI[1], 1), b3 = bladeAt(TA[0], TA[1], -1);
+    if (u < pa) puck = [b1[0] + 10, b1[1]];
+    else if (u < pa + .45) { const k = seg(u, pa, pa + .45); puck = [lerp(b1[0], b2[0], k), lerp(b1[1], b2[1], k)]; }
+    else if (u < tk) puck = [b2[0] + 10, b2[1]];
+    else if (u < tk + .45) { const k = seg(u, tk, tk + .45); puck = [lerp(b2[0], b3[0], k), lerp(b2[1], b3[1], k)]; }
+    else if (u < ps + .25) puck = [b3[0] - 10, b3[1]];
+    else if (u < kn) { const k = seg(u, ps + .25, kn); const s0 = toScreen(b3[0], b3[1]); puckScreen = [lerp(s0[0], 200, k), lerp(s0[1], 620, k) - Math.sin(k * Math.PI) * 160, k]; }
+    worldBegin();
+    basketNet(-HK.NET_X, HK.CENTER_Y + 30, 1, t);
+    const tankPose = u < ps ? 'carry' : u < ps + .25 ? 'raise' : 'follow';
+    const shock = u > kn;
+    dl(SL[1], () => skater({ ...CAST.slick, x: SL[0], y: SL[1], t, dir: 1, state: 'idle', pose: u > pa && u < pa + .3 ? 'follow' : 'carry', face: shock ? 'scared' : 'cheer' }));
+    dl(LI[1], () => skater({ ...CAST.linda, x: LI[0], y: LI[1], t, dir: u < tk ? -1 : 1, state: 'idle', pose: u > tk && u < tk + .3 ? 'follow' : 'carry', face: shock ? 'scared' : 'happy' }));
+    dl(TA[1], () => skater({ ...CAST.tank, x: TA[0], y: TA[1], t, dir: -1, state: u > ps ? 'shoot' : 'idle', pose: tankPose, face: shock ? 'nervous' : u > ps ? 'yell' : 'happy' }));
+    if (u > ps + .25 && u < ps + .5) dl(999, () => burst(b3[0], b3[1] - 30, 70, seg(u, ps + .25, ps + .5) * .99, PAL.yellow));
+    dl(HK.CENTER_Y + 31, () => goalie({ ...CAST.moose, x: -HK.NET_X + 90, y: HK.CENTER_Y + 30, t, dir: 1, state: 'ready', face: shock ? 'scared' : 'happy' }));
+    if (puck) dl(puck[1] + 1, () => hpuck(puck[0], puck[1], {}));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    if (puckScreen) { const [x, y, k] = puckScreen; ctx.save(); ctx.translate(x, y); ctx.scale(1 - k * .5, 1 - k * .5); hpuck(0, 0, { trail: [-80 * (1 - k), 40], spin: u * 25 }); ctx.restore(); }
+    if (shock) { burst(200, 600, 80, seg(u, kn, kn + .5), '#fff', 'BONK'); }
+    stamp('PASSING!', W / 2, 520, 110, seg(u, pa, pa + .3) * (1 - seg(u, tk, tk + .2)), C.yellow, -.04);
+    stamp('SORRY SNOWMAN', W / 2, 1450, 86, seg(u, kn + .2, kn + .5), C.red, .04);
+  },
+  grizzlies(t, u, p) {
+    drawStadium(t); dim(.3);
+    const big = seg(p, wordP('grizzlies', 'bigger') - .05, wordP('grizzlies', 'bigger') + .1);
+    goalie({ ...CAST.moose, x: 300, y: 1500, s: 1.0, t, dir: 1, state: 'ready', face: big > 0 ? 'scared' : 'happy' });
+    skater({ ...CAST.g22, x: 760, y: 1500, s: 1.15, t, dir: -1, state: 'idle', face: 'angry' });
+    // height marks
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.setLineDash([18, 12]);
+    const yS = 1500 - 360 * 1.15 * 1.18, yM = 1500 - 290;
+    ctx.beginPath(); ctx.moveTo(560, yS); ctx.lineTo(1000, yS); ctx.moveTo(110, yM); ctx.lineTo(470, yM); ctx.stroke(); ctx.setLineDash([]);
+    txt('OUR GOALIE', 300, yM - 40, 44, '#fff', { stroke: 8 }); txt('THEIR SMALLEST', 780, yS - 40, 44, '#fff', { stroke: 8 });
+    stamp('BIGGER', W / 2, 560, 140, big, C.red, -.06);
+  },
+  g_goal(t, u, p) {
+    const sl = sec('g_goal', 'slapshot'), th = sec('g_goal', 'through');
+    scene(t, -560, HK.Z_GAME); camShake(th, u, 18);
+    drawEnv(t); drawIce(t);
+    worldBegin();
+    const [nx, ny] = NETL(), gs = seg(u, th + .05, th + .4);
+    basketNet(nx, ny, 1, t, { wobble: gs > 0 && gs < 1 ? 1 - gs : 0, flash: u > th + .05 && u < th + 1.2 ? 1 : 0 });
+    const SH = [-380, 430];
+    const A = separate([{ k: 'g4', x: SH[0], y: SH[1], w: 140, pin: true }, { k: 'g8', x: -620, y: 180, w: 140 }, { k: 'linda', x: -700, y: 700, w: HK.BODY_W }, { k: 'tank', x: -160, y: 760, w: 120 }]);
+    for (const a of A) {
+      if (a.k === 'g4') dl(a.y, () => skater({ ...CAST.g4, x: a.x, y: a.y, t, dir: -1, state: u > sl - .4 ? 'shoot' : 'skate', dist: u * 300, pose: u < sl - .4 ? 'carry' : u < sl ? 'raise' : 'follow', face: 'angry' }));
+      else dl(a.y, () => skater({ ...CAST[a.k], x: a.x, y: a.y, t, dir: a.k[0] === 'g' ? -1 : 1, state: 'idle', face: u > th ? (a.k[0] === 'g' ? 'cheer' : 'scared') : CAST[a.k].face, stick: true }));
+    }
+    const b = bladeAt(SH[0], SH[1], -1, 1.2);
+    let pk;
+    if (u < sl) pk = [b[0] - 10, b[1], 0];
+    else if (u < th) { const k = seg(u, sl, th); pk = [lerp(b[0], nx + 120, k), lerp(b[1], ny, k), Math.sin(k * Math.PI) * 50]; }
+    else { const k = seg(u, th, th + .25); pk = [lerp(nx + 120, nx + 20, k), ny - 16, 0]; }
+    if (u > sl && u < sl + .3) dl(999, () => burst(b[0], b[1] - 30, 80, seg(u, sl, sl + .3) * .99, PAL.yellow));
+    dl(pk[1] + 2, () => hpuck(pk[0], pk[1], { air: pk[2], trail: u > sl && u < th ? [-150, 0] : null }));
+    dl(ny + 1, () => goalie({ ...CAST.moose, x: nx + 110, y: ny, t, dir: 1, state: u > th ? 'beaten' : 'ready', torn: u > th, face: u > th ? 'scared' : 'nervous' }));
+    if (u > th) dl(ny + 3, () => snowBurst(nx + 110, ny - 50, th, u, 30));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    stamp('9 SECONDS IN', W / 2, 520, 100, seg(u, 0, .3) * (1 - seg(u, sl, sl + .2)), '#fff', -.04);
+    stamp('THROUGH THE CUSHION', W / 2, 520, 80, seg(u, th, th + .3), C.red, .04);
+    scorebug(0, u > th ? 1 : 0, '1ST', '19:51', '');
+  },
+  montage(t, u, p) {
+    const D = durOf('montage');
+    scene(t, -560, HK.Z_GAME);
+    const shots = 7, every = (D - .5) / shots, idx = Math.floor((u - .15) / every), su = (u - .15) - idx * every, n = 1 + clamp(idx + (su > every * .55 ? 1 : 0), 0, shots) | 0;
+    const lastGoal = idx >= 0 ? .15 + idx * every + every * .55 : -9;
+    camShake(lastGoal, u, 8, .25);
+    drawEnv(t); drawIce(t);
+    worldBegin();
+    const [nx, ny] = NETL();
+    const w = seg(u, lastGoal, lastGoal + .3);
+    basketNet(nx, ny, 1, t, { wobble: w > 0 && w < 1 ? 1 - w : 0, flash: u > lastGoal && u - lastGoal < .5 ? 1 : 0 });
+    const lanes = [230, 460, 700];
+    const G3 = lanes.map((ly, i) => { const ph = u * 1.5 + i * 2.1; return { k: ['g4', 'g8', 'g22'][i], x: -460 + Math.sin(ph) * 160, y: ly + Math.cos(ph) * 50, w: 140, dir: Math.cos(ph) > 0 ? 1 : -1, ph }; });
+    separate(G3);
+    const shooter = idx >= 0 ? G3[idx % 3] : null, shotK = idx >= 0 ? seg(su, every * .25, every * .55) : 0;
+    G3.forEach(a => dl(a.y, () => skater({ ...CAST[a.k], x: a.x, y: a.y, t, dir: a === shooter && shotK < 1 ? -1 : a.dir, state: 'skate', dist: a.ph * STRIDE / 2, pose: a === shooter ? (su < every * .25 ? 'raise' : su < every * .7 ? 'follow' : 'carry') : 'carry', face: 'cheer' })));
+    if (shooter && shotK > 0 && shotK < 1) { const b = bladeAt(shooter.x, shooter.y, -1, 1.2); dl(999, () => hpuck(lerp(b[0], nx + 40, shotK), lerp(b[1], ny - 10, shotK), { air: Math.sin(shotK * Math.PI) * 60, trail: [-120, 0] })); }
+    const beaten = u - lastGoal > 0 && u - lastGoal < .45;
+    dl(ny + 1, () => goalie({ ...CAST.moose, x: nx + 100 + (beaten ? 0 : Math.sin(u * 7) * 14), y: ny, t, dir: 1, torn: true, state: beaten ? (idx % 2 ? 'butterfly' : 'beaten') : 'shuffle', face: beaten ? 'sad' : 'nervous' }));
+    // Gerald watches from the hay bales, unimpressed
+    dl(60, () => goose(-260, 60, .7, t, { honk: Math.sin(t * 2) > .5 }));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    withT(W / 2, 560, 1 + (u - lastGoal < .25 && u > lastGoal ? .15 * (1 - (u - lastGoal) / .25) : 0), -.04, () => { shadowOn(14, 8); ctx.fillStyle = '#fff'; rr(-260, -80, 520, 160, 30); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke(); txt('0 - ' + n, 0, 4, 100, C.red); });
+    scorebug(0, n, n > 4 ? '2ND' : '1ST', '', '');
+  },
+  pass(t, u, p) {
+    const D = durOf('pass'), pa = sec('pass', 'pass'), tk = sec('pass', 'takes');
+    const LI = [-520, 700];
+    const sk = [[0, -260, 240], [tk, -240, 250], [D + .05, 260, 330, 'in']];
+    const sp = kpath(sk, u);
+    camFollow(tt => kpath(sk, Math.max(0, tt)).x + 180, u, HK.Z_GAME);
+    drawEnv(t); drawIce(t);
+    worldBegin();
+    basketNet(-HK.NET_X, HK.CENTER_Y + 30, 1, t); basketNet(HK.NET_X, HK.CENTER_Y + 30, -1, t);
+    const bL = bladeAt(LI[0], LI[1], 1), bS = bladeAt(sp.x, sp.y, 1, 1, Math.sin(t * 9) * 14);
+    let pk; if (u < pa) pk = [bL[0] + 10, bL[1]]; else if (u < pa + .5) { const k = seg(u, pa, pa + .5); pk = [lerp(bL[0], bS[0], k), lerp(bL[1], bS[1], k)]; } else pk = [bS[0] + 18, bS[1]];
+    const moving = u > tk;
+    if (moving) { dl(sp.y - 1, () => skateTrail({ at: tt => kpath(sk, tt).at(tt) }, u, tk)); dl(sp.y + 2, () => iceSpray(-260, 250, tk, u, -1, 14, .9)); }
+    dl(LI[1], () => skater({ ...CAST.linda, x: LI[0], y: LI[1], t, dir: 1, state: 'idle', pose: u > pa && u < pa + .35 ? 'follow' : 'carry', face: u > pa ? 'cheer' : 'angry' }));
+    dl(sp.y, () => skater({ ...CAST.slick, x: sp.x, y: sp.y, t, dir: 1, state: moving ? 'sprint' : 'idle', dist: sp.dist, face: moving ? 'yell' : 'happy', handle: moving ? .8 : .2 }));
+    if (moving) dl(sp.y - 2, () => speedLines(sp.x, sp.y - 60, 1, t, 4, 200));
+    dl(pk[1] + 1, () => hpuck(pk[0], pk[1], { trail: u > pa && u < pa + .5 ? [-90, 50] : null }));
+    // a Grizzly in the middle lane lunges with a poke check and misses
+    const lunge = seg(sp.x, -80, 120);
+    dl(470, () => skater({ ...CAST.g8, x: 120, y: 470, t, dir: -1, state: lunge > 0 ? 'stop' : 'idle', pose: lunge > 0 ? 'poke' : 'carry', face: lunge > .6 ? 'scared' : 'angry', rot: lunge > .8 ? -.4 : 0 }));
+    dl(780, () => skater({ ...CAST.tank, x: -180, y: 780, t, dir: 1, state: 'idle', face: moving ? 'cheer' : 'happy', armsUp: moving, stick: true, pose: moving ? 'up' : 'carry' }));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    stamp('FIRST REAL PASS', W / 2, 520, 96, seg(u, pa, pa + .3), C.yellow, -.04);
+    scorebug(0, 8, '3RD', '4:10', '');
+  },
+  slick_goal(t, u, p) {
+    const cs = sec('slick_goal', 'stop'), nt = sec('slick_goal', 'net'), gl = sec('slick_goal', 'goal');
+    const [nx, ny] = NETR();
+    const sk = [[0, 260, 330], [nt, nx - 10, ny, 'lin'], [nt + .4, nx + 50, ny + 4, 'out']];
+    const sp = kpath(sk, u);
+    camFollow(tt => { const q = kpath(sk, Math.max(0, tt)); return Math.min(q.x + 220, nx - 160); }, u, lerp(HK.Z_GAME, .92, eOut(seg(u, gl - .1, gl + .5))));
+    camShake(nt, u, 18); camShake(gl, u, 10);
+    drawEnv(t, { excite: u > gl ? 1 : .2 }); drawIce(t);
+    worldBegin();
+    const hit = u >= nt, stopping = u > cs - .2 && !hit;
+    const push = hit ? eOut(seg(u, nt, nt + .4)) : 0;
+    // goalie dives the wrong way just before Slick arrives
+    const gdive = seg(u, cs, nt);
+    dl(ny - 60, () => goalie({ ...CAST.gg, x: nx - 90, y: lerp(ny, ny - 120, eOut(gdive)), t, dir: -1, state: gdive > 0 ? 'dive' : 'ready', face: gdive > .5 ? 'scared' : 'angry' }));
+    if (!hit) dl(sp.y - 1, () => skateTrail({ at: tt => kpath(sk, tt).at(tt) }, u, 0));
+    if (stopping) dl(sp.y + 2, () => iceSpray(sp.x + 50, sp.y, cs - .2, u, 1, 18, 1.1));
+    // Slick + puck end up IN the basket (drawn behind its front)
+    dl(sp.y - 4, () => skater({ ...CAST.slick, x: sp.x, y: sp.y, t, dir: 1, state: hit ? 'fall' : stopping ? 'stop' : 'sprint', dist: sp.dist, rot: hit ? -.6 * push : stopping ? -.15 : 0, face: u > gl ? 'cheer' : hit ? 'dizzy' : stopping ? 'scared' : 'yell', armsUp: u > gl, stick: true, pose: u > gl ? 'up' : 'carry', stars: hit && u < gl }));
+    dl(sp.y - 3, () => { const b = hit ? [nx + 30, ny - 14] : bladeAt(sp.x, sp.y, 1, 1, Math.sin(t * 9) * 12); hpuck(b[0] + (hit ? 0 : 18), b[1], {}); });
+    dl(ny, () => basketNet(nx + push * 70, ny, -1, t, { wobble: hit ? 1 - seg(u, nt, nt + .6) : 0, flash: u > gl && u < gl + 1.5 ? 1 : 0 }));
+    if (stopping) dl(999, () => exclaim(sp.x, sp.y - 300, seg(u, cs - .2, cs + .1)));
+    if (hit) { dl(999, () => burst(nx - 20, ny - 170, 110, seg(u, nt, nt + .5), PAL.yellow, 'CRASH!')); dl(ny + 3, () => snowBurst(nx, ny, nt, u)); }
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    stamp('GOAL!', W / 2, 520, 170, seg(u, gl - .05, gl + .25), C.yellow, -.06);
+    if (u > gl) confetti(sceneLine('slick_goal').start + gl, t);
+    scorebug(u > gl ? 1 : 0, 8, '3RD', '1:30', '');
+  },
+  gerald_goal(t, u, p) {
+    const st = sec('gerald_goal', 'steals'), wd = sec('gerald_goal', 'waddles'), inn = sec('gerald_goal', 'in'), gl = sec('gerald_goal', 'goal'), two = sec('gerald_goal', 'two');
+    const [nx, ny] = NETR();
+    const cap = [[0, 700, 640], [st, 420, 600]];
+    const cp = kpath(cap, u);
+    const gk = [[0, 260, 870], [st, 400, 720], [st + .3, 410, 720], [inn, nx - 90, ny + 70, 'lin'], [inn + .4, nx - 80, ny + 74, 'out']];
+    const gp = kpath(gk, u);
+    camFollow(tt => Math.min(kpath(gk, Math.max(0, tt)).x + 160, nx - 200), u, lerp(HK.Z_GAME, .9, eOut(seg(u, gl - .1, gl + .5))));
+    camShake(gl, u, 10);
+    drawEnv(t, { excite: u > gl ? 1 : .3 }); drawIce(t);
+    worldBegin();
+    const stolen = u > st;
+    dl(cp.y, () => skater({ ...CAST.g99, x: cp.x, y: cp.y, t, dir: -1, state: stolen ? 'fall' : 'skate', dist: cp.dist, rot: stolen ? lerp(0, 1.3, seg(u, st, st + .3)) : 0, face: stolen ? 'scared' : 'angry', stars: u > st + .4, extra: (hx, hy, hr) => { bearEars(hx, hy, hr); txt('C', hx - hr * 1.2, hy + hr * 1.5, 34, '#fff', { stroke: 6 }); } }));
+    if (!stolen) { const b = bladeAt(cp.x, cp.y, -1, 1.2); dl(cp.y + 1, () => hpuck(b[0] - 10, b[1], {})); }
+    if (stolen && u < st + .5) dl(cp.y + 2, () => snowBurst(cp.x, cp.y, st + .2, u, 16));
+    const dropped = u > inn + .1;
+    dl(gp.y, () => goose(gp.x, gp.y, .9, t, { walk: Math.abs(gp.vx) + Math.abs(gp.vy) > 5, puck: stolen && !dropped, honk: stolen, flap: u > gl, stick: !stolen }));
+    if (dropped) { const k = seg(u, inn + .1, inn + .35); dl(ny - 2, () => hpuck(lerp(nx - 20, nx + 24, k), lerp(ny + 40, ny - 20, k), { air: Math.sin(k * Math.PI) * 40 })); }
+    // their goalie is still dazed from Slick's crash
+    dl(ny - 1, () => goalie({ ...CAST.gg, x: nx - 120, y: ny - 90, t, dir: -1, state: 'beaten', face: 'ko', rot: -.3 }));
+    dl(ny - 80, () => dizzyStars(nx - 110, ny - 360, t));
+    dl(ny, () => basketNet(nx, ny, -1, t, { wobble: u > gl ? 1 - seg(u, gl, gl + .5) : 0, flash: u > gl && u < gl + 1.5 ? 1 : 0 }));
+    // the ref (coach) signals goal from the far lane
+    dl(120, () => { ctx.save(); ctx.translate(nx - 420, 120); ctx.scale(.5, .5); drawCoach(0, 0, 1, t, { bounce: u > gl ? 1 : 0, armsUp: u > gl ? 1 : .2 }); ctx.restore(); });
+    if (stolen && u < wd) dl(999, () => exclaim(cp.x, cp.y - 400, seg(u, st, st + .3)));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    stamp('STOLEN!', W / 2, 520, 130, seg(u, st, st + .25) * (1 - seg(u, gl - .1, gl)), C.red, .04);
+    stamp('GOAL #2!', W / 2, 520, 150, seg(u, gl - .05, gl + .25), C.yellow, -.06);
+    if (u > gl) confetti(sceneLine('gerald_goal').start + gl, t);
+    scorebug(u > gl ? 2 : 1, 8, '3RD', '0:20', '');
+  },
+  join(t, u, p) {
+    drawStadium(t, { excite: .4 }); dim(.45);
+    withT(W / 2, 560, eBack(seg(u, 0, .3)), -.03, () => { txt('COMMENT YOUR', 0, -60, 96, '#fff', { stroke: 14 }); txt('POSITION ✍️', 0, 50, 110, C.yellow, { stroke: 14 }); });
+    const chips = [['CENTER', '#2785F5'], ['WING', '#8650E8'], ['DEFENSE', '#FF414D'], ['GOALIE', '#1f9d55']];
+    chips.forEach(([c, col], i) => { const k = seg(p, .15 + i * .08, .3 + i * .08); if (k <= 0) return; const x = i % 2 ? 790 : 290, y = 880 + (i >> 1) * 190;
+      withT(x, y + Math.sin(t * 4 + i) * 6, eBack(k), (i % 2 ? .04 : -.04), () => { shadowOn(12, 6); ctx.fillStyle = col; rr(-210, -70, 420, 140, 34); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); txt(c, 0, 4, 64, '#fff', { stroke: 8 }); }); });
+    const k3 = seg(p, .6, .75); if (k3 > 0) withT(W / 2, 1330, eBack(k3), .02, () => txt('YOU COULD JOIN THE TEAM', 0, 0, 66, '#fff', { stroke: 12 }));
+    goose(900, 1520, .8, t, { honk: Math.sin(t * 3) > .4 });
+  },
+});
+</script></body></html>
