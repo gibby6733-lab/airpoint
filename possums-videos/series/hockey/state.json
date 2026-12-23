@@ -1,11 +1,12 @@
 {
- "after_day": 2,
+ "after_day": 3,
  "fund_dollars": 137,
- "record": "0-2",
+ "record": "1-2",
  "next_opponent": "Glacier Bay Grizzlies (won 11 straight)",
  "upgrades_owned": [
   "1 hockey stick (retired \u2014 now a spare)",
-  "A stick for everyone, Gerald included (Day 2, $40)"
+  "A stick for everyone, Gerald included (Day 2, $40)",
+  "Stopping lessons for Slick (Day 3, $30) \u2014 he can stop now, maybe too well"
  ],
  "stadium": {
   "ice": "frozen pond, THIN ICE sign, ice-fishing hole",
@@ -17,9 +18,9 @@
  },
  "upgrade_prices": {
   "nets": 80,
+  "goalie_pads": 60,
   "boards": 150,
   "zamboni": 250,
-  "stopping_lessons": 30,
   "indoor_rink": 1000
  },
  "roster": {
@@ -47,15 +48,90 @@
    "goals": [
     "Slick (crashed into the net with the puck)",
     "Gerald (stole it from their captain)"
+   ],
+   "likes": 30,
+   "winning_comment": "stopping lessons (Greyson)"
+  },
+  {
+   "day": 3,
+   "opponent": "Timber Creek Moose",
+   "score": "3-2 SO",
+   "result": "W",
+   "goals": [
+    "Greyson (Slick stopped and passed)",
+    "Carson (after Jacek face block)",
+    "Slick shootout winner"
    ]
   }
  ],
- "next": "Timber Creek Moose (their goalie is also named Moose)",
+ "next": "Snowcap Otters (never lost at home)",
  "running_gags": [
   "Slick cannot stop",
   "Gerald the goose steals pucks / scores",
   "Moose plays in couch cushions (one is torn now)",
   "Snowman lost his head to Tank in practice (still headless)",
-  "Coach is also the ref"
+  "Coach is also the ref",
+  "Two goalies named Moose (Timber Creek)",
+  "Goalie battle: Moose vs Ducky"
+ ],
+ "fans_on_team": [
+  {
+   "name": "Greyson",
+   "role": "center",
+   "joined_day": 3,
+   "note": "his stopping-lessons comment won; scored Day 3"
+  },
+  {
+   "name": "secret acc",
+   "role": "center",
+   "num": 18,
+   "joined_day": 3
+  },
+  {
+   "name": "Carson",
+   "role": "wing",
+   "num": 74,
+   "joined_day": 3,
+   "note": "here since Mudville Possums day 1; scored the tying goal Day 3"
+  },
+  {
+   "name": "Fred",
+   "role": "wing",
+   "joined_day": 3
+  },
+  {
+   "name": "Jacek",
+   "role": "defense",
+   "num": 4,
+   "joined_day": 3,
+   "note": "blocked a shot with his face Day 3"
+  },
+  {
+   "name": "\u2022Ducky!",
+   "role": "goalie",
+   "joined_day": 3,
+   "note": "played the 3rd period Day 3, stopped everything"
+  },
+  {
+   "name": "maddex",
+   "role": "goalie (backup)",
+   "joined_day": 3
+  },
+  {
+   "name": "Jackofnone",
+   "role": "goalie (backup)",
+   "num": 97,
+   "joined_day": 3
+  },
+  {
+   "name": "JAVIVIIII",
+   "role": "burger stand",
+   "joined_day": 3
+  },
+  {
+   "name": "Jaxon",
+   "role": "assistant coach",
+   "joined_day": 3
+  }
  ]
 }

@@ -245,6 +245,7 @@ function goalie(o) {
   if (o.mask !== false) { ctx.fillStyle = 'rgba(245,247,250,.25)'; oline(); ctx.beginPath(); ctx.arc(hx, hy, 54, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = o.maskCol || jc; ctx.beginPath(); ctx.arc(hx, hy - 6, 56, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = '#c8d5e2'; ctx.lineWidth = 3; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(hx + i * 14, hy + 2); ctx.lineTo(hx + i * 12, hy + 50); ctx.stroke(); } }
+  if (o.extra) o.extra(hx, hy, 54);
   ctx.restore();
 }
 
