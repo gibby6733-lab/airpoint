@@ -1,0 +1,13 @@
+node_modules/
+proj/assets/
+seg/
+list.txt
+*.mp4
+audio/*.wav
+audio/*.npy
+# Kept out because this repository is public (see README)
+audio/sfx/
+audio/bedA.mp3
+audio/bedB.mp3
+proj/src/world-3d.js
+proj/src/caption-overlay.css
