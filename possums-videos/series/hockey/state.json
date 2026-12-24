@@ -96,105 +96,123 @@
    "name": "Greyson",
    "role": "center",
    "joined_day": 3,
-   "note": "his stopping-lessons comment won; scored Day 3"
+   "note": "his stopping-lessons comment won; scored Day 3",
+   "status": "alumni"
   },
   {
    "name": "secret acc",
    "role": "center",
    "num": 18,
-   "joined_day": 3
+   "joined_day": 3,
+   "status": "alumni"
   },
   {
    "name": "Carson",
    "role": "wing",
    "num": 74,
    "joined_day": 3,
-   "note": "here since Mudville Possums day 1; scored the tying goal Day 3"
+   "note": "here since Mudville Possums day 1; scored the tying goal Day 3",
+   "status": "alumni"
   },
   {
    "name": "Fred",
    "role": "wing",
    "joined_day": 3,
-   "note": "\"Dont forget fred\" \u2014 scored the tying goal Day 4"
+   "note": "\"Dont forget fred\" \u2014 scored the tying goal Day 4",
+   "status": "alumni"
   },
   {
    "name": "Jacek",
    "role": "defense",
    "num": 4,
    "joined_day": 3,
-   "note": "blocked shots with his face Day 3 AND Day 4"
+   "note": "blocked shots with his face Day 3 AND Day 4",
+   "status": "alumni"
   },
   {
    "name": "\u2022Ducky!",
    "role": "goalie",
    "joined_day": 3,
-   "note": "played the 3rd period Day 3, stopped everything"
+   "note": "played the 3rd period Day 3, stopped everything",
+   "status": "alumni"
   },
   {
    "name": "maddex",
    "role": "goalie (backup)",
-   "joined_day": 3
+   "joined_day": 3,
+   "status": "alumni"
   },
   {
    "name": "Jackofnone",
    "role": "goalie (backup)",
    "num": 97,
-   "joined_day": 3
+   "joined_day": 3,
+   "status": "active"
   },
   {
    "name": "JAVIVIIII",
    "role": "burger stand",
-   "joined_day": 3
+   "joined_day": 3,
+   "status": "active"
   },
   {
    "name": "Jaxon",
    "role": "assistant coach",
-   "joined_day": 3
+   "joined_day": 3,
+   "status": "alumni"
   },
   {
    "name": "Collin",
    "role": "defense",
    "joined_day": 4,
-   "note": "his \"Defense nets\" comment won Day 4"
+   "note": "his \"Defense nets\" comment won Day 4",
+   "status": "active"
   },
   {
    "name": "ArthurG43",
    "role": "right defense",
-   "joined_day": 4
+   "joined_day": 4,
+   "status": "alumni"
   },
   {
    "name": "Dabossevan",
    "role": "defense",
-   "joined_day": 4
+   "joined_day": 4,
+   "status": "alumni"
   },
   {
    "name": "Michael official vr",
    "role": "wing",
    "num": 71,
    "joined_day": 4,
-   "note": "scored the winner Day 4"
+   "note": "scored the winner Day 4",
+   "status": "active"
   },
   {
    "name": "MrChance23",
    "role": "left wing",
    "num": 23,
    "joined_day": 4,
-   "note": "assist Day 4"
+   "note": "assist Day 4",
+   "status": "alumni"
   },
   {
    "name": "LINKnTINK",
    "role": "goalie",
-   "joined_day": 4
+   "joined_day": 4,
+   "status": "alumni"
   },
   {
    "name": "X",
    "role": "goalie",
-   "joined_day": 4
+   "joined_day": 4,
+   "status": "alumni"
   },
   {
    "name": "FISHING FOR FAME avs fan #11",
    "role": "team medic",
-   "joined_day": 4
+   "joined_day": 4,
+   "status": "active"
   }
  ],
  "pending_joins": [
@@ -210,5 +228,89 @@
  ],
  "rules": [
   "If a commenter asks to be a FAN (not a player), add their display name to fans_in_stands; they appear in the background watching (set window.FANS = [...] in the episode; drawEnv draws them on the snowbank with a name sign, up to 10)."
- ]
+ ],
+ "roster_rules": {
+  "cap": "Each video features at most 6 fan skaters, 1 fan goalie (alongside Moose) and 2 fan staff; fans_in_stands up to 10.",
+  "rotation": "Every video rotates out 2-4 fan players (earliest joiners / ones who already had a highlight first) and brings in new commenters. Rotated-out fans move to alumni (status \"alumni\", shown as \"sent down to the farm team\" if mentioned on screen) and can come back later if they comment again.",
+  "waiting_list": "New position requests go to waiting_list in comment order; fill open spots from it next video."
+ },
+ "waiting_list": [
+  {
+   "name": "iso.porter",
+   "role": "center"
+  },
+  {
+   "name": "Finny dris",
+   "role": "wing",
+   "note": "99 speed 0 shooting"
+  },
+  {
+   "name": "Lum",
+   "role": "forward",
+   "note": "\"score 9 a game\""
+  },
+  {
+   "name": "28",
+   "role": "centre"
+  },
+  {
+   "name": "\u2022Ducky!",
+   "role": "goalie (alumni, can return)"
+  },
+  {
+   "name": "Oliver.minnear4",
+   "role": "none given yet"
+  }
+ ],
+ "day5_lineup_plan": {
+  "in": [
+   {
+    "name": "Brody",
+    "role": "center"
+   },
+   {
+    "name": "Lylith",
+    "role": "defense",
+    "num": 26
+   },
+   {
+    "name": "maverick mckinney",
+    "role": "wing",
+    "num": 7
+   },
+   {
+    "name": "Cam",
+    "role": "enforcer"
+   },
+   {
+    "name": "Ryan Pitzl",
+    "role": "assistant coach (replaces Jaxon)"
+   }
+  ],
+  "stay": [
+   "Michael official vr (#71)",
+   "Collin (D)",
+   "Jackofnone (#97, starts in goal with Moose as backup)",
+   "JAVIVIIII (burger stand)",
+   "FISHING FOR FAME avs fan #11 (medic)"
+  ],
+  "out_to_alumni": [
+   "Greyson",
+   "secret acc",
+   "Carson",
+   "Fred",
+   "Jacek",
+   "ArthurG43",
+   "Dabossevan",
+   "MrChance23",
+   "\u2022Ducky!",
+   "maddex",
+   "LINKnTINK",
+   "X",
+   "Jaxon"
+  ],
+  "fans_in_stands": [
+   "peter roy"
+  ]
+ }
 }
