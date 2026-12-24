@@ -1,6 +1,6 @@
 // STYLE B dark comedy v16 - "Why did a whole city dance until it dropped?" (1518 dancing plague) NEW sets + NEW cast
 import { lib, wk } from './scenes_dark.js';
-import { rot, lights, banner, timber, lamp } from './scenes_c16.js';
+import { rot, lights, banner, timber, lamp, add } from './scenes_c16.js';
 
 // 1: STREET (Strasbourg lane, timber houses)
 export function dstreet(g, H) {
@@ -60,7 +60,7 @@ export function dshrine(g, H) {
   banner(L, g, 'PILGRIMS:\nPLEASE STOP\nDANCING', 4.2, 2.4, '#1a1612', '#e8d8a8', 4.6, '#4a3a22', -6.4);
   g.add(B(5, 1.3, 1.6, '#8a8a84', 0, .65, -8.2, { roughness: .6 })); g.add(B(4.2, .1, 1.2, '#d8d0b8', 0, 1.35, -8.2));   // altar
   for (const x of [-3.2, -2.4, 2.4, 3.2]) { g.add(C(.14, .14, .8, '#f0e8c8', x, 1.7, -8.2, 10, { roughness: .6 })); lamp(L, g, x, 2.25, -8.2, '#ffcc70'); }
-  for (let i = 0; i < 6; i++) g.add(B(5, .3, 1.2, '#4a3220', i % 2 ? -6.4 : 6.4, .5 + .0, -6.5 + i * 1.2 - 3, { roughness: .8 })).rotation.y = 0;   // pews (side)
+  for (let i = 0; i < 6; i++) add(g, B(5, .3, 1.2, '#4a3220', i % 2 ? -6.4 : 6.4, .5 + .0, -6.5 + i * 1.2 - 3, { roughness: .8 })).rotation.y = 0;   // pews (side)
   for (let i = 0; i < 5; i++) g.add(C(.12, .12, 1.2, '#f0e8c8', -7.6 + i * .5, .6, -3.0, 8, { roughness: .6 })); { const sh = mk(new THREE.SphereGeometry(.4, 8, 6), '#e0d8c0', { roughness: .8 }, 6.6, 1.0, -4.8); g.add(sh); g.add(C(.32, .38, .22, '#6a4a2a', 6.6, .55, -4.8, 10, { roughness: .8 })); }   // bg gag: pilgrim's hat on a barrel
   g.add(B(.7, 9, .7, '#7a7a74', 5.2, 4.5, .6, { roughness: .7 }));   // foreground column
   lights(g, L, '#ffd890', 12, [0, 3.6, -4.5], '#ffe8c0', 120, [-1, 10, 8]); g.add(H.S.dust(30, [[-9, 0, -9], [9, 8, 5]], '#fff0d0'));
