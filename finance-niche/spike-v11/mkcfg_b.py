@@ -44,7 +44,7 @@ if 'emu' in which:
    [['gunnerF','farmerF'],['meredith','gunner'],['farmer','sergeant'],['minister','clerk']],{"EFIELD":.12,"ECAMP":.3,"EBARN":.3,"EOFFICE":.3},["EFIELD","ECAMP","EBARN","EOFFICE"])
 if 'urine' in which:
   build('urine','UR','scenes_urine.js',33.45,
-   [('ufullery','UFULLERY',WARM('#1a140e')),('upalace','UPALACE',WARM('#18120e')),('uforum','UFORUM',WARM('#1a1610',.7)),('utax','UTAX',WARM('#16120c'))],
+   [('ufullery','UFULLERY',WARM('#1a140e')),('upalace','UPALACE',WARM('#18120e',.58)),('uforum','UFORUM',WARM('#1a1610',.7)),('utax','UTAX',WARM('#16120c'))],
    [0,2.9,6.6,10.4,13.8,17.4,20.4,25.0,28.4,31.2,33.45],
    [(0,P,S),(0,P,S),(0,P,S),(1,S,SH),(1,S,SH),(1,S,SH),(1,S,SH),(2,W,D),(3,S,SD),(3,S,SD)],'/tmp/vw/w19.json',
    [['fuller','tanner'],['vesp','titus'],['citizen','senator'],['collector','payer']],{"UFULLERY":.3,"UPALACE":.3,"UFORUM":.2,"UTAX":.3},["UFULLERY","UPALACE","UFORUM","UTAX"])

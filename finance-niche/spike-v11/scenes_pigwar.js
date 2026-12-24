@@ -59,7 +59,7 @@ export function pship(g, H) {
   banner(L, g, 'H.M.S. TRIBUNE\n(ONE VERY ANGRY SHIP)', 7.0, 2.4, '#1a2a4a', '#f0f0e0', 7.4, '#c9a23a');
   for (const x of [-6, -2, 2, 6]) { g.add(rot(C(.5, .6, 3.0, '#2a2a30', x, 1.3, -6.6, 16, { metalness: .8, roughness: .4 }), 'x', Math.PI / 2)); for (const s of [-1, 1]) g.add(rot(C(.5, .5, .3, '#4a3220', x + s * .7, .5, -7.4, 14), 'z', Math.PI / 2)); }   // cannons
   g.add(flag(L, 7.8, 0, -7.6, 'uk')); for (let i = 0; i < 4; i++) g.add(mk(new THREE.SphereGeometry(.32, 12, 10), '#1a1a1e', { metalness: .6, roughness: .5 }, -8.2 + i * .65, .32, -5.0));   // cannonballs
-  g.add(rod([-9, 4, -8.4], [9, 6.6, -8.4], .06, '#6a5a3a')); g.add(rod([-9, 5.8, -8.4], [9, 8.4, -8.4], .06, '#6a5a3a'));
+  g.add(rod([-9, 4, -8.4], [-4.4, 5.2, -8.4], .06, '#6a5a3a')); g.add(rod([4.4, 5.9, -8.4], [9, 6.6, -8.4], .06, '#6a5a3a')); g.add(rod([-9, 5.8, -8.4], [-4.4, 7.0, -8.4], .06, '#6a5a3a')); g.add(rod([4.4, 7.7, -8.4], [9, 8.4, -8.4], .06, '#6a5a3a'));
   g.add(B(.5, 7.8, .5, '#3a2a18', 5.0, 3.9, 1.2));
   lights(g, L, '#ffd8a0', 12, [0, 4.8, -3.5], '#ffe8c8', 130, [0, 10, 8]); g.add(H.S.dust(22, [[-8, 0, -8], [8, 8, 5]], '#e8d8a8'));
   const cp = wk(K, { outfit: 'suit', suit: '#1a2a5a', stripe: '#d4aa3a', lapel: '#d4aa3a', tie: '#f0f0f0', hatType: 'bowler', hatColor: '#14142a', hair: '#9a9a9a', mustache: true, skin: '#e8c8a0', expr: 'smug', scale: 1.08 }); cp.position.set(1.5, 0, -2.7); cp.rotation.y = -.4; g.add(cp);
