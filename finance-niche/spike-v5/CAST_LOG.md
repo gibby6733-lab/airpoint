@@ -51,3 +51,10 @@ Cast: flapper/guy, chemist/workerP, boss/runnerB, official/agent, norris/assista
 
 ## Video 10 v2 - Radithor
 Cast: bailey/cust, bailey/wr, byers/caddy, byers/doctor; study has no cast (glowing skeleton).
+
+## Videos 16–20 (spike-v11)
+- 16: troff, burgher, dancerA, musician, doctor, clerk, monk, dancerB
+- 17: stephen, deacon, digger, stephenJ, jailer, pope2, pope3
+- 18: gunnerF, farmerF, meredith, gunner, farmer, sergeant, minister, clerk
+- 19: fuller, tanner, vesp, titus, citizen, senator, collector, payer
+- 20: cutlar, griffin, griffinC, clerkC, pickett, soldier, captain, sailor

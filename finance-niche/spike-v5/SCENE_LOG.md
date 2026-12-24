@@ -42,3 +42,10 @@ Sets: speak, plant, ware, office, morgue (scenes_prohib.js).
 
 ## Video 10 v2 - Radithor (upgrade pack)
 Sets: drug, fact, club, sick, study (scenes_radi2.js). 13 shots; low/high/Dutch/macro/locked-off angles.
+
+## Videos 16–20 (spike-v11)
+- 16 Dancing plague: dstreet, dsquare, dphys, dshrine
+- 17 Cadaver Synod: shall, scrypt, sjail, scouncil
+- 18 Emu War: efield, ecamp, ebarn, eoffice
+- 19 Urine tax: ufullery, upalace, uforum, utax
+- 20 Pig War: pgarden, pcompany, pcamp, pship
