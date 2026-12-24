@@ -200,5 +200,15 @@
  "pending_joins": [
   "Oliver.minnear4 (no position given)",
   "Ryan Pitzl (\"Mmememe\")"
+ ],
+ "fans_in_stands": [
+  {
+   "name": "peter roy",
+   "added_day": 5,
+   "note": "asked \"can i be a fan\" on Day 4"
+  }
+ ],
+ "rules": [
+  "If a commenter asks to be a FAN (not a player), add their display name to fans_in_stands; they appear in the background watching (set window.FANS = [...] in the episode; drawEnv draws them on the snowbank with a name sign, up to 10)."
  ]
 }

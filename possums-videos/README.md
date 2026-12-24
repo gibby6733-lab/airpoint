@@ -49,6 +49,7 @@ Log both in `state.json` → `history`.
 - Soccer: Bramblewood Pigeons — `series/soccer/` (parking-lot pitch, shopping-cart goals)
 - Baseball: Crabapple Raccoons — `series/baseball/` (pizza-box bases, mattress backstop, cornfield outfield)
 - Hockey: Pondhurst Geese — `series/hockey/` (frozen pond, hay-bale boards, laundry-basket nets, Gerald the goose).
+  - Fans who ask to be a FAN (not a player) go in `series/hockey/state.json` → `fans_in_stands` and are drawn watching in the background: set `window.FANS = [...]` in the episode (up to 10, real display names).
   Extra arcade layer `series/hockey/hockey.js`: scrolling wide rink + camera, depth-sorted skaters with a skating cycle,
   skates, two-handed sticks, goalies, puck, ice spray, shadows. Tunables (rink size, zoom, spacing) in `HK`.
 - Per-sport `state.json` and `profile.png` live in `series/<sport>/`.

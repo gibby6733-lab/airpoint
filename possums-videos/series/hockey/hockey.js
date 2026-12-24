@@ -324,6 +324,16 @@ function drawEnv(t, o = {}) {
   ctx.restore();
   // near trees at the edges
   ctx.save(); ctx.translate(540 + px(.8), 0); for (const [x, s] of ENV.near) if (Math.abs(x + 200) > 520) hpine(x, 760, s); ctx.restore();
+  ctx.save(); ctx.translate(540 + px(.7), 40); ctx.scale(1.08, 1.08);
+  // named fans (in front of the near trees) from the comments ("can I be a fan"): window.FANS = ['name', ...]; they watch from the snowbank with a name sign
+  const FSL = [250, -560, 400, -700, 550, -850, 700, -1000, 850, 1000];
+  (window.FANS || []).slice(0, FSL.length).forEach((nm, i) => { const x = FSL[i], c = ['#ffd43b', '#8650E8', '#2ec4b6', '#ff924c', '#e63946'][i % 5], sk = ['#f1c27d', '#8d5524', '#ffdbac', '#c68642', '#e0ac69'][i % 5], b = Math.sin(t * 9 + i * 1.7) * 8 * ex;
+    oline(4, PAL.ink2); ctx.fillStyle = c; rr(x - 24, 640 + b, 48, 58, 16); ctx.fill(); ctx.stroke(); ctx.fillStyle = sk; ctx.beginPath(); ctx.arc(x, 620 + b, 20, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, 612 + b, 22, Math.PI, 0); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = PAL.ink; ctx.beginPath(); ctx.arc(x - 7, 622 + b, 2.5, 0, 7); ctx.arc(x + 7, 622 + b, 2.5, 0, 7); ctx.fill();
+    if (ex > .3) { ctx.strokeStyle = c; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(x - 20, 654 + b); ctx.lineTo(x - 34, 606 + b); ctx.moveTo(x + 20, 654 + b); ctx.lineTo(x + 34, 606 + b); ctx.stroke(); }
+    ctx.font = '900 20px Inter, sans-serif'; const w = ctx.measureText(nm).width + 16; ctx.fillStyle = '#fff'; oline(3, PAL.ink2); rr(x - w / 2, 560 + b, w, 26, 6); ctx.fill(); ctx.stroke(); txt(nm, x, 574 + b, 20, PAL.ink); });
+  ctx.restore();
 }
 // laundry-basket net (homemade). x = world x, faces = dir the opening faces (+1 opens right)
 function basketNet(x, y, faces, t, o = {}) {
