@@ -1,0 +1,11 @@
+[[0,"wide",["c:cutlar","c:griffin"]],
+ [1,"low",["c:cutlar","c:griffin"]],
+ [2,"macro",["b:-6.2,1.1,-5.0,2.2,1.6,3"],{"mx":0.05}],
+ [3,"push",["c:griffinC","c:clerkC"]],
+ [4,"dutch",["c:griffinC","c:clerkC"]],
+ [5,"high",["c:pickett","c:soldier"]],
+ [6,"wide",["c:captain","c:sailor"]],
+ [7,"close",["c:soldier"]],
+ [8,"low",["c:captain","c:sailor"]],
+ [9,"macro",["b:-6.2,1.1,-5.0,2.2,1.6,3"],{"mx":0.05}],
+ [10,"sym",["c:cutlar","c:griffin"]]]
