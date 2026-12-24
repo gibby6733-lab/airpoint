@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920"><title>In this town, Santa never left</title>
+<link rel="stylesheet" href="src/caption-overlay.css">
+<style>
+@font-face{font-family:Fredoka;font-weight:700;src:url(assets/fredoka-latin-700-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#3673bb}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}#gl,#fx{position:absolute;inset:0;width:1080px;height:1920px}#gl{z-index:1;filter:saturate(1.2) contrast(1.03)}#fx{z-index:24}
+#caption-word.tier-hero{font-size:112px;-webkit-text-stroke-width:16px}#caption-word.tier-mid{font-size:80px;-webkit-text-stroke-width:13px}#caption-word.tier-tiny{font-size:52px;-webkit-text-stroke-width:10px}
+#score-pill{top:9%;font-size:84px;color:#fff;white-space:nowrap}
+#quack{position:absolute;left:50%;top:10%;font:700 210px Fredoka;color:#ff5d6c;-webkit-text-stroke:26px #fff;paint-order:stroke fill;filter:drop-shadow(0 10px 0 #14233f);opacity:0;z-index:27}
+#bars{position:absolute;inset:0;z-index:20;opacity:0}#bars i{position:absolute;left:0;right:0;height:12px;background:#fff}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="109.28" data-width="1080" data-height="1920" data-fps="30">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="hud"><canvas id="fx" width="1080" height="1920"></canvas><div id="white-flash"></div><div id="caption-wrap"><div id="caption-word" class="tier-mid"></div></div></div>
+</div>
+<script src="assets/gsap.min.js"></script><script src="assets/app.js"></script></body></html>

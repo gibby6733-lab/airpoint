@@ -1,0 +1,8 @@
+{
+  "name": "snow-globe",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "build": "bash build.sh", "render": "bash make.sh" },
+  "dependencies": { "@fontsource/fredoka": "^5.3.1", "gsap": "^3.15.1", "three": "^0.170.0" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright": "1.63.0" }
+}
