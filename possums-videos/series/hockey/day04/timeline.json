@@ -1,0 +1,1289 @@
+{
+ "duration": 64.431,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day four. Our first away game, under the lights.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ],
+   "start": 0.35,
+   "end": 2.884,
+   "words": [
+    {
+     "w": "Day",
+     "s": 0.35
+    },
+    {
+     "w": "four.",
+     "s": 0.548
+    },
+    {
+     "w": "Our",
+     "s": 0.904
+    },
+    {
+     "w": "first",
+     "s": 1.102
+    },
+    {
+     "w": "away",
+     "s": 1.38
+    },
+    {
+     "w": "game,",
+     "s": 1.617
+    },
+    {
+     "w": "under",
+     "s": 1.974
+    },
+    {
+     "w": "the",
+     "s": 2.251
+    },
+    {
+     "w": "lights.",
+     "s": 2.449
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     0.35
+    ],
+    [
+     "stamp",
+     0.477
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "Nineteen likes. Nineteen dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ],
+   "start": 3.104,
+   "end": 5.31,
+   "words": [
+    {
+     "w": "Nineteen",
+     "s": 3.104
+    },
+    {
+     "w": "likes.",
+     "s": 3.63
+    },
+    {
+     "w": "Nineteen",
+     "s": 4.155
+    },
+    {
+     "w": "dollars.",
+     "s": 4.68
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     3.104
+    ],
+    [
+     "cash",
+     4.68
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Collin's comment won. Real nets, eighty bucks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@nets"
+    ],
+    [
+     "spend",
+     "@bucks"
+    ]
+   ],
+   "start": 5.53,
+   "end": 8.443,
+   "words": [
+    {
+     "w": "Collin's",
+     "s": 5.53
+    },
+    {
+     "w": "comment",
+     "s": 5.975
+    },
+    {
+     "w": "won.",
+     "s": 6.419
+    },
+    {
+     "w": "Real",
+     "s": 6.814
+    },
+    {
+     "w": "nets,",
+     "s": 7.11
+    },
+    {
+     "w": "eighty",
+     "s": 7.554
+    },
+    {
+     "w": "bucks.",
+     "s": 7.949
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     5.53
+    ],
+    [
+     "ding",
+     7.11
+    ],
+    [
+     "spend",
+     7.949
+    ]
+   ]
+  },
+  {
+   "scene": "nets",
+   "text": "The laundry baskets are retired. Javi uses one as a fry basket now.",
+   "sfx": [
+    [
+     "whoosh",
+     "@retired"
+    ],
+    [
+     "ding",
+     "@fry"
+    ]
+   ],
+   "start": 8.663,
+   "end": 13.106,
+   "words": [
+    {
+     "w": "The",
+     "s": 8.663
+    },
+    {
+     "w": "laundry",
+     "s": 8.924
+    },
+    {
+     "w": "baskets",
+     "s": 9.395
+    },
+    {
+     "w": "are",
+     "s": 9.865
+    },
+    {
+     "w": "retired.",
+     "s": 10.127
+    },
+    {
+     "w": "Javi",
+     "s": 10.754
+    },
+    {
+     "w": "uses",
+     "s": 11.067
+    },
+    {
+     "w": "one",
+     "s": 11.381
+    },
+    {
+     "w": "as",
+     "s": 11.642
+    },
+    {
+     "w": "a",
+     "s": 11.851
+    },
+    {
+     "w": "fry",
+     "s": 12.008
+    },
+    {
+     "w": "basket",
+     "s": 12.27
+    },
+    {
+     "w": "now.",
+     "s": 12.688
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     10.127
+    ],
+    [
+     "ding",
+     12.008
+    ]
+   ]
+  },
+  {
+   "scene": "signings",
+   "text": "More of you joined! Collin, Arthur, and Dabossevan on defense. Michael and MrChance on the wings.",
+   "sfx": [
+    [
+     "crowd",
+     0.2
+    ],
+    [
+     "pop",
+     "@collin"
+    ],
+    [
+     "pop",
+     "@arthur"
+    ],
+    [
+     "pop",
+     "@dabossevan"
+    ],
+    [
+     "pop",
+     "@michael"
+    ],
+    [
+     "pop",
+     "@mrchance"
+    ]
+   ],
+   "start": 13.326,
+   "end": 19.528,
+   "words": [
+    {
+     "w": "More",
+     "s": 13.326
+    },
+    {
+     "w": "of",
+     "s": 13.626
+    },
+    {
+     "w": "you",
+     "s": 13.826
+    },
+    {
+     "w": "joined!",
+     "s": 14.076
+    },
+    {
+     "w": "Collin,",
+     "s": 14.626
+    },
+    {
+     "w": "Arthur,",
+     "s": 15.176
+    },
+    {
+     "w": "and",
+     "s": 15.727
+    },
+    {
+     "w": "Dabossevan",
+     "s": 15.977
+    },
+    {
+     "w": "on",
+     "s": 16.577
+    },
+    {
+     "w": "defense.",
+     "s": 16.777
+    },
+    {
+     "w": "Michael",
+     "s": 17.377
+    },
+    {
+     "w": "and",
+     "s": 17.827
+    },
+    {
+     "w": "MrChance",
+     "s": 18.077
+    },
+    {
+     "w": "on",
+     "s": 18.577
+    },
+    {
+     "w": "the",
+     "s": 18.777
+    },
+    {
+     "w": "wings.",
+     "s": 19.027
+    }
+   ],
+   "sfx_times": [
+    [
+     "crowd",
+     14.566
+    ],
+    [
+     "pop",
+     14.626
+    ],
+    [
+     "pop",
+     15.176
+    ],
+    [
+     "pop",
+     15.977
+    ],
+    [
+     "pop",
+     17.377
+    ],
+    [
+     "pop",
+     18.077
+    ]
+   ]
+  },
+  {
+   "scene": "goalies",
+   "text": "Link n Tink and X are goalies too. That's six goalies, and one pair of cushions.",
+   "sfx": [
+    [
+     "pop",
+     "@link"
+    ],
+    [
+     "pop",
+     "@x"
+    ],
+    [
+     "stamp",
+     "@six"
+    ],
+    [
+     "boing",
+     "@cushions"
+    ]
+   ],
+   "start": 19.748,
+   "end": 24.341,
+   "words": [
+    {
+     "w": "Link",
+     "s": 19.748
+    },
+    {
+     "w": "n",
+     "s": 20.018
+    },
+    {
+     "w": "Tink",
+     "s": 20.153
+    },
+    {
+     "w": "and",
+     "s": 20.423
+    },
+    {
+     "w": "X",
+     "s": 20.648
+    },
+    {
+     "w": "are",
+     "s": 20.783
+    },
+    {
+     "w": "goalies",
+     "s": 21.009
+    },
+    {
+     "w": "too.",
+     "s": 21.414
+    },
+    {
+     "w": "That's",
+     "s": 21.774
+    },
+    {
+     "w": "six",
+     "s": 22.089
+    },
+    {
+     "w": "goalies,",
+     "s": 22.315
+    },
+    {
+     "w": "and",
+     "s": 22.855
+    },
+    {
+     "w": "one",
+     "s": 23.08
+    },
+    {
+     "w": "pair",
+     "s": 23.305
+    },
+    {
+     "w": "of",
+     "s": 23.576
+    },
+    {
+     "w": "cushions.",
+     "s": 23.756
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     19.748
+    ],
+    [
+     "pop",
+     20.648
+    ],
+    [
+     "stamp",
+     22.089
+    ],
+    [
+     "boing",
+     23.756
+    ]
+   ]
+  },
+  {
+   "scene": "medic",
+   "text": "And Fishing for Fame is our new team medic.",
+   "sfx": [
+    [
+     "ding",
+     "@medic"
+    ]
+   ],
+   "start": 24.561,
+   "end": 27.025,
+   "words": [
+    {
+     "w": "And",
+     "s": 24.561
+    },
+    {
+     "w": "Fishing",
+     "s": 24.785
+    },
+    {
+     "w": "for",
+     "s": 25.188
+    },
+    {
+     "w": "Fame",
+     "s": 25.412
+    },
+    {
+     "w": "is",
+     "s": 25.681
+    },
+    {
+     "w": "our",
+     "s": 25.86
+    },
+    {
+     "w": "new",
+     "s": 26.084
+    },
+    {
+     "w": "team",
+     "s": 26.308
+    },
+    {
+     "w": "medic.",
+     "s": 26.577
+    }
+   ],
+   "sfx_times": [
+    [
+     "ding",
+     26.577
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game four, the Snowcap Otters. They've never lost at home.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ],
+   "start": 27.245,
+   "end": 30.504,
+   "words": [
+    {
+     "w": "Game",
+     "s": 27.245
+    },
+    {
+     "w": "four,",
+     "s": 27.509
+    },
+    {
+     "w": "the",
+     "s": 27.906
+    },
+    {
+     "w": "Snowcap",
+     "s": 28.126
+    },
+    {
+     "w": "Otters.",
+     "s": 28.522
+    },
+    {
+     "w": "They've",
+     "s": 29.007
+    },
+    {
+     "w": "never",
+     "s": 29.359
+    },
+    {
+     "w": "lost",
+     "s": 29.668
+    },
+    {
+     "w": "at",
+     "s": 29.932
+    },
+    {
+     "w": "home.",
+     "s": 30.108
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     27.245
+    ],
+    [
+     "crowd",
+     28.223
+    ]
+   ]
+  },
+  {
+   "scene": "otters",
+   "text": "Turns out they slide on their bellies. One, nothing, Otters.",
+   "sfx": [
+    [
+     "whoosh",
+     "@slide"
+    ],
+    [
+     "horn",
+     "@nothing"
+    ]
+   ],
+   "start": 30.724,
+   "end": 34.128,
+   "words": [
+    {
+     "w": "Turns",
+     "s": 30.724
+    },
+    {
+     "w": "out",
+     "s": 31.026
+    },
+    {
+     "w": "they",
+     "s": 31.241
+    },
+    {
+     "w": "slide",
+     "s": 31.5
+    },
+    {
+     "w": "on",
+     "s": 31.802
+    },
+    {
+     "w": "their",
+     "s": 31.974
+    },
+    {
+     "w": "bellies.",
+     "s": 32.275
+    },
+    {
+     "w": "One,",
+     "s": 32.792
+    },
+    {
+     "w": "nothing,",
+     "s": 33.137
+    },
+    {
+     "w": "Otters.",
+     "s": 33.654
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     31.5
+    ],
+    [
+     "horn",
+     33.137
+    ]
+   ]
+  },
+  {
+   "scene": "fred",
+   "text": "Fred said don't forget him. So Fred ties it up!",
+   "sfx": [
+    [
+     "whoosh",
+     "@so"
+    ],
+    [
+     "horn",
+     "@up"
+    ],
+    [
+     "crowd",
+     "@up"
+    ]
+   ],
+   "start": 34.348,
+   "end": 37.014,
+   "words": [
+    {
+     "w": "Fred",
+     "s": 34.348
+    },
+    {
+     "w": "said",
+     "s": 34.61
+    },
+    {
+     "w": "don't",
+     "s": 34.872
+    },
+    {
+     "w": "forget",
+     "s": 35.135
+    },
+    {
+     "w": "him.",
+     "s": 35.484
+    },
+    {
+     "w": "So",
+     "s": 35.834
+    },
+    {
+     "w": "Fred",
+     "s": 36.008
+    },
+    {
+     "w": "ties",
+     "s": 36.271
+    },
+    {
+     "w": "it",
+     "s": 36.533
+    },
+    {
+     "w": "up!",
+     "s": 36.708
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     35.834
+    ],
+    [
+     "horn",
+     36.708
+    ],
+    [
+     "crowd",
+     36.708
+    ]
+   ]
+  },
+  {
+   "scene": "jacek",
+   "text": "Jacek blocks another shot with his face. Good thing we have a medic.",
+   "sfx": [
+    [
+     "bonk",
+     "@face"
+    ],
+    [
+     "ding",
+     "@medic"
+    ]
+   ],
+   "start": 37.233,
+   "end": 40.985,
+   "words": [
+    {
+     "w": "Jacek",
+     "s": 37.233
+    },
+    {
+     "w": "blocks",
+     "s": 37.539
+    },
+    {
+     "w": "another",
+     "s": 37.888
+    },
+    {
+     "w": "shot",
+     "s": 38.281
+    },
+    {
+     "w": "with",
+     "s": 38.542
+    },
+    {
+     "w": "his",
+     "s": 38.804
+    },
+    {
+     "w": "face.",
+     "s": 39.022
+    },
+    {
+     "w": "Good",
+     "s": 39.415
+    },
+    {
+     "w": "thing",
+     "s": 39.677
+    },
+    {
+     "w": "we",
+     "s": 39.982
+    },
+    {
+     "w": "have",
+     "s": 40.157
+    },
+    {
+     "w": "a",
+     "s": 40.418
+    },
+    {
+     "w": "medic.",
+     "s": 40.549
+    }
+   ],
+   "sfx_times": [
+    [
+     "bonk",
+     39.022
+    ],
+    [
+     "ding",
+     40.549
+    ]
+   ]
+  },
+  {
+   "scene": "michael",
+   "text": "Third period, Michael one-times it in. Two, one!",
+   "sfx": [
+    [
+     "kick",
+     "@michael"
+    ],
+    [
+     "horn",
+     "@two"
+    ],
+    [
+     "crowd",
+     "@two"
+    ]
+   ],
+   "start": 41.205,
+   "end": 43.954,
+   "words": [
+    {
+     "w": "Third",
+     "s": 41.205
+    },
+    {
+     "w": "period,",
+     "s": 41.506
+    },
+    {
+     "w": "Michael",
+     "s": 41.979
+    },
+    {
+     "w": "one-times",
+     "s": 42.365
+    },
+    {
+     "w": "it",
+     "s": 42.795
+    },
+    {
+     "w": "in.",
+     "s": 42.966
+    },
+    {
+     "w": "Two,",
+     "s": 43.267
+    },
+    {
+     "w": "one!",
+     "s": 43.611
+    }
+   ],
+   "sfx_times": [
+    [
+     "kick",
+     41.979
+    ],
+    [
+     "horn",
+     43.267
+    ],
+    [
+     "crowd",
+     43.267
+    ]
+   ]
+  },
+  {
+   "scene": "post",
+   "text": "Last second, their shot hits our brand new post. Ping! We win!",
+   "sfx": [
+    [
+     "whoosh",
+     "@shot"
+    ],
+    [
+     "bonk",
+     "@ping"
+    ],
+    [
+     "crowd",
+     "@win"
+    ],
+    [
+     "horn",
+     "@win"
+    ]
+   ],
+   "start": 44.174,
+   "end": 47.757,
+   "words": [
+    {
+     "w": "Last",
+     "s": 44.174
+    },
+    {
+     "w": "second,",
+     "s": 44.433
+    },
+    {
+     "w": "their",
+     "s": 44.908
+    },
+    {
+     "w": "shot",
+     "s": 45.21
+    },
+    {
+     "w": "hits",
+     "s": 45.469
+    },
+    {
+     "w": "our",
+     "s": 45.728
+    },
+    {
+     "w": "brand",
+     "s": 45.944
+    },
+    {
+     "w": "new",
+     "s": 46.246
+    },
+    {
+     "w": "post.",
+     "s": 46.462
+    },
+    {
+     "w": "Ping!",
+     "s": 46.851
+    },
+    {
+     "w": "We",
+     "s": 47.239
+    },
+    {
+     "w": "win!",
+     "s": 47.412
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     45.21
+    ],
+    [
+     "bonk",
+     46.851
+    ],
+    [
+     "crowd",
+     47.412
+    ],
+    [
+     "horn",
+     47.412
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Two wins in a row. Two and two.",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ],
+   "start": 47.977,
+   "end": 49.764,
+   "words": [
+    {
+     "w": "Two",
+     "s": 47.977
+    },
+    {
+     "w": "wins",
+     "s": 48.18
+    },
+    {
+     "w": "in",
+     "s": 48.424
+    },
+    {
+     "w": "a",
+     "s": 48.586
+    },
+    {
+     "w": "row.",
+     "s": 48.708
+    },
+    {
+     "w": "Two",
+     "s": 49.033
+    },
+    {
+     "w": "and",
+     "s": 49.236
+    },
+    {
+     "w": "two.",
+     "s": 49.439
+    }
+   ],
+   "sfx_times": [
+    [
+     "crowd",
+     47.977
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Tomorrow, the Frostvale Foxes. They've lost three straight, and they're mad.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@mad"
+    ]
+   ],
+   "start": 49.984,
+   "end": 53.974,
+   "words": [
+    {
+     "w": "Tomorrow,",
+     "s": 49.984
+    },
+    {
+     "w": "the",
+     "s": 50.536
+    },
+    {
+     "w": "Frostvale",
+     "s": 50.748
+    },
+    {
+     "w": "Foxes.",
+     "s": 51.215
+    },
+    {
+     "w": "They've",
+     "s": 51.639
+    },
+    {
+     "w": "lost",
+     "s": 51.979
+    },
+    {
+     "w": "three",
+     "s": 52.234
+    },
+    {
+     "w": "straight,",
+     "s": 52.531
+    },
+    {
+     "w": "and",
+     "s": 53.083
+    },
+    {
+     "w": "they're",
+     "s": 53.295
+    },
+    {
+     "w": "mad.",
+     "s": 53.635
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     49.984
+    ],
+    [
+     "stamp",
+     53.635
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "We have seventy-six dollars. Most liked comment picks: goalie pads, boards, a zamboni, or a team bus.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@pads"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ],
+    [
+     "pop",
+     "@bus"
+    ]
+   ],
+   "start": 54.194,
+   "end": 60.711,
+   "words": [
+    {
+     "w": "We",
+     "s": 54.194
+    },
+    {
+     "w": "have",
+     "s": 54.4
+    },
+    {
+     "w": "seventy-six",
+     "s": 54.707
+    },
+    {
+     "w": "dollars.",
+     "s": 55.323
+    },
+    {
+     "w": "Most",
+     "s": 55.939
+    },
+    {
+     "w": "liked",
+     "s": 56.247
+    },
+    {
+     "w": "comment",
+     "s": 56.606
+    },
+    {
+     "w": "picks:",
+     "s": 57.068
+    },
+    {
+     "w": "goalie",
+     "s": 57.427
+    },
+    {
+     "w": "pads,",
+     "s": 57.838
+    },
+    {
+     "w": "boards,",
+     "s": 58.299
+    },
+    {
+     "w": "a",
+     "s": 58.864
+    },
+    {
+     "w": "zamboni,",
+     "s": 59.018
+    },
+    {
+     "w": "or",
+     "s": 59.634
+    },
+    {
+     "w": "a",
+     "s": 59.839
+    },
+    {
+     "w": "team",
+     "s": 59.993
+    },
+    {
+     "w": "bus.",
+     "s": 60.301
+    }
+   ],
+   "sfx_times": [
+    [
+     "cash",
+     54.846
+    ],
+    [
+     "pop",
+     57.838
+    ],
+    [
+     "pop",
+     58.299
+    ],
+    [
+     "pop",
+     59.018
+    ],
+    [
+     "pop",
+     60.301
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ],
+   "start": 60.931,
+   "end": 62.931,
+   "words": [
+    {
+     "w": "Comment",
+     "s": 60.931
+    },
+    {
+     "w": "your",
+     "s": 61.299
+    },
+    {
+     "w": "position",
+     "s": 61.543
+    },
+    {
+     "w": "to",
+     "s": 61.952
+    },
+    {
+     "w": "join",
+     "s": 62.115
+    },
+    {
+     "w": "the",
+     "s": 62.36
+    },
+    {
+     "w": "team.",
+     "s": 62.564
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     60.931
+    ]
+   ]
+  }
+ ]
+}

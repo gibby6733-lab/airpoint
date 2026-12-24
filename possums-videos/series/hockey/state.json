@@ -1,12 +1,13 @@
 {
- "after_day": 3,
- "fund_dollars": 137,
- "record": "1-2",
+ "after_day": 4,
+ "fund_dollars": 76,
+ "record": "2-2",
  "next_opponent": "Glacier Bay Grizzlies (won 11 straight)",
  "upgrades_owned": [
   "1 hockey stick (retired \u2014 now a spare)",
   "A stick for everyone, Gerald included (Day 2, $40)",
-  "Stopping lessons for Slick (Day 3, $30) \u2014 he can stop now, maybe too well"
+  "Stopping lessons for Slick (Day 3, $30) \u2014 he can stop now, maybe too well",
+  "Real nets (Day 4, $80) \u2014 laundry baskets retired, one is Javi's fry basket"
  ],
  "stadium": {
   "ice": "frozen pond, THIN ICE sign, ice-fishing hole",
@@ -17,8 +18,8 @@
   "extras": "cabin, snowman in a team toque, 2 fans with hot chocolate"
  },
  "upgrade_prices": {
-  "nets": 80,
   "goalie_pads": 60,
+  "team_bus": 120,
   "boards": 150,
   "zamboni": 250,
   "indoor_rink": 1000
@@ -61,10 +62,23 @@
     "Greyson (Slick stopped and passed)",
     "Carson (after Jacek face block)",
     "Slick shootout winner"
-   ]
+   ],
+   "likes": 19,
+   "winning_comment": "real nets (Collin \"Defense nets\", 3 likes)"
+  },
+  {
+   "day": 4,
+   "opponent": "Snowcap Otters (away, night)",
+   "score": "2-1",
+   "result": "W",
+   "goals": [
+    "Fred",
+    "Michael (one-timer from MrChance23)"
+   ],
+   "note": "post saved it with 1 second left"
   }
  ],
- "next": "Snowcap Otters (never lost at home)",
+ "next": "Frostvale Foxes (lost 3 straight, mad about it)",
  "running_gags": [
   "Slick cannot stop",
   "Gerald the goose steals pucks / scores",
@@ -72,7 +86,10 @@
   "Snowman lost his head to Tank in practice (still headless)",
   "Coach is also the ref",
   "Two goalies named Moose (Timber Creek)",
-  "Goalie battle: Moose vs Ducky"
+  "Goalie battle: Moose vs Ducky",
+  "Six goalies, one pair of cushions",
+  "Jacek keeps blocking shots with his face (medic now on call)",
+  "Otters belly-slide"
  ],
  "fans_on_team": [
   {
@@ -97,14 +114,15 @@
   {
    "name": "Fred",
    "role": "wing",
-   "joined_day": 3
+   "joined_day": 3,
+   "note": "\"Dont forget fred\" \u2014 scored the tying goal Day 4"
   },
   {
    "name": "Jacek",
    "role": "defense",
    "num": 4,
    "joined_day": 3,
-   "note": "blocked a shot with his face Day 3"
+   "note": "blocked shots with his face Day 3 AND Day 4"
   },
   {
    "name": "\u2022Ducky!",
@@ -132,6 +150,55 @@
    "name": "Jaxon",
    "role": "assistant coach",
    "joined_day": 3
+  },
+  {
+   "name": "Collin",
+   "role": "defense",
+   "joined_day": 4,
+   "note": "his \"Defense nets\" comment won Day 4"
+  },
+  {
+   "name": "ArthurG43",
+   "role": "right defense",
+   "joined_day": 4
+  },
+  {
+   "name": "Dabossevan",
+   "role": "defense",
+   "joined_day": 4
+  },
+  {
+   "name": "Michael official vr",
+   "role": "wing",
+   "num": 71,
+   "joined_day": 4,
+   "note": "scored the winner Day 4"
+  },
+  {
+   "name": "MrChance23",
+   "role": "left wing",
+   "num": 23,
+   "joined_day": 4,
+   "note": "assist Day 4"
+  },
+  {
+   "name": "LINKnTINK",
+   "role": "goalie",
+   "joined_day": 4
+  },
+  {
+   "name": "X",
+   "role": "goalie",
+   "joined_day": 4
+  },
+  {
+   "name": "FISHING FOR FAME avs fan #11",
+   "role": "team medic",
+   "joined_day": 4
   }
+ ],
+ "pending_joins": [
+  "Oliver.minnear4 (no position given)",
+  "Ryan Pitzl (\"Mmememe\")"
  ]
 }

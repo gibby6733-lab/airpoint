@@ -311,8 +311,8 @@ function drawEnv(t, o = {}) {
   ctx.fillStyle = '#ffd56b'; ctx.fillRect(cx + 30, 600, 52, 44); ctx.strokeRect(cx + 30, 600, 52, 44); ctx.fillStyle = 'rgba(255,213,107,.25)'; ctx.beginPath(); ctx.arc(cx + 56, 622, 50, 0, 7); ctx.fill();
   ctx.fillStyle = '#5b3a22'; ctx.fillRect(cx + 130, 620, 50, 90); ctx.strokeRect(cx + 130, 620, 50, 90);
   // homemade sign + THIN ICE
-  ctx.save(); ctx.translate(-330, 690); ctx.rotate(-.05); ctx.fillStyle = PAL.wood; ctx.fillRect(-7, -20, 14, 60); ctx.fillStyle = '#efe3c8'; oline(5, PAL.ink2); rr(-170, -86, 340, 70, 10); ctx.fill(); ctx.stroke(); txt('POND ARENA', 0, -50, 40, '#7a4a2a'); ctx.restore();
-  ctx.save(); ctx.translate(140, 700); ctx.rotate(.09); ctx.fillStyle = PAL.wood; ctx.fillRect(-6, -20, 12, 50); ctx.fillStyle = PAL.red; oline(4, PAL.ink2); rr(-100, -74, 200, 54, 8); ctx.fill(); ctx.stroke(); txt('THIN ICE', 0, -46, 34, '#fff'); ctx.restore();
+  ctx.save(); ctx.translate(-330, 690); ctx.rotate(-.05); ctx.fillStyle = PAL.wood; ctx.fillRect(-7, -20, 14, 60); ctx.fillStyle = '#efe3c8'; oline(5, PAL.ink2); rr(-170, -86, 340, 70, 10); ctx.fill(); ctx.stroke(); txt(window.ENV_SIGN || 'POND ARENA', 0, -50, 40, '#7a4a2a'); ctx.restore();
+  ctx.save(); ctx.translate(140, 700); ctx.rotate(.09); ctx.fillStyle = PAL.wood; ctx.fillRect(-6, -20, 12, 50); ctx.fillStyle = PAL.red; oline(4, PAL.ink2); rr(-100, -74, 200, 54, 8); ctx.fill(); ctx.stroke(); txt(window.ENV_SIGN2 || 'THIN ICE', 0, -46, 34, '#fff'); ctx.restore();
   snowman(-640, 720, .9, t, o.snowmanDmg ?? (window.SNOWMAN_HIT !== undefined && t > SNOWMAN_HIT ? 1 : 0));
   // fans with hot chocolate
   const ex = o.excite || 0;
@@ -327,6 +327,7 @@ function drawEnv(t, o = {}) {
 }
 // laundry-basket net (homemade). x = world x, faces = dir the opening faces (+1 opens right)
 function basketNet(x, y, faces, t, o = {}) {
+  if (window.REAL_NETS && !o.basket) return realNet(x, y, faces, t, o);
   const wob = o.wobble ? Math.sin(t * 40) * .08 * o.wobble : 0, flash = o.flash || 0;
   ctx.save(); ctx.translate(x, y); ctx.rotate(wob);
   ctx.fillStyle = 'rgba(60,110,150,.25)'; ctx.beginPath(); ctx.ellipse(0, 6, 110, 20, 0, 0, 7); ctx.fill();
@@ -340,6 +341,32 @@ function basketNet(x, y, faces, t, o = {}) {
   // "goal light" = a bike light zip-tied on top
   ctx.fillStyle = PAL.black; rr(-8, -158, 26, 20, 5); ctx.fill(); ctx.fillStyle = flash > 0 && Math.sin(t * 30) > 0 ? PAL.red : '#7a2a30'; ctx.beginPath(); ctx.arc(5, -164, 10, Math.PI, 0); ctx.fill();
   if (flash > 0 && Math.sin(t * 30) > 0) { ctx.fillStyle = 'rgba(255,65,77,.35)'; ctx.beginPath(); ctx.arc(5, -164, 70, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+// real hockey net (bought Day 4): same footprint as the basket, red frame, white mesh, proper goal light. o.ping flashes the post.
+function realNet(x, y, faces, t, o = {}) {
+  const wob = o.wobble ? Math.sin(t * 40) * .06 * o.wobble : 0, flash = o.flash || 0;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(wob);
+  ctx.fillStyle = 'rgba(60,110,150,.25)'; ctx.beginPath(); ctx.ellipse(0, 6, 120, 22, 0, 0, 7); ctx.fill();
+  ctx.scale(faces, 1);
+  // netting
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; oline(4); ctx.beginPath(); ctx.moveTo(62, -124); ctx.quadraticCurveTo(-40, -120, -66, -40); ctx.lineTo(-60, 0); ctx.lineTo(50, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(150,165,185,.9)'; ctx.lineWidth = 2;
+  for (let i = -80; i < 120; i += 16) { ctx.beginPath(); ctx.moveTo(i, -130); ctx.lineTo(i - 60, 10); ctx.stroke(); ctx.beginPath(); ctx.moveTo(i - 60, -130); ctx.lineTo(i, 10); ctx.stroke(); }
+  ctx.restore();
+  // mouth mesh
+  ctx.fillStyle = 'rgba(240,245,250,.7)'; ctx.beginPath(); ctx.moveTo(62, -124); ctx.lineTo(98, -116); ctx.lineTo(92, 4); ctx.lineTo(50, 0); ctx.closePath(); ctx.fill();
+  // white base tube
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(50, 0); ctx.quadraticCurveTo(-50, 8, -60, 0); ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.stroke();
+  // red frame (posts + crossbar)
+  const ping = o.ping || 0, pc = ping > 0 && Math.sin(t * 40) > 0 ? PAL.yellow : '#d62828';
+  ctx.lineCap = 'round'; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(50, 0); ctx.lineTo(62, -124); ctx.lineTo(98, -116); ctx.lineTo(92, 4); ctx.stroke();
+  ctx.strokeStyle = pc; ctx.lineWidth = 10; ctx.stroke(); ctx.lineCap = 'butt';
+  if (ping > 0) { ctx.fillStyle = `rgba(255,212,59,${.5 * ping})`; ctx.beginPath(); ctx.arc(95, -60, 60 + 40 * (1 - ping), 0, 7); ctx.fill(); }
+  // goal light on a pole behind the net
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-40, -110); ctx.lineTo(-40, -170); ctx.stroke();
+  const on = flash > 0 && Math.sin(t * 30) > 0; ctx.fillStyle = on ? PAL.red : '#7a2a30'; oline(4); ctx.beginPath(); ctx.arc(-40, -170, 16, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  if (on) { ctx.fillStyle = 'rgba(255,65,77,.35)'; ctx.beginPath(); ctx.arc(-40, -176, 80, 0, 7); ctx.fill(); }
   ctx.restore();
 }
 function hayBale(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); oline(4, PAL.ink2); ctx.fillStyle = '#e8bf52'; rr(-80, -58, 160, 58, 8); ctx.fill(); ctx.stroke();
