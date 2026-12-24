@@ -1,0 +1,1257 @@
+{
+ "duration": 64.494,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day one. I just started the worst hockey team in America.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ],
+   "start": 0.35,
+   "end": 3.639,
+   "words": [
+    {
+     "w": "Day",
+     "s": 0.35
+    },
+    {
+     "w": "one.",
+     "s": 0.575
+    },
+    {
+     "w": "I",
+     "s": 0.936
+    },
+    {
+     "w": "just",
+     "s": 1.071
+    },
+    {
+     "w": "started",
+     "s": 1.341
+    },
+    {
+     "w": "the",
+     "s": 1.747
+    },
+    {
+     "w": "worst",
+     "s": 1.972
+    },
+    {
+     "w": "hockey",
+     "s": 2.287
+    },
+    {
+     "w": "team",
+     "s": 2.648
+    },
+    {
+     "w": "in",
+     "s": 2.918
+    },
+    {
+     "w": "America.",
+     "s": 3.098
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     0.35
+    ],
+    [
+     "stamp",
+     0.514
+    ]
+   ]
+  },
+  {
+   "scene": "profile",
+   "text": "We're the Pondhurst Geese. Zero fans, zero wins, and six dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@six"
+    ]
+   ],
+   "start": 3.859,
+   "end": 8.104,
+   "words": [
+    {
+     "w": "We're",
+     "s": 3.859
+    },
+    {
+     "w": "the",
+     "s": 4.162
+    },
+    {
+     "w": "Pondhurst",
+     "s": 4.415
+    },
+    {
+     "w": "Geese.",
+     "s": 4.971
+    },
+    {
+     "w": "Zero",
+     "s": 5.476
+    },
+    {
+     "w": "fans,",
+     "s": 5.779
+    },
+    {
+     "w": "zero",
+     "s": 6.234
+    },
+    {
+     "w": "wins,",
+     "s": 6.537
+    },
+    {
+     "w": "and",
+     "s": 6.992
+    },
+    {
+     "w": "six",
+     "s": 7.245
+    },
+    {
+     "w": "dollars.",
+     "s": 7.497
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     3.859
+    ],
+    [
+     "cash",
+     7.245
+    ]
+   ]
+  },
+  {
+   "scene": "likes",
+   "text": "Every like on this video adds one dollar to the fund.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@one"
+    ]
+   ],
+   "start": 8.324,
+   "end": 11.362,
+   "words": [
+    {
+     "w": "Every",
+     "s": 8.324
+    },
+    {
+     "w": "like",
+     "s": 8.641
+    },
+    {
+     "w": "on",
+     "s": 8.913
+    },
+    {
+     "w": "this",
+     "s": 9.095
+    },
+    {
+     "w": "video",
+     "s": 9.367
+    },
+    {
+     "w": "adds",
+     "s": 9.684
+    },
+    {
+     "w": "one",
+     "s": 9.956
+    },
+    {
+     "w": "dollar",
+     "s": 10.183
+    },
+    {
+     "w": "to",
+     "s": 10.546
+    },
+    {
+     "w": "the",
+     "s": 10.727
+    },
+    {
+     "w": "fund.",
+     "s": 10.954
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     8.324
+    ],
+    [
+     "ding",
+     9.956
+    ]
+   ]
+  },
+  {
+   "scene": "purchase",
+   "text": "Six bucks bought us one hockey stick. The whole team has to share it.",
+   "sfx": [
+    [
+     "spend",
+     0.3
+    ],
+    [
+     "slide",
+     "@share"
+    ]
+   ],
+   "start": 11.582,
+   "end": 15.436,
+   "words": [
+    {
+     "w": "Six",
+     "s": 11.582
+    },
+    {
+     "w": "bucks",
+     "s": 11.801
+    },
+    {
+     "w": "bought",
+     "s": 12.108
+    },
+    {
+     "w": "us",
+     "s": 12.458
+    },
+    {
+     "w": "one",
+     "s": 12.633
+    },
+    {
+     "w": "hockey",
+     "s": 12.852
+    },
+    {
+     "w": "stick.",
+     "s": 13.203
+    },
+    {
+     "w": "The",
+     "s": 13.641
+    },
+    {
+     "w": "whole",
+     "s": 13.86
+    },
+    {
+     "w": "team",
+     "s": 14.166
+    },
+    {
+     "w": "has",
+     "s": 14.429
+    },
+    {
+     "w": "to",
+     "s": 14.648
+    },
+    {
+     "w": "share",
+     "s": 14.823
+    },
+    {
+     "w": "it.",
+     "s": 15.13
+    }
+   ],
+   "sfx_times": [
+    [
+     "spend",
+     12.738
+    ],
+    [
+     "slide",
+     14.823
+    ]
+   ]
+  },
+  {
+   "scene": "stadium_tour",
+   "text": "Our rink is a frozen pond. Hay bales for boards, and the nets are laundry baskets.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "pop",
+     "@pond"
+    ],
+    [
+     "pop",
+     "@hay"
+    ],
+    [
+     "pop",
+     "@laundry"
+    ]
+   ],
+   "start": 15.656,
+   "end": 20.791,
+   "words": [
+    {
+     "w": "Our",
+     "s": 15.656
+    },
+    {
+     "w": "rink",
+     "s": 15.901
+    },
+    {
+     "w": "is",
+     "s": 16.194
+    },
+    {
+     "w": "a",
+     "s": 16.39
+    },
+    {
+     "w": "frozen",
+     "s": 16.537
+    },
+    {
+     "w": "pond.",
+     "s": 16.928
+    },
+    {
+     "w": "Hay",
+     "s": 17.368
+    },
+    {
+     "w": "bales",
+     "s": 17.613
+    },
+    {
+     "w": "for",
+     "s": 17.955
+    },
+    {
+     "w": "boards,",
+     "s": 18.199
+    },
+    {
+     "w": "and",
+     "s": 18.737
+    },
+    {
+     "w": "the",
+     "s": 18.982
+    },
+    {
+     "w": "nets",
+     "s": 19.226
+    },
+    {
+     "w": "are",
+     "s": 19.52
+    },
+    {
+     "w": "laundry",
+     "s": 19.764
+    },
+    {
+     "w": "baskets.",
+     "s": 20.204
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     15.656
+    ],
+    [
+     "pop",
+     16.928
+    ],
+    [
+     "pop",
+     17.368
+    ],
+    [
+     "pop",
+     19.764
+    ]
+   ]
+  },
+  {
+   "scene": "roster_moose",
+   "text": "Moose is our goalie. His pads are couch cushions.",
+   "sfx": [
+    [
+     "swipe",
+     0.0
+    ],
+    [
+     "bonk",
+     "@couch"
+    ]
+   ],
+   "start": 21.011,
+   "end": 24.033,
+   "words": [
+    {
+     "w": "Moose",
+     "s": 21.011
+    },
+    {
+     "w": "is",
+     "s": 21.347
+    },
+    {
+     "w": "our",
+     "s": 21.539
+    },
+    {
+     "w": "goalie.",
+     "s": 21.778
+    },
+    {
+     "w": "His",
+     "s": 22.306
+    },
+    {
+     "w": "pads",
+     "s": 22.546
+    },
+    {
+     "w": "are",
+     "s": 22.834
+    },
+    {
+     "w": "couch",
+     "s": 23.073
+    },
+    {
+     "w": "cushions.",
+     "s": 23.409
+    }
+   ],
+   "sfx_times": [
+    [
+     "swipe",
+     21.011
+    ],
+    [
+     "bonk",
+     23.073
+    ]
+   ]
+  },
+  {
+   "scene": "roster_slick",
+   "text": "Slick is our fastest skater. He doesn't know how to stop.",
+   "sfx": [
+    [
+     "swipe",
+     0.0
+    ],
+    [
+     "whoosh",
+     "@stop"
+    ]
+   ],
+   "start": 24.253,
+   "end": 27.465,
+   "words": [
+    {
+     "w": "Slick",
+     "s": 24.253
+    },
+    {
+     "w": "is",
+     "s": 24.565
+    },
+    {
+     "w": "our",
+     "s": 24.743
+    },
+    {
+     "w": "fastest",
+     "s": 24.967
+    },
+    {
+     "w": "skater.",
+     "s": 25.368
+    },
+    {
+     "w": "He",
+     "s": 25.859
+    },
+    {
+     "w": "doesn't",
+     "s": 26.037
+    },
+    {
+     "w": "know",
+     "s": 26.394
+    },
+    {
+     "w": "how",
+     "s": 26.662
+    },
+    {
+     "w": "to",
+     "s": 26.885
+    },
+    {
+     "w": "stop.",
+     "s": 27.063
+    }
+   ],
+   "sfx_times": [
+    [
+     "swipe",
+     24.253
+    ],
+    [
+     "whoosh",
+     27.063
+    ]
+   ]
+  },
+  {
+   "scene": "roster_gerald",
+   "text": "And Gerald is a real goose. Nobody signed him. He just showed up.",
+   "sfx": [
+    [
+     "swipe",
+     0.0
+    ],
+    [
+     "squawk",
+     "@goose"
+    ],
+    [
+     "squawk",
+     "@showed"
+    ]
+   ],
+   "start": 27.685,
+   "end": 31.622,
+   "words": [
+    {
+     "w": "And",
+     "s": 27.685
+    },
+    {
+     "w": "Gerald",
+     "s": 27.917
+    },
+    {
+     "w": "is",
+     "s": 28.287
+    },
+    {
+     "w": "a",
+     "s": 28.472
+    },
+    {
+     "w": "real",
+     "s": 28.611
+    },
+    {
+     "w": "goose.",
+     "s": 28.889
+    },
+    {
+     "w": "Nobody",
+     "s": 29.352
+    },
+    {
+     "w": "signed",
+     "s": 29.723
+    },
+    {
+     "w": "him.",
+     "s": 30.094
+    },
+    {
+     "w": "He",
+     "s": 30.464
+    },
+    {
+     "w": "just",
+     "s": 30.649
+    },
+    {
+     "w": "showed",
+     "s": 30.927
+    },
+    {
+     "w": "up.",
+     "s": 31.298
+    }
+   ],
+   "sfx_times": [
+    [
+     "swipe",
+     27.685
+    ],
+    [
+     "squawk",
+     28.889
+    ],
+    [
+     "squawk",
+     30.927
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game one, the Iron Lake Walruses.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ],
+   "start": 31.842,
+   "end": 33.798,
+   "words": [
+    {
+     "w": "Game",
+     "s": 31.842
+    },
+    {
+     "w": "one,",
+     "s": 32.109
+    },
+    {
+     "w": "the",
+     "s": 32.465
+    },
+    {
+     "w": "Iron",
+     "s": 32.687
+    },
+    {
+     "w": "Lake",
+     "s": 32.954
+    },
+    {
+     "w": "Walruses.",
+     "s": 33.22
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     31.842
+    ],
+    [
+     "crowd",
+     32.429
+    ]
+   ]
+  },
+  {
+   "scene": "play1",
+   "text": "Opening faceoff. Gerald waddles onto the ice and steals the puck.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ],
+    [
+     "squawk",
+     "@steals"
+    ]
+   ],
+   "start": 34.018,
+   "end": 37.956,
+   "words": [
+    {
+     "w": "Opening",
+     "s": 34.018
+    },
+    {
+     "w": "faceoff.",
+     "s": 34.456
+    },
+    {
+     "w": "Gerald",
+     "s": 35.039
+    },
+    {
+     "w": "waddles",
+     "s": 35.428
+    },
+    {
+     "w": "onto",
+     "s": 35.865
+    },
+    {
+     "w": "the",
+     "s": 36.157
+    },
+    {
+     "w": "ice",
+     "s": 36.4
+    },
+    {
+     "w": "and",
+     "s": 36.643
+    },
+    {
+     "w": "steals",
+     "s": 36.886
+    },
+    {
+     "w": "the",
+     "s": 37.275
+    },
+    {
+     "w": "puck.",
+     "s": 37.518
+    }
+   ],
+   "sfx_times": [
+    [
+     "whistle",
+     34.018
+    ],
+    [
+     "squawk",
+     36.886
+    ]
+   ]
+  },
+  {
+   "scene": "play1_goals",
+   "text": "By the time we get it back, it's seven, nothing.",
+   "sfx": [
+    [
+     "sad",
+     0.5
+    ]
+   ],
+   "start": 38.176,
+   "end": 40.511,
+   "words": [
+    {
+     "w": "By",
+     "s": 38.176
+    },
+    {
+     "w": "the",
+     "s": 38.322
+    },
+    {
+     "w": "time",
+     "s": 38.504
+    },
+    {
+     "w": "we",
+     "s": 38.723
+    },
+    {
+     "w": "get",
+     "s": 38.869
+    },
+    {
+     "w": "it",
+     "s": 39.052
+    },
+    {
+     "w": "back,",
+     "s": 39.198
+    },
+    {
+     "w": "it's",
+     "s": 39.526
+    },
+    {
+     "w": "seven,",
+     "s": 39.708
+    },
+    {
+     "w": "nothing.",
+     "s": 40.073
+    }
+   ],
+   "sfx_times": [
+    [
+     "sad",
+     39.344
+    ]
+   ]
+  },
+  {
+   "scene": "play2",
+   "text": "Third period. Slick grabs our one stick and takes off.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ],
+    [
+     "whoosh",
+     "@off"
+    ]
+   ],
+   "start": 40.731,
+   "end": 43.912,
+   "words": [
+    {
+     "w": "Third",
+     "s": 40.731
+    },
+    {
+     "w": "period.",
+     "s": 41.054
+    },
+    {
+     "w": "Slick",
+     "s": 41.561
+    },
+    {
+     "w": "grabs",
+     "s": 41.884
+    },
+    {
+     "w": "our",
+     "s": 42.206
+    },
+    {
+     "w": "one",
+     "s": 42.437
+    },
+    {
+     "w": "stick",
+     "s": 42.667
+    },
+    {
+     "w": "and",
+     "s": 42.99
+    },
+    {
+     "w": "takes",
+     "s": 43.221
+    },
+    {
+     "w": "off.",
+     "s": 43.543
+    }
+   ],
+   "sfx_times": [
+    [
+     "whistle",
+     40.731
+    ],
+    [
+     "whoosh",
+     43.543
+    ]
+   ]
+  },
+  {
+   "scene": "play2_b",
+   "text": "He can't stop, slams into their goalie, and the puck bounces in off his helmet. Goal!",
+   "sfx": [
+    [
+     "bonk",
+     "@slams"
+    ],
+    [
+     "boing",
+     "@bounces"
+    ],
+    [
+     "crowd",
+     "@goal"
+    ],
+    [
+     "horn",
+     "@goal"
+    ]
+   ],
+   "start": 44.132,
+   "end": 49.05,
+   "words": [
+    {
+     "w": "He",
+     "s": 44.132
+    },
+    {
+     "w": "can't",
+     "s": 44.312
+    },
+    {
+     "w": "stop,",
+     "s": 44.583
+    },
+    {
+     "w": "slams",
+     "s": 44.989
+    },
+    {
+     "w": "into",
+     "s": 45.305
+    },
+    {
+     "w": "their",
+     "s": 45.576
+    },
+    {
+     "w": "goalie,",
+     "s": 45.892
+    },
+    {
+     "w": "and",
+     "s": 46.388
+    },
+    {
+     "w": "the",
+     "s": 46.613
+    },
+    {
+     "w": "puck",
+     "s": 46.839
+    },
+    {
+     "w": "bounces",
+     "s": 47.11
+    },
+    {
+     "w": "in",
+     "s": 47.516
+    },
+    {
+     "w": "off",
+     "s": 47.696
+    },
+    {
+     "w": "his",
+     "s": 47.922
+    },
+    {
+     "w": "helmet.",
+     "s": 48.147
+    },
+    {
+     "w": "Goal!",
+     "s": 48.644
+    }
+   ],
+   "sfx_times": [
+    [
+     "bonk",
+     44.989
+    ],
+    [
+     "boing",
+     47.11
+    ],
+    [
+     "crowd",
+     45.892
+    ],
+    [
+     "horn",
+     45.892
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Final score, seven to one. Dead last.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ],
+    [
+     "sad",
+     0.6
+    ]
+   ],
+   "start": 49.27,
+   "end": 51.603,
+   "words": [
+    {
+     "w": "Final",
+     "s": 49.27
+    },
+    {
+     "w": "score,",
+     "s": 49.59
+    },
+    {
+     "w": "seven",
+     "s": 50.047
+    },
+    {
+     "w": "to",
+     "s": 50.368
+    },
+    {
+     "w": "one.",
+     "s": 50.551
+    },
+    {
+     "w": "Dead",
+     "s": 50.917
+    },
+    {
+     "w": "last.",
+     "s": 51.191
+    }
+   ],
+   "sfx_times": [
+    [
+     "whistle",
+     49.27
+    ],
+    [
+     "sad",
+     50.67
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Tomorrow, the Glacier Bay Grizzlies. They've won eleven straight.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@won"
+    ]
+   ],
+   "start": 51.823,
+   "end": 55.224,
+   "words": [
+    {
+     "w": "Tomorrow,",
+     "s": 51.823
+    },
+    {
+     "w": "the",
+     "s": 52.376
+    },
+    {
+     "w": "Glacier",
+     "s": 52.588
+    },
+    {
+     "w": "Bay",
+     "s": 52.971
+    },
+    {
+     "w": "Grizzlies.",
+     "s": 53.183
+    },
+    {
+     "w": "They've",
+     "s": 53.778
+    },
+    {
+     "w": "won",
+     "s": 54.118
+    },
+    {
+     "w": "eleven",
+     "s": 54.331
+    },
+    {
+     "w": "straight.",
+     "s": 54.671
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     51.823
+    ],
+    [
+     "stamp",
+     54.118
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "Every like on this video is a dollar. The most liked comment picks our upgrade. Sticks, real nets, boards, or a zamboni.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@sticks"
+    ],
+    [
+     "pop",
+     "@nets"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ]
+   ],
+   "start": 55.444,
+   "end": 62.994,
+   "words": [
+    {
+     "w": "Every",
+     "s": 55.444
+    },
+    {
+     "w": "like",
+     "s": 55.785
+    },
+    {
+     "w": "on",
+     "s": 56.077
+    },
+    {
+     "w": "this",
+     "s": 56.272
+    },
+    {
+     "w": "video",
+     "s": 56.564
+    },
+    {
+     "w": "is",
+     "s": 56.905
+    },
+    {
+     "w": "a",
+     "s": 57.1
+    },
+    {
+     "w": "dollar.",
+     "s": 57.246
+    },
+    {
+     "w": "The",
+     "s": 57.782
+    },
+    {
+     "w": "most",
+     "s": 58.025
+    },
+    {
+     "w": "liked",
+     "s": 58.318
+    },
+    {
+     "w": "comment",
+     "s": 58.659
+    },
+    {
+     "w": "picks",
+     "s": 59.097
+    },
+    {
+     "w": "our",
+     "s": 59.438
+    },
+    {
+     "w": "upgrade.",
+     "s": 59.682
+    },
+    {
+     "w": "Sticks,",
+     "s": 60.266
+    },
+    {
+     "w": "real",
+     "s": 60.802
+    },
+    {
+     "w": "nets,",
+     "s": 61.094
+    },
+    {
+     "w": "boards,",
+     "s": 61.533
+    },
+    {
+     "w": "or",
+     "s": 62.069
+    },
+    {
+     "w": "a",
+     "s": 62.264
+    },
+    {
+     "w": "zamboni.",
+     "s": 62.41
+    }
+   ],
+   "sfx_times": [
+    [
+     "cash",
+     56.199
+    ],
+    [
+     "pop",
+     60.266
+    ],
+    [
+     "pop",
+     61.094
+    ],
+    [
+     "pop",
+     61.533
+    ],
+    [
+     "pop",
+     62.41
+    ]
+   ]
+  }
+ ]
+}

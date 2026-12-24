@@ -1,0 +1,290 @@
+{
+ "episode": 4,
+ "sport": "hockey",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day four. Our first away game, under the lights.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "Nineteen likes. Nineteen dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Collin's comment won. Real nets, eighty bucks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@nets"
+    ],
+    [
+     "spend",
+     "@bucks"
+    ]
+   ]
+  },
+  {
+   "scene": "nets",
+   "text": "The laundry baskets are retired. Javi uses one as a fry basket now.",
+   "sfx": [
+    [
+     "whoosh",
+     "@retired"
+    ],
+    [
+     "ding",
+     "@fry"
+    ]
+   ]
+  },
+  {
+   "scene": "signings",
+   "text": "More of you joined! Collin, Arthur, and Dabossevan on defense. Michael and MrChance on the wings.",
+   "sfx": [
+    [
+     "crowd",
+     0.2
+    ],
+    [
+     "pop",
+     "@collin"
+    ],
+    [
+     "pop",
+     "@arthur"
+    ],
+    [
+     "pop",
+     "@dabossevan"
+    ],
+    [
+     "pop",
+     "@michael"
+    ],
+    [
+     "pop",
+     "@mrchance"
+    ]
+   ]
+  },
+  {
+   "scene": "goalies",
+   "text": "Link n Tink and X are goalies too. That's six goalies, and one pair of cushions.",
+   "sfx": [
+    [
+     "pop",
+     "@link"
+    ],
+    [
+     "pop",
+     "@x"
+    ],
+    [
+     "stamp",
+     "@six"
+    ],
+    [
+     "boing",
+     "@cushions"
+    ]
+   ]
+  },
+  {
+   "scene": "medic",
+   "text": "And Fishing for Fame is our new team medic.",
+   "sfx": [
+    [
+     "ding",
+     "@medic"
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game four, the Snowcap Otters. They've never lost at home.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ]
+  },
+  {
+   "scene": "otters",
+   "text": "Turns out they slide on their bellies. One, nothing, Otters.",
+   "sfx": [
+    [
+     "whoosh",
+     "@slide"
+    ],
+    [
+     "horn",
+     "@nothing"
+    ]
+   ]
+  },
+  {
+   "scene": "fred",
+   "text": "Fred said don't forget him. So Fred ties it up!",
+   "sfx": [
+    [
+     "whoosh",
+     "@so"
+    ],
+    [
+     "horn",
+     "@up"
+    ],
+    [
+     "crowd",
+     "@up"
+    ]
+   ]
+  },
+  {
+   "scene": "jacek",
+   "text": "Jacek blocks another shot with his face. Good thing we have a medic.",
+   "sfx": [
+    [
+     "bonk",
+     "@face"
+    ],
+    [
+     "ding",
+     "@medic"
+    ]
+   ]
+  },
+  {
+   "scene": "michael",
+   "text": "Third period, Michael one-times it in. Two, one!",
+   "sfx": [
+    [
+     "kick",
+     "@michael"
+    ],
+    [
+     "horn",
+     "@two"
+    ],
+    [
+     "crowd",
+     "@two"
+    ]
+   ]
+  },
+  {
+   "scene": "post",
+   "text": "Last second, their shot hits our brand new post. Ping! We win!",
+   "sfx": [
+    [
+     "whoosh",
+     "@shot"
+    ],
+    [
+     "bonk",
+     "@ping"
+    ],
+    [
+     "crowd",
+     "@win"
+    ],
+    [
+     "horn",
+     "@win"
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Two wins in a row. Two and two.",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Tomorrow, the Frostvale Foxes. They've lost three straight, and they're mad.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@mad"
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "We have seventy-six dollars. Most liked comment picks: goalie pads, boards, a zamboni, or a team bus.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@pads"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ],
+    [
+     "pop",
+     "@bus"
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  }
+ ]
+}

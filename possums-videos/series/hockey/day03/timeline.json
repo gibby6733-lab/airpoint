@@ -1,0 +1,1309 @@
+{
+ "duration": 62.861,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day three. Can stopping lessons get us our first win?",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ],
+   "start": 0.35,
+   "end": 3.349,
+   "words": [
+    {
+     "w": "Day",
+     "s": 0.35
+    },
+    {
+     "w": "three.",
+     "s": 0.571
+    },
+    {
+     "w": "Can",
+     "s": 1.012
+    },
+    {
+     "w": "stopping",
+     "s": 1.232
+    },
+    {
+     "w": "lessons",
+     "s": 1.673
+    },
+    {
+     "w": "get",
+     "s": 2.07
+    },
+    {
+     "w": "us",
+     "s": 2.291
+    },
+    {
+     "w": "our",
+     "s": 2.467
+    },
+    {
+     "w": "first",
+     "s": 2.687
+    },
+    {
+     "w": "win?",
+     "s": 2.996
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     0.35
+    ],
+    [
+     "stamp",
+     0.5
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "Thirty likes. Thirty dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ],
+   "start": 3.569,
+   "end": 5.198,
+   "words": [
+    {
+     "w": "Thirty",
+     "s": 3.569
+    },
+    {
+     "w": "likes.",
+     "s": 3.912
+    },
+    {
+     "w": "Thirty",
+     "s": 4.341
+    },
+    {
+     "w": "dollars.",
+     "s": 4.684
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     3.569
+    ],
+    [
+     "cash",
+     4.684
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Greyson's comment won. Stopping lessons, and he wants to play center.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@stopping"
+    ]
+   ],
+   "start": 5.418,
+   "end": 9.357,
+   "words": [
+    {
+     "w": "Greyson's",
+     "s": 5.418
+    },
+    {
+     "w": "comment",
+     "s": 5.876
+    },
+    {
+     "w": "won.",
+     "s": 6.288
+    },
+    {
+     "w": "Stopping",
+     "s": 6.655
+    },
+    {
+     "w": "lessons,",
+     "s": 7.113
+    },
+    {
+     "w": "and",
+     "s": 7.662
+    },
+    {
+     "w": "he",
+     "s": 7.891
+    },
+    {
+     "w": "wants",
+     "s": 8.074
+    },
+    {
+     "w": "to",
+     "s": 8.395
+    },
+    {
+     "w": "play",
+     "s": 8.578
+    },
+    {
+     "w": "center.",
+     "s": 8.853
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     5.418
+    ],
+    [
+     "ding",
+     6.655
+    ]
+   ]
+  },
+  {
+   "scene": "lessons",
+   "text": "Slick finally learned to stop. Now he stops all the time.",
+   "sfx": [
+    [
+     "spend",
+     0.1
+    ],
+    [
+     "whistle",
+     "@stop"
+    ],
+    [
+     "bonk",
+     "@time"
+    ]
+   ],
+   "start": 9.577,
+   "end": 12.948,
+   "words": [
+    {
+     "w": "Slick",
+     "s": 9.577
+    },
+    {
+     "w": "finally",
+     "s": 9.9
+    },
+    {
+     "w": "learned",
+     "s": 10.315
+    },
+    {
+     "w": "to",
+     "s": 10.731
+    },
+    {
+     "w": "stop.",
+     "s": 10.916
+    },
+    {
+     "w": "Now",
+     "s": 11.331
+    },
+    {
+     "w": "he",
+     "s": 11.562
+    },
+    {
+     "w": "stops",
+     "s": 11.747
+    },
+    {
+     "w": "all",
+     "s": 12.07
+    },
+    {
+     "w": "the",
+     "s": 12.301
+    },
+    {
+     "w": "time.",
+     "s": 12.532
+    }
+   ],
+   "sfx_times": [
+    [
+     "spend",
+     9.914
+    ],
+    [
+     "whistle",
+     10.916
+    ],
+    [
+     "bonk",
+     12.532
+    ]
+   ]
+  },
+  {
+   "scene": "signings",
+   "text": "And you guys joined the team! Greyson, Secret Acc, Carson, Fred, and Jacek.",
+   "sfx": [
+    [
+     "crowd",
+     0.2
+    ],
+    [
+     "pop",
+     "@greyson"
+    ],
+    [
+     "pop",
+     "@secret"
+    ],
+    [
+     "pop",
+     "@carson"
+    ],
+    [
+     "pop",
+     "@fred"
+    ],
+    [
+     "pop",
+     "@jacek"
+    ]
+   ],
+   "start": 13.168,
+   "end": 17.713,
+   "words": [
+    {
+     "w": "And",
+     "s": 13.168
+    },
+    {
+     "w": "you",
+     "s": 13.393
+    },
+    {
+     "w": "guys",
+     "s": 13.618
+    },
+    {
+     "w": "joined",
+     "s": 13.888
+    },
+    {
+     "w": "the",
+     "s": 14.248
+    },
+    {
+     "w": "team!",
+     "s": 14.473
+    },
+    {
+     "w": "Greyson,",
+     "s": 14.878
+    },
+    {
+     "w": "Secret",
+     "s": 15.418
+    },
+    {
+     "w": "Acc,",
+     "s": 15.778
+    },
+    {
+     "w": "Carson,",
+     "s": 16.138
+    },
+    {
+     "w": "Fred,",
+     "s": 16.633
+    },
+    {
+     "w": "and",
+     "s": 17.038
+    },
+    {
+     "w": "Jacek.",
+     "s": 17.263
+    }
+   ],
+   "sfx_times": [
+    [
+     "crowd",
+     14.077
+    ],
+    [
+     "pop",
+     14.878
+    ],
+    [
+     "pop",
+     15.418
+    ],
+    [
+     "pop",
+     16.138
+    ],
+    [
+     "pop",
+     16.633
+    ],
+    [
+     "pop",
+     17.263
+    ]
+   ]
+  },
+  {
+   "scene": "staff",
+   "text": "Javi opened a burger stand, and Jaxon is assistant coach.",
+   "sfx": [
+    [
+     "ding",
+     "@burger"
+    ],
+    [
+     "whistle",
+     "@jaxon"
+    ]
+   ],
+   "start": 17.933,
+   "end": 21.438,
+   "words": [
+    {
+     "w": "Javi",
+     "s": 17.933
+    },
+    {
+     "w": "opened",
+     "s": 18.225
+    },
+    {
+     "w": "a",
+     "s": 18.614
+    },
+    {
+     "w": "burger",
+     "s": 18.76
+    },
+    {
+     "w": "stand,",
+     "s": 19.15
+    },
+    {
+     "w": "and",
+     "s": 19.637
+    },
+    {
+     "w": "Jaxon",
+     "s": 19.88
+    },
+    {
+     "w": "is",
+     "s": 20.221
+    },
+    {
+     "w": "assistant",
+     "s": 20.415
+    },
+    {
+     "w": "coach.",
+     "s": 20.951
+    }
+   ],
+   "sfx_times": [
+    [
+     "ding",
+     18.76
+    ],
+    [
+     "whistle",
+     19.88
+    ]
+   ]
+  },
+  {
+   "scene": "goalies",
+   "text": "Ducky, Maddex, and Jack of none all want Moose's job.",
+   "sfx": [
+    [
+     "pop",
+     "@ducky"
+    ],
+    [
+     "pop",
+     "@maddex"
+    ],
+    [
+     "pop",
+     "@jack"
+    ],
+    [
+     "stamp",
+     "@job"
+    ]
+   ],
+   "start": 21.658,
+   "end": 24.888,
+   "words": [
+    {
+     "w": "Ducky,",
+     "s": 21.658
+    },
+    {
+     "w": "Maddex,",
+     "s": 22.126
+    },
+    {
+     "w": "and",
+     "s": 22.641
+    },
+    {
+     "w": "Jack",
+     "s": 22.875
+    },
+    {
+     "w": "of",
+     "s": 23.156
+    },
+    {
+     "w": "none",
+     "s": 23.343
+    },
+    {
+     "w": "all",
+     "s": 23.624
+    },
+    {
+     "w": "want",
+     "s": 23.858
+    },
+    {
+     "w": "Moose's",
+     "s": 24.139
+    },
+    {
+     "w": "job.",
+     "s": 24.514
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     21.658
+    ],
+    [
+     "pop",
+     22.126
+    ],
+    [
+     "pop",
+     22.875
+    ],
+    [
+     "stamp",
+     24.514
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game three, the Timber Creek Moose.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ],
+   "start": 25.108,
+   "end": 26.872,
+   "words": [
+    {
+     "w": "Game",
+     "s": 25.108
+    },
+    {
+     "w": "three,",
+     "s": 25.338
+    },
+    {
+     "w": "the",
+     "s": 25.722
+    },
+    {
+     "w": "Timber",
+     "s": 25.914
+    },
+    {
+     "w": "Creek",
+     "s": 26.22
+    },
+    {
+     "w": "Moose.",
+     "s": 26.489
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     25.108
+    ],
+    [
+     "crowd",
+     25.637
+    ]
+   ]
+  },
+  {
+   "scene": "moose",
+   "text": "Their goalie is also named Moose. By the second, they lead two, nothing.",
+   "sfx": [
+    [
+     "boing",
+     "@also"
+    ],
+    [
+     "horn",
+     "@lead"
+    ],
+    [
+     "sad",
+     "@nothing"
+    ]
+   ],
+   "start": 27.092,
+   "end": 31.181,
+   "words": [
+    {
+     "w": "Their",
+     "s": 27.092
+    },
+    {
+     "w": "goalie",
+     "s": 27.397
+    },
+    {
+     "w": "is",
+     "s": 27.745
+    },
+    {
+     "w": "also",
+     "s": 27.919
+    },
+    {
+     "w": "named",
+     "s": 28.18
+    },
+    {
+     "w": "Moose.",
+     "s": 28.484
+    },
+    {
+     "w": "By",
+     "s": 28.919
+    },
+    {
+     "w": "the",
+     "s": 29.093
+    },
+    {
+     "w": "second,",
+     "s": 29.31
+    },
+    {
+     "w": "they",
+     "s": 29.789
+    },
+    {
+     "w": "lead",
+     "s": 30.05
+    },
+    {
+     "w": "two,",
+     "s": 30.311
+    },
+    {
+     "w": "nothing.",
+     "s": 30.659
+    }
+   ],
+   "sfx_times": [
+    [
+     "boing",
+     27.919
+    ],
+    [
+     "horn",
+     30.05
+    ],
+    [
+     "sad",
+     30.659
+    ]
+   ]
+  },
+  {
+   "scene": "greyson_goal",
+   "text": "Then Slick rushes in, actually stops, and passes to Greyson. Goal!",
+   "sfx": [
+    [
+     "whoosh",
+     "@rushes"
+    ],
+    [
+     "whistle",
+     "@stops"
+    ],
+    [
+     "crowd",
+     "@goal"
+    ],
+    [
+     "horn",
+     "@goal"
+    ]
+   ],
+   "start": 31.401,
+   "end": 35.574,
+   "words": [
+    {
+     "w": "Then",
+     "s": 31.401
+    },
+    {
+     "w": "Slick",
+     "s": 31.692
+    },
+    {
+     "w": "rushes",
+     "s": 32.032
+    },
+    {
+     "w": "in,",
+     "s": 32.42
+    },
+    {
+     "w": "actually",
+     "s": 32.76
+    },
+    {
+     "w": "stops,",
+     "s": 33.245
+    },
+    {
+     "w": "and",
+     "s": 33.73
+    },
+    {
+     "w": "passes",
+     "s": 33.973
+    },
+    {
+     "w": "to",
+     "s": 34.361
+    },
+    {
+     "w": "Greyson.",
+     "s": 34.555
+    },
+    {
+     "w": "Goal!",
+     "s": 35.137
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     32.032
+    ],
+    [
+     "whistle",
+     33.245
+    ],
+    [
+     "crowd",
+     35.137
+    ],
+    [
+     "horn",
+     35.137
+    ]
+   ]
+  },
+  {
+   "scene": "carson_goal",
+   "text": "Jacek blocks a shot with his face, and Carson ties it up.",
+   "sfx": [
+    [
+     "bonk",
+     "@face"
+    ],
+    [
+     "crowd",
+     "@ties"
+    ],
+    [
+     "horn",
+     "@up"
+    ]
+   ],
+   "start": 35.794,
+   "end": 38.994,
+   "words": [
+    {
+     "w": "Jacek",
+     "s": 35.794
+    },
+    {
+     "w": "blocks",
+     "s": 36.097
+    },
+    {
+     "w": "a",
+     "s": 36.443
+    },
+    {
+     "w": "shot",
+     "s": 36.573
+    },
+    {
+     "w": "with",
+     "s": 36.832
+    },
+    {
+     "w": "his",
+     "s": 37.091
+    },
+    {
+     "w": "face,",
+     "s": 37.308
+    },
+    {
+     "w": "and",
+     "s": 37.697
+    },
+    {
+     "w": "Carson",
+     "s": 37.913
+    },
+    {
+     "w": "ties",
+     "s": 38.259
+    },
+    {
+     "w": "it",
+     "s": 38.518
+    },
+    {
+     "w": "up.",
+     "s": 38.691
+    }
+   ],
+   "sfx_times": [
+    [
+     "bonk",
+     37.308
+    ],
+    [
+     "crowd",
+     38.259
+    ],
+    [
+     "horn",
+     38.691
+    ]
+   ]
+  },
+  {
+   "scene": "ducky",
+   "text": "Ducky takes the net for the third, and stops everything.",
+   "sfx": [
+    [
+     "kick",
+     "@net"
+    ],
+    [
+     "bonk",
+     "@stops"
+    ],
+    [
+     "bonk",
+     "@everything"
+    ]
+   ],
+   "start": 39.214,
+   "end": 42.1,
+   "words": [
+    {
+     "w": "Ducky",
+     "s": 39.214
+    },
+    {
+     "w": "takes",
+     "s": 39.499
+    },
+    {
+     "w": "the",
+     "s": 39.783
+    },
+    {
+     "w": "net",
+     "s": 39.986
+    },
+    {
+     "w": "for",
+     "s": 40.19
+    },
+    {
+     "w": "the",
+     "s": 40.393
+    },
+    {
+     "w": "third,",
+     "s": 40.596
+    },
+    {
+     "w": "and",
+     "s": 41.003
+    },
+    {
+     "w": "stops",
+     "s": 41.206
+    },
+    {
+     "w": "everything.",
+     "s": 41.491
+    }
+   ],
+   "sfx_times": [
+    [
+     "kick",
+     39.986
+    ],
+    [
+     "bonk",
+     41.206
+    ],
+    [
+     "bonk",
+     41.491
+    ]
+   ]
+  },
+  {
+   "scene": "shootout",
+   "text": "Shootout. Slick skates in, stops dead, their goalie falls over, and he scores!",
+   "sfx": [
+    [
+     "whoosh",
+     "@skates"
+    ],
+    [
+     "whistle",
+     "@stops"
+    ],
+    [
+     "boing",
+     "@falls"
+    ],
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "crowd",
+     "@scores"
+    ]
+   ],
+   "start": 42.32,
+   "end": 46.723,
+   "words": [
+    {
+     "w": "Shootout.",
+     "s": 42.32
+    },
+    {
+     "w": "Slick",
+     "s": 42.881
+    },
+    {
+     "w": "skates",
+     "s": 43.184
+    },
+    {
+     "w": "in,",
+     "s": 43.529
+    },
+    {
+     "w": "stops",
+     "s": 43.831
+    },
+    {
+     "w": "dead,",
+     "s": 44.133
+    },
+    {
+     "w": "their",
+     "s": 44.522
+    },
+    {
+     "w": "goalie",
+     "s": 44.824
+    },
+    {
+     "w": "falls",
+     "s": 45.169
+    },
+    {
+     "w": "over,",
+     "s": 45.472
+    },
+    {
+     "w": "and",
+     "s": 45.86
+    },
+    {
+     "w": "he",
+     "s": 46.076
+    },
+    {
+     "w": "scores!",
+     "s": 46.249
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     43.184
+    ],
+    [
+     "whistle",
+     43.831
+    ],
+    [
+     "boing",
+     45.169
+    ],
+    [
+     "horn",
+     46.249
+    ],
+    [
+     "crowd",
+     46.249
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Our first win ever! One and two.",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ],
+   "start": 46.943,
+   "end": 48.727,
+   "words": [
+    {
+     "w": "Our",
+     "s": 46.943
+    },
+    {
+     "w": "first",
+     "s": 47.146
+    },
+    {
+     "w": "win",
+     "s": 47.43
+    },
+    {
+     "w": "ever!",
+     "s": 47.633
+    },
+    {
+     "w": "One",
+     "s": 47.997
+    },
+    {
+     "w": "and",
+     "s": 48.2
+    },
+    {
+     "w": "two.",
+     "s": 48.403
+    }
+   ],
+   "sfx_times": [
+    [
+     "crowd",
+     46.943
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Tomorrow, the Snowcap Otters. They've never lost at home.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@never"
+    ]
+   ],
+   "start": 48.947,
+   "end": 52.077,
+   "words": [
+    {
+     "w": "Tomorrow,",
+     "s": 48.947
+    },
+    {
+     "w": "the",
+     "s": 49.512
+    },
+    {
+     "w": "Snowcap",
+     "s": 49.73
+    },
+    {
+     "w": "Otters.",
+     "s": 50.121
+    },
+    {
+     "w": "They've",
+     "s": 50.599
+    },
+    {
+     "w": "never",
+     "s": 50.947
+    },
+    {
+     "w": "lost",
+     "s": 51.251
+    },
+    {
+     "w": "at",
+     "s": 51.512
+    },
+    {
+     "w": "home.",
+     "s": 51.686
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     48.947
+    ],
+    [
+     "stamp",
+     50.947
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "We have a hundred thirty-seven dollars. Most liked comment picks: real nets, goalie pads, boards, or a zamboni.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@nets"
+    ],
+    [
+     "pop",
+     "@pads"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ]
+   ],
+   "start": 52.297,
+   "end": 59.14,
+   "words": [
+    {
+     "w": "We",
+     "s": 52.297
+    },
+    {
+     "w": "have",
+     "s": 52.496
+    },
+    {
+     "w": "a",
+     "s": 52.793
+    },
+    {
+     "w": "hundred",
+     "s": 52.942
+    },
+    {
+     "w": "thirty-seven",
+     "s": 53.388
+    },
+    {
+     "w": "dollars.",
+     "s": 54.033
+    },
+    {
+     "w": "Most",
+     "s": 54.628
+    },
+    {
+     "w": "liked",
+     "s": 54.925
+    },
+    {
+     "w": "comment",
+     "s": 55.273
+    },
+    {
+     "w": "picks:",
+     "s": 55.719
+    },
+    {
+     "w": "real",
+     "s": 56.066
+    },
+    {
+     "w": "nets,",
+     "s": 56.364
+    },
+    {
+     "w": "goalie",
+     "s": 56.81
+    },
+    {
+     "w": "pads,",
+     "s": 57.207
+    },
+    {
+     "w": "boards,",
+     "s": 57.653
+    },
+    {
+     "w": "or",
+     "s": 58.198
+    },
+    {
+     "w": "a",
+     "s": 58.397
+    },
+    {
+     "w": "zamboni.",
+     "s": 58.545
+    }
+   ],
+   "sfx_times": [
+    [
+     "cash",
+     52.981
+    ],
+    [
+     "pop",
+     56.364
+    ],
+    [
+     "pop",
+     57.207
+    ],
+    [
+     "pop",
+     57.653
+    ],
+    [
+     "pop",
+     58.545
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ],
+   "start": 59.36,
+   "end": 61.361,
+   "words": [
+    {
+     "w": "Comment",
+     "s": 59.36
+    },
+    {
+     "w": "your",
+     "s": 59.728
+    },
+    {
+     "w": "position",
+     "s": 59.973
+    },
+    {
+     "w": "to",
+     "s": 60.381
+    },
+    {
+     "w": "join",
+     "s": 60.544
+    },
+    {
+     "w": "the",
+     "s": 60.789
+    },
+    {
+     "w": "team.",
+     "s": 60.993
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     59.36
+    ]
+   ]
+  }
+ ]
+}

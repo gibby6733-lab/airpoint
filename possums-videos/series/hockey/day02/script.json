@@ -1,0 +1,252 @@
+{
+ "episode": 2,
+ "sport": "hockey",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day two of turning the worst hockey team in America into champions.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "You guys left a hundred seventy-seven likes. That's a hundred seventy-seven dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "And the most liked comment said, buy sticks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@sticks"
+    ]
+   ]
+  },
+  {
+   "scene": "purchase",
+   "text": "Forty bucks got everybody their own stick. Even Gerald.",
+   "sfx": [
+    [
+     "spend",
+     0.2
+    ],
+    [
+     "squawk",
+     "@gerald"
+    ]
+   ]
+  },
+  {
+   "scene": "practice",
+   "text": "For the first time ever, we can pass. Tank passes so hard, he knocks the head off our snowman.",
+   "sfx": [
+    [
+     "whoosh",
+     "@passes"
+    ],
+    [
+     "bonk",
+     "@knocks"
+    ],
+    [
+     "boing",
+     "@snowman"
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game two, the Glacier Bay Grizzlies.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ]
+  },
+  {
+   "scene": "grizzlies",
+   "text": "Their smallest player is bigger than our goalie.",
+   "sfx": [
+    [
+     "stamp",
+     "@bigger"
+    ]
+   ]
+  },
+  {
+   "scene": "g_goal",
+   "text": "Nine seconds in, a slapshot goes straight through Moose's cushion.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ],
+    [
+     "kick",
+     "@slapshot"
+    ],
+    [
+     "bonk",
+     "@through"
+    ],
+    [
+     "horn",
+     "@cushion"
+    ]
+   ]
+  },
+  {
+   "scene": "montage",
+   "text": "By the end of the second, it's eight, nothing.",
+   "sfx": [
+    [
+     "sad",
+     0.4
+    ]
+   ]
+  },
+  {
+   "scene": "pass",
+   "text": "Then Linda makes our first real pass, and Slick takes off.",
+   "sfx": [
+    [
+     "whoosh",
+     "@pass"
+    ],
+    [
+     "whoosh",
+     "@takes"
+    ]
+   ]
+  },
+  {
+   "scene": "slick_goal",
+   "text": "He still can't stop, so he skates right into the net with the puck. Goal!",
+   "sfx": [
+    [
+     "bonk",
+     "@net"
+    ],
+    [
+     "crowd",
+     "@goal"
+    ],
+    [
+     "horn",
+     "@goal"
+    ]
+   ]
+  },
+  {
+   "scene": "gerald_goal",
+   "text": "Then Gerald steals the puck from their captain and waddles it in. Goal number two!",
+   "sfx": [
+    [
+     "squawk",
+     "@steals"
+    ],
+    [
+     "squawk",
+     "@waddles"
+    ],
+    [
+     "crowd",
+     "@goal"
+    ],
+    [
+     "horn",
+     "@two"
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Final score, eight to two. Still dead last, but we scored twice.",
+   "sfx": [
+    [
+     "whistle",
+     0.0
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Tomorrow, the Timber Creek Moose. Their goalie is also named Moose.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@also"
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "We have a hundred thirty-seven dollars. The most liked comment picks our upgrade. Real nets, boards, a zamboni, or stopping lessons for Slick.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@nets"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ],
+    [
+     "pop",
+     "@stopping"
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position, and you might join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  }
+ ]
+}

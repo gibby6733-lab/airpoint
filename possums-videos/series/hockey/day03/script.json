@@ -1,0 +1,310 @@
+{
+ "episode": 3,
+ "sport": "hockey",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day three. Can stopping lessons get us our first win?",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "Thirty likes. Thirty dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Greyson's comment won. Stopping lessons, and he wants to play center.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@stopping"
+    ]
+   ]
+  },
+  {
+   "scene": "lessons",
+   "text": "Slick finally learned to stop. Now he stops all the time.",
+   "sfx": [
+    [
+     "spend",
+     0.1
+    ],
+    [
+     "whistle",
+     "@stop"
+    ],
+    [
+     "bonk",
+     "@time"
+    ]
+   ]
+  },
+  {
+   "scene": "signings",
+   "text": "And you guys joined the team! Greyson, Secret Acc, Carson, Fred, and Jacek.",
+   "sfx": [
+    [
+     "crowd",
+     0.2
+    ],
+    [
+     "pop",
+     "@greyson"
+    ],
+    [
+     "pop",
+     "@secret"
+    ],
+    [
+     "pop",
+     "@carson"
+    ],
+    [
+     "pop",
+     "@fred"
+    ],
+    [
+     "pop",
+     "@jacek"
+    ]
+   ]
+  },
+  {
+   "scene": "staff",
+   "text": "Javi opened a burger stand, and Jaxon is assistant coach.",
+   "sfx": [
+    [
+     "ding",
+     "@burger"
+    ],
+    [
+     "whistle",
+     "@jaxon"
+    ]
+   ]
+  },
+  {
+   "scene": "goalies",
+   "text": "Ducky, Maddex, and Jack of none all want Moose's job.",
+   "sfx": [
+    [
+     "pop",
+     "@ducky"
+    ],
+    [
+     "pop",
+     "@maddex"
+    ],
+    [
+     "pop",
+     "@jack"
+    ],
+    [
+     "stamp",
+     "@job"
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game three, the Timber Creek Moose.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ]
+  },
+  {
+   "scene": "moose",
+   "text": "Their goalie is also named Moose. By the second, they lead two, nothing.",
+   "sfx": [
+    [
+     "boing",
+     "@also"
+    ],
+    [
+     "horn",
+     "@lead"
+    ],
+    [
+     "sad",
+     "@nothing"
+    ]
+   ]
+  },
+  {
+   "scene": "greyson_goal",
+   "text": "Then Slick rushes in, actually stops, and passes to Greyson. Goal!",
+   "sfx": [
+    [
+     "whoosh",
+     "@rushes"
+    ],
+    [
+     "whistle",
+     "@stops"
+    ],
+    [
+     "crowd",
+     "@goal"
+    ],
+    [
+     "horn",
+     "@goal"
+    ]
+   ]
+  },
+  {
+   "scene": "carson_goal",
+   "text": "Jacek blocks a shot with his face, and Carson ties it up.",
+   "sfx": [
+    [
+     "bonk",
+     "@face"
+    ],
+    [
+     "crowd",
+     "@ties"
+    ],
+    [
+     "horn",
+     "@up"
+    ]
+   ]
+  },
+  {
+   "scene": "ducky",
+   "text": "Ducky takes the net for the third, and stops everything.",
+   "sfx": [
+    [
+     "kick",
+     "@net"
+    ],
+    [
+     "bonk",
+     "@stops"
+    ],
+    [
+     "bonk",
+     "@everything"
+    ]
+   ]
+  },
+  {
+   "scene": "shootout",
+   "text": "Shootout. Slick skates in, stops dead, their goalie falls over, and he scores!",
+   "sfx": [
+    [
+     "whoosh",
+     "@skates"
+    ],
+    [
+     "whistle",
+     "@stops"
+    ],
+    [
+     "boing",
+     "@falls"
+    ],
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "crowd",
+     "@scores"
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Our first win ever! One and two.",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Tomorrow, the Snowcap Otters. They've never lost at home.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@never"
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "We have a hundred thirty-seven dollars. Most liked comment picks: real nets, goalie pads, boards, or a zamboni.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@nets"
+    ],
+    [
+     "pop",
+     "@pads"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  }
+ ]
+}
