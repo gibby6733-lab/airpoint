@@ -84,5 +84,5 @@ def _(c, u, t): c.p('kid', .15, -.25, 180, y=.06, pad=False, expr='shock' if t <
 @S("The voice in the jar was", 'office:T', (.18, 1.40, .30), (.05, 1.15, -.92), 28, .20, 4, fx=[('sing', 0), ('riser', 0)])
 def _(c, u, t): c.jar(.05, 1.0, -.92, 1.15, 2.0 + .5 * u, lid=False); c.wisp([(.05, 1.30, -.92), (.12, 1.45, -.85), (-.04, 1.6, -.75)], 50, .03)
 @S("MINE.", 'office:T', *F('kid', .15, -.25, 180, .98, 0, y=.06, dy=-.13), 40, .16, 5, jolt=True, shake=1.4, fx=[('impact', 0)])
-def mine(c, u, t): c.p('kid', .15, -.25, 180, y=.06, pad=False, expr='shock', look=(0, 0)); c.gold((.05, 1.30, -1.0), 1.0, 2.6)
+def mine(c, u, t): c.p('kid', .15, -.25, 180, y=.06, blink=0, pad=False, expr='shock', look=(0, 0)); c.gold((.05, 1.30, -1.0), 1.0, 2.6)
 mine.after = [(-.95, dict(eye=np.array([.05, 1.02, -.42]), look=np.array([.15, .865, .16]), fov=29, zoom=3, jolt=False, fx=[('tag', 0)], f=lambda c, u, t: (c.p('kid', .15, .22, 180, y=.06, pad=False, expr='shock'), c.gold((.05, 1.15, -1.0), .6, 2.2))))]

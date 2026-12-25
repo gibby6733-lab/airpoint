@@ -77,7 +77,7 @@ if __name__ == '__main__':
     print('phrase leveling for headroom: %d of %d phrases, deepest %.1f dB' % ((G0 < -.05).sum(), len(P), G0.min())); assert G0.min() > -2.0, 'would leave the +/-5 dB range'
     e = np.abs(v); w = int(.02 * SR); e = np.sqrt(np.convolve(e ** 2, np.ones(w) / w, 'same')); on = (e > .012).astype(float); k = int(.12 * SR); on = np.convolve(np.maximum.reduce([np.roll(on, s) for s in (-k, -k // 2, 0, k // 2, k)]), np.ones(k) / k, 'same').clip(0, 1)[:, None]
     def under(x): c = x - on * (.74 * bp(x, 330, 1150, 1) + .55 * bp(x, 900, 5200, 1)); return c * 10 ** (-3.6 * on / 20)
-    mus = I * .9 + M * .92 + O * 1.05; V = np.stack([v, v], 1); m = pyln.Meter(SR); vl = m.integrated_loudness(V); mg = float(os.environ.get('MG', .46)); hitp = (np.arange(N) / SR >= MINE) & (np.arange(N) / SR < MINE + 1.05); du = under(mus); du[hitp] = mus[hitp] * .85 # the slam is not ducked
+    mus = I * .9 + M * .92 + O * 1.05; V = np.stack([v, v], 1); m = pyln.Meter(SR); vl = m.integrated_loudness(V); mg = float(os.environ.get('MG', .39)); hitp = (np.arange(N) / SR >= MINE) & (np.arange(N) / SR < MINE + 1.05); du = under(mus); du[hitp] = mus[hitp] * 1.0 # the slam is not ducked
     bg = du * mg; fx = under(X) * 1.0; np.savez(os.path.join(film.TMP, 'stems.npz'), v=v.astype('f4'), m=bg.astype('f4'), x=fx.astype('f4'), on=on[:, 0].astype('f4'))
     for name, y in (('mix', V + bg + fx), ('nomusic', V + fx)):
         from scipy.ndimage import minimum_filter1d, uniform_filter1d
