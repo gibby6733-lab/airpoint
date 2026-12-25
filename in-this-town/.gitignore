@@ -1,0 +1,10 @@
+tmp/
+out/
+fonts/
+__pycache__/
+*.o
+*.so
+src/ren_ispc.h
+src/bake
+audio/*.wav
+audio/*.mp3
