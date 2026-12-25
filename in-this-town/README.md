@@ -25,7 +25,7 @@ Fonts (Open Sans, Caveat, Playfair Display, Special Elite, from Google Fonts) go
 | Score, effects, mix | `python mix.py` (writes `audio/mix.wav` and `audio/nomusic.wav`) |
 | Audio checks | `python clear.py` |
 | 4K60 master | `PY=python ./go.sh` (re-run to resume) |
-| New audio on finished picture | `./finish.sh` |
+| Fit under 100 MB and add sound | `./finish.sh` (picture is encoded once, then reused for new audio) |
 
 `script_final.txt` is the narration as spoken, after the approved trims.
 Sets are in `sets.py`, staging helpers in `kit.py`, shots in `shots1.py` to `shots3.py`,
