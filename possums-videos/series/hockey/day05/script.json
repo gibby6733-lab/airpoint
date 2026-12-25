@@ -1,0 +1,318 @@
+{
+ "episode": 5,
+ "sport": "hockey",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day five. Home game, and the Foxes are mad.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "One hundred likes. One hundred dollars!",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Collin wanted goalie pads. Sixty bucks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@pads"
+    ],
+    [
+     "spend",
+     "@bucks"
+    ]
+   ]
+  },
+  {
+   "scene": "pads",
+   "text": "Garrett, our new gear manager, hauls in real pads. Cushion retired.",
+   "sfx": [
+    [
+     "whoosh",
+     "@hauls"
+    ],
+    [
+     "boing",
+     "@retired"
+    ]
+   ]
+  },
+  {
+   "scene": "roster",
+   "text": "New lineup! Brody at center, Lylith on defense, Maverick on wing, and Cam, our enforcer.",
+   "sfx": [
+    [
+     "crowd",
+     0.2
+    ],
+    [
+     "pop",
+     "@brody"
+    ],
+    [
+     "pop",
+     "@lylith"
+    ],
+    [
+     "pop",
+     "@maverick"
+    ],
+    [
+     "stamp",
+     "@enforcer"
+    ]
+   ]
+  },
+  {
+   "scene": "farm",
+   "text": "The old crew went to the farm team.",
+   "sfx": [
+    [
+     "whoosh",
+     "@farm"
+    ]
+   ]
+  },
+  {
+   "scene": "staff",
+   "text": "Ryan's assistant coach. And Jaxon, asking since day one, is finally mascot.",
+   "sfx": [
+    [
+     "pop",
+     "@ryan"
+    ],
+    [
+     "ding",
+     "@mascot"
+    ],
+    [
+     "crowd",
+     "@mascot"
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game five, the Frostvale Foxes. Lost three straight.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ]
+  },
+  {
+   "scene": "foxes",
+   "text": "They fake a shot, then sneak it in. Zero, one.",
+   "sfx": [
+    [
+     "whoosh",
+     "@sneak"
+    ],
+    [
+     "horn",
+     "@one"
+    ]
+   ]
+  },
+  {
+   "scene": "saves",
+   "text": "But Jackofnone has real pads now. Save. Stop. Robbed!",
+   "sfx": [
+    [
+     "bonk",
+     "@save"
+    ],
+    [
+     "bonk",
+     "@stop"
+    ],
+    [
+     "bonk",
+     "@robbed"
+    ],
+    [
+     "crowd",
+     "@robbed"
+    ]
+   ]
+  },
+  {
+   "scene": "cam",
+   "text": "A fox shows off. Cam stares. The fox leaves.",
+   "sfx": [
+    [
+     "stamp",
+     "@stares"
+    ],
+    [
+     "whoosh",
+     "@leaves"
+    ]
+   ]
+  },
+  {
+   "scene": "brody",
+   "text": "Brody goes coast to coast. Tied at one!",
+   "sfx": [
+    [
+     "whoosh",
+     "@coast"
+    ],
+    [
+     "horn",
+     "@tied"
+    ],
+    [
+     "crowd",
+     "@tied"
+    ]
+   ]
+  },
+  {
+   "scene": "maverick",
+   "text": "Lylith blocks a shot. Maverick takes off, and number seven scores!",
+   "sfx": [
+    [
+     "bonk",
+     "@blocks"
+    ],
+    [
+     "whoosh",
+     "@takes"
+    ],
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "crowd",
+     "@scores"
+    ]
+   ]
+  },
+  {
+   "scene": "foxtie",
+   "text": "The Foxes tie it up late. Two, two.",
+   "sfx": [
+    [
+     "horn",
+     "@late"
+    ]
+   ]
+  },
+  {
+   "scene": "gerald",
+   "text": "Then Gerald steals our puck and scores on our own net. In a fox scarf.",
+   "sfx": [
+    [
+     "boing",
+     "@gerald"
+    ],
+    [
+     "whoosh",
+     "@steals"
+    ],
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "stamp",
+     "@scarf"
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "We lose three to two. Two and three.",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Next, the Walruses again. They beat us on day one.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@one"
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "A hundred sixteen bucks. Most liked comment picks: boards, locker room, zamboni, or bus.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@locker"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ],
+    [
+     "pop",
+     "@bus"
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  }
+ ]
+}

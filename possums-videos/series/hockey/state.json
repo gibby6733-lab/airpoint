@@ -1,13 +1,14 @@
 {
- "after_day": 4,
- "fund_dollars": 76,
- "record": "2-2",
- "next_opponent": "Glacier Bay Grizzlies (won 11 straight)",
+ "after_day": 5,
+ "fund_dollars": 116,
+ "record": "2-3",
+ "next_opponent": "Iron Lake Walruses (rematch, beat us Day 1)",
  "upgrades_owned": [
   "1 hockey stick (retired \u2014 now a spare)",
   "A stick for everyone, Gerald included (Day 2, $40)",
   "Stopping lessons for Slick (Day 3, $30) \u2014 he can stop now, maybe too well",
-  "Real nets (Day 4, $80) \u2014 laundry baskets retired, one is Javi's fry basket"
+  "Real nets (Day 4, $80) \u2014 laundry baskets retired, one is Javi's fry basket",
+  "goalie pads"
  ],
  "stadium": {
   "ice": "frozen pond, THIN ICE sign, ice-fishing hole",
@@ -18,7 +19,7 @@
   "extras": "cabin, snowman in a team toque, 2 fans with hot chocolate"
  },
  "upgrade_prices": {
-  "goalie_pads": 60,
+  "locker_room": 90,
   "team_bus": 120,
   "boards": 150,
   "zamboni": 250,
@@ -76,6 +77,12 @@
     "Michael (one-timer from MrChance23)"
    ],
    "note": "post saved it with 1 second left"
+  },
+  {
+   "day": 5,
+   "result": "L 2-3 vs Frostvale Foxes (home)",
+   "likes_from_day4": 100,
+   "winning_comment": "goalie pads (Collin, 5 likes)"
   }
  ],
  "next": "Frostvale Foxes (lost 3 straight, mad about it)",
@@ -89,7 +96,10 @@
   "Goalie battle: Moose vs Ducky",
   "Six goalies, one pair of cushions",
   "Jacek keeps blocking shots with his face (medic now on call)",
-  "Otters belly-slide"
+  "Otters belly-slide",
+  "Gerald turned on us (own goal in a fox scarf) - is he a Fox now?",
+  "Cam the enforcer just stares",
+  "Jaxon the goose mascot"
  ],
  "fans_on_team": [
   {
@@ -153,7 +163,7 @@
    "name": "JAVIVIIII",
    "role": "burger stand",
    "joined_day": 3,
-   "status": "active"
+   "status": "alumni"
   },
   {
    "name": "Jaxon",
@@ -212,6 +222,50 @@
    "name": "FISHING FOR FAME avs fan #11",
    "role": "team medic",
    "joined_day": 4,
+   "status": "alumni"
+  },
+  {
+   "name": "Brody",
+   "pos": "C",
+   "added_day": 5,
+   "status": "active"
+  },
+  {
+   "name": "Lylith",
+   "pos": "D",
+   "num": 26,
+   "added_day": 5,
+   "status": "active"
+  },
+  {
+   "name": "maverick mckinney",
+   "pos": "W",
+   "num": 7,
+   "added_day": 5,
+   "status": "active"
+  },
+  {
+   "name": "Cam",
+   "pos": "enforcer",
+   "added_day": 5,
+   "status": "active"
+  },
+  {
+   "name": "Ryan Pitzl",
+   "pos": "assistant coach",
+   "added_day": 5,
+   "status": "active"
+  },
+  {
+   "name": "Garrett Lehuta",
+   "pos": "gear manager",
+   "added_day": 5,
+   "status": "active"
+  },
+  {
+   "name": "Jaxon",
+   "pos": "mascot (asked since Day 1)",
+   "added_day": 5,
    "status": "active"
   }
  ],
@@ -222,8 +276,7 @@
  "fans_in_stands": [
   {
    "name": "peter roy",
-   "added_day": 5,
-   "note": "asked \"can i be a fan\" on Day 4"
+   "added_day": 5
   }
  ],
  "rules": [
@@ -247,70 +300,87 @@
   {
    "name": "Lum",
    "role": "forward",
-   "note": "\"score 9 a game\""
+   "note": "score 9 a game"
   },
   {
    "name": "28",
    "role": "centre"
   },
   {
-   "name": "\u2022Ducky!",
-   "role": "goalie (alumni, can return)"
+   "name": "Oliver.minnear4",
+   "role": "center"
   },
   {
-   "name": "Oliver.minnear4",
-   "role": "none given yet"
+   "name": "Ashby Graff",
+   "role": "center"
+  },
+  {
+   "name": "maddiethebaddie",
+   "role": "goalie"
+  },
+  {
+   "name": "PumpkinKittyArmy",
+   "role": "defense"
+  },
+  {
+   "name": "CHRIS",
+   "role": "wing"
+  },
+  {
+   "name": "Frank",
+   "role": "wing"
+  },
+  {
+   "name": "Hunter",
+   "role": "LW"
+  },
+  {
+   "name": "Brock",
+   "role": "C/LW"
+  },
+  {
+   "name": "Hockeyplayer",
+   "role": "backup wing"
+  },
+  {
+   "name": "Tristan(DDD Arc)",
+   "role": "goalie"
+  },
+  {
+   "name": "Clippz Culture",
+   "role": "goalie"
+  },
+  {
+   "name": "\u2022Ducky!",
+   "role": "goalie (alumni)"
+  },
+  {
+   "name": "guy that loves jesus",
+   "role": "skills coach (asked Day 3+)"
+  },
+  {
+   "name": "Coleman",
+   "role": "head/assistant coach"
+  },
+  {
+   "name": "ri_theguy5",
+   "role": "PA announcer"
+  },
+  {
+   "name": "Nogifer",
+   "role": "water boy"
+  },
+  {
+   "name": "Ryder Melland",
+   "role": "bench, joins when people get hurt"
+  },
+  {
+   "name": "EH23",
+   "role": "zamboni driver (once we get one)"
+  },
+  {
+   "name": "_simply.coop",
+   "role": "other team's star (joke)"
   }
- ],
- "day5_lineup_plan": {
-  "in": [
-   {
-    "name": "Brody",
-    "role": "center"
-   },
-   {
-    "name": "Lylith",
-    "role": "defense",
-    "num": 26
-   },
-   {
-    "name": "maverick mckinney",
-    "role": "wing",
-    "num": 7
-   },
-   {
-    "name": "Cam",
-    "role": "enforcer"
-   },
-   {
-    "name": "Ryan Pitzl",
-    "role": "assistant coach (replaces Jaxon)"
-   }
-  ],
-  "stay": [
-   "Michael official vr (#71)",
-   "Collin (D)",
-   "Jackofnone (#97, starts in goal with Moose as backup)",
-   "JAVIVIIII (burger stand)",
-   "FISHING FOR FAME avs fan #11 (medic)"
-  ],
-  "out_to_alumni": [
-   "Greyson",
-   "secret acc",
-   "Carson",
-   "Fred",
-   "Jacek",
-   "ArthurG43",
-   "Dabossevan",
-   "MrChance23",
-   "\u2022Ducky!",
-   "maddex",
-   "LINKnTINK",
-   "X",
-   "Jaxon"
-  ],
-  "fans_in_stands": [
-   "peter roy"
-  ]
- }
+ ]
 }

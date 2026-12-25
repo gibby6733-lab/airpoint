@@ -1,0 +1,315 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../core.js"></script>
+<script src="../hockey.js"></script>
+<script src="../geese.js"></script>
+<script>
+// ======================= Pondhurst Geese (hockey) — Day 5 =======================
+// Day 4: 100 likes -> $76 + $100 = $176. Top comment (Collin, 5 likes): goalie pads ($60) -> $116.
+// Roster rotation (max 6 fan skaters): IN Brody C, Lylith #26 D, Maverick #7 W, Cam enforcer. Staff: Ryan Pitzl asst coach, Garrett Lehuta gear mgr. Jaxon -> mascot.
+// Home game vs Frostvale Foxes: lost 2-3 (Gerald scored on our own net, wearing a fox scarf).
+function foxLogo(x, y, r) {
+  ctx.save(); ctx.translate(x, y); const k = r / 100;
+  ctx.fillStyle = '#6a040f'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.strokeStyle = '#ffba08'; ctx.lineWidth = r * .1; ctx.stroke();
+  ctx.fillStyle = '#e85d04'; ctx.beginPath(); ctx.moveTo(-60 * k, -60 * k); ctx.lineTo(-30 * k, -10 * k); ctx.lineTo(30 * k, -10 * k); ctx.lineTo(60 * k, -60 * k); ctx.lineTo(40 * k, 20 * k); ctx.lineTo(0, 60 * k); ctx.lineTo(-40 * k, 20 * k); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-40 * k, 20 * k); ctx.lineTo(0, 60 * k); ctx.lineTo(40 * k, 20 * k); ctx.lineTo(0, 30 * k); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(-18 * k, 6 * k, 6 * k, 0, 7); ctx.arc(18 * k, 6 * k, 6 * k, 0, 7); ctx.arc(0, 56 * k, 6 * k, 0, 7); ctx.fill();
+  ctx.restore();
+}
+const TEAM = {
+  day: 5, sport: 'hockey', town: 'Pondhurst', name: 'Geese', full: 'Pondhurst Geese', handle: '@pondhurst.geese', abbr: 'PHG',
+  c1: '#2f6f4f', c2: '#f4a261', cardGround: '#cfe8f5', logo: gooseLogo,
+  fund: { start: 176, profileScene: 'recap', spendScene: 'comment', spendAt: .6 },
+  opp: { town: 'Frostvale', name: 'Foxes', abbr: 'FRO', c1: '#6a040f', c2: '#ffba08', logo: foxLogo },
+  next: { town: 'Iron Lake', name: 'Walruses', c1: '#5c3d2e', c2: '#e9d8a6', logo: walrusLogo, brag: 'BEAT US ON DAY 1' },
+  record: '2 - 3',
+  table: [['Glacier Bay Grizzlies', '5-0'], ['Iron Lake Walruses', '4-1'], ['Snowcap Otters', '3-2'], ['Timber Creek Moose', '3-2'], ['Frostvale Foxes', '2-3'], ['PONDHURST GEESE', '2-3'], ['Birchwood Badgers', '2-3'], ['Cold Spring Ducks', '0-5']],
+  finalText: 'FINAL: FOXES 3, GEESE 2',
+  shop: [['BOARDS', 'hay bales', '$150', 'boards'], ['LOCKER ROOM', "it's a tent", '$90', 'locker'], ['ZAMBONI', "it's a mop", '$250', 'zamboni'], ['TEAM BUS', "it's a minivan", '$120', 'bus'], ['INDOOR RINK', 'the pond melts', '$1000', null]],
+};
+const CAST = makeCast();
+window.REAL_NETS = true; window.ENV_SIGN = 'POND ARENA'; window.ENV_SIGN2 = 'GO GEESE';
+window.FANS = ['peter roy'];
+window.SNOWMAN_HIT = -1; // still headless since Day 2
+const FAN = {
+  brody: { ...CAST.GEESE, skin: '#8d5524', face: 'happy' },
+  lylith: { ...CAST.GEESE, num: 26, skin: '#ffdbac', face: 'angry', wide: 1.1 },
+  maverick: { ...CAST.GEESE, num: 7, skin: '#f1c27d', face: 'happy' },
+  cam: { ...CAST.GEESE, skin: '#e0ac69', face: 'angry', wide: 1.35 },
+  collin: { ...CAST.GEESE, skin: '#ffdbac', face: 'angry', wide: 1.1 },
+  michael: { ...CAST.GEESE, num: 71, skin: '#f1c27d', face: 'happy' },
+};
+const STAFF = { ...CAST.GEESE, jersey: '#ffffff', trim: TEAM.c1, helmet: TEAM.c1, stick: false };
+const JACK = { jersey: TEAM.c1, trim: TEAM.c2, num: 97, skin: '#e0ac69', maskCol: '#e63946', padCol: '#ffffff' };
+const foxEars = (hx, hy, r) => { ctx.fillStyle = '#e85d04'; oline(4); for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + s * r * .35, hy - r * .8); ctx.lineTo(hx + s * r * .95, hy - r * 1.55); ctx.lineTo(hx + s * r * 1.0, hy - r * .55); ctx.closePath(); ctx.fill(); ctx.stroke(); } };
+const FOX = { jersey: '#6a040f', trim: '#ffba08', socks: '#6a040f', helmet: '#e85d04', cage: true, stickCol: '#3d0208', stickAccent: '#ffba08', face: 'angry', extra: foxEars };
+Object.assign(CAST, { f3: { ...FOX, num: 3, skin: '#ffdbac' }, f8: { ...FOX, num: 8, skin: '#e0ac69' }, f22: { ...FOX, num: 22, skin: '#c68642' }, fg: { jersey: '#6a040f', trim: '#ffba08', num: 1, skin: '#f1c27d', padCol: '#ffba08', maskCol: '#e85d04', extra: foxEars } });
+
+function nameTag(x, y, s, col = TEAM.c1, size = 38) { ctx.save(); ctx.font = `900 ${size}px Inter, sans-serif`; const w = ctx.measureText(s).width + 34; ctx.fillStyle = col; rr(x - w / 2, y - size * .75, w, size * 1.5, size * .4); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.stroke(); ctx.restore(); txt(s, x, y + 2, size, '#fff', { stroke: 6 }); }
+function moneyFloat(label, x, y, k, col) { if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalAlpha = 1 - seg(k, .6, 1); txt(label, x, y - k * 160, 90, col, { stroke: 12 }); ctx.restore(); }
+function scene(t, camX, z) { camSet(camX, z); CAM.sx = CAM.sy = 0; }
+function jersey(x, y, s, col, trim, name, num, k) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(k * 6) * .05 * (1 - Math.min(1, k))); ctx.scale(s, s);
+  ctx.fillStyle = col; oline(6); ctx.beginPath(); ctx.moveTo(-60, -70); ctx.lineTo(-120, -30); ctx.lineTo(-95, 10); ctx.lineTo(-70, 0); ctx.lineTo(-70, 110); ctx.lineTo(70, 110); ctx.lineTo(70, 0); ctx.lineTo(95, 10); ctx.lineTo(120, -30); ctx.lineTo(60, -70); ctx.quadraticCurveTo(0, -40, -60, -70); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = trim; ctx.fillRect(-70, 70, 140, 14); ctx.fillRect(-112, -26, 30, 10); ctx.fillRect(82, -26, 30, 10);
+  ctx.fillStyle = '#ddd'; ctx.fillRect(-4, -96, 8, 30);
+  txt(String(num), 0, 30, 70, '#fff', { stroke: 8 }); ctx.restore();
+  nameTag(x, y - 105 * s, name, C.ink, 30);
+}
+function fundAt(t) {
+  const R = sceneLine('recap'), P = sceneLine('comment'); if (t < R.start) return 76;
+  const tc = R.start + wordP('recap', 'dollars') * (R.end - R.start);
+  let v = 76 + Math.round(100 * eOut(seg(t, R.start + .3, tc)));
+  const a = P.start + wordP('comment', 'bucks') * (P.end - P.start); if (t > a) v = 176 - Math.round(60 * seg(t, a, a + .6));
+  return v;
+}
+function drawStadium(t, o = {}) { pondBackdrop(t, { excite: o.excite || 0, snowmanDmg: o.snowmanDmg }); }
+function rink(t, o = {}) { drawEnv(t, o); drawIce(t); }
+function card2(w, h, fn) { shadowOn(16, 8); ctx.fillStyle = '#fff'; rr(-w / 2, -h / 2, w, h, 30); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke(); fn && fn(); }
+function padPair(x, y, s, col = '#fff') { withT(x, y, s, 0, () => { for (const dx of [-46, 46]) { ctx.fillStyle = col; oline(6); rr(dx - 38, -120, 76, 240, 30); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#c9ced6'; ctx.lineWidth = 4; for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(dx - 28, i * 60); ctx.lineTo(dx + 28, i * 60); ctx.stroke(); } ctx.fillStyle = TEAM.c1; ctx.fillRect(dx - 38, -40, 76, 16); } }); }
+function cushion(x, y, s, rot) { withT(x, y, s, rot, () => { ctx.fillStyle = '#d98ab0'; oline(5); rr(-70, -50, 140, 100, 26); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(30 + i * 9, -50 - i * 8, 12, 0, 7); ctx.fill(); } }); }
+function scarf(x, y, s, t) { withT(x, y, s, 0, () => { ctx.fillStyle = '#e85d04'; oline(4); rr(-34, -12, 68, 24, 10); ctx.fill(); ctx.stroke(); ctx.save(); ctx.translate(-20, 6); ctx.rotate(.4 + Math.sin(t * 10) * .25); rr(-10, 0, 22, 60, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fillRect(-10, 40, 22, 8); ctx.restore(); }); }
+function clipboard(x, y, s) { withT(x, y, s, -.15, () => { ctx.fillStyle = '#b5835a'; oline(4); rr(-34, -46, 68, 92, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fillRect(-26, -34, 52, 72); ctx.fillStyle = '#888'; ctx.fillRect(-12, -52, 24, 12); ctx.strokeStyle = '#999'; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-20, -20 + i * 15); ctx.lineTo(18, -20 + i * 15); ctx.stroke(); } }); }
+
+// fox goal on our (left) net: fake one way, sneak it the other
+function foxGoal(t, u, kFake, kIn, shooter, z) {
+  const [nx, ny] = NETL();
+  scene(t, -560, z || HK.Z_GAME); camShake(kIn, u, 12);
+  rink(t);
+  worldBegin();
+  const SH = [-260, 560];
+  dl(SH[1], () => skater({ ...CAST[shooter], x: SH[0], y: SH[1], t, dir: -1, state: u > kFake - .3 ? 'shoot' : 'skate', dist: u * 200, pose: u < kFake - .2 ? 'carry' : u < kFake ? 'raise' : 'follow', face: u > kIn ? 'cheer' : 'angry', armsUp: u > kIn + .3 }));
+  const b = bladeAt(SH[0], SH[1], -1, 1);
+  const k = seg(u, kFake, kIn); const pk = u < kFake ? [b[0] - 14, b[1]] : [lerp(b[0], nx + 24, eIn(k)), lerp(b[1], ny - 10, k)];
+  dl(pk[1] + 1, () => hpuck(pk[0], pk[1], { trail: k > 0 && k < 1 ? [90, -40] : null }));
+  const dv = eOut(seg(u, kFake - .15, kFake + .25));
+  dl(ny - 40, () => goalie({ ...JACK, x: nx + 120, y: ny - dv * 160, t, dir: 1, state: u > kFake ? 'dive' : 'ready', face: u > kIn ? 'sad' : 'scared' }));
+  dl(ny, () => basketNet(nx, ny, 1, t, { flash: u > kIn && u < kIn + 1.2 ? 1 : 0, wobble: u > kIn ? 1 - seg(u, kIn, kIn + .6) : 0 }));
+  dlFlush();
+  worldEnd(); drawNearSnow(t);
+}
+
+Object.assign(SCENES, {
+  recap(t, u, p) {
+    drawStadium(t); dim(.35);
+    const r = rng(9); for (let i = 0; i < 9; i++) { const x = 120 + r() * 840, sp = 170 + r() * 160, ph = r(); const y = 1500 - ((u * sp + ph * 900) % 900); ctx.save(); ctx.globalAlpha = .85; heart(x, y, 26 + r() * 22); ctx.restore(); }
+    withT(W / 2, 640, eBack(seg(u, 0, .35)) * (1 + Math.sin(t * 12) * .04), 0, () => thumb());
+    const n = Math.round(100 * eOut(seg(p, .05, .4)));
+    withT(W / 2, 1010, eBack(seg(p, .02, .15)), -.03, () => card2(660, 180, () => txt(n + ' LIKES', 0, 4, 100, C.red)));
+    const k2 = seg(p, .45, .6);
+    if (k2 > 0) withT(W / 2, 1240, eBack(k2), .03, () => { shadowOn(16, 8); ctx.fillStyle = C.green; rr(-280, -90, 560, 180, 30); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke(); txt('+$100', 0, 4, 120, '#fff', { stroke: 10 }); });
+    if (p > .6) stamp('OUR BEST YET', W / 2, 420, 90, seg(p, .6, .75), C.yellow, -.05);
+  },
+  comment(t, u, p) {
+    drawStadium(t); dim(.4);
+    const k = seg(u, 0, .35), nk = wordP('comment', 'pads'), bk = wordP('comment', 'bucks');
+    withT(W / 2, 860, eBack(k), -.02, () => {
+      card2(920, 340);
+      ctx.fillStyle = '#d9dee5'; ctx.beginPath(); ctx.arc(-360, -60, 50, 0, 7); ctx.fill(); ctx.fillStyle = '#aab3bf'; ctx.beginPath(); ctx.arc(-360, -74, 20, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(-360, -32, 32, 18, 0, Math.PI, 0); ctx.fill();
+      txt('Collin', -280, -80, 44, '#666', { align: 'left', weight: 800 });
+      txt('Pads do goalie pads', -280, 0, 64, C.ink, { align: 'left', weight: 800 });
+      heart(330, 100, 34); txt('5', 380, 104, 44, C.ink, { align: 'left' });
+    });
+    stamp('MOST-LIKED UPGRADE', W / 2, 560, 80, seg(u, .15, .45), C.yellow, -.05);
+    const sk = seg(p, nk - .02, nk + .12);
+    if (sk > 0) withT(W / 2, 1180, eBack(sk), .03, () => { ctx.fillStyle = C.green; rr(-320, -60, 640, 120, 28); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); txt('GOALIE PADS: $60', 0, 4, 60, '#fff', { stroke: 8 }); });
+    moneyFloat('-$60', 850, 300, seg(p, bk, bk + .35), C.red);
+  },
+  pads(t, u, p) {
+    drawStadium(t); dim(.15);
+    const ha = sec('pads', 'hauls'), re = sec('pads', 'retired');
+    // Garrett drags the pads in from the right
+    const k = eOut(seg(u, 0, ha + .2)), gx = lerp(1250, 760, k);
+    skater({ ...STAFF, x: gx, y: 1460, s: 1, t, dir: -1, state: k < 1 ? 'skate' : 'idle', dist: k * 500, stick: false, face: 'happy', skin: '#c68642' });
+    padPair(gx - 190, 1330, .9);
+    txt('GEAR MANAGER', gx, 1120, 34, '#fff', { stroke: 7 }); nameTag(gx, 1180, 'GARRETT', TEAM.c1, 38);
+    // Jackofnone: cushion before, pads after
+    const gotPads = u > ha + .4;
+    goalie({ ...JACK, x: 300, y: 1450, s: 1.05, t, dir: 1, state: gotPads ? 'celebrate' : 'ready', face: gotPads ? 'cheer' : 'nervous', torn: !gotPads, padCol: gotPads ? '#ffffff' : '#d98ab0' });
+    nameTag(300, 1110, 'JACKOFNONE', '#2b2d42', 34);
+    if (gotPads && u < ha + 1) burst(300, 1000, 80, seg(u, ha + .4, ha + 1) * .99, PAL.yellow);
+    stamp('REAL PADS!', W / 2, 520, 130, seg(u, ha + .3, ha + .6) * (1 - seg(u, re - .2, re)), C.yellow, -.04);
+    const kr = seg(u, re - .1, re + .7);
+    if (kr > 0) { cushion(lerp(300, -150, kr), 1200 - Math.sin(kr * Math.PI) * 400, 1.3, kr * 6); stamp('CUSHION RETIRED', W / 2, 520, 96, seg(u, re, re + .2), C.red, .05); }
+  },
+  roster(t, u, p) {
+    drawStadium(t, { excite: .6 }); dim(.25);
+    stamp('NEW LINEUP', W / 2, 470, 120, seg(u, 0, .3), C.yellow, -.04);
+    ctx.strokeStyle = '#6b4f3a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-20, 800); ctx.quadraticCurveTo(W / 2, 880, W + 20, 800); ctx.stroke();
+    const keys = [['brody', 'BRODY', 'C'], ['lylith', 'LYLITH', 26], ['maverick', 'MAVERICK', 7], ['cam', 'CAM', 'E']];
+    const xs = [170, 410, 670, 910];
+    keys.forEach(([k, name, num], i) => { const w = sec('roster', k === 'cam' ? 'enforcer' : k) - (k === 'cam' ? .5 : 0); const kk = seg(u, w - .15, w + .2); if (kk <= 0) return; const yy = 700 + Math.sin((i + .5) / 4 * Math.PI) * 36 + (1 - eBack(kk)) * -500; jersey(xs[i], yy + 120, .8, TEAM.c1, TEAM.c2, name, num, kk); });
+    keys.forEach(([k], i) => { const w = sec('roster', k === 'cam' ? 'enforcer' : k) - (k === 'cam' ? .5 : 0); const kk = seg(u, w, w + .5); if (kk <= 0) return; skater({ ...FAN[k], x: xs[i], y: 1480 + (1 - eOut(kk)) * 300, s: k === 'cam' ? .72 : .62, t, dir: i < 2 ? 1 : -1, state: k === 'cam' ? 'idle' : 'celebrate', pose: 'up', stick: true, face: k === 'cam' ? 'angry' : 'cheer' }); });
+    const en = sec('roster', 'enforcer'); stamp('ENFORCER', 910, 1180, 64, seg(u, en, en + .2), C.red, .08);
+  },
+  farm(t, u, p) {
+    drawStadium(t); dim(.4);
+    const fa = sec('farm', 'farm');
+    withT(W / 2, 960, eBack(seg(u, 0, .3)), .02, () => {
+      card2(900, 860);
+      ctx.fillStyle = '#8b5a2b'; rr(-450, -430, 900, 130, 30); ctx.fill(); txt('FARM TEAM', 0, -364, 80, '#ffd43b', { stroke: 9 });
+      const names = ['GREYSON', 'SECRET ACC', 'CARSON', 'FRED', 'JACEK', 'ARTHURG43', 'DABOSSEVAN', 'MRCHANCE23', '•DUCKY!', 'MADDEX', 'LINKnTINK', 'X'];
+      names.forEach((n, i) => { const kk = seg(p, .05 + i * .03, .12 + i * .03); ctx.save(); ctx.globalAlpha = kk; txt(n, (i % 2 ? 210 : -210), -220 + (i >> 1) * 100, 46, C.ink); ctx.restore(); });
+      txt('resting their legs', 0, 390, 40, '#666', { weight: 700 });
+    });
+    goose(900, 1640, .7, t, { walk: true, flip: true });
+  },
+  staff(t, u, p) {
+    drawStadium(t, { excite: .3 }); dim(.15);
+    const ry = sec('staff', 'ryan'), ja = sec('staff', 'jaxon'), ma = sec('staff', 'mascot');
+    const k1 = eOut(seg(u, ry - .3, ry + .3));
+    skater({ ...STAFF, x: lerp(-200, 280, k1), y: 1430, s: .95, t, dir: 1, state: k1 < 1 ? 'skate' : 'idle', dist: k1 * 400, stick: false, face: 'happy', skin: '#ffdbac' });
+    clipboard(lerp(-200, 280, k1) + 80, 1250, 1.2);
+    txt('ASSISTANT COACH', lerp(-200, 280, k1), 1080, 32, '#fff', { stroke: 7 }); nameTag(lerp(-200, 280, k1), 1140, 'RYAN', TEAM.c1, 38);
+    // Jaxon in the mascot suit: a giant goose
+    const k2 = seg(u, ja - .2, ja + .5);
+    if (k2 > 0) { const hop = u > ma ? Math.abs(Math.sin(t * 7)) * 50 : 0; goose(760, 1500 - hop + (1 - eOut(k2)) * 500, 2.1, t, { walk: k2 < 1, honk: u > ma, flap: u > ma }); }
+    if (k2 > 0) withT(720, 860, eBack(seg(u, ja, ja + .3)), -.04, () => { card2(540, 190, () => { txt('JAXON', 0, -52, 44, C.red); txt('"Day one of asking', 0, 2, 34, C.ink, { weight: 800 }); txt('to be the mascot"', 0, 48, 34, C.ink, { weight: 800 }); }); });
+    stamp('MASCOT: GRANTED', W / 2, 520, 100, seg(u, ma, ma + .25), C.yellow, -.05);
+    if (u > ma) confetti(sceneLine('staff').start + ma, t);
+  },
+  foxes(t, u, p) {
+    const fk = sec('foxes', 'fake'), sn = sec('foxes', 'one');
+    foxGoal(t, u, fk + .2, sn - .1, 'f8');
+    stamp('THE FAKE', W / 2, 520, 120, seg(u, fk, fk + .3) * (1 - seg(u, sn - .3, sn - .1)), C.yellow, -.04);
+    stamp('0 - 1', W / 2, 520, 140, seg(u, sn, sn + .25), C.red, .04);
+    scorebug(0, u > sn - .1 ? 1 : 0, '1ST', '15:20', '');
+  },
+  saves(t, u, p) {
+    const ks = ['save', 'stop', 'robbed'].map(w => sec('saves', w)), lab = ['SAVE!', 'STOP!', 'ROBBED!'];
+    const [nx, ny] = NETL();
+    scene(t, -600, lerp(HK.Z_GAME, .9, eOut(seg(u, 0, ks[0])))); camShake(ks[2], u, 10);
+    rink(t, { excite: u > ks[2] ? 1 : .3 });
+    worldBegin();
+    const SH = [[-300, 300, 'f3'], [-240, 640, 'f22'], [-330, 470, 'f8']];
+    SH.forEach(([x, y, k], i) => dl(y, () => skater({ ...CAST[k], x, y, t, dir: -1, state: 'idle', pose: u > ks[i] - .3 && u < ks[i] + .2 ? 'follow' : 'carry', face: u > ks[i] ? 'scared' : 'angry' })));
+    let gi = -1; ks.forEach((k, i) => { if (u > k - .3) gi = i; });
+    const gy = gi < 0 ? ny : [ny - 110, ny + 120, ny][gi];
+    dl(ny - 40, () => goalie({ ...JACK, x: nx + 130, y: gy, t, dir: 1, state: gi === 2 && u > ks[2] ? 'celebrate' : gi >= 0 && u < ks[gi] + .2 ? 'dive' : 'ready', face: u > ks[2] ? 'cheer' : 'angry' }));
+    if (gi >= 0) { const [x, y] = SH[gi], b = bladeAt(x, y, -1, 1), k = seg(u, ks[gi] - .3, ks[gi]);
+      const pk = k < 1 ? [lerp(b[0], nx + 150, k), lerp(b[1], gy - 20, k)] : [nx + 150 + seg(u, ks[gi], ks[gi] + .5) * 400, gy - 20 - Math.sin(seg(u, ks[gi], ks[gi] + .5) * Math.PI) * 120];
+      dl(999, () => hpuck(pk[0], pk[1], { trail: k < 1 ? [120, 0] : null }));
+      if (u > ks[gi]) dl(999, () => burst(nx + 150, gy - 80, 90, seg(u, ks[gi], ks[gi] + .4), PAL.yellow, lab[gi])); }
+    dl(ny, () => basketNet(nx, ny, 1, t, {}));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    stamp('PADS WORK', W / 2, 520, 120, seg(u, ks[2], ks[2] + .25), C.yellow, -.05);
+    scorebug(0, 1, '2ND', '11:48', '');
+  },
+  cam(t, u, p) {
+    const st = sec('cam', 'stares'), lv = sec('cam', 'leaves');
+    scene(t, 0, lerp(HK.Z_GAME, 1.0, eOut(seg(u, st - .3, st + .2)) * (1 - seg(u, lv, lv + .4)))); 
+    rink(t);
+    worldBegin();
+    const FX = lv < u ? lerp(120, 900, eIn(seg(u, lv, lv + .9))) : 120;
+    dl(500, () => skater({ ...CAST.f22, x: FX, y: 500, t, dir: u > lv ? 1 : -1, state: u > lv ? 'sprint' : 'celebrate', dist: u * 300, rot: u < st ? Math.sin(t * 8) * .2 : 0, pose: 'up', face: u > st ? 'scared' : 'cheer', armsUp: u < st }));
+    if (u > lv) dl(499, () => speedLines(FX - 150, 460, 1, t, 3, 180));
+    dl(520, () => skater({ ...FAN.cam, x: -200, y: 520, t, dir: 1, state: 'idle', face: 'angry', stick: true }));
+    dl(521, () => txt('CAM', -200, 220, 36, '#fff', { stroke: 7 }));
+    if (u > st && u < lv + .4) dl(999, () => { ctx.strokeStyle = 'rgba(255,60,60,.8)'; ctx.lineWidth = 6; ctx.setLineDash([16, 12]); ctx.lineDashOffset = -t * 120; ctx.beginPath(); ctx.moveTo(-170, 300); ctx.lineTo(FX - 20, 300); ctx.stroke(); ctx.setLineDash([]); });
+    if (u < st) dl(999, () => txt('SHOWBOAT', 120, 210, 44, C.yellow, { stroke: 8 }));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    stamp('THE STARE', W / 2, 520, 130, seg(u, st, st + .25) * (1 - seg(u, lv, lv + .2)), C.red, .04);
+    if (u > lv) stamp('BYE FOX', W / 2, 520, 120, seg(u, lv + .1, lv + .4), C.yellow, -.04);
+    scorebug(0, 1, '2ND', '6:02', '');
+  },
+  brody(t, u, p) {
+    const co = sec('brody', 'coast'), ti = sec('brody', 'tied');
+    const [nx, ny] = NETR();
+    const fk = [[0, -600, 560], [co, -400, 540], [ti - .1, nx - 140, ny + 40, 'lin'], [ti + .5, nx - 110, ny + 60, 'out']];
+    const fp = kpath(fk, u);
+    camFollow(tt => Math.min(kpath(fk, Math.max(0, tt)).x + 160, nx - 260), u, lerp(HK.Z_GAME, .9, eOut(seg(u, ti - .3, ti + .4))));
+    camShake(ti, u, 10);
+    rink(t, { excite: u > ti ? 1 : .2 });
+    worldBegin();
+    const scored = u > ti;
+    dl(fp.y, () => skater({ ...FAN.brody, x: fp.x, y: fp.y, t, dir: 1, state: scored ? 'celebrate' : 'sprint', dist: fp.dist, pose: scored ? 'up' : 'carry', face: scored ? 'cheer' : 'yell', armsUp: scored }));
+    dl(fp.y + 1, () => txt('BRODY', fp.x, fp.y - 320, 36, '#fff', { stroke: 7 }));
+    if (!scored) dl(fp.y - 1, () => speedLines(fp.x - 160, fp.y - 120, 1, t, 3, 180));
+    const b = bladeAt(fp.x, fp.y, 1, 1); dl(fp.y + 2, () => hpuck(scored ? nx + 20 : b[0] + 18, scored ? ny - 14 : b[1], {}));
+    dl(380, () => skater({ ...CAST.f3, x: 80, y: 380, t, dir: -1, state: 'glide', rot: u > co + .3 ? 1.3 * seg(u, co + .3, co + .6) : 0, face: u > co ? 'scared' : 'angry' }));
+    dl(ny - 1, () => goalie({ ...CAST.fg, x: nx - 110, y: ny, t, dir: -1, state: scored ? 'beaten' : 'shuffle', face: scored ? 'sad' : 'angry' }));
+    dl(ny, () => basketNet(nx, ny, -1, t, { wobble: scored ? 1 - seg(u, ti, ti + .6) : 0, flash: scored && u < ti + 1.5 ? 1 : 0 }));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    stamp('COAST TO COAST', W / 2, 520, 100, seg(u, co, co + .3) * (1 - seg(u, ti - .2, ti)), '#fff', -.04);
+    stamp('1 - 1', W / 2, 520, 150, seg(u, ti, ti + .25), C.yellow, -.05);
+    if (scored) confetti(sceneLine('brody').start + ti, t);
+    scorebug(scored ? 1 : 0, 1, '2ND', '3:30', '');
+  },
+  maverick(t, u, p) {
+    const bl = sec('maverick', 'blocks'), tk = sec('maverick', 'takes'), sc = sec('maverick', 'scores');
+    const [nx, ny] = NETR();
+    const fk = [[0, -120, 640], [tk, -80, 630], [sc - .15, nx - 150, ny + 30, 'lin'], [sc + .5, nx - 120, ny + 70, 'out']];
+    const fp = kpath(fk, u);
+    camFollow(tt => Math.min(Math.max(kpath(fk, Math.max(0, tt)).x + 120, -200), nx - 260), u, HK.Z_GAME);
+    camShake(sc, u, 10);
+    rink(t, { excite: u > sc ? 1 : .2 });
+    worldBegin();
+    const LY = [-200, 400];
+    dl(LY[1], () => skater({ ...FAN.lylith, x: LY[0], y: LY[1], t, dir: -1, state: u > bl && u < bl + .5 ? 'fall' : 'idle', rot: u > bl && u < bl + .5 ? -.4 : 0, face: u > bl ? 'yell' : 'angry', stick: true }));
+    dl(LY[1] + 1, () => txt('LYLITH #26', LY[0], LY[1] - 300, 32, '#fff', { stroke: 6 }));
+    dl(300, () => skater({ ...CAST.f8, x: 60, y: 300, t, dir: -1, state: 'idle', pose: u < bl - .2 ? 'raise' : 'follow', face: u > bl ? 'angry' : 'happy' }));
+    if (u > bl && u < bl + .5) dl(999, () => burst(LY[0] + 40, LY[1] - 160, 80, seg(u, bl, bl + .5), PAL.yellow, 'BLOCKED'));
+    const scored = u > sc;
+    dl(fp.y, () => skater({ ...FAN.maverick, x: fp.x, y: fp.y, t, dir: 1, state: scored ? 'celebrate' : u > tk ? 'sprint' : 'idle', dist: fp.dist, pose: scored ? 'up' : 'carry', face: scored ? 'cheer' : 'yell', armsUp: scored }));
+    dl(fp.y + 1, () => txt('MAVERICK #7', fp.x, fp.y - 320, 32, '#fff', { stroke: 6 }));
+    let pk;
+    if (u < bl) { const k = seg(u, bl - .35, bl); const b = bladeAt(60, 300, -1, 1); pk = u < bl - .35 ? [b[0], b[1]] : [lerp(b[0], LY[0] + 40, k), lerp(b[1], LY[1] - 60, k)]; }
+    else if (u < tk) { const k = seg(u, bl, tk); pk = [lerp(LY[0] + 40, fp.x + 60, k), lerp(LY[1] - 60, fp.y, k)]; }
+    else { const b = bladeAt(fp.x, fp.y, 1, 1); pk = scored ? [nx + 20, ny - 14] : [b[0] + 18, b[1]]; }
+    dl(999, () => hpuck(pk[0], pk[1], {}));
+    dl(ny - 1, () => goalie({ ...CAST.fg, x: nx - 110, y: ny, t, dir: -1, state: scored ? 'beaten' : 'shuffle', face: scored ? 'sad' : 'angry' }));
+    dl(ny, () => basketNet(nx, ny, -1, t, { wobble: scored ? 1 - seg(u, sc, sc + .6) : 0, flash: scored && u < sc + 1.5 ? 1 : 0 }));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    stamp('#7 SCORES!', W / 2, 520, 120, seg(u, sc, sc + .25), C.yellow, -.05);
+    if (scored) confetti(sceneLine('maverick').start + sc, t);
+    scorebug(scored ? 2 : 1, 1, '3RD', '8:12', '');
+  },
+  foxtie(t, u, p) {
+    const la = sec('foxtie', 'late');
+    foxGoal(t, u, .3, la, 'f3');
+    stamp('2 - 2', W / 2, 520, 150, seg(u, la, la + .25), C.red, .04);
+    scorebug(2, u > la ? 2 : 1, '3RD', '1:05', '');
+  },
+  gerald(t, u, p) {
+    const ge = sec('gerald', 'gerald'), stl = sec('gerald', 'steals'), sc = sec('gerald', 'scores'), sf = sec('gerald', 'scarf');
+    const [nx, ny] = NETL();
+    scene(t, -420, lerp(HK.Z_GAME, .92, eOut(seg(u, sc, sf)))); camShake(sc, u, 12);
+    rink(t);
+    worldBegin();
+    const CO = [-60, 560];
+    dl(CO[1], () => skater({ ...FAN.michael, x: CO[0], y: CO[1], t, dir: 1, state: u > stl ? 'fall' : 'idle', rot: u > stl ? -.6 * seg(u, stl, stl + .3) : 0, pose: 'carry', face: u > stl ? 'dizzy' : 'happy', stars: u > stl }));
+    // Gerald: waddles in from below, steals, runs the WRONG way
+    const gk = [[0, 300, 900], [ge, 200, 760], [stl, CO[0] + 60, CO[1] + 20, 'lin'], [sc, nx + 40, ny + 10, 'lin'], [sc + 1.2, nx + 380, ny + 230, 'out']];
+    const gp = kpath(gk, u);
+    const has = u > stl && u < sc;
+    dl(gp.y + 3, () => { goose(gp.x, gp.y, 1.0, t, { walk: u < sc + 1.2, flip: u > stl, honk: u > sc, flap: u > sc }); if (u > sf - .3) scarf(gp.x + (u > stl ? -52 : 52), gp.y - 150, 1.2, t); });
+    dl(gp.y + 4, () => txt('GERALD', gp.x, gp.y - 250, 36, '#fff', { stroke: 7 }));
+    const b = bladeAt(CO[0], CO[1], 1, 1);
+    const pk = u < stl ? [b[0] + 18, b[1]] : has ? [gp.x - 70, gp.y - 4] : [nx + 24, ny - 10];
+    dl(999, () => hpuck(pk[0], pk[1], {}));
+    dl(ny - 40, () => goalie({ ...JACK, x: nx + 130, y: ny, t, dir: 1, state: u > sc ? 'beaten' : 'ready', face: u > sc ? 'dizzy' : u > stl ? 'scared' : 'happy' }));
+    dl(ny, () => basketNet(nx, ny, 1, t, { flash: u > sc && u < sc + 1.2 ? 1 : 0, wobble: u > sc ? 1 - seg(u, sc, sc + .6) : 0 }));
+    dlFlush();
+    worldEnd(); drawNearSnow(t);
+    stamp('GERALD?!', W / 2, 520, 130, seg(u, ge, ge + .25) * (1 - seg(u, sc - .2, sc)), '#fff', -.04);
+    stamp('OWN GOAL', W / 2, 520, 130, seg(u, sc, sc + .25) * (1 - seg(u, sf - .2, sf)), C.red, .04);
+    stamp('TRAITOR?!', W / 2, 520, 140, seg(u, sf, sf + .25), C.red, -.05);
+    withT(W / 2, 680, 1, 0, () => { ctx.fillStyle = '#1b1b2f'; rr(-150, -50, 300, 100, 20); ctx.fill(); txt(u > sc ? '0:41' : '0:4' + Math.max(2, 9 - Math.floor(u)), 0, 4, 56, '#ff4a4a'); });
+    scorebug(2, u > sc ? 3 : 2, '3RD', '', '');
+  },
+  join(t, u, p) {
+    drawStadium(t, { excite: .4 }); dim(.45);
+    withT(W / 2, 560, eBack(seg(u, 0, .3)), -.03, () => { txt('COMMENT YOUR', 0, -60, 96, '#fff', { stroke: 14 }); txt('POSITION ✍️', 0, 50, 110, C.yellow, { stroke: 14 }); });
+    const chips = [['CENTER', '#2785F5'], ['WING', '#8650E8'], ['DEFENSE', '#FF414D'], ['GOALIE', '#1f9d55']];
+    chips.forEach(([c, col], i) => { const k = seg(p, .15 + i * .08, .3 + i * .08); if (k <= 0) return; const x = i % 2 ? 790 : 290, y = 880 + (i >> 1) * 190;
+      withT(x, y + Math.sin(t * 4 + i) * 6, eBack(k), (i % 2 ? .04 : -.04), () => { shadowOn(12, 6); ctx.fillStyle = col; rr(-210, -70, 420, 140, 34); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); txt(c, 0, 4, 64, '#fff', { stroke: 8 }); }); });
+    const k3 = seg(p, .6, .75); if (k3 > 0) withT(W / 2, 1330, eBack(k3), .02, () => txt('OR ASK TO BE A FAN 🙌', 0, 0, 64, '#fff', { stroke: 12 }));
+    goose(900, 1520, .8, t, { honk: Math.sin(t * 3) > .4 });
+  },
+});
+</script></body></html>

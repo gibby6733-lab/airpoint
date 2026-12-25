@@ -1,0 +1,1361 @@
+{
+ "duration": 67.78,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day five. Home game, and the Foxes are mad.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ],
+   "start": 0.35,
+   "end": 3.056,
+   "words": [
+    {
+     "w": "Day",
+     "s": 0.35
+    },
+    {
+     "w": "five.",
+     "s": 0.579
+    },
+    {
+     "w": "Home",
+     "s": 0.992
+    },
+    {
+     "w": "game,",
+     "s": 1.267
+    },
+    {
+     "w": "and",
+     "s": 1.68
+    },
+    {
+     "w": "the",
+     "s": 1.909
+    },
+    {
+     "w": "Foxes",
+     "s": 2.139
+    },
+    {
+     "w": "are",
+     "s": 2.46
+    },
+    {
+     "w": "mad.",
+     "s": 2.689
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     0.35
+    ],
+    [
+     "stamp",
+     0.485
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "One hundred likes. One hundred dollars!",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ],
+   "start": 3.276,
+   "end": 5.625,
+   "words": [
+    {
+     "w": "One",
+     "s": 3.276
+    },
+    {
+     "w": "hundred",
+     "s": 3.511
+    },
+    {
+     "w": "likes.",
+     "s": 3.934
+    },
+    {
+     "w": "One",
+     "s": 4.404
+    },
+    {
+     "w": "hundred",
+     "s": 4.638
+    },
+    {
+     "w": "dollars!",
+     "s": 5.061
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     3.276
+    ],
+    [
+     "cash",
+     5.061
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Collin wanted goalie pads. Sixty bucks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@pads"
+    ],
+    [
+     "spend",
+     "@bucks"
+    ]
+   ],
+   "start": 5.845,
+   "end": 8.422,
+   "words": [
+    {
+     "w": "Collin",
+     "s": 5.845
+    },
+    {
+     "w": "wanted",
+     "s": 6.257
+    },
+    {
+     "w": "goalie",
+     "s": 6.67
+    },
+    {
+     "w": "pads.",
+     "s": 7.082
+    },
+    {
+     "w": "Sixty",
+     "s": 7.546
+    },
+    {
+     "w": "bucks.",
+     "s": 7.907
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     5.845
+    ],
+    [
+     "ding",
+     7.082
+    ],
+    [
+     "spend",
+     7.907
+    ]
+   ]
+  },
+  {
+   "scene": "pads",
+   "text": "Garrett, our new gear manager, hauls in real pads. Cushion retired.",
+   "sfx": [
+    [
+     "whoosh",
+     "@hauls"
+    ],
+    [
+     "boing",
+     "@retired"
+    ]
+   ],
+   "start": 8.642,
+   "end": 12.783,
+   "words": [
+    {
+     "w": "Garrett,",
+     "s": 8.642
+    },
+    {
+     "w": "our",
+     "s": 9.214
+    },
+    {
+     "w": "new",
+     "s": 9.451
+    },
+    {
+     "w": "gear",
+     "s": 9.689
+    },
+    {
+     "w": "manager,",
+     "s": 9.975
+    },
+    {
+     "w": "hauls",
+     "s": 10.546
+    },
+    {
+     "w": "in",
+     "s": 10.879
+    },
+    {
+     "w": "real",
+     "s": 11.07
+    },
+    {
+     "w": "pads.",
+     "s": 11.355
+    },
+    {
+     "w": "Cushion",
+     "s": 11.783
+    },
+    {
+     "w": "retired.",
+     "s": 12.212
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     10.546
+    ],
+    [
+     "boing",
+     12.212
+    ]
+   ]
+  },
+  {
+   "scene": "roster",
+   "text": "New lineup! Brody at center, Lylith on defense, Maverick on wing, and Cam, our enforcer.",
+   "sfx": [
+    [
+     "crowd",
+     0.2
+    ],
+    [
+     "pop",
+     "@brody"
+    ],
+    [
+     "pop",
+     "@lylith"
+    ],
+    [
+     "pop",
+     "@maverick"
+    ],
+    [
+     "stamp",
+     "@enforcer"
+    ]
+   ],
+   "start": 13.003,
+   "end": 18.281,
+   "words": [
+    {
+     "w": "New",
+     "s": 13.003
+    },
+    {
+     "w": "lineup!",
+     "s": 13.23
+    },
+    {
+     "w": "Brody",
+     "s": 13.731
+    },
+    {
+     "w": "at",
+     "s": 14.049
+    },
+    {
+     "w": "center,",
+     "s": 14.231
+    },
+    {
+     "w": "Lylith",
+     "s": 14.732
+    },
+    {
+     "w": "on",
+     "s": 15.096
+    },
+    {
+     "w": "defense,",
+     "s": 15.278
+    },
+    {
+     "w": "Maverick",
+     "s": 15.824
+    },
+    {
+     "w": "on",
+     "s": 16.279
+    },
+    {
+     "w": "wing,",
+     "s": 16.461
+    },
+    {
+     "w": "and",
+     "s": 16.87
+    },
+    {
+     "w": "Cam,",
+     "s": 17.098
+    },
+    {
+     "w": "our",
+     "s": 17.462
+    },
+    {
+     "w": "enforcer.",
+     "s": 17.689
+    }
+   ],
+   "sfx_times": [
+    [
+     "crowd",
+     14.059
+    ],
+    [
+     "pop",
+     13.731
+    ],
+    [
+     "pop",
+     14.732
+    ],
+    [
+     "pop",
+     15.824
+    ],
+    [
+     "stamp",
+     17.689
+    ]
+   ]
+  },
+  {
+   "scene": "farm",
+   "text": "The old crew went to the farm team.",
+   "sfx": [
+    [
+     "whoosh",
+     "@farm"
+    ]
+   ],
+   "start": 18.501,
+   "end": 20.44,
+   "words": [
+    {
+     "w": "The",
+     "s": 18.501
+    },
+    {
+     "w": "old",
+     "s": 18.712
+    },
+    {
+     "w": "crew",
+     "s": 18.922
+    },
+    {
+     "w": "went",
+     "s": 19.175
+    },
+    {
+     "w": "to",
+     "s": 19.428
+    },
+    {
+     "w": "the",
+     "s": 19.597
+    },
+    {
+     "w": "farm",
+     "s": 19.808
+    },
+    {
+     "w": "team.",
+     "s": 20.06
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     19.808
+    ]
+   ]
+  },
+  {
+   "scene": "staff",
+   "text": "Ryan's assistant coach. And Jaxon, asking since day one, is finally mascot.",
+   "sfx": [
+    [
+     "pop",
+     "@ryan"
+    ],
+    [
+     "ding",
+     "@mascot"
+    ],
+    [
+     "crowd",
+     "@mascot"
+    ]
+   ],
+   "start": 20.66,
+   "end": 25.267,
+   "words": [
+    {
+     "w": "Ryan's",
+     "s": 20.66
+    },
+    {
+     "w": "assistant",
+     "s": 20.999
+    },
+    {
+     "w": "coach.",
+     "s": 21.533
+    },
+    {
+     "w": "And",
+     "s": 22.018
+    },
+    {
+     "w": "Jaxon,",
+     "s": 22.26
+    },
+    {
+     "w": "asking",
+     "s": 22.745
+    },
+    {
+     "w": "since",
+     "s": 23.133
+    },
+    {
+     "w": "day",
+     "s": 23.473
+    },
+    {
+     "w": "one,",
+     "s": 23.715
+    },
+    {
+     "w": "is",
+     "s": 24.103
+    },
+    {
+     "w": "finally",
+     "s": 24.297
+    },
+    {
+     "w": "mascot.",
+     "s": 24.734
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     20.66
+    ],
+    [
+     "ding",
+     24.734
+    ],
+    [
+     "crowd",
+     24.734
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game five, the Frostvale Foxes. Lost three straight.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ],
+   "start": 25.487,
+   "end": 28.806,
+   "words": [
+    {
+     "w": "Game",
+     "s": 25.487
+    },
+    {
+     "w": "five,",
+     "s": 25.784
+    },
+    {
+     "w": "the",
+     "s": 26.23
+    },
+    {
+     "w": "Frostvale",
+     "s": 26.478
+    },
+    {
+     "w": "Foxes.",
+     "s": 27.022
+    },
+    {
+     "w": "Lost",
+     "s": 27.518
+    },
+    {
+     "w": "three",
+     "s": 27.815
+    },
+    {
+     "w": "straight.",
+     "s": 28.162
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     25.487
+    ],
+    [
+     "crowd",
+     26.483
+    ]
+   ]
+  },
+  {
+   "scene": "foxes",
+   "text": "They fake a shot, then sneak it in. Zero, one.",
+   "sfx": [
+    [
+     "whoosh",
+     "@sneak"
+    ],
+    [
+     "horn",
+     "@one"
+    ]
+   ],
+   "start": 29.026,
+   "end": 31.71,
+   "words": [
+    {
+     "w": "They",
+     "s": 29.026
+    },
+    {
+     "w": "fake",
+     "s": 29.273
+    },
+    {
+     "w": "a",
+     "s": 29.521
+    },
+    {
+     "w": "shot,",
+     "s": 29.645
+    },
+    {
+     "w": "then",
+     "s": 30.017
+    },
+    {
+     "w": "sneak",
+     "s": 30.264
+    },
+    {
+     "w": "it",
+     "s": 30.554
+    },
+    {
+     "w": "in.",
+     "s": 30.719
+    },
+    {
+     "w": "Zero,",
+     "s": 31.008
+    },
+    {
+     "w": "one.",
+     "s": 31.379
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     30.264
+    ],
+    [
+     "horn",
+     31.379
+    ]
+   ]
+  },
+  {
+   "scene": "saves",
+   "text": "But Jackofnone has real pads now. Save. Stop. Robbed!",
+   "sfx": [
+    [
+     "bonk",
+     "@save"
+    ],
+    [
+     "bonk",
+     "@stop"
+    ],
+    [
+     "bonk",
+     "@robbed"
+    ],
+    [
+     "crowd",
+     "@robbed"
+    ]
+   ],
+   "start": 31.93,
+   "end": 35.698,
+   "words": [
+    {
+     "w": "But",
+     "s": 31.93
+    },
+    {
+     "w": "Jackofnone",
+     "s": 32.195
+    },
+    {
+     "w": "has",
+     "s": 32.832
+    },
+    {
+     "w": "real",
+     "s": 33.097
+    },
+    {
+     "w": "pads",
+     "s": 33.416
+    },
+    {
+     "w": "now.",
+     "s": 33.734
+    },
+    {
+     "w": "Save.",
+     "s": 34.159
+    },
+    {
+     "w": "Stop.",
+     "s": 34.636
+    },
+    {
+     "w": "Robbed!",
+     "s": 35.114
+    }
+   ],
+   "sfx_times": [
+    [
+     "bonk",
+     34.159
+    ],
+    [
+     "bonk",
+     34.636
+    ],
+    [
+     "bonk",
+     35.114
+    ],
+    [
+     "crowd",
+     35.114
+    ]
+   ]
+  },
+  {
+   "scene": "cam",
+   "text": "A fox shows off. Cam stares. The fox leaves.",
+   "sfx": [
+    [
+     "stamp",
+     "@stares"
+    ],
+    [
+     "whoosh",
+     "@leaves"
+    ]
+   ],
+   "start": 35.918,
+   "end": 38.92,
+   "words": [
+    {
+     "w": "A",
+     "s": 35.918
+    },
+    {
+     "w": "fox",
+     "s": 36.068
+    },
+    {
+     "w": "shows",
+     "s": 36.318
+    },
+    {
+     "w": "off.",
+     "s": 36.668
+    },
+    {
+     "w": "Cam",
+     "s": 37.068
+    },
+    {
+     "w": "stares.",
+     "s": 37.319
+    },
+    {
+     "w": "The",
+     "s": 37.869
+    },
+    {
+     "w": "fox",
+     "s": 38.119
+    },
+    {
+     "w": "leaves.",
+     "s": 38.369
+    }
+   ],
+   "sfx_times": [
+    [
+     "stamp",
+     37.319
+    ],
+    [
+     "whoosh",
+     38.369
+    ]
+   ]
+  },
+  {
+   "scene": "brody",
+   "text": "Brody goes coast to coast. Tied at one!",
+   "sfx": [
+    [
+     "whoosh",
+     "@coast"
+    ],
+    [
+     "horn",
+     "@tied"
+    ],
+    [
+     "crowd",
+     "@tied"
+    ]
+   ],
+   "start": 39.14,
+   "end": 41.631,
+   "words": [
+    {
+     "w": "Brody",
+     "s": 39.14
+    },
+    {
+     "w": "goes",
+     "s": 39.475
+    },
+    {
+     "w": "coast",
+     "s": 39.763
+    },
+    {
+     "w": "to",
+     "s": 40.098
+    },
+    {
+     "w": "coast.",
+     "s": 40.29
+    },
+    {
+     "w": "Tied",
+     "s": 40.769
+    },
+    {
+     "w": "at",
+     "s": 41.056
+    },
+    {
+     "w": "one!",
+     "s": 41.248
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     39.763
+    ],
+    [
+     "horn",
+     40.769
+    ],
+    [
+     "crowd",
+     40.769
+    ]
+   ]
+  },
+  {
+   "scene": "maverick",
+   "text": "Lylith blocks a shot. Maverick takes off, and number seven scores!",
+   "sfx": [
+    [
+     "bonk",
+     "@blocks"
+    ],
+    [
+     "whoosh",
+     "@takes"
+    ],
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "crowd",
+     "@scores"
+    ]
+   ],
+   "start": 41.851,
+   "end": 45.758,
+   "words": [
+    {
+     "w": "Lylith",
+     "s": 41.851
+    },
+    {
+     "w": "blocks",
+     "s": 42.223
+    },
+    {
+     "w": "a",
+     "s": 42.596
+    },
+    {
+     "w": "shot.",
+     "s": 42.735
+    },
+    {
+     "w": "Maverick",
+     "s": 43.154
+    },
+    {
+     "w": "takes",
+     "s": 43.619
+    },
+    {
+     "w": "off,",
+     "s": 43.944
+    },
+    {
+     "w": "and",
+     "s": 44.316
+    },
+    {
+     "w": "number",
+     "s": 44.549
+    },
+    {
+     "w": "seven",
+     "s": 44.921
+    },
+    {
+     "w": "scores!",
+     "s": 45.247
+    }
+   ],
+   "sfx_times": [
+    [
+     "bonk",
+     42.223
+    ],
+    [
+     "whoosh",
+     43.619
+    ],
+    [
+     "horn",
+     45.247
+    ],
+    [
+     "crowd",
+     45.247
+    ]
+   ]
+  },
+  {
+   "scene": "foxtie",
+   "text": "The Foxes tie it up late. Two, two.",
+   "sfx": [
+    [
+     "horn",
+     "@late"
+    ]
+   ],
+   "start": 45.978,
+   "end": 48.218,
+   "words": [
+    {
+     "w": "The",
+     "s": 45.978
+    },
+    {
+     "w": "Foxes",
+     "s": 46.202
+    },
+    {
+     "w": "tie",
+     "s": 46.516
+    },
+    {
+     "w": "it",
+     "s": 46.74
+    },
+    {
+     "w": "up",
+     "s": 46.919
+    },
+    {
+     "w": "late.",
+     "s": 47.098
+    },
+    {
+     "w": "Two,",
+     "s": 47.501
+    },
+    {
+     "w": "two.",
+     "s": 47.859
+    }
+   ],
+   "sfx_times": [
+    [
+     "horn",
+     47.098
+    ]
+   ]
+  },
+  {
+   "scene": "gerald",
+   "text": "Then Gerald steals our puck and scores on our own net. In a fox scarf.",
+   "sfx": [
+    [
+     "boing",
+     "@gerald"
+    ],
+    [
+     "whoosh",
+     "@steals"
+    ],
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "stamp",
+     "@scarf"
+    ]
+   ],
+   "start": 48.438,
+   "end": 52.799,
+   "words": [
+    {
+     "w": "Then",
+     "s": 48.438
+    },
+    {
+     "w": "Gerald",
+     "s": 48.729
+    },
+    {
+     "w": "steals",
+     "s": 49.116
+    },
+    {
+     "w": "our",
+     "s": 49.504
+    },
+    {
+     "w": "puck",
+     "s": 49.746
+    },
+    {
+     "w": "and",
+     "s": 50.037
+    },
+    {
+     "w": "scores",
+     "s": 50.279
+    },
+    {
+     "w": "on",
+     "s": 50.667
+    },
+    {
+     "w": "our",
+     "s": 50.861
+    },
+    {
+     "w": "own",
+     "s": 51.103
+    },
+    {
+     "w": "net.",
+     "s": 51.345
+    },
+    {
+     "w": "In",
+     "s": 51.733
+    },
+    {
+     "w": "a",
+     "s": 51.927
+    },
+    {
+     "w": "fox",
+     "s": 52.072
+    },
+    {
+     "w": "scarf.",
+     "s": 52.314
+    }
+   ],
+   "sfx_times": [
+    [
+     "boing",
+     48.729
+    ],
+    [
+     "whoosh",
+     49.116
+    ],
+    [
+     "horn",
+     50.279
+    ],
+    [
+     "stamp",
+     52.314
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "We lose three to two. Two and three.",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ],
+   "start": 53.019,
+   "end": 54.965,
+   "words": [
+    {
+     "w": "We",
+     "s": 53.019
+    },
+    {
+     "w": "lose",
+     "s": 53.178
+    },
+    {
+     "w": "three",
+     "s": 53.416
+    },
+    {
+     "w": "to",
+     "s": 53.694
+    },
+    {
+     "w": "two.",
+     "s": 53.853
+    },
+    {
+     "w": "Two",
+     "s": 54.171
+    },
+    {
+     "w": "and",
+     "s": 54.369
+    },
+    {
+     "w": "three.",
+     "s": 54.568
+    }
+   ],
+   "sfx_times": [
+    [
+     "crowd",
+     53.019
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Next, the Walruses again. They beat us on day one.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@one"
+    ]
+   ],
+   "start": 55.185,
+   "end": 58.137,
+   "words": [
+    {
+     "w": "Next,",
+     "s": 55.185
+    },
+    {
+     "w": "the",
+     "s": 55.581
+    },
+    {
+     "w": "Walruses",
+     "s": 55.802
+    },
+    {
+     "w": "again.",
+     "s": 56.242
+    },
+    {
+     "w": "They",
+     "s": 56.683
+    },
+    {
+     "w": "beat",
+     "s": 56.947
+    },
+    {
+     "w": "us",
+     "s": 57.212
+    },
+    {
+     "w": "on",
+     "s": 57.388
+    },
+    {
+     "w": "day",
+     "s": 57.564
+    },
+    {
+     "w": "one.",
+     "s": 57.784
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     55.185
+    ],
+    [
+     "stamp",
+     57.784
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "A hundred sixteen bucks. Most liked comment picks: boards, locker room, zamboni, or bus.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@locker"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ],
+    [
+     "pop",
+     "@bus"
+    ]
+   ],
+   "start": 58.357,
+   "end": 64.059,
+   "words": [
+    {
+     "w": "A",
+     "s": 58.357
+    },
+    {
+     "w": "hundred",
+     "s": 58.51
+    },
+    {
+     "w": "sixteen",
+     "s": 58.968
+    },
+    {
+     "w": "bucks.",
+     "s": 59.426
+    },
+    {
+     "w": "Most",
+     "s": 59.935
+    },
+    {
+     "w": "liked",
+     "s": 60.241
+    },
+    {
+     "w": "comment",
+     "s": 60.597
+    },
+    {
+     "w": "picks:",
+     "s": 61.055
+    },
+    {
+     "w": "boards,",
+     "s": 61.412
+    },
+    {
+     "w": "locker",
+     "s": 61.972
+    },
+    {
+     "w": "room,",
+     "s": 62.379
+    },
+    {
+     "w": "zamboni,",
+     "s": 62.837
+    },
+    {
+     "w": "or",
+     "s": 63.448
+    },
+    {
+     "w": "bus.",
+     "s": 63.652
+    }
+   ],
+   "sfx_times": [
+    [
+     "cash",
+     58.927
+    ],
+    [
+     "pop",
+     61.412
+    ],
+    [
+     "pop",
+     61.972
+    ],
+    [
+     "pop",
+     62.837
+    ],
+    [
+     "pop",
+     63.652
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ],
+   "start": 64.279,
+   "end": 66.279,
+   "words": [
+    {
+     "w": "Comment",
+     "s": 64.279
+    },
+    {
+     "w": "your",
+     "s": 64.647
+    },
+    {
+     "w": "position",
+     "s": 64.892
+    },
+    {
+     "w": "to",
+     "s": 65.3
+    },
+    {
+     "w": "join",
+     "s": 65.463
+    },
+    {
+     "w": "the",
+     "s": 65.708
+    },
+    {
+     "w": "team.",
+     "s": 65.912
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     64.279
+    ]
+   ]
+  }
+ ]
+}
