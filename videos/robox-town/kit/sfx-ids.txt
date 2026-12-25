@@ -1,0 +1,61 @@
+# Epidemic Sound effect ids used so far: full id, then the name used in cues.py
+epidemic_sound:0eb18863-0ced-4332-99e2-17ca6694a736  alarm
+epidemic_sound:d385f332-0004-45ab-85f5-bc594bd71974  beep
+epidemic_sound:06dbcd9d-b37e-4cca-bb9f-a959463fc220  bell
+epidemic_sound:7308e2f0-2dff-4df4-8c5f-53538c1f4214  bell
+epidemic_sound:d106e784-e06e-4673-ae48-a36e145a715d  bigboom (always loaded)
+epidemic_sound:02cdb2cf-37d7-44f0-8326-2e758289824a  boing
+epidemic_sound:240e5b47-f13f-49e8-a66a-75720e0a2428  boom (always loaded)
+epidemic_sound:1572fa14-82fa-4294-9041-d85b6a64f59b  burp
+epidemic_sound:cb68563b-8a6d-49f7-874e-adf15dda41e9  buzz
+epidemic_sound:f3b457e7-9d05-45f0-929f-478f6b07878a  chat
+epidemic_sound:2017d450-bc37-4776-affc-bacb943cbf57  cheer
+epidemic_sound:20f56007-c509-42e6-bb60-c7114d9f5290  click
+epidemic_sound:753a6e24-7a79-442f-b44c-ecf7b7dcfe51  creak
+epidemic_sound:5ee50ea4-7501-4d37-a14c-bf2b3d9c73bd  ding
+epidemic_sound:cc6d5f26-731e-4734-afe3-847fa0ac89a0  down
+epidemic_sound:76d8d218-a236-4a81-a53c-ce42ccad3232  egg
+epidemic_sound:cf94788c-b4aa-4c15-b755-47a0e90cd27b  engine
+epidemic_sound:3b6d1ed7-fe0f-47fa-a19e-ff1daf99a350  fire
+epidemic_sound:83a95f27-a5ef-4817-b8e2-8fb8c64c56bb  fire1
+epidemic_sound:4761ecb0-1506-4b70-a31c-8f2d65b276fc  fw
+epidemic_sound:055632d4-1d29-40ec-b22d-7d644442fdb5  gull
+epidemic_sound:36534014-2663-4f91-8ddd-919656d900b4  hny
+epidemic_sound:c48a6013-457a-434c-934b-820bc3ac6646  horn
+epidemic_sound:a3fa0df1-11d1-4e14-8f96-08ab5a92f914  howl
+epidemic_sound:a601d40c-a902-47d1-93c5-bf80f98d7181  knock
+epidemic_sound:94e3eced-1cbd-46e0-bb56-a00bd0ca1921  lad
+epidemic_sound:1d7a267d-fa3e-4444-b6cc-2141fe64fc62  micro
+epidemic_sound:8baaa0dc-ee58-4434-915a-1c18658ac648  moo
+epidemic_sound:59a8948e-103c-4ef1-a13b-0b35217567c7  munch
+epidemic_sound:d106a05c-4b97-4b7b-81ca-85dd45a06519  owl
+epidemic_sound:e79678b6-6638-4f5a-81e1-d8dfe36a3409  paper, paper2
+epidemic_sound:e8df3c76-9805-4871-af43-b1bb3ecd638b  plane
+epidemic_sound:5c5c3085-0e0b-4c29-bba3-c8779dc6daa9  pop (always loaded)
+epidemic_sound:54644c85-f1a0-4cbc-adb0-4376fe506ade  print, print2
+epidemic_sound:5cbe9f2f-3c25-4a4d-a84f-1164fd886d7c  quack
+epidemic_sound:34b7b0fb-411f-422b-891f-e7bb3d94f9b6  riser
+epidemic_sound:7963f0f3-77fc-4cea-b89b-5bbe8e0ccf33  rumble
+epidemic_sound:531099c9-7330-4816-8f2b-3cb34a6378c1  run
+epidemic_sound:3424e25d-5f0d-4655-886d-70f0805a278f  run
+epidemic_sound:11f6b5c0-1c8a-4dda-9fbd-fe821f01d669  shim
+epidemic_sound:d70c3990-a7d3-4e61-a69a-724c4f0056ce  ship
+epidemic_sound:8df0ecdb-2614-423e-81e1-a8ce66b8585e  shopb
+epidemic_sound:ca723e33-041d-46a7-b82a-5c6c39187a91  skid
+epidemic_sound:6f5de543-c830-4fc9-b077-598f871caa81  smash
+epidemic_sound:88c42019-0bf1-47b9-b2ed-f2bfea92422e  sneeze
+epidemic_sound:d0a739f8-2662-4cb7-9cae-637fdb5b4c07  snore
+epidemic_sound:1fbd4f9f-56da-4612-a5c8-6e8690490250  squish
+epidemic_sound:d530c5b9-3047-42fe-a06a-7c479d637b60  stamp
+epidemic_sound:8550de9e-d796-4b67-8629-bca43ca2be39  thump (always loaded)
+epidemic_sound:10b25c6c-48ea-43e6-8aad-6c6799c829de  tick
+epidemic_sound:8fad2b2d-8bb5-48a2-a13d-93d83e15745c  tick
+epidemic_sound:4270427d-958a-4ed1-a9b5-b2d2eacfafd0  tock
+epidemic_sound:1a2ae691-404c-49e1-a408-4dcfeb03a7e6  toy
+epidemic_sound:28a7801c-9047-439a-b8b3-ba558660f428  trum
+epidemic_sound:8a029c1b-74ec-4f73-9a84-b2cae20b1c02  twk
+epidemic_sound:558b9994-34c0-4026-8e1f-20914ff21106  whA (always loaded)
+epidemic_sound:f040a2a4-0570-4a43-bcdb-d0afee3ccdc5  whB (always loaded)
+epidemic_sound:c598a1f2-d84c-4fe9-b9e3-8d2642924d0b  whis
+epidemic_sound:93ea852a-7097-47ca-8c86-ceeeab07a8df  wind
+epidemic_sound:44cdb256-5257-4292-b92f-954e5b56d420  zap

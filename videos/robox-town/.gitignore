@@ -1,0 +1,19 @@
+node_modules/
+*.mp4
+*.log
+*.jpg
+one_*.png
+story.html
+jobs.txt
+list.txt
+episodes/*/seg/
+episodes/*/proj/assets/
+episodes/*/proj/index.html
+episodes/*/proj/src/*.js
+!episodes/*/proj/src/main.js
+!episodes/*/proj/src/words.js
+episodes/*/audio/*.wav
+# Licensed music and sound effects: this repository is public, so never commit them
+episodes/*/audio/sfx/
+episodes/*/audio/bed*.mp3
+.lock

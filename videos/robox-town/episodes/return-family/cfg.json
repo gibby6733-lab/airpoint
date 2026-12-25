@@ -1,0 +1,51 @@
+{
+ "title": "In this town, you return one family member",
+ "sp": "b7UM8VdpphZU6sWZUBr8",
+ "tr": "XtCfQYQPsqVHFdEBgTSi",
+ "A": "8suNcdFvaZNpPWUKUZWN",
+ "B": "7VLUlaqUAR6zR9jjwGrn",
+ "END": 103.55,
+ "TAIL": 2.4,
+ "INS": [
+  [
+   72.88,
+   0.65
+  ],
+  [
+   80.98,
+   0.7
+  ],
+  [
+   99.42,
+   0.75
+  ],
+  [
+   102.44,
+   0.4
+  ]
+ ],
+ "sfx": [
+  "558b9994",
+  "f040a2a4",
+  "240e5b47",
+  "d106e784",
+  "02cdb2cf",
+  "5cbe9f2f",
+  "5c5c3085",
+  "e79678b6",
+  "11f6b5c0",
+  "8550de9e",
+  "d385f332",
+  "cb68563b",
+  "54644c85",
+  "06dbcd9d",
+  "1a2ae691",
+  "d530c5b9",
+  "2017d450",
+  "59a8948e",
+  "34b7b0fb",
+  "3424e25d",
+  "8baaa0dc",
+  "7963f0f3"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "title": "Our whole town has one battery",
+ "sp": "MWG7Aa3fgzrg4tKCApXk",
+ "tr": "b6fLQdV5A5rMYrH2f7Mc",
+ "A": "km6fanw3aXIBqlaAVTMX",
+ "B": "vJLCSgOIz2kQrSWBViJ2",
+ "END": 103.0,
+ "TAIL": 2.4,
+ "INS": [
+  [
+   54.7,
+   0.5
+  ],
+  [
+   76.25,
+   0.7
+  ],
+  [
+   81.65,
+   0.6
+  ],
+  [
+   98.8,
+   0.5
+  ]
+ ],
+ "sfx": [
+  "240e5b47",
+  "d106e784",
+  "5c5c3085",
+  "558b9994",
+  "f040a2a4",
+  "8550de9e",
+  "02cdb2cf",
+  "5cbe9f2f",
+  "11f6b5c0",
+  "59a8948e",
+  "2017d450",
+  "34b7b0fb",
+  "ca723e33",
+  "c48a6013",
+  "5ee50ea4",
+  "cf94788c",
+  "1572fa14",
+  "44cdb256",
+  "cc6d5f26",
+  "20f56007",
+  "76d8d218",
+  "1d7a267d",
+  "8a029c1b"
+ ]
+}

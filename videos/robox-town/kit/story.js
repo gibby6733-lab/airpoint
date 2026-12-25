@@ -1,0 +1,7 @@
+// node ../kit/story.js "Title<br>html" out.png [t] [fontpx] (run in a video folder)
+const {chromium}=require('playwright');const [,,T,O,t0='0',fs_='118']=process.argv,D=process.cwd();(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:1080,height:1920}});
+require('fs').writeFileSync(D+'/story.html',`<style>@font-face{font-family:F;src:url(proj/assets/fredoka-latin-700-normal.woff2)}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:url(one_story.png);font-family:F;text-align:center}
+.s{position:absolute;left:90px;top:66px;width:900px;height:474px;background:#ffffff;border:20px solid #ffd43b;border-radius:26px;box-shadow:0 18px 0 rgba(10,20,60,.4);padding-top:56px;color:#2b2f77}
+.a{display:inline-block;background:#ff5d6c;color:#fff;font-size:44px;padding:6px 34px;border-radius:40px}.h{font-size:${fs_}px;line-height:1.0;margin-top:20px}#caption-word{display:none}</style><div class=s><div class=a>NEW VIDEO</div><div class=h>${T}</div></div>`);
+await p.goto('file://'+D+'/proj/index.html');await p.waitForFunction('window.__ready');await p.evaluate(t=>{window.__renderAt(+t);document.getElementById('caption-word').style.opacity=0},t0);await p.screenshot({path:D+'/one_story.png'});
+await p.goto('file://'+D+'/story.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:O});await b.close()})()
