@@ -5,11 +5,12 @@ SHOTS = []
 HYW = {w: (.60 + .53 + .055 + HY) * k['h'] for w, k in CAST.items()}
 def S(ph, st, eye, look, fov=32, push=.12, zoom=3, roll=0, focus=None, dof=7, fx=(), shake=1.0, jolt=False, whip=0, lead=.05, wide=False):
     """One idea, one phrase, one camera. Every shot creeps in by `push` and narrows by `zoom` degrees."""
-    def d(f): SHOTS.append(dict(ph=ph, set=st, eye=np.array(eye, float), look=np.array(look, float), fov=fov, push=push, zoom=zoom, roll=roll, focus=focus, dof=dof, fx=fx, f=f, shake=shake, jolt=jolt, whip=whip, lead=lead, wide=wide)); return f
+    def d(f): SHOTS.append(dict(ph=ph, set=st, eye=np.array(eye, float), look=np.array(look, float), fov=fov, push=push, zoom=zoom, roll=roll, focus=focus, dof=dof, fx=fx, f=f, shake=shake, jolt=jolt, whip=whip, lead=lead, wide=wide, face=isinstance(look, FL))); return f
     return d
+class FL(tuple): pass # a look point at the centre of a head: focus goes to the face plane, not the skull
 def F(who, x, z, yaw=0, dist=1.7, ang=0, h=.03, y=0, dy=-.10):
     """Eye and look for a face shot: ang degrees off the facing direction."""
-    a = np.radians(yaw + ang); hy = HYW[who] + y; return (x + dist * np.sin(a), hy + h, z + dist * np.cos(a)), (x, hy + dy, z)
+    dist = dist * 1.27 if dist > 1.1 else dist; a = np.radians(yaw + ang); hy = HYW[who] + y; return (x + dist * np.sin(a), hy + h, z + dist * np.cos(a)), FL((x, hy + dy, z))
 def ease(u): u = np.clip(u, 0, 1); return u * u * (3 - 2 * u)
 def ramp(t, a, b): return float(ease((t - a) / max(b - a, 1e-6)))
 def settle(t, d=.35): return 0 if t < 0 else float(np.exp(-t / d * 2.2) * np.cos(t * 22))
@@ -21,16 +22,16 @@ from geo import S as S_
 def solve(who, q, p, lean, coat):
     p = np.array(p); f = lambda a: ((_hand(who, q, a, lean, coat)[:3, 3] - p) ** 2).sum() * 60 + 1e-5 * (max(0, abs(a[1] - 6) - 10) ** 2 + max(0, -a[2]) ** 2 * 60 + max(0, a[2] - 135) ** 2 * 9 + max(0, a[0] - 165) ** 2); return tuple(min((minimize(f, s, method='Nelder-Mead', options=dict(maxiter=170, xatol=.3, fatol=1e-5)) for s in ((40, 6, 50), (90, 6, 40), (20, 10, 95))), key=lambda r: r.fun).x)
 class Ctx:
-    def __init__(s, t, T0, dur): s.t = t; s.at = T0; s.dur = dur; s.inst = []; s.lights = []; s.glows = []
+    def __init__(s, t, T0, dur): s.t = t; s.at = T0; s.dur = dur; s.inst = []; s.lights = []; s.glows = []; s.J = {}
     def add(s, items, M=None): M = np.eye(4) if M is None else M; s.inst += [(m, k, M if X is None else M @ X) for m, k, X in items]; return s
     def p(s, who, x=0, z=0, yaw=0, y=0, M=None, RR=None, RL=None, **k):
         M = T(x, y, z) @ RY(yaw) if M is None else M; I = np.linalg.inv(M); ln = k.get('lean', (0, 0, 0)); g = s.at + s.t + {'kid': 0, 'theo': 1.1, 'collector': 1.9, 'mom': .6, 'bell': 2.2, 'baker': 1.5}[who]
         for q, r, n in ((1, RL, 'aL'), (-1, RR, 'aR')):
             if r is not None: a = tuple(round(float(v), 3) for v in (I @ np.array([*r, 1.]))[:3]); k[n] = solve(who, q, a, tuple(ln), k.get('coat', True))
-        b = g % 2.7; k.setdefault('blink', 1.0 if b < .11 else .5 if b < .15 else 0); k.setdefault('breath', np.sin(g * 1.9)); h = k.get('head', (0, 0, 0)); k['head'] = (h[0] + 1.3 * np.sin(g * .8), h[1] + .8 * np.sin(g * 1.1 + 1), h[2] + .7 * np.sin(g * .6 + 2)); o, J = person(who, M, **k); s.inst += o; return J
-    def jar(s, x, y, z, sc=1., glow=1., lid=True, M=None, li=1.): o, l = jar(T(x, y, z) if M is None else M, sc, glow, lid, phase=(s.at + s.t) * 1.6); s.inst += o; s.lights += [(*q[:4], *(np.array(q[4:7]) * li), 0) for q in l]; return s
+        b = g % 2.7; k.setdefault('blink', 1.0 if b < .11 else .5 if b < .15 else 0); k.setdefault('breath', np.sin(g * 1.9)); h = k.get('head', (0, 0, 0)); k['head'] = (h[0] + 1.3 * np.sin(g * .8), h[1] + .8 * np.sin(g * 1.1 + 1), h[2] + .7 * np.sin(g * .6 + 2)); o, J = person(who, M, **k); s.inst += o; s.J[who] = J; return J
+    def jar(s, x, y, z, sc=1., glow=1., lid=True, M=None, li=.42): o, l = jar(T(x, y, z) if M is None else M, sc, glow, lid, phase=(s.at + s.t) * 1.6); s.inst += o; s.lights += [(*q[:4], *(np.array(q[4:7]) * li), 0) for q in l]; return s
     def light(s, p, rad, c, i=1): s.lights.append((*p, rad, *(np.array(c) * i), 0)); return s
-    def gold(s, p, i=.4, rad=2.5): return s.light(p, rad, (1., .47, .10), i)
+    def gold(s, p, i=.4, rad=2.5): return s.light(p, rad, (1., .62, .30), i * .30) # warm glow without dyeing the skin
     def wisp(s, pts, n=46, w=.03, k=1.0, sp=.8, r=.011, upto=1.0):
         """A sound: a ribbon of gold motes running along a path."""
         q = np.array(pts, float); g = s.at + s.t; L = len(q) - 1

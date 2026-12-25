@@ -83,7 +83,7 @@ def dock(m='night'):
     for x in (-1.78, 1.78): s.add(prism(((-1.6, 0), (1.6, 0), (0, .92)), .05), w, M @ T(x, 2.68, -1.65) @ RY(90))
     put(s, door(c='#3f4a56'), M @ T(-.95, 0, .02)); put(s, window(1.3, 1.1, 0), M @ T(.75, 1.45, .0)); s.add(rbox(1.24, 1.04, .02, .002), mat('#201408', emit=tuple(np.array(GOLD) * (.55 if m != 'dawn' else .25))), M @ T(.75, 1.45, .022)) # the only gold in town
     put(s, [(a, b, None) for a, b, _ in sign('SOUNDS KEPT', 1.7, .30, '#2f3742', '#e6e4de')], M @ T(0, 2.40, .03)); s.light(pos(M, .75, 1.45, .75), 5, (1., .47, .10), 1.6 if m != 'dawn' else .5)
-    for z in (-1.5, -13.4): put(s, lamp(2.0 if m != 'dawn' else .3), T(-1.05, 0, z)); s.light((-.9, 2.95, z), 7, (.62, .74, .92), 2.0 if m != 'dawn' else .3)
+    for z in (-1.5, -11.6): put(s, lamp(2.0 if m != 'dawn' else .3), T(-1.05, 0, z)); s.light((-.9, 2.95, z), 7, (.62, .74, .92), 2.0 if m != 'dawn' else .3)
     e = mat('#1c2533' if m != 'dawn' else '#5d6b80', rough=1); [s.add(rbox(w_, h, 2, .1), e, T(x, h / 2 - .6, -48)) for x, w_, h in ((-24, 14, 5), (-9, 12, 3.4), (4, 14, 4.4), (19, 16, 6))]
     s.bounds = ((-3, -.5, -15), (5.4, 4, 4)); s.cell = .7; return s
 def room(name, w, d, h, wall, floor, key=(.55, .56, .60), amb=.12, front=False, kd=(-.35, -.85, -.50), base=True):
@@ -122,7 +122,7 @@ def table(w, d, h, c='#8b8178'): m = wood(c, '#6a625b', 6); return [(rbox(w, .06
 def flat(): # kitchen
     s = room('flat', 5.4, 4.6, 2.9, mat('#a9b6bd', rgb2='#9aa8b0', pat='plaster', ps=3, rough=.9), wood('#857b70', '#665d55', 5)); c = mat('#e0dfd9', rough=.5, coat=.2); s.add(rbox(2.6, .86, .62, .02), c, T(-1.3, .43, -1.96)); s.add(rbox(2.66, .05, .68, .012), mat('#5f6872', rough=.25, pat='marble', ps=2, rgb2='#7b8590', coat=.5), T(-1.3, .885, -1.95))
     for x in (-2.25, -1.6, -.35): s.add(rbox(.58, .66, .02, .012), mat('#cdd3d5', rough=.5), T(x, .42, -1.645)); s.add(cyl(.01, .14, 10), mat('#a9aeb6', metal=1, rough=.3), T(x + .2, .66, -1.62))
-    s.add(rbox(.64, .72, .03, .02), mat('#3a414b', rough=.25, coat=.6), T(-.98, .44, -1.64)); [s.add(cyl(.10, .014, 24), mat('#1d2127', rough=.5), T(x, .915, -1.95)) for x in (-1.13, -.83)]; put(s, window(1.2, 1.1, .9), T(-1.3, 1.75, -2.27)); put(s, clock(), T(.55, 2.0, -2.26)); put(s, table(1.3, .8, .76), T(1.2, 0, .1)); put(s, [(a, b, None) for a, b, _ in sheet('cal', .30)], T(1.35, 1.65, -2.285))
+    s.add(rbox(.64, .72, .03, .02), mat('#3a414b', rough=.25, coat=.6), T(-.98, .44, -1.64)); [s.add(cyl(.10, .014, 24), mat('#1d2127', rough=.5), T(x, .915, -1.95)) for x in (-1.13, -.83)]; put(s, window(1.2, 1.1, .9), T(-1.3, 1.75, -2.27)); put(s, clock(), T(.55, 2.0, -2.26)); put(s, table(1.3, .8, .76), T(1.2, 0, .1)); put(s, sheet('cal', .30), T(1.35, 1.65, -2.285))
     for x, r in ((.45, 90), (1.95, -90)): m = wood('#6f7a84', '#59636c', 8); s.add(rbox(.40, .05, .40, .015), m, T(x, .45, .1)); s.add(rbox(.05, .5, .40, .015), m, T(x + (-.19 if r > 0 else .19), .72, .1)); [s.add(rbox(.045, .44, .045, .01), m, T(x + a, .22, .1 + b)) for a in (-.16, .16) for b in (-.16, .16)]
     s.light((-1.3, 1.8, -1.6), 4, (.55, .68, .90), .8); s.light((1.2, 2.3, .4), 5, (.95, .95, 1.0), .9); return s
 @lru_cache(None)
@@ -154,7 +154,7 @@ def office(hero=True):
     for i, (x, y) in enumerate(SHELF):
         if i == 18: continue
         put(s, jarlite(T(x + .03 * np.sin(i * 5), y, -2.42) @ RY(i * 40), .42 + .30 * ((i * 7) % 5) / 4, .98))
-    s.add(rbox(3.4, .92, .55, .03), w, T(0, .46, -.95)); s.add(rbox(3.55, .07, .70, .02), wood('#6d6761', '#4c4843', 5, rough=.25), T(0, .955, -.95)); put(s, sign('TO TAKE ONE,\nLEAVE ONE.', 1.05, .52, '#dcdcd6', '#2e343e'), T(-1.85, 1.75, 2.69) @ RY(180)); put(s, sign('TO TAKE ONE,\nLEAVE ONE.', .62, .32, '#dcdcd6', '#2e343e'), T(-1.05, .52, -.67))
+    s.add(rbox(3.4, .92, .55, .03), w, T(0, .46, -.95)); s.add(rbox(3.55, .07, .70, .02), wood('#6d6761', '#4c4843', 5, rough=.25), T(0, .955, -.95)); put(s, sign('TO TAKE ONE,\nLEAVE ONE.', .70, .44, '#dcdcd6', '#2e343e'), T(-1.85, 1.75, 2.69) @ RY(180)); put(s, sign('TO TAKE ONE,\nLEAVE ONE.', .62, .32, '#dcdcd6', '#2e343e'), T(-1.05, .52, -.67))
     for x, y in ((-1.6, 1.4), (-.5, 2.3), (.6, 1.4), (1.7, 2.3)): s.light((x, y, -1.95), 4.5, (1., .47, .10), .85)
     s.light((0, 2.9, .9), 6, (.58, .72, 1.0), 1.7); s.light((1.6, 2.2, 1.9), 4, (.5, .64, .95), .8); return s
 def piano(): b = mat('#3a4152', rough=.2, coat=.8, spec=.7); o = [(rbox(1.5, 1.15, .42, .025), b, T(0, .575, -.1)), (rbox(1.46, .10, .34, .02), b, T(0, .68, .24)), (rbox(1.54, .05, .5, .015), b, T(0, 1.17, -.08))] + [(rbox(.09, .66, .09, .02), b, T(x * .68, .33, .34)) for x in (-1, 1)]; wk, bk = mat('#f3f2ee', rough=.2, coat=.7), mat('#15171c', rough=.25, coat=.7); return o + [(rbox(.044, .022, .20, .004), wk, T(-.66 + i * .0457, .742, .285)) for i in range(29)] + [(rbox(.024, .026, .12, .005), bk, T(-.637 + i * .0457, .762, .25)) for i in range(28) if i % 7 not in (2, 6)]
