@@ -534,7 +534,7 @@ export void transparent(const uniform Scene *uniform s, uniform int n, const uni
           float br = col[c * 3], bgc = col[c * 3 + 1], bb = col[c * 3 + 2];
           if (kind == 1) {
             float fr = 0.06f + 1.3f * spow(1 - nv, 2.4f);
-            float ox = dt(N, v3(s->R[0], s->R[1], s->R[2])), oy = dt(N, v3(s->U[0], s->U[1], s->U[2])); float sc = 0.035f * s->fy * H / max(k, 0.3f) * spow(1 - nv, 1.5f);
+            float ox = dt(N, v3(s->R[0], s->R[1], s->R[2])), oy = dt(N, v3(s->U[0], s->U[1], s->U[2])); float sc = 0.035f * s->fy * H / max(k, 0.3f) * spow(1 - nv, 1.5f) * s->mat[mm + 14]; // alpha 0 = thin lens, no bending
             int u = clamp((int)(i - ox * sc), 0, W - 1), v = clamp((int)(j + oy * sc), 0, H - 1);
             #pragma ignore warning(perf)
             float tr = mixf(br, bg[(v * W + u) * 3], 0.35f), tg = mixf(bgc, bg[(v * W + u) * 3 + 1], 0.35f), tb = mixf(bb, bg[(v * W + u) * 3 + 2], 0.35f);

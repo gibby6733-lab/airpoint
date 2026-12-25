@@ -204,7 +204,7 @@ def person(who, M=None, expr='neutral', blink=0, talk=0, look=(0, 0), tears=0, h
     o.append((hair(c['hair']), mat(c['hc'], rgb2=c['hc2'], rough=.42, spec=.55, pat='hair', ps=22, pa=.42, coat=.16), HD))
     if c.get('glasses'):
         gm = mat(c['glasses'], metal=1, rough=.22); r = .066
-        for q in (1, -1): o += [(torus(r, .0065, 40, 8), gm, HD @ T(q * .0845, -.012, HZ + .034) @ RX(90)), (cyl(r - .003, .003, 32, .001), mat('#f7fbff', kind=1, rough=.05, spec=.6), HD @ T(q * .0845, -.012, HZ + .034) @ RX(90)), (tube([(q * .150, .0, HZ + .034), (q * (HX + .022), .006, HZ - .03), (q * (HX + .026), .006, .0)], .0055, 8), gm, HD)]
+        for q in (1, -1): o += [(torus(r, .0065, 40, 8), gm, HD @ T(q * .0845, -.012, HZ + .034) @ RX(90)), (cyl(r - .003, .003, 32, .001), mat('#f7fbff', kind=1, rough=.05, spec=.6, alpha=0), HD @ T(q * .0845, -.012, HZ + .034) @ RX(90)), (tube([(q * .150, .0, HZ + .034), (q * (HX + .022), .006, HZ - .03), (q * (HX + .026), .006, .0)], .0055, 8), gm, HD)]
         o.append((tube([(-.02, .0, HZ + .036), (0, .010, HZ + .042), (.02, .0, HZ + .036)], .0055, 8), gm, HD))
     if c.get('hat'):
         hm = mat('#f6f2ea', rough=.85, pat='wool', ps=80, rgb2='#dcd6ca'); H = HD @ T(0, HY + .028, -.012) @ RX(-5); o.append((cyl(.212, .10, 40, .012), hm, H)); o += [(ball(.105, .085, .105, 20), hm, H @ T(.135 * np.cos(a), .098, .135 * np.sin(a))) for a in np.arange(7) * 2 * np.pi / 7] + [(ball(.17, .10, .17), hm, H @ T(0, .125, 0))]
