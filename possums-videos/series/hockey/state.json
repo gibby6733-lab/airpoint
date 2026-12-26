@@ -1,14 +1,15 @@
 {
- "after_day": 5,
- "fund_dollars": 116,
- "record": "2-3",
- "next_opponent": "Iron Lake Walruses (rematch, beat us Day 1)",
+ "after_day": 6,
+ "fund_dollars": 96,
+ "record": "3-3",
+ "next_opponent": "Birchwood Badgers (2-4, have a real zamboni)",
  "upgrades_owned": [
   "1 hockey stick (retired \u2014 now a spare)",
   "A stick for everyone, Gerald included (Day 2, $40)",
   "Stopping lessons for Slick (Day 3, $30) \u2014 he can stop now, maybe too well",
   "Real nets (Day 4, $80) \u2014 laundry baskets retired, one is Javi's fry basket",
-  "goalie pads"
+  "goalie pads",
+  "locker room (a tent)"
  ],
  "stadium": {
   "ice": "frozen pond, THIN ICE sign, ice-fishing hole",
@@ -19,7 +20,7 @@
   "extras": "cabin, snowman in a team toque, 2 fans with hot chocolate"
  },
  "upgrade_prices": {
-  "locker_room": 90,
+  "skate_sharpening": 40,
   "team_bus": 120,
   "boards": 150,
   "zamboni": 250,
@@ -82,7 +83,14 @@
    "day": 5,
    "result": "L 2-3 vs Frostvale Foxes (home)",
    "likes_from_day4": 100,
-   "winning_comment": "goalie pads (Collin, 5 likes)"
+   "winning_comment": "goalie pads (Collin, 5 likes)",
+   "likes": 70
+  },
+  {
+   "day": 6,
+   "result": "W 3-1 vs Iron Lake Walruses (home rematch)",
+   "likes_from_day5": 70,
+   "winning_comment": "locker room (\u2022Ducky!, only upgrade asked)"
   }
  ],
  "next": "Frostvale Foxes (lost 3 straight, mad about it)",
@@ -99,7 +107,11 @@
   "Otters belly-slide",
   "Gerald turned on us (own goal in a fox scarf) - is he a Fox now?",
   "Cam the enforcer just stares",
-  "Jaxon the goose mascot"
+  "Jaxon the goose mascot",
+  "Real farm team (barn + cow)",
+  "Locker room is a tent",
+  "Lum: 1 down, 8 to go",
+  "Gerald redeemed (dropped the fox scarf)"
  ],
  "fans_on_team": [
   {
@@ -143,8 +155,8 @@
    "name": "\u2022Ducky!",
    "role": "goalie",
    "joined_day": 3,
-   "note": "played the 3rd period Day 3, stopped everything",
-   "status": "alumni"
+   "note": "came back Day 6, plays 1st period",
+   "status": "active"
   },
   {
    "name": "maddex",
@@ -176,7 +188,7 @@
    "role": "defense",
    "joined_day": 4,
    "note": "his \"Defense nets\" comment won Day 4",
-   "status": "active"
+   "status": "alumni"
   },
   {
    "name": "ArthurG43",
@@ -196,7 +208,7 @@
    "num": 71,
    "joined_day": 4,
    "note": "scored the winner Day 4",
-   "status": "active"
+   "status": "alumni"
   },
   {
    "name": "MrChance23",
@@ -254,18 +266,44 @@
    "name": "Ryan Pitzl",
    "pos": "assistant coach",
    "added_day": 5,
-   "status": "active"
+   "status": "alumni"
   },
   {
    "name": "Garrett Lehuta",
    "pos": "gear manager",
    "added_day": 5,
-   "status": "active"
+   "status": "alumni"
   },
   {
    "name": "Jaxon",
    "pos": "mascot (asked since Day 1)",
    "added_day": 5,
+   "status": "active"
+  },
+  {
+   "name": "Mason",
+   "pos": "any (\"I don't care who I am\")",
+   "added_day": 6,
+   "status": "active"
+  },
+  {
+   "name": "Lum",
+   "pos": "forward",
+   "num": 9,
+   "added_day": 6,
+   "status": "active",
+   "note": "claims 9 goals a game; scored 1 (1 down 8 to go)"
+  },
+  {
+   "name": "ri_theguy5",
+   "pos": "PA announcer",
+   "added_day": 6,
+   "status": "active"
+  },
+  {
+   "name": "guy that loves jesus",
+   "pos": "skills coach",
+   "added_day": 6,
    "status": "active"
   }
  ],
@@ -277,6 +315,10 @@
   {
    "name": "peter roy",
    "added_day": 5
+  },
+  {
+   "name": "TRIPLE B",
+   "added_day": 6
   }
  ],
  "rules": [
@@ -296,11 +338,6 @@
    "name": "Finny dris",
    "role": "wing",
    "note": "99 speed 0 shooting"
-  },
-  {
-   "name": "Lum",
-   "role": "forward",
-   "note": "score 9 a game"
   },
   {
    "name": "28",
@@ -351,20 +388,8 @@
    "role": "goalie"
   },
   {
-   "name": "\u2022Ducky!",
-   "role": "goalie (alumni)"
-  },
-  {
-   "name": "guy that loves jesus",
-   "role": "skills coach (asked Day 3+)"
-  },
-  {
    "name": "Coleman",
    "role": "head/assistant coach"
-  },
-  {
-   "name": "ri_theguy5",
-   "role": "PA announcer"
   },
   {
    "name": "Nogifer",
@@ -381,6 +406,36 @@
   {
    "name": "_simply.coop",
    "role": "other team's star (joke)"
+  },
+  {
+   "name": "Landon",
+   "role": "center",
+   "num": 5
+  },
+  {
+   "name": "Raine Wolf",
+   "role": "speedy forward",
+   "num": 96
+  },
+  {
+   "name": "Jaiden Greathouse",
+   "role": "wing"
+  },
+  {
+   "name": "Callaway",
+   "role": "defense"
+  },
+  {
+   "name": "HABS fan",
+   "role": "defence"
+  },
+  {
+   "name": ". 2",
+   "role": "defense"
+  },
+  {
+   "name": "quinn",
+   "role": "ebug (emergency backup goalie)"
   }
  ]
 }

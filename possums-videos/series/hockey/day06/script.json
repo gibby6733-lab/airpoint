@@ -1,0 +1,302 @@
+{
+ "episode": 6,
+ "sport": "hockey",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day six. Revenge game against the Walruses.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "Seventy likes. Seventy dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Ducky said all we can afford is a locker room. Ninety bucks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@locker"
+    ],
+    [
+     "spend",
+     "@bucks"
+    ]
+   ]
+  },
+  {
+   "scene": "locker",
+   "text": "It's a tent. And Gerald was already sleeping inside.",
+   "sfx": [
+    [
+     "whoosh",
+     "@tent"
+    ],
+    [
+     "boing",
+     "@gerald"
+    ]
+   ]
+  },
+  {
+   "scene": "farm",
+   "text": "Carson asked what the farm team is. It's a real farm.",
+   "sfx": [
+    [
+     "pop",
+     "@carson"
+    ],
+    [
+     "ding",
+     "@real"
+    ]
+   ]
+  },
+  {
+   "scene": "roster",
+   "text": "Michael and Collin rest up. Mason and Lum are in. Lum says he scores nine a game.",
+   "sfx": [
+    [
+     "whoosh",
+     "@rest"
+    ],
+    [
+     "pop",
+     "@mason"
+    ],
+    [
+     "pop",
+     "@lum"
+    ],
+    [
+     "stamp",
+     "@nine"
+    ]
+   ]
+  },
+  {
+   "scene": "staff",
+   "text": "Ri the guy is our PA announcer. And after four days of asking, we hired a skills coach.",
+   "sfx": [
+    [
+     "pop",
+     "@announcer"
+    ],
+    [
+     "ding",
+     "@skills"
+    ]
+   ]
+  },
+  {
+   "scene": "crowd",
+   "text": "And Triple B finally made the crowd.",
+   "sfx": [
+    [
+     "crowd",
+     "@crowd"
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game six. The Iron Lake Walruses, again.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ]
+  },
+  {
+   "scene": "ducky",
+   "text": "Ducky plays the first period. Zero goals!",
+   "sfx": [
+    [
+     "bonk",
+     "@period"
+    ],
+    [
+     "crowd",
+     "@goals"
+    ]
+   ]
+  },
+  {
+   "scene": "cam",
+   "text": "Cam stares down a walrus. The walrus stares back. Cam leaves.",
+   "sfx": [
+    [
+     "stamp",
+     "@stares"
+    ],
+    [
+     "stamp",
+     "@back"
+    ],
+    [
+     "whoosh",
+     "@leaves"
+    ]
+   ]
+  },
+  {
+   "scene": "lum",
+   "text": "Lum scores! One down, eight to go.",
+   "sfx": [
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "crowd",
+     "@scores"
+    ]
+   ]
+  },
+  {
+   "scene": "walgoal",
+   "text": "The Walruses tie it with a slap shot.",
+   "sfx": [
+    [
+     "kick",
+     "@slap"
+    ],
+    [
+     "horn",
+     "@shot"
+    ]
+   ]
+  },
+  {
+   "scene": "mason",
+   "text": "Mason doesn't care who he is. He scores anyway!",
+   "sfx": [
+    [
+     "whoosh",
+     "@he"
+    ],
+    [
+     "horn",
+     "@anyway"
+    ],
+    [
+     "crowd",
+     "@anyway"
+    ]
+   ]
+  },
+  {
+   "scene": "gerald",
+   "text": "Empty net. Gerald steals the puck, drops the fox scarf, and scores for us!",
+   "sfx": [
+    [
+     "boing",
+     "@gerald"
+    ],
+    [
+     "whoosh",
+     "@drops"
+    ],
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "crowd",
+     "@scores"
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Revenge! Three and three.",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Next, the Birchwood Badgers. They have a real zamboni.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@zamboni"
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "Ninety six bucks. Most liked comment picks: skate sharpening, a team bus, boards, or a zamboni.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@sharpening"
+    ],
+    [
+     "pop",
+     "@bus"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  }
+ ]
+}

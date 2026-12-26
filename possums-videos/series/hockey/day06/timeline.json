@@ -1,0 +1,1329 @@
+{
+ "duration": 66.546,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day six. Revenge game against the Walruses.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ],
+   "start": 0.35,
+   "end": 3.123,
+   "words": [
+    {
+     "w": "Day",
+     "s": 0.35
+    },
+    {
+     "w": "six.",
+     "s": 0.602
+    },
+    {
+     "w": "Revenge",
+     "s": 1.005
+    },
+    {
+     "w": "game",
+     "s": 1.459
+    },
+    {
+     "w": "against",
+     "s": 1.762
+    },
+    {
+     "w": "the",
+     "s": 2.215
+    },
+    {
+     "w": "Walruses.",
+     "s": 2.467
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     0.35
+    ],
+    [
+     "stamp",
+     0.489
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "Seventy likes. Seventy dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ],
+   "start": 3.343,
+   "end": 5.241,
+   "words": [
+    {
+     "w": "Seventy",
+     "s": 3.343
+    },
+    {
+     "w": "likes.",
+     "s": 3.77
+    },
+    {
+     "w": "Seventy",
+     "s": 4.244
+    },
+    {
+     "w": "dollars.",
+     "s": 4.671
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     3.343
+    ],
+    [
+     "cash",
+     4.671
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Ducky said all we can afford is a locker room. Ninety bucks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@locker"
+    ],
+    [
+     "spend",
+     "@bucks"
+    ]
+   ],
+   "start": 5.461,
+   "end": 8.98,
+   "words": [
+    {
+     "w": "Ducky",
+     "s": 5.461
+    },
+    {
+     "w": "said",
+     "s": 5.781
+    },
+    {
+     "w": "all",
+     "s": 6.055
+    },
+    {
+     "w": "we",
+     "s": 6.283
+    },
+    {
+     "w": "can",
+     "s": 6.466
+    },
+    {
+     "w": "afford",
+     "s": 6.695
+    },
+    {
+     "w": "is",
+     "s": 7.06
+    },
+    {
+     "w": "a",
+     "s": 7.243
+    },
+    {
+     "w": "locker",
+     "s": 7.38
+    },
+    {
+     "w": "room.",
+     "s": 7.746
+    },
+    {
+     "w": "Ninety",
+     "s": 8.157
+    },
+    {
+     "w": "bucks.",
+     "s": 8.523
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     5.461
+    ],
+    [
+     "ding",
+     7.38
+    ],
+    [
+     "spend",
+     8.523
+    ]
+   ]
+  },
+  {
+   "scene": "locker",
+   "text": "It's a tent. And Gerald was already sleeping inside.",
+   "sfx": [
+    [
+     "whoosh",
+     "@tent"
+    ],
+    [
+     "boing",
+     "@gerald"
+    ]
+   ],
+   "start": 9.2,
+   "end": 12.25,
+   "words": [
+    {
+     "w": "It's",
+     "s": 9.2
+    },
+    {
+     "w": "a",
+     "s": 9.434
+    },
+    {
+     "w": "tent.",
+     "s": 9.575
+    },
+    {
+     "w": "And",
+     "s": 9.997
+    },
+    {
+     "w": "Gerald",
+     "s": 10.232
+    },
+    {
+     "w": "was",
+     "s": 10.607
+    },
+    {
+     "w": "already",
+     "s": 10.842
+    },
+    {
+     "w": "sleeping",
+     "s": 11.264
+    },
+    {
+     "w": "inside.",
+     "s": 11.734
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     9.575
+    ],
+    [
+     "boing",
+     10.232
+    ]
+   ]
+  },
+  {
+   "scene": "farm",
+   "text": "Carson asked what the farm team is. It's a real farm.",
+   "sfx": [
+    [
+     "pop",
+     "@carson"
+    ],
+    [
+     "ding",
+     "@real"
+    ]
+   ],
+   "start": 12.47,
+   "end": 15.795,
+   "words": [
+    {
+     "w": "Carson",
+     "s": 12.47
+    },
+    {
+     "w": "asked",
+     "s": 12.861
+    },
+    {
+     "w": "what",
+     "s": 13.203
+    },
+    {
+     "w": "the",
+     "s": 13.497
+    },
+    {
+     "w": "farm",
+     "s": 13.741
+    },
+    {
+     "w": "team",
+     "s": 14.035
+    },
+    {
+     "w": "is.",
+     "s": 14.328
+    },
+    {
+     "w": "It's",
+     "s": 14.671
+    },
+    {
+     "w": "a",
+     "s": 14.915
+    },
+    {
+     "w": "real",
+     "s": 15.062
+    },
+    {
+     "w": "farm.",
+     "s": 15.355
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     12.47
+    ],
+    [
+     "ding",
+     15.062
+    ]
+   ]
+  },
+  {
+   "scene": "roster",
+   "text": "Michael and Collin rest up. Mason and Lum are in. Lum says he scores nine a game.",
+   "sfx": [
+    [
+     "whoosh",
+     "@rest"
+    ],
+    [
+     "pop",
+     "@mason"
+    ],
+    [
+     "pop",
+     "@lum"
+    ],
+    [
+     "stamp",
+     "@nine"
+    ]
+   ],
+   "start": 16.015,
+   "end": 21.19,
+   "words": [
+    {
+     "w": "Michael",
+     "s": 16.015
+    },
+    {
+     "w": "and",
+     "s": 16.459
+    },
+    {
+     "w": "Collin",
+     "s": 16.705
+    },
+    {
+     "w": "rest",
+     "s": 17.1
+    },
+    {
+     "w": "up.",
+     "s": 17.395
+    },
+    {
+     "w": "Mason",
+     "s": 17.74
+    },
+    {
+     "w": "and",
+     "s": 18.085
+    },
+    {
+     "w": "Lum",
+     "s": 18.332
+    },
+    {
+     "w": "are",
+     "s": 18.578
+    },
+    {
+     "w": "in.",
+     "s": 18.824
+    },
+    {
+     "w": "Lum",
+     "s": 19.169
+    },
+    {
+     "w": "says",
+     "s": 19.416
+    },
+    {
+     "w": "he",
+     "s": 19.711
+    },
+    {
+     "w": "scores",
+     "s": 19.908
+    },
+    {
+     "w": "nine",
+     "s": 20.303
+    },
+    {
+     "w": "a",
+     "s": 20.598
+    },
+    {
+     "w": "game.",
+     "s": 20.746
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     17.1
+    ],
+    [
+     "pop",
+     17.74
+    ],
+    [
+     "pop",
+     18.332
+    ],
+    [
+     "stamp",
+     20.303
+    ]
+   ]
+  },
+  {
+   "scene": "staff",
+   "text": "Ri the guy is our PA announcer. And after four days of asking, we hired a skills coach.",
+   "sfx": [
+    [
+     "pop",
+     "@announcer"
+    ],
+    [
+     "ding",
+     "@skills"
+    ]
+   ],
+   "start": 21.41,
+   "end": 27.029,
+   "words": [
+    {
+     "w": "Ri",
+     "s": 21.41
+    },
+    {
+     "w": "the",
+     "s": 21.61
+    },
+    {
+     "w": "guy",
+     "s": 21.861
+    },
+    {
+     "w": "is",
+     "s": 22.112
+    },
+    {
+     "w": "our",
+     "s": 22.313
+    },
+    {
+     "w": "PA",
+     "s": 22.564
+    },
+    {
+     "w": "announcer.",
+     "s": 22.764
+    },
+    {
+     "w": "And",
+     "s": 23.467
+    },
+    {
+     "w": "after",
+     "s": 23.717
+    },
+    {
+     "w": "four",
+     "s": 24.069
+    },
+    {
+     "w": "days",
+     "s": 24.37
+    },
+    {
+     "w": "of",
+     "s": 24.671
+    },
+    {
+     "w": "asking,",
+     "s": 24.871
+    },
+    {
+     "w": "we",
+     "s": 25.423
+    },
+    {
+     "w": "hired",
+     "s": 25.624
+    },
+    {
+     "w": "a",
+     "s": 25.975
+    },
+    {
+     "w": "skills",
+     "s": 26.126
+    },
+    {
+     "w": "coach.",
+     "s": 26.527
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     22.764
+    ],
+    [
+     "ding",
+     26.126
+    ]
+   ]
+  },
+  {
+   "scene": "crowd",
+   "text": "And Triple B finally made the crowd.",
+   "sfx": [
+    [
+     "crowd",
+     "@crowd"
+    ]
+   ],
+   "start": 27.249,
+   "end": 29.401,
+   "words": [
+    {
+     "w": "And",
+     "s": 27.249
+    },
+    {
+     "w": "Triple",
+     "s": 27.483
+    },
+    {
+     "w": "B",
+     "s": 27.857
+    },
+    {
+     "w": "finally",
+     "s": 27.997
+    },
+    {
+     "w": "made",
+     "s": 28.419
+    },
+    {
+     "w": "the",
+     "s": 28.699
+    },
+    {
+     "w": "crowd.",
+     "s": 28.933
+    }
+   ],
+   "sfx_times": [
+    [
+     "crowd",
+     28.933
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game six. The Iron Lake Walruses, again.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ],
+   "start": 29.621,
+   "end": 32.329,
+   "words": [
+    {
+     "w": "Game",
+     "s": 29.621
+    },
+    {
+     "w": "six.",
+     "s": 29.922
+    },
+    {
+     "w": "The",
+     "s": 30.323
+    },
+    {
+     "w": "Iron",
+     "s": 30.574
+    },
+    {
+     "w": "Lake",
+     "s": 30.875
+    },
+    {
+     "w": "Walruses,",
+     "s": 31.175
+    },
+    {
+     "w": "again.",
+     "s": 31.827
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     29.621
+    ],
+    [
+     "crowd",
+     30.433
+    ]
+   ]
+  },
+  {
+   "scene": "ducky",
+   "text": "Ducky plays the first period. Zero goals!",
+   "sfx": [
+    [
+     "bonk",
+     "@period"
+    ],
+    [
+     "crowd",
+     "@goals"
+    ]
+   ],
+   "start": 32.549,
+   "end": 35.217,
+   "words": [
+    {
+     "w": "Ducky",
+     "s": 32.549
+    },
+    {
+     "w": "plays",
+     "s": 32.901
+    },
+    {
+     "w": "the",
+     "s": 33.253
+    },
+    {
+     "w": "first",
+     "s": 33.505
+    },
+    {
+     "w": "period.",
+     "s": 33.858
+    },
+    {
+     "w": "Zero",
+     "s": 34.412
+    },
+    {
+     "w": "goals!",
+     "s": 34.714
+    }
+   ],
+   "sfx_times": [
+    [
+     "bonk",
+     33.858
+    ],
+    [
+     "crowd",
+     34.714
+    ]
+   ]
+  },
+  {
+   "scene": "cam",
+   "text": "Cam stares down a walrus. The walrus stares back. Cam leaves.",
+   "sfx": [
+    [
+     "stamp",
+     "@stares"
+    ],
+    [
+     "stamp",
+     "@back"
+    ],
+    [
+     "whoosh",
+     "@leaves"
+    ]
+   ],
+   "start": 35.437,
+   "end": 39.365,
+   "words": [
+    {
+     "w": "Cam",
+     "s": 35.437
+    },
+    {
+     "w": "stares",
+     "s": 35.686
+    },
+    {
+     "w": "down",
+     "s": 36.084
+    },
+    {
+     "w": "a",
+     "s": 36.382
+    },
+    {
+     "w": "walrus.",
+     "s": 36.531
+    },
+    {
+     "w": "The",
+     "s": 37.078
+    },
+    {
+     "w": "walrus",
+     "s": 37.327
+    },
+    {
+     "w": "stares",
+     "s": 37.725
+    },
+    {
+     "w": "back.",
+     "s": 38.122
+    },
+    {
+     "w": "Cam",
+     "s": 38.57
+    },
+    {
+     "w": "leaves.",
+     "s": 38.818
+    }
+   ],
+   "sfx_times": [
+    [
+     "stamp",
+     35.686
+    ],
+    [
+     "stamp",
+     38.122
+    ],
+    [
+     "whoosh",
+     38.818
+    ]
+   ]
+  },
+  {
+   "scene": "lum",
+   "text": "Lum scores! One down, eight to go.",
+   "sfx": [
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "crowd",
+     "@scores"
+    ]
+   ],
+   "start": 39.585,
+   "end": 41.647,
+   "words": [
+    {
+     "w": "Lum",
+     "s": 39.585
+    },
+    {
+     "w": "scores!",
+     "s": 39.8
+    },
+    {
+     "w": "One",
+     "s": 40.273
+    },
+    {
+     "w": "down,",
+     "s": 40.487
+    },
+    {
+     "w": "eight",
+     "s": 40.874
+    },
+    {
+     "w": "to",
+     "s": 41.174
+    },
+    {
+     "w": "go.",
+     "s": 41.346
+    }
+   ],
+   "sfx_times": [
+    [
+     "horn",
+     39.8
+    ],
+    [
+     "crowd",
+     39.8
+    ]
+   ]
+  },
+  {
+   "scene": "walgoal",
+   "text": "The Walruses tie it with a slap shot.",
+   "sfx": [
+    [
+     "kick",
+     "@slap"
+    ],
+    [
+     "horn",
+     "@shot"
+    ]
+   ],
+   "start": 41.867,
+   "end": 43.805,
+   "words": [
+    {
+     "w": "The",
+     "s": 41.867
+    },
+    {
+     "w": "Walruses",
+     "s": 42.069
+    },
+    {
+     "w": "tie",
+     "s": 42.472
+    },
+    {
+     "w": "it",
+     "s": 42.674
+    },
+    {
+     "w": "with",
+     "s": 42.836
+    },
+    {
+     "w": "a",
+     "s": 43.078
+    },
+    {
+     "w": "slap",
+     "s": 43.199
+    },
+    {
+     "w": "shot.",
+     "s": 43.442
+    }
+   ],
+   "sfx_times": [
+    [
+     "kick",
+     43.199
+    ],
+    [
+     "horn",
+     43.442
+    ]
+   ]
+  },
+  {
+   "scene": "mason",
+   "text": "Mason doesn't care who he is. He scores anyway!",
+   "sfx": [
+    [
+     "whoosh",
+     "@he"
+    ],
+    [
+     "horn",
+     "@anyway"
+    ],
+    [
+     "crowd",
+     "@anyway"
+    ]
+   ],
+   "start": 44.025,
+   "end": 47.034,
+   "words": [
+    {
+     "w": "Mason",
+     "s": 44.025
+    },
+    {
+     "w": "doesn't",
+     "s": 44.376
+    },
+    {
+     "w": "care",
+     "s": 44.777
+    },
+    {
+     "w": "who",
+     "s": 45.078
+    },
+    {
+     "w": "he",
+     "s": 45.329
+    },
+    {
+     "w": "is.",
+     "s": 45.529
+    },
+    {
+     "w": "He",
+     "s": 45.881
+    },
+    {
+     "w": "scores",
+     "s": 46.081
+    },
+    {
+     "w": "anyway!",
+     "s": 46.482
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     45.329
+    ],
+    [
+     "horn",
+     46.482
+    ],
+    [
+     "crowd",
+     46.482
+    ]
+   ]
+  },
+  {
+   "scene": "gerald",
+   "text": "Empty net. Gerald steals the puck, drops the fox scarf, and scores for us!",
+   "sfx": [
+    [
+     "boing",
+     "@gerald"
+    ],
+    [
+     "whoosh",
+     "@drops"
+    ],
+    [
+     "horn",
+     "@scores"
+    ],
+    [
+     "crowd",
+     "@scores"
+    ]
+   ],
+   "start": 47.254,
+   "end": 51.829,
+   "words": [
+    {
+     "w": "Empty",
+     "s": 47.254
+    },
+    {
+     "w": "net.",
+     "s": 47.584
+    },
+    {
+     "w": "Gerald",
+     "s": 47.961
+    },
+    {
+     "w": "steals",
+     "s": 48.339
+    },
+    {
+     "w": "the",
+     "s": 48.716
+    },
+    {
+     "w": "puck,",
+     "s": 48.952
+    },
+    {
+     "w": "drops",
+     "s": 49.376
+    },
+    {
+     "w": "the",
+     "s": 49.707
+    },
+    {
+     "w": "fox",
+     "s": 49.942
+    },
+    {
+     "w": "scarf,",
+     "s": 50.178
+    },
+    {
+     "w": "and",
+     "s": 50.65
+    },
+    {
+     "w": "scores",
+     "s": 50.886
+    },
+    {
+     "w": "for",
+     "s": 51.263
+    },
+    {
+     "w": "us!",
+     "s": 51.499
+    }
+   ],
+   "sfx_times": [
+    [
+     "boing",
+     47.961
+    ],
+    [
+     "whoosh",
+     49.376
+    ],
+    [
+     "horn",
+     50.886
+    ],
+    [
+     "crowd",
+     50.886
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Revenge! Three and three.",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ],
+   "start": 52.049,
+   "end": 53.409,
+   "words": [
+    {
+     "w": "Revenge!",
+     "s": 52.049
+    },
+    {
+     "w": "Three",
+     "s": 52.529
+    },
+    {
+     "w": "and",
+     "s": 52.809
+    },
+    {
+     "w": "three.",
+     "s": 53.009
+    }
+   ],
+   "sfx_times": [
+    [
+     "crowd",
+     52.049
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Next, the Birchwood Badgers. They have a real zamboni.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@zamboni"
+    ]
+   ],
+   "start": 53.629,
+   "end": 56.614,
+   "words": [
+    {
+     "w": "Next,",
+     "s": 53.629
+    },
+    {
+     "w": "the",
+     "s": 54.013
+    },
+    {
+     "w": "Birchwood",
+     "s": 54.226
+    },
+    {
+     "w": "Badgers.",
+     "s": 54.695
+    },
+    {
+     "w": "They",
+     "s": 55.207
+    },
+    {
+     "w": "have",
+     "s": 55.463
+    },
+    {
+     "w": "a",
+     "s": 55.719
+    },
+    {
+     "w": "real",
+     "s": 55.847
+    },
+    {
+     "w": "zamboni.",
+     "s": 56.103
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     53.629
+    ],
+    [
+     "stamp",
+     56.103
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "Ninety six bucks. Most liked comment picks: skate sharpening, a team bus, boards, or a zamboni.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@sharpening"
+    ],
+    [
+     "pop",
+     "@bus"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ]
+   ],
+   "start": 56.834,
+   "end": 62.826,
+   "words": [
+    {
+     "w": "Ninety",
+     "s": 56.834
+    },
+    {
+     "w": "six",
+     "s": 57.23
+    },
+    {
+     "w": "bucks.",
+     "s": 57.478
+    },
+    {
+     "w": "Most",
+     "s": 57.973
+    },
+    {
+     "w": "liked",
+     "s": 58.27
+    },
+    {
+     "w": "comment",
+     "s": 58.617
+    },
+    {
+     "w": "picks:",
+     "s": 59.063
+    },
+    {
+     "w": "skate",
+     "s": 59.409
+    },
+    {
+     "w": "sharpening,",
+     "s": 59.756
+    },
+    {
+     "w": "a",
+     "s": 60.499
+    },
+    {
+     "w": "team",
+     "s": 60.647
+    },
+    {
+     "w": "bus,",
+     "s": 60.944
+    },
+    {
+     "w": "boards,",
+     "s": 61.341
+    },
+    {
+     "w": "or",
+     "s": 61.885
+    },
+    {
+     "w": "a",
+     "s": 62.083
+    },
+    {
+     "w": "zamboni.",
+     "s": 62.232
+    }
+   ],
+   "sfx_times": [
+    [
+     "cash",
+     57.433
+    ],
+    [
+     "pop",
+     59.756
+    ],
+    [
+     "pop",
+     60.944
+    ],
+    [
+     "pop",
+     61.341
+    ],
+    [
+     "pop",
+     62.232
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ],
+   "start": 63.046,
+   "end": 65.046,
+   "words": [
+    {
+     "w": "Comment",
+     "s": 63.046
+    },
+    {
+     "w": "your",
+     "s": 63.413
+    },
+    {
+     "w": "position",
+     "s": 63.658
+    },
+    {
+     "w": "to",
+     "s": 64.067
+    },
+    {
+     "w": "join",
+     "s": 64.23
+    },
+    {
+     "w": "the",
+     "s": 64.475
+    },
+    {
+     "w": "team.",
+     "s": 64.679
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     63.046
+    ]
+   ]
+  }
+ ]
+}

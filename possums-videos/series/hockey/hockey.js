@@ -326,7 +326,7 @@ function drawEnv(t, o = {}) {
   ctx.save(); ctx.translate(540 + px(.8), 0); for (const [x, s] of ENV.near) if (Math.abs(x + 200) > 520) hpine(x, 760, s); ctx.restore();
   ctx.save(); ctx.translate(540 + px(.7), 40); ctx.scale(1.08, 1.08);
   // named fans (in front of the near trees) from the comments ("can I be a fan"): window.FANS = ['name', ...]; they watch from the snowbank with a name sign
-  const FSL = [250, -560, 400, -700, 550, -850, 700, -1000, 850, 1000];
+  const FSL = [250, 400, -250, -400, 100, -100, 550, -550, 700, -700];
   (window.FANS || []).slice(0, FSL.length).forEach((nm, i) => { const x = FSL[i], c = ['#ffd43b', '#8650E8', '#2ec4b6', '#ff924c', '#e63946'][i % 5], sk = ['#f1c27d', '#8d5524', '#ffdbac', '#c68642', '#e0ac69'][i % 5], b = Math.sin(t * 9 + i * 1.7) * 8 * ex;
     oline(4, PAL.ink2); ctx.fillStyle = c; rr(x - 24, 640 + b, 48, 58, 16); ctx.fill(); ctx.stroke(); ctx.fillStyle = sk; ctx.beginPath(); ctx.arc(x, 620 + b, 20, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, 612 + b, 22, Math.PI, 0); ctx.fill(); ctx.stroke();
