@@ -1,0 +1,284 @@
+{
+ "episode": 7,
+ "sport": "hockey",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day seven. The Badgers have a real zamboni.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "Thirty three likes. Thirty three dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Brody said skate sharpening. Forty bucks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@sharpening"
+    ],
+    [
+     "spend",
+     "@bucks"
+    ]
+   ]
+  },
+  {
+   "scene": "sharpen",
+   "text": "Our skills coach sharpens every skate. Lum forgot his.",
+   "sfx": [
+    [
+     "whoosh",
+     "@sharpens"
+    ],
+    [
+     "boing",
+     "@forgot"
+    ]
+   ]
+  },
+  {
+   "scene": "roster",
+   "text": "Lylith, Maverick and Cam rest up. MrChance and secret acc are back from the farm, and Jace takes center.",
+   "sfx": [
+    [
+     "whoosh",
+     "@rest"
+    ],
+    [
+     "pop",
+     "@mrchance"
+    ],
+    [
+     "pop",
+     "@secret"
+    ],
+    [
+     "pop",
+     "@jace"
+    ]
+   ]
+  },
+  {
+   "scene": "water",
+   "text": "And Grayson is our new water boy.",
+   "sfx": [
+    [
+     "ding",
+     "@water"
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game seven. The Birchwood Badgers.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ]
+  },
+  {
+   "scene": "fast",
+   "text": "With sharp skates, we're fast. Way too fast. Nobody can stop.",
+   "sfx": [
+    [
+     "whoosh",
+     "@fast"
+    ],
+    [
+     "bonk",
+     "@stop"
+    ]
+   ]
+  },
+  {
+   "scene": "jace",
+   "text": "Jace wins the opening faceoff, number twenty two.",
+   "sfx": [
+    [
+     "whoosh",
+     "@faceoff"
+    ],
+    [
+     "stamp",
+     "@two"
+    ]
+   ]
+  },
+  {
+   "scene": "mrchance",
+   "text": "MrChance, back from the farm, scores first!",
+   "sfx": [
+    [
+     "horn",
+     "@first"
+    ],
+    [
+     "crowd",
+     "@first"
+    ]
+   ]
+  },
+  {
+   "scene": "zamboni",
+   "text": "Then the Badgers drive their zamboni in front of our net, and score. Coach is also the ref. He allows it.",
+   "sfx": [
+    [
+     "whoosh",
+     "@zamboni"
+    ],
+    [
+     "horn",
+     "@score"
+    ],
+    [
+     "boing",
+     "@allows"
+    ]
+   ]
+  },
+  {
+   "scene": "secret",
+   "text": "Number eighteen, secret acc, puts us back up!",
+   "sfx": [
+    [
+     "horn",
+     "@up"
+    ],
+    [
+     "crowd",
+     "@up"
+    ]
+   ]
+  },
+  {
+   "scene": "badtie",
+   "text": "The Badgers tie it. Overtime.",
+   "sfx": [
+    [
+     "horn",
+     "@tie"
+    ],
+    [
+     "stamp",
+     "@overtime"
+    ]
+   ]
+  },
+  {
+   "scene": "lum",
+   "text": "Lum can't stop, and slides into the net with the puck. It counts!",
+   "sfx": [
+    [
+     "whoosh",
+     "@slides"
+    ],
+    [
+     "bonk",
+     "@net"
+    ],
+    [
+     "horn",
+     "@counts"
+    ],
+    [
+     "crowd",
+     "@counts"
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Four and three. Our first winning record!",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Next, the Cold Spring Ducks. They haven't won a game.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@won"
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "Eighty nine bucks. Most liked comment picks: a water cooler, a team bus, boards, or a zamboni.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@cooler"
+    ],
+    [
+     "pop",
+     "@bus"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  }
+ ]
+}

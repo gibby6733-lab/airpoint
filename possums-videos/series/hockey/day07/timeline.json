@@ -1,0 +1,1253 @@
+{
+ "duration": 62.816,
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "Day seven. The Badgers have a real zamboni.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     0.05
+    ]
+   ],
+   "start": 0.35,
+   "end": 3.05,
+   "words": [
+    {
+     "w": "Day",
+     "s": 0.35
+    },
+    {
+     "w": "seven.",
+     "s": 0.591
+    },
+    {
+     "w": "The",
+     "s": 1.073
+    },
+    {
+     "w": "Badgers",
+     "s": 1.314
+    },
+    {
+     "w": "have",
+     "s": 1.748
+    },
+    {
+     "w": "a",
+     "s": 2.038
+    },
+    {
+     "w": "real",
+     "s": 2.182
+    },
+    {
+     "w": "zamboni.",
+     "s": 2.471
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     0.35
+    ],
+    [
+     "stamp",
+     0.485
+    ]
+   ]
+  },
+  {
+   "scene": "recap",
+   "text": "Thirty three likes. Thirty three dollars.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "cash",
+     "@dollars"
+    ]
+   ],
+   "start": 3.27,
+   "end": 5.428,
+   "words": [
+    {
+     "w": "Thirty",
+     "s": 3.27
+    },
+    {
+     "w": "three",
+     "s": 3.602
+    },
+    {
+     "w": "likes.",
+     "s": 3.893
+    },
+    {
+     "w": "Thirty",
+     "s": 4.308
+    },
+    {
+     "w": "three",
+     "s": 4.64
+    },
+    {
+     "w": "dollars.",
+     "s": 4.93
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     3.27
+    ],
+    [
+     "cash",
+     4.93
+    ]
+   ]
+  },
+  {
+   "scene": "comment",
+   "text": "Brody said skate sharpening. Forty bucks.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ],
+    [
+     "ding",
+     "@sharpening"
+    ],
+    [
+     "spend",
+     "@bucks"
+    ]
+   ],
+   "start": 5.648,
+   "end": 8.163,
+   "words": [
+    {
+     "w": "Brody",
+     "s": 5.648
+    },
+    {
+     "w": "said",
+     "s": 5.987
+    },
+    {
+     "w": "skate",
+     "s": 6.277
+    },
+    {
+     "w": "sharpening.",
+     "s": 6.616
+    },
+    {
+     "w": "Forty",
+     "s": 7.341
+    },
+    {
+     "w": "bucks.",
+     "s": 7.68
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     5.648
+    ],
+    [
+     "ding",
+     6.616
+    ],
+    [
+     "spend",
+     7.68
+    ]
+   ]
+  },
+  {
+   "scene": "sharpen",
+   "text": "Our skills coach sharpens every skate. Lum forgot his.",
+   "sfx": [
+    [
+     "whoosh",
+     "@sharpens"
+    ],
+    [
+     "boing",
+     "@forgot"
+    ]
+   ],
+   "start": 8.383,
+   "end": 11.784,
+   "words": [
+    {
+     "w": "Our",
+     "s": 8.383
+    },
+    {
+     "w": "skills",
+     "s": 8.633
+    },
+    {
+     "w": "coach",
+     "s": 9.033
+    },
+    {
+     "w": "sharpens",
+     "s": 9.384
+    },
+    {
+     "w": "every",
+     "s": 9.884
+    },
+    {
+     "w": "skate.",
+     "s": 10.234
+    },
+    {
+     "w": "Lum",
+     "s": 10.734
+    },
+    {
+     "w": "forgot",
+     "s": 10.984
+    },
+    {
+     "w": "his.",
+     "s": 11.384
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     9.384
+    ],
+    [
+     "boing",
+     10.984
+    ]
+   ]
+  },
+  {
+   "scene": "roster",
+   "text": "Lylith, Maverick and Cam rest up. MrChance and secret acc are back from the farm, and Jace takes center.",
+   "sfx": [
+    [
+     "whoosh",
+     "@rest"
+    ],
+    [
+     "pop",
+     "@mrchance"
+    ],
+    [
+     "pop",
+     "@secret"
+    ],
+    [
+     "pop",
+     "@jace"
+    ]
+   ],
+   "start": 12.004,
+   "end": 18.651,
+   "words": [
+    {
+     "w": "Lylith,",
+     "s": 12.004
+    },
+    {
+     "w": "Maverick",
+     "s": 12.558
+    },
+    {
+     "w": "and",
+     "s": 13.062
+    },
+    {
+     "w": "Cam",
+     "s": 13.313
+    },
+    {
+     "w": "rest",
+     "s": 13.565
+    },
+    {
+     "w": "up.",
+     "s": 13.867
+    },
+    {
+     "w": "MrChance",
+     "s": 14.22
+    },
+    {
+     "w": "and",
+     "s": 14.723
+    },
+    {
+     "w": "secret",
+     "s": 14.975
+    },
+    {
+     "w": "acc",
+     "s": 15.378
+    },
+    {
+     "w": "are",
+     "s": 15.629
+    },
+    {
+     "w": "back",
+     "s": 15.881
+    },
+    {
+     "w": "from",
+     "s": 16.183
+    },
+    {
+     "w": "the",
+     "s": 16.485
+    },
+    {
+     "w": "farm,",
+     "s": 16.737
+    },
+    {
+     "w": "and",
+     "s": 17.19
+    },
+    {
+     "w": "Jace",
+     "s": 17.442
+    },
+    {
+     "w": "takes",
+     "s": 17.744
+    },
+    {
+     "w": "center.",
+     "s": 18.097
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     13.565
+    ],
+    [
+     "pop",
+     14.22
+    ],
+    [
+     "pop",
+     14.975
+    ],
+    [
+     "pop",
+     17.442
+    ]
+   ]
+  },
+  {
+   "scene": "water",
+   "text": "And Grayson is our new water boy.",
+   "sfx": [
+    [
+     "ding",
+     "@water"
+    ]
+   ],
+   "start": 18.87,
+   "end": 20.696,
+   "words": [
+    {
+     "w": "And",
+     "s": 18.87
+    },
+    {
+     "w": "Grayson",
+     "s": 19.083
+    },
+    {
+     "w": "is",
+     "s": 19.465
+    },
+    {
+     "w": "our",
+     "s": 19.635
+    },
+    {
+     "w": "new",
+     "s": 19.847
+    },
+    {
+     "w": "water",
+     "s": 20.059
+    },
+    {
+     "w": "boy.",
+     "s": 20.356
+    }
+   ],
+   "sfx_times": [
+    [
+     "ding",
+     20.059
+    ]
+   ]
+  },
+  {
+   "scene": "matchcard",
+   "text": "Game seven. The Birchwood Badgers.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "crowd",
+     0.3
+    ]
+   ],
+   "start": 20.916,
+   "end": 22.955,
+   "words": [
+    {
+     "w": "Game",
+     "s": 20.916
+    },
+    {
+     "w": "seven.",
+     "s": 21.194
+    },
+    {
+     "w": "The",
+     "s": 21.657
+    },
+    {
+     "w": "Birchwood",
+     "s": 21.889
+    },
+    {
+     "w": "Badgers.",
+     "s": 22.399
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     20.916
+    ],
+    [
+     "crowd",
+     21.528
+    ]
+   ]
+  },
+  {
+   "scene": "fast",
+   "text": "With sharp skates, we're fast. Way too fast. Nobody can stop.",
+   "sfx": [
+    [
+     "whoosh",
+     "@fast"
+    ],
+    [
+     "bonk",
+     "@stop"
+    ]
+   ],
+   "start": 23.175,
+   "end": 26.807,
+   "words": [
+    {
+     "w": "With",
+     "s": 23.175
+    },
+    {
+     "w": "sharp",
+     "s": 23.447
+    },
+    {
+     "w": "skates,",
+     "s": 23.765
+    },
+    {
+     "w": "we're",
+     "s": 24.264
+    },
+    {
+     "w": "fast.",
+     "s": 24.537
+    },
+    {
+     "w": "Way",
+     "s": 24.946
+    },
+    {
+     "w": "too",
+     "s": 25.173
+    },
+    {
+     "w": "fast.",
+     "s": 25.4
+    },
+    {
+     "w": "Nobody",
+     "s": 25.808
+    },
+    {
+     "w": "can",
+     "s": 26.172
+    },
+    {
+     "w": "stop.",
+     "s": 26.399
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     24.537
+    ],
+    [
+     "bonk",
+     26.399
+    ]
+   ]
+  },
+  {
+   "scene": "jace",
+   "text": "Jace wins the opening faceoff, number twenty two.",
+   "sfx": [
+    [
+     "whoosh",
+     "@faceoff"
+    ],
+    [
+     "stamp",
+     "@two"
+    ]
+   ],
+   "start": 27.027,
+   "end": 29.924,
+   "words": [
+    {
+     "w": "Jace",
+     "s": 27.027
+    },
+    {
+     "w": "wins",
+     "s": 27.308
+    },
+    {
+     "w": "the",
+     "s": 27.588
+    },
+    {
+     "w": "opening",
+     "s": 27.821
+    },
+    {
+     "w": "faceoff,",
+     "s": 28.242
+    },
+    {
+     "w": "number",
+     "s": 28.803
+    },
+    {
+     "w": "twenty",
+     "s": 29.176
+    },
+    {
+     "w": "two.",
+     "s": 29.55
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     28.242
+    ],
+    [
+     "stamp",
+     29.55
+    ]
+   ]
+  },
+  {
+   "scene": "mrchance",
+   "text": "MrChance, back from the farm, scores first!",
+   "sfx": [
+    [
+     "horn",
+     "@first"
+    ],
+    [
+     "crowd",
+     "@first"
+    ]
+   ],
+   "start": 30.144,
+   "end": 32.585,
+   "words": [
+    {
+     "w": "MrChance,",
+     "s": 30.144
+    },
+    {
+     "w": "back",
+     "s": 30.701
+    },
+    {
+     "w": "from",
+     "s": 30.958
+    },
+    {
+     "w": "the",
+     "s": 31.215
+    },
+    {
+     "w": "farm,",
+     "s": 31.429
+    },
+    {
+     "w": "scores",
+     "s": 31.814
+    },
+    {
+     "w": "first!",
+     "s": 32.157
+    }
+   ],
+   "sfx_times": [
+    [
+     "horn",
+     32.157
+    ],
+    [
+     "crowd",
+     32.157
+    ]
+   ]
+  },
+  {
+   "scene": "zamboni",
+   "text": "Then the Badgers drive their zamboni in front of our net, and score. Coach is also the ref. He allows it.",
+   "sfx": [
+    [
+     "whoosh",
+     "@zamboni"
+    ],
+    [
+     "horn",
+     "@score"
+    ],
+    [
+     "boing",
+     "@allows"
+    ]
+   ],
+   "start": 32.805,
+   "end": 38.867,
+   "words": [
+    {
+     "w": "Then",
+     "s": 32.805
+    },
+    {
+     "w": "the",
+     "s": 33.075
+    },
+    {
+     "w": "Badgers",
+     "s": 33.299
+    },
+    {
+     "w": "drive",
+     "s": 33.703
+    },
+    {
+     "w": "their",
+     "s": 34.018
+    },
+    {
+     "w": "zamboni",
+     "s": 34.332
+    },
+    {
+     "w": "in",
+     "s": 34.736
+    },
+    {
+     "w": "front",
+     "s": 34.916
+    },
+    {
+     "w": "of",
+     "s": 35.23
+    },
+    {
+     "w": "our",
+     "s": 35.41
+    },
+    {
+     "w": "net,",
+     "s": 35.634
+    },
+    {
+     "w": "and",
+     "s": 35.994
+    },
+    {
+     "w": "score.",
+     "s": 36.218
+    },
+    {
+     "w": "Coach",
+     "s": 36.667
+    },
+    {
+     "w": "is",
+     "s": 36.981
+    },
+    {
+     "w": "also",
+     "s": 37.161
+    },
+    {
+     "w": "the",
+     "s": 37.431
+    },
+    {
+     "w": "ref.",
+     "s": 37.655
+    },
+    {
+     "w": "He",
+     "s": 38.014
+    },
+    {
+     "w": "allows",
+     "s": 38.194
+    },
+    {
+     "w": "it.",
+     "s": 38.553
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     34.332
+    ],
+    [
+     "horn",
+     36.218
+    ],
+    [
+     "boing",
+     38.194
+    ]
+   ]
+  },
+  {
+   "scene": "secret",
+   "text": "Number eighteen, secret acc, puts us back up!",
+   "sfx": [
+    [
+     "horn",
+     "@up"
+    ],
+    [
+     "crowd",
+     "@up"
+    ]
+   ],
+   "start": 39.087,
+   "end": 41.565,
+   "words": [
+    {
+     "w": "Number",
+     "s": 39.087
+    },
+    {
+     "w": "eighteen,",
+     "s": 39.418
+    },
+    {
+     "w": "secret",
+     "s": 39.955
+    },
+    {
+     "w": "acc,",
+     "s": 40.285
+    },
+    {
+     "w": "puts",
+     "s": 40.615
+    },
+    {
+     "w": "us",
+     "s": 40.863
+    },
+    {
+     "w": "back",
+     "s": 41.028
+    },
+    {
+     "w": "up!",
+     "s": 41.276
+    }
+   ],
+   "sfx_times": [
+    [
+     "horn",
+     41.276
+    ],
+    [
+     "crowd",
+     41.276
+    ]
+   ]
+  },
+  {
+   "scene": "badtie",
+   "text": "The Badgers tie it. Overtime.",
+   "sfx": [
+    [
+     "horn",
+     "@tie"
+    ],
+    [
+     "stamp",
+     "@overtime"
+    ]
+   ],
+   "start": 41.785,
+   "end": 43.656,
+   "words": [
+    {
+     "w": "The",
+     "s": 41.785
+    },
+    {
+     "w": "Badgers",
+     "s": 42.025
+    },
+    {
+     "w": "tie",
+     "s": 42.457
+    },
+    {
+     "w": "it.",
+     "s": 42.696
+    },
+    {
+     "w": "Overtime.",
+     "s": 43.032
+    }
+   ],
+   "sfx_times": [
+    [
+     "horn",
+     42.457
+    ],
+    [
+     "stamp",
+     43.032
+    ]
+   ]
+  },
+  {
+   "scene": "lum",
+   "text": "Lum can't stop, and slides into the net with the puck. It counts!",
+   "sfx": [
+    [
+     "whoosh",
+     "@slides"
+    ],
+    [
+     "bonk",
+     "@net"
+    ],
+    [
+     "horn",
+     "@counts"
+    ],
+    [
+     "crowd",
+     "@counts"
+    ]
+   ],
+   "start": 43.876,
+   "end": 47.535,
+   "words": [
+    {
+     "w": "Lum",
+     "s": 43.876
+    },
+    {
+     "w": "can't",
+     "s": 44.094
+    },
+    {
+     "w": "stop,",
+     "s": 44.355
+    },
+    {
+     "w": "and",
+     "s": 44.747
+    },
+    {
+     "w": "slides",
+     "s": 44.965
+    },
+    {
+     "w": "into",
+     "s": 45.313
+    },
+    {
+     "w": "the",
+     "s": 45.575
+    },
+    {
+     "w": "net",
+     "s": 45.793
+    },
+    {
+     "w": "with",
+     "s": 46.01
+    },
+    {
+     "w": "the",
+     "s": 46.272
+    },
+    {
+     "w": "puck.",
+     "s": 46.49
+    },
+    {
+     "w": "It",
+     "s": 46.882
+    },
+    {
+     "w": "counts!",
+     "s": 47.056
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     44.965
+    ],
+    [
+     "bonk",
+     45.793
+    ],
+    [
+     "horn",
+     47.056
+    ],
+    [
+     "crowd",
+     47.056
+    ]
+   ]
+  },
+  {
+   "scene": "standings",
+   "text": "Four and three. Our first winning record!",
+   "sfx": [
+    [
+     "crowd",
+     0.0
+    ]
+   ],
+   "start": 47.755,
+   "end": 50.044,
+   "words": [
+    {
+     "w": "Four",
+     "s": 47.755
+    },
+    {
+     "w": "and",
+     "s": 48.014
+    },
+    {
+     "w": "three.",
+     "s": 48.23
+    },
+    {
+     "w": "Our",
+     "s": 48.662
+    },
+    {
+     "w": "first",
+     "s": 48.878
+    },
+    {
+     "w": "winning",
+     "s": 49.18
+    },
+    {
+     "w": "record!",
+     "s": 49.569
+    }
+   ],
+   "sfx_times": [
+    [
+     "crowd",
+     47.755
+    ]
+   ]
+  },
+  {
+   "scene": "nextgame",
+   "text": "Next, the Cold Spring Ducks. They haven't won a game.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "stamp",
+     "@won"
+    ]
+   ],
+   "start": 50.264,
+   "end": 53.032,
+   "words": [
+    {
+     "w": "Next,",
+     "s": 50.264
+    },
+    {
+     "w": "the",
+     "s": 50.625
+    },
+    {
+     "w": "Cold",
+     "s": 50.826
+    },
+    {
+     "w": "Spring",
+     "s": 51.066
+    },
+    {
+     "w": "Ducks.",
+     "s": 51.387
+    },
+    {
+     "w": "They",
+     "s": 51.788
+    },
+    {
+     "w": "haven't",
+     "s": 52.029
+    },
+    {
+     "w": "won",
+     "s": 52.35
+    },
+    {
+     "w": "a",
+     "s": 52.55
+    },
+    {
+     "w": "game.",
+     "s": 52.671
+    }
+   ],
+   "sfx_times": [
+    [
+     "whoosh",
+     50.264
+    ],
+    [
+     "stamp",
+     52.35
+    ]
+   ]
+  },
+  {
+   "scene": "cta",
+   "text": "Eighty nine bucks. Most liked comment picks: a water cooler, a team bus, boards, or a zamboni.",
+   "sfx": [
+    [
+     "cash",
+     0.1
+    ],
+    [
+     "pop",
+     "@cooler"
+    ],
+    [
+     "pop",
+     "@bus"
+    ],
+    [
+     "pop",
+     "@boards"
+    ],
+    [
+     "pop",
+     "@zamboni"
+    ]
+   ],
+   "start": 53.252,
+   "end": 59.096,
+   "words": [
+    {
+     "w": "Eighty",
+     "s": 53.252
+    },
+    {
+     "w": "nine",
+     "s": 53.638
+    },
+    {
+     "w": "bucks.",
+     "s": 53.928
+    },
+    {
+     "w": "Most",
+     "s": 54.411
+    },
+    {
+     "w": "liked",
+     "s": 54.701
+    },
+    {
+     "w": "comment",
+     "s": 55.039
+    },
+    {
+     "w": "picks:",
+     "s": 55.473
+    },
+    {
+     "w": "a",
+     "s": 55.812
+    },
+    {
+     "w": "water",
+     "s": 55.956
+    },
+    {
+     "w": "cooler,",
+     "s": 56.294
+    },
+    {
+     "w": "a",
+     "s": 56.826
+    },
+    {
+     "w": "team",
+     "s": 56.971
+    },
+    {
+     "w": "bus,",
+     "s": 57.26
+    },
+    {
+     "w": "boards,",
+     "s": 57.647
+    },
+    {
+     "w": "or",
+     "s": 58.178
+    },
+    {
+     "w": "a",
+     "s": 58.371
+    },
+    {
+     "w": "zamboni.",
+     "s": 58.516
+    }
+   ],
+   "sfx_times": [
+    [
+     "cash",
+     53.836
+    ],
+    [
+     "pop",
+     56.294
+    ],
+    [
+     "pop",
+     57.26
+    ],
+    [
+     "pop",
+     57.647
+    ],
+    [
+     "pop",
+     58.516
+    ]
+   ]
+  },
+  {
+   "scene": "join",
+   "text": "Comment your position to join the team.",
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ],
+   "start": 59.316,
+   "end": 61.316,
+   "words": [
+    {
+     "w": "Comment",
+     "s": 59.316
+    },
+    {
+     "w": "your",
+     "s": 59.683
+    },
+    {
+     "w": "position",
+     "s": 59.928
+    },
+    {
+     "w": "to",
+     "s": 60.336
+    },
+    {
+     "w": "join",
+     "s": 60.499
+    },
+    {
+     "w": "the",
+     "s": 60.744
+    },
+    {
+     "w": "team.",
+     "s": 60.948
+    }
+   ],
+   "sfx_times": [
+    [
+     "pop",
+     59.316
+    ]
+   ]
+  }
+ ]
+}

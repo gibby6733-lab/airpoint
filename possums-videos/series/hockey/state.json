@@ -1,15 +1,16 @@
 {
- "after_day": 6,
- "fund_dollars": 96,
- "record": "3-3",
- "next_opponent": "Birchwood Badgers (2-4, have a real zamboni)",
+ "after_day": 7,
+ "fund_dollars": 89,
+ "record": "4-3",
+ "next_opponent": "Cold Spring Ducks (0-7, haven't won a game)",
  "upgrades_owned": [
   "1 hockey stick (retired \u2014 now a spare)",
   "A stick for everyone, Gerald included (Day 2, $40)",
   "Stopping lessons for Slick (Day 3, $30) \u2014 he can stop now, maybe too well",
   "Real nets (Day 4, $80) \u2014 laundry baskets retired, one is Javi's fry basket",
   "goalie pads",
-  "locker room (a tent)"
+  "locker room (a tent)",
+  "skate sharpening"
  ],
  "stadium": {
   "ice": "frozen pond, THIN ICE sign, ice-fishing hole",
@@ -20,7 +21,7 @@
   "extras": "cabin, snowman in a team toque, 2 fans with hot chocolate"
  },
  "upgrade_prices": {
-  "skate_sharpening": 40,
+  "water_cooler": 30,
   "team_bus": 120,
   "boards": 150,
   "zamboni": 250,
@@ -90,7 +91,14 @@
    "day": 6,
    "result": "W 3-1 vs Iron Lake Walruses (home rematch)",
    "likes_from_day5": 70,
-   "winning_comment": "locker room (\u2022Ducky!, only upgrade asked)"
+   "winning_comment": "locker room (\u2022Ducky!, only upgrade asked)",
+   "likes": 33
+  },
+  {
+   "day": 7,
+   "result": "W 3-2 OT vs Birchwood Badgers",
+   "likes_from_day6": 33,
+   "winning_comment": "skate sharpening (Brody, 1 like)"
   }
  ],
  "next": "Frostvale Foxes (lost 3 straight, mad about it)",
@@ -111,7 +119,10 @@
   "Real farm team (barn + cow)",
   "Locker room is a tent",
   "Lum: 1 down, 8 to go",
-  "Gerald redeemed (dropped the fox scarf)"
+  "Gerald redeemed (dropped the fox scarf)",
+  "Sharp skates = no brakes",
+  "Badgers zamboni screen, coach-ref allows it",
+  "Lum count: 2 down, 7 to go"
  ],
  "fans_on_team": [
   {
@@ -126,7 +137,8 @@
    "role": "center",
    "num": 18,
    "joined_day": 3,
-   "status": "alumni"
+   "status": "active",
+   "note": "came back from farm Day 7"
   },
   {
    "name": "Carson",
@@ -215,8 +227,8 @@
    "role": "left wing",
    "num": 23,
    "joined_day": 4,
-   "note": "assist Day 4",
-   "status": "alumni"
+   "note": "came back from farm Day 7",
+   "status": "active"
   },
   {
    "name": "LINKnTINK",
@@ -247,20 +259,20 @@
    "pos": "D",
    "num": 26,
    "added_day": 5,
-   "status": "active"
+   "status": "alumni"
   },
   {
    "name": "maverick mckinney",
    "pos": "W",
    "num": 7,
    "added_day": 5,
-   "status": "active"
+   "status": "alumni"
   },
   {
    "name": "Cam",
    "pos": "enforcer",
    "added_day": 5,
-   "status": "active"
+   "status": "alumni"
   },
   {
    "name": "Ryan Pitzl",
@@ -292,7 +304,7 @@
    "num": 9,
    "added_day": 6,
    "status": "active",
-   "note": "claims 9 goals a game; scored 1 (1 down 8 to go)"
+   "note": "2 goals (1 slid into net with puck in OT Day 7); 2 down 7 to go"
   },
   {
    "name": "ri_theguy5",
@@ -304,6 +316,19 @@
    "name": "guy that loves jesus",
    "pos": "skills coach",
    "added_day": 6,
+   "status": "active"
+  },
+  {
+   "name": "jace",
+   "pos": "C",
+   "num": 22,
+   "added_day": 7,
+   "status": "active"
+  },
+  {
+   "name": "Grayson smith",
+   "pos": "water boy",
+   "added_day": 7,
    "status": "active"
   }
  ],
@@ -436,6 +461,32 @@
   {
    "name": "quinn",
    "role": "ebug (emergency backup goalie)"
+  },
+  {
+   "name": "MD MAIN",
+   "role": "center",
+   "num": 99,
+   "note": "score 4 a game"
+  },
+  {
+   "name": "Wesley",
+   "role": "wing (sniper)"
+  },
+  {
+   "name": "donnyyyyy",
+   "role": "any"
+  },
+  {
+   "name": "Greyson",
+   "role": "C (alumni, \"should have played\")"
+  },
+  {
+   "name": "FISHING FOR FAME avs fan #11",
+   "role": "defense #11 (alumni medic)"
+  },
+  {
+   "name": "Scoopz",
+   "role": "stadium owner (joke)"
   }
  ]
 }
