@@ -1,0 +1,51 @@
+{
+ "title": "Your shadow has a job",
+ "sp": "HiQ2CszUEhX0dDE88MuJ",
+ "tr": "none",
+ "A": "km6fanw3aXIBqlaAVTMX",
+ "B": "7VLUlaqUAR6zR9jjwGrn",
+ "END": 86.95,
+ "TAIL": 2.4,
+ "INS": [
+  [
+   33.7,
+   0.5
+  ],
+  [
+   53.8,
+   0.7
+  ],
+  [
+   84.75,
+   0.5
+  ],
+  [
+   85.8,
+   0.45
+  ]
+ ],
+ "sfx": [
+  "240e5b47",
+  "d106e784",
+  "5c5c3085",
+  "558b9994",
+  "f040a2a4",
+  "8550de9e",
+  "02cdb2cf",
+  "5cbe9f2f",
+  "11f6b5c0",
+  "2017d450",
+  "10b25c6c",
+  "cc6d5f26",
+  "c48a6013",
+  "7308e2f0",
+  "93ea852a",
+  "d106a05c",
+  "34b7b0fb",
+  "531099c9",
+  "753a6e24",
+  "8a029c1b",
+  "e79678b6",
+  "d0a739f8"
+ ]
+}
