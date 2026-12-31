@@ -27,6 +27,6 @@ Take from the top. Move an idea to "Made" with its post date once it is schedule
 - You can return a family member (Dec 26)
 - The whole town shares one battery (Dec 27)
 - The moon is a night light (Dec 28)
-- Your shadow has a job (Dec 29)
-- 100 words a year (Dec 30)
+- Your shadow has a job (Jan 2)
+- 100 words a year (Jan 1)
 - Midnight is a person called Gary (Dec 31)
