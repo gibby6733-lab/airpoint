@@ -1,0 +1,48 @@
+{
+ "title": "The ocean is closed on Sundays",
+ "sp": "fu6hcJfDUXM8VdHJjF3r",
+ "tr": "none",
+ "A": "8suNcdFvaZNpPWUKUZWN",
+ "B": "7VLUlaqUAR6zR9jjwGrn",
+ "END": 76.76,
+ "TAIL": 2.4,
+ "INS": [
+  [
+   31.1,
+   0.3
+  ],
+  [
+   35.35,
+   0.4
+  ],
+  [
+   73.5,
+   0.4
+  ],
+  [
+   75.5,
+   0.6
+  ]
+ ],
+ "sfx": [
+  "240e5b47",
+  "d106e784",
+  "5c5c3085",
+  "558b9994",
+  "f040a2a4",
+  "8550de9e",
+  "5cbe9f2f",
+  "11f6b5c0",
+  "2017d450",
+  "34b7b0fb",
+  "02cdb2cf",
+  "8a029c1b",
+  "8ba62605",
+  "a601d40c",
+  "24589064",
+  "e4ab52d8",
+  "c48a6013",
+  "753a6e24",
+  "f7e30eba"
+ ]
+}

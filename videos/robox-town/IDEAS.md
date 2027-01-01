@@ -4,20 +4,20 @@ Take from the top. Move an idea to "Made" with its post date once it is schedule
 
 ## Waiting
 
-1. Everyone has to trade one memory for the new year (post on or near Jan 1)
-2. Gravity turns off every day at 3:00
-3. The ocean is closed on Sundays
-4. Our school only teaches one kid, and nobody knows who
-5. You have to pay rent on your own name
-6. The town votes on the weather, and Doug keeps winning
-7. Grandma is the final boss
-8. Every door in town opens to the same room
-9. You can only be sad on Tuesdays
-10. The town has one mirror, and it is running late
-11. Our mayor is a different person every morning
-12. Every sound you make goes in a jar
-13. The stairs only go up
-14. Someone keeps returning yesterday
+1. You have to pay rent on your own name
+2. The town votes on the weather, and Doug keeps winning
+3. Grandma is the final boss
+4. Every door in town opens to the same room
+5. You can only be sad on Tuesdays
+6. The town has one mirror, and it is running late
+7. Our mayor is a different person every morning
+8. Every sound you make goes in a jar
+9. The stairs only go up
+10. Someone keeps returning yesterday
+11. Everyone in town is allowed one lie a day
+12. The moon delivers the mail
+13. Yawns are against the law
+14. The library lends out people
 
 ## Made
 
@@ -30,3 +30,7 @@ Take from the top. Move an idea to "Made" with its post date once it is schedule
 - Your shadow has a job (Jan 2)
 - 100 words a year (Jan 1)
 - Midnight is a person called Gary (Dec 31)
+- Everyone trades one memory a year (Jan 3)
+- Gravity turns off every day at 3:00 (Jan 4)
+- The ocean is closed on Sundays (Jan 5)
+- Our school only teaches one kid (Jan 6)

@@ -1,0 +1,47 @@
+{
+ "title": "Our school only teaches one kid",
+ "sp": "CMDCqgiCRlL1SW398ZjC",
+ "tr": "none",
+ "A": "TgPzOhMcLGIVXWFgrCwA",
+ "B": "vJLCSgOIz2kQrSWBViJ2",
+ "END": 80.2,
+ "TAIL": 2.4,
+ "INS": [
+  [
+   32.0,
+   0.4
+  ],
+  [
+   51.25,
+   0.4
+  ],
+  [
+   74.6,
+   0.3
+  ],
+  [
+   79.35,
+   0.7
+  ]
+ ],
+ "sfx": [
+  "240e5b47",
+  "d106e784",
+  "5c5c3085",
+  "558b9994",
+  "f040a2a4",
+  "8550de9e",
+  "5cbe9f2f",
+  "11f6b5c0",
+  "2017d450",
+  "34b7b0fb",
+  "02cdb2cf",
+  "8a029c1b",
+  "69eb16b8",
+  "d283b949",
+  "e79678b6",
+  "2f520945",
+  "d530c5b9",
+  "10b25c6c"
+ ]
+}

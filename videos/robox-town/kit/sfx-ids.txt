@@ -59,3 +59,15 @@ epidemic_sound:f040a2a4-0570-4a43-bcdb-d0afee3ccdc5  whB (always loaded)
 epidemic_sound:c598a1f2-d84c-4fe9-b9e3-8d2642924d0b  whis
 epidemic_sound:93ea852a-7097-47ca-8c86-ceeeab07a8df  wind
 epidemic_sound:44cdb256-5257-4292-b92f-954e5b56d420  zap
+epidemic_sound:49d3e691-0f52-45fe-a0b6-2de0e64de515  bark
+epidemic_sound:7d051d7e-0581-4d6c-a79b-879277d6a311  egg crack
+epidemic_sound:bf4716be-4f43-4a79-8c21-f3325bc3f8cf  magic
+epidemic_sound:366b1ce2-103b-42ee-8b78-79ff8769b455  up (slide whistle)
+epidemic_sound:9fcf72e8-90f9-4a5b-b270-8b83be880bbc  down (slide whistle)
+epidemic_sound:8ba62605-4c31-4ee1-afe9-ce0b033169cc  drain
+epidemic_sound:24589064-47d3-4da7-9bbf-466cdec4843c  vac
+epidemic_sound:e4ab52d8-fb8b-43f8-bb91-9df34c0e180b  bub
+epidemic_sound:f7e30eba-e7cf-401b-a165-c634661bd2d3  acc (accordion)
+epidemic_sound:69eb16b8-39ff-4d01-b08e-b2713001ae92  bell (school)
+epidemic_sound:d283b949-59d2-4b9b-9eaa-b813f517dd90  pencil
+epidemic_sound:2f520945-c005-4190-a26b-09e8eabdd391  clap (applause)

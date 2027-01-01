@@ -1,0 +1,48 @@
+{
+ "title": "Gravity turns off at 3:00",
+ "sp": "ZFPafOIvsQI1asH70CYR",
+ "tr": "none",
+ "A": "Jmh17CU9cnlxamOxTNmL",
+ "B": "onMKG9LVvrTo0uEQb9e9",
+ "END": 86.83,
+ "TAIL": 2.4,
+ "INS": [
+  [
+   33.0,
+   0.3
+  ],
+  [
+   64.65,
+   0.4
+  ],
+  [
+   81.35,
+   0.4
+  ],
+  [
+   85.9,
+   0.6
+  ]
+ ],
+ "sfx": [
+  "240e5b47",
+  "d106e784",
+  "5c5c3085",
+  "558b9994",
+  "f040a2a4",
+  "8550de9e",
+  "5cbe9f2f",
+  "11f6b5c0",
+  "2017d450",
+  "34b7b0fb",
+  "02cdb2cf",
+  "8a029c1b",
+  "7308e2f0",
+  "10b25c6c",
+  "366b1ce2",
+  "9fcf72e8",
+  "1fbd4f9f",
+  "8baaa0dc",
+  "93ea852a"
+ ]
+}
