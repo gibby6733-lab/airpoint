@@ -4,6 +4,9 @@ A batch is 5 new videos, scheduled in Buffer one per day.
 
 ## Rules from the channel owner
 
+- Buffer: use only the Buffer connector. Never use Zapier for Buffer.
+- This project covers two YouTube channels only: **Reggie Blox** and **Tindle Tales**. Never post anywhere else. If asked to post to a channel from another project, don't: tell the owner to switch projects.
+- Before creating, changing the time of, or publishing any post, show the owner the channel name, title and time, and wait for a yes. This also applies to scheduled runs, and it overrides any older instruction to schedule without approval: if nobody answers, leave the posts uncreated and say what is waiting for a yes.
 - No Christmas look or themes: use `start({ green: true, ... })` (green grass, leafy trees). No snow, scarves, Santa hats or sleigh bells, including in the music and story image.
 - One video a day. Never two on one day.
 - Separate captions for TikTok and YouTube, plus a story image, for every video.
@@ -12,7 +15,7 @@ A batch is 5 new videos, scheduled in Buffer one per day.
 ## 1. Before starting
 
 1. `cd videos/robox-town && npm install`. Check `python3 -c "import numpy, scipy"` (pip install if missing).
-2. Buffer: organization "My organization", YouTube channel **Reggie Blox**, id `6b2e701501be4a856cf34cd0`. Never post to any other channel (the "Tindle Tales" channel is a different project). List the scheduled posts. The new videos go on the next days with no post, starting today if there is time before noon. The plan allows 10 scheduled posts in total: if they would not all fit, schedule what fits and tell the owner.
+2. Buffer: organization "My organization", YouTube channel **Reggie Blox**, id `6b2e701501be4a856cf34cd0`. These videos go to Reggie Blox unless the owner names Tindle Tales. List the scheduled posts. The new videos go on the next days with no post, starting today if there is time before noon. The plan allows 10 scheduled posts in total: if they would not all fit, schedule what fits and tell the owner.
 3. Credits: call ElevenLabs `account_get_usage`. One video costs about 1,600 credits with reused music: the voice only (about 1 credit per character). Word timing is free with `kit/align.py` (then `kit/fixw.py`), so skip the paid transcript. A new music track is 525. If there is not enough for the whole batch, reuse music (table below) and pay only for the voice, about 1,600 each. If that still does not cover all 5, make as many as it does cover, and say plainly how many were made, why, and when credits refill. Never buy credits or change the plan.
 
 ## 2. Each video
@@ -40,7 +43,7 @@ Write all the scripts first and start their audio together, then build the video
 9. **Render:** `bash ../../kit/go.sh > go.log 2>&1` in the background, once. Wait for FINISHED. Then look at `final0.jpg` and `final1.jpg`, and explain any black or frozen part it lists. Do not send or schedule a video that failed a check.
 10. **Story image:** `node ../../kit/story.js "Title<br>here" story.png <seconds>` and look at it. Each title line fits about 12 characters.
 11. **Send** the `-upload.mp4` and `story.png` to the owner with the captions. TikTok: one line with a question and 5 hashtags. YouTube: a title ending in #shorts, and a two-sentence description with a question and 3 hashtags.
-12. **Schedule:** `upload_asset` with the file name and exact byte size, PUT the file to the address it returns, then `create_post`: `customScheduled`, `automatic`, noon America/New_York, text = YouTube description, metadata.youtube = `type` short, `title`, `categoryId` "1", `privacy` public, `madeForKids` false, `isAiGenerated` false. If Buffer refuses `automatic` because of the Free plan, use `schedulingType` `notification` (Notify Me) with the same time, and tell the owner they must finish each post from their phone. Never leave an `automatic` YouTube post scheduled on the Free plan while Buffer has it switched off: it fails. Check that the returned time is right. If a TikTok channel for the same creator is connected in Buffer, schedule the same video there with its TikTok caption at the same time.
+12. **Schedule:** first confirm the channel name, title and time with the owner (see the rules above). Then `upload_asset` with the file name and exact byte size, PUT the file to the address it returns, then `create_post`: `customScheduled`, `automatic`, noon America/New_York, text = YouTube description, metadata.youtube = `type` short, `title`, `categoryId` "1", `privacy` public, `madeForKids` false, `isAiGenerated` false. If Buffer refuses `automatic` because of the Free plan, use `schedulingType` `notification` (Notify Me) with the same time, and tell the owner they must finish each post from their phone. Never leave an `automatic` YouTube post scheduled on the Free plan while Buffer has it switched off: it fails. Check that the returned time is right. If a TikTok channel for the same creator is connected in Buffer, schedule the same video there with its TikTok caption at the same time.
 
 ## 3. After the batch
 
